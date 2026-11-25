@@ -117,3 +117,20 @@ def test_replay_metrics_with_missing_and_unknown(db, tmp_path):
     assert metrics(rows, {})["coverage"] == 0
     assert metrics(rows[2:], {})["coverage"] is None
     assert result["metrics"]["by_origin"]["retro"] == scores
+
+
+def test_stage_usage_and_screen_records(db, tmp_path):
+    from radar.ingest_store import record_run_usage
+
+    evaluator = adapter(tmp_path, response)
+    evaluator.screen([("a", "first"), ("b", "second")])
+    assert record_run_usage(db, "run", evaluator.usage_by_stage, evaluator.verdicts)
+    assert db.execute(
+        "SELECT stage,calls,input_tokens,output_tokens,cost_usd FROM run_stage_usage"
+    ).fetchone() == ("screen", 1, 20, 10, evaluator.budget_state().estimated_usd)
+    assert db.execute(
+        "SELECT event_id,verdict FROM screen_verdict ORDER BY event_id"
+    ).fetchall() == [("a", "must_read"), ("b", "keep")]
+    assert not record_run_usage(
+        None, "run", evaluator.usage_by_stage, evaluator.verdicts
+    )

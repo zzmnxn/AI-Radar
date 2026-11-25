@@ -198,6 +198,8 @@ class OpenAIEvaluator:
             VERSION,
         ]
         self.version = sha256(json.dumps(version_inputs).encode()).hexdigest()[:8]
+        self.usage_by_stage = {}
+        self.verdicts = {}
         self.last_error = None
         self.last_budget_block = False
         self.last_failure = None
@@ -277,6 +279,7 @@ class OpenAIEvaluator:
                 ensure_ascii=False,
             ),
             MAX_OUTPUT_TOKENS,
+            stage="evaluate",
             reserve_judgment=True,
         )
 
@@ -288,6 +291,7 @@ class OpenAIEvaluator:
             "radar_judgment",
             self._untrusted(evidence),
             JUDGE_OUTPUT_TOKENS,
+            stage="judge",
         )
         if result is None:
             return None
@@ -323,6 +327,7 @@ class OpenAIEvaluator:
             "radar_concepts",
             self._untrusted(titles),
             CONCEPT_OUTPUT_TOKENS,
+            stage="concepts",
         )
         found = {}
         for concept in result.concepts if result else []:
@@ -353,6 +358,7 @@ class OpenAIEvaluator:
                 "radar_screen",
                 self._untrusted(texts),
                 SCREEN_OUTPUT_TOKENS,
+                stage="screen",
             )
             if result is None:
                 return None
@@ -364,6 +370,16 @@ class OpenAIEvaluator:
                 for n in result.must_read
                 if 1 <= n <= len(batch) and batch[n - 1][0] not in dropped
             )
+            prompt_hash = sha256(self.screen_prompt.encode()).hexdigest()
+            for event_id, _ in batch:
+                verdict = (
+                    "drop"
+                    if event_id in dropped
+                    else "must_read"
+                    if event_id in must
+                    else "keep"
+                )
+                self.verdicts[event_id] = (verdict, dropped.get(event_id), prompt_hash)
         return dropped, must
 
     def headline(self, cards):
@@ -374,6 +390,7 @@ class OpenAIEvaluator:
             "radar_headline",
             self._untrusted([" ".join(card.title_ko.split())[:60] for card in cards]),
             HEADLINE_OUTPUT_TOKENS,
+            stage="headline",
             is_headline=True,
         )
         return " ".join(result.headline_ko.split()) if result else None
@@ -387,6 +404,7 @@ class OpenAIEvaluator:
         body,
         max_output_tokens,
         *,
+        stage="evaluate",
         reserve_judgment=False,
         is_headline=False,
     ):
@@ -433,6 +451,7 @@ class OpenAIEvaluator:
             self.last_budget_block = True
             self.last_failure = "budget"
             return None
+        before_input, before_output = budget.input_tokens, budget.output_tokens
         budget.calls += 1
         budget.estimated_usd += reservation
         write_json_atomic(self.path, budget.model_dump(mode="json"))
@@ -481,5 +500,13 @@ class OpenAIEvaluator:
             return None
         finally:
             # Keep the estimate when the provider did not report usage.
+            totals = self.usage_by_stage.setdefault(
+                stage,
+                dict(calls=0, input_tokens=0, output_tokens=0, cost_usd=Decimal(0)),
+            )
+            totals["calls"] += 1
+            totals["input_tokens"] += budget.input_tokens - before_input
+            totals["output_tokens"] += budget.output_tokens - before_output
+            totals["cost_usd"] += cost
             budget.estimated_usd += cost - reservation
             write_json_atomic(self.path, budget.model_dump(mode="json"))

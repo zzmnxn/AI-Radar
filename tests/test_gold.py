@@ -62,6 +62,8 @@ def test_migrate_is_idempotent():
             "discovery_edge",
             "ingest_event",
             "fetch_job",
+            "run_stage_usage",
+            "screen_verdict",
             "experiment_run",
             "judgment_cache",
             "gold_item",

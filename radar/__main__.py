@@ -264,6 +264,23 @@ def _run_command(arguments, data):
         if manifest.last_run.outcome != "skipped":
             upsert_jsonl(stage / "runs" / f"{day:%Y-%m}.jsonl", [summary], "run_id")
 
+    if evaluator is not None and os.environ.get("RADAR_INGEST_BACKEND") == "postgres":
+        import logging
+        from . import ingest_store
+
+        try:
+            with ingest_store.connect() as db:
+                ingest_store.record_run_usage(
+                    db,
+                    manifest.last_run.run_id,
+                    evaluator.usage_by_stage,
+                    evaluator.verdicts,
+                )
+        except Exception as exc:
+            logging.warning(
+                "Run observation connection failed (%s)", type(exc).__name__
+            )
+
     write_json_atomic(
         Path("out/run-log.json"),
         {

@@ -31,3 +31,12 @@ CREATE TABLE IF NOT EXISTS judgment_cache (
   case_hash text NOT NULL, output jsonb NOT NULL, input_tokens bigint NOT NULL,
   output_tokens bigint NOT NULL, created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS run_stage_usage (
+  run_id text NOT NULL, stage text NOT NULL, calls integer NOT NULL,
+  input_tokens bigint NOT NULL, output_tokens bigint NOT NULL, cost_usd numeric NOT NULL,
+  PRIMARY KEY (run_id, stage)
+);
+CREATE TABLE IF NOT EXISTS screen_verdict (
+  run_id text NOT NULL, event_id text NOT NULL, verdict text NOT NULL,
+  reason text, prompt_hash text NOT NULL, PRIMARY KEY (run_id,event_id)
+);
