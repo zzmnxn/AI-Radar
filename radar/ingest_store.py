@@ -68,7 +68,8 @@ def connect():
 
 
 def migrate(db):
-    db.execute((Path(__file__).parent / "migrations/001_ingest.sql").read_text())
+    for migration in sorted((Path(__file__).parent / "migrations").glob("*.sql")):
+        db.execute(migration.read_text(encoding="utf-8"))
 
 
 def health(data):

@@ -312,6 +312,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-publish"><a href="#publish"><span class="dot"></span>6 선정·발행</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
     <li><a href="#example">실제 깔때기</a></li>
+    <li><a href="#gold">평가용 정답 세트</a></li>
     <li><a href="#knobs">조정 손잡이</a></li>
     <li><a href="#maintain">갱신 규칙</a></li>
   </ol>
@@ -324,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 기업 엔지니어링 블로그 10곳 수집과 판정 우대, 레이더·소식 나란한 배치, 밝은·어두운 테마 전환</span>
+    <span>마지막 반영: PostgreSQL 정답 세트와 라벨 저장, 이름순 SQL 마이그레이션</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -453,6 +454,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module" id="m-collectors">
     <h3>수집기와 안전한 HTTP</h3>
     <p class="files"><code>radar/newsletters.py</code> · <code>radar/ingest_store.py</code> · <code>radar/migrations/001_ingest.sql</code></p>
+    <p><code>python -m radar ingest-db migrate</code>는 <code>radar/migrations/*.sql</code>을 파일 이름순으로 실행한다. 운영 수집은 준비된 DB의 상태를 읽고 저장한다.</p>
     <p>Simon Willison·Latent Space·GeekNews의 소개 글과 본문에 명시된 저장소·릴리스·arXiv 링크를 별도 항목으로 보관한다. 원문 링크가 없는 GeekNews 항목은 소개 글을 보존한다. 원격 DB 연결이 실패하면 DSN·호스트를 숨긴 채 원인 범주(auth·tls·dns·timeout·other)만 로그에 남긴다. TLS는 verify-full이며 신뢰 저장소는 파이썬이 아는 CA 번들 파일 경로로 지정한다(없으면 <code>system</code>).</p>
     <p><code>RADAR_INGEST_BACKEND=postgres</code>로 설정하면 Actions의 수집 단계가 전용 DB에 발견 경로·사건과 커서를 함께 저장한다. TLDR AI는 기존 관심 용어가 없는 기사도 탐색 후보로 평가하며 한 번에 최대 2개를 후보에 넣는다. 실행당 최대 3개의 원문을 추가 조회하며 최근 7일간의 소개문·원문 발췌를 선별에 사용한다. 실패한 조회는 최대 3회 시도한다. 발행 결과와 예산은 기존 JSON 형식으로 보관한다.</p>
     <p class="files"><code>radar/collect.py</code> · <code>radar/github.py</code> · <code>radar/normalize.py</code> · <code>radar/http.py</code></p>
@@ -812,6 +814,16 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="files">막대 길이는 비례가 아니라 단계 구분용이다.</p>
 </section>
 
+<section class="part" id="gold">
+  <div class="part-head"><h2>평가용 정답 세트</h2></div>
+  <article class="module">
+    <h3>사례와 라벨 저장</h3>
+    <p class="files"><code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
+    <p>PostgreSQL의 <code>gold_item</code>에 사례를 저장한다. 사례 ID는 정규화한 URL을 해시해 만들고, URL이 없으면 출처 구분과 제목을 해시한다. 사례 ID의 해시로 개발 세트와 보류 세트를 재현 가능하게 나눈다. 보류 할당 비율은 25%다.</p>
+    <p><code>gold_label</code>은 사례당 라벨 하나(<code>must</code>, <code>useful</code>, <code>skip</code>, <code>unknown</code>)와 메모를 저장한다. 같은 사례에 라벨을 다시 쓰면 최신 입력으로 덮어쓴다. 조회는 라벨이 없는 사례도 포함하며, 개발 또는 보류 세트만 불러올 수 있다.</p>
+  </article>
+</section>
+
 <!-- ============ KNOBS ============ -->
 <section class="part" id="knobs">
   <div class="part-head"><h2>조정 손잡이</h2></div>
@@ -832,6 +844,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>검증 엄격도</td><td><code>judge_mode</code></td><td>normal</td></tr>
       <tr><td>점수 가중치</td><td><code>radar/analysis.py WEIGHTS</code></td><td>30/25/20/15/10</td></tr>
       <tr><td>평가 기준·제외 출구</td><td><code>prompts/evaluate.md</code></td><td>—</td></tr>
+      <tr><td>정답 세트 보류 할당</td><td><code>radar/gold.py</code>의 <code>split_for</code></td><td>25%</td></tr>
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
