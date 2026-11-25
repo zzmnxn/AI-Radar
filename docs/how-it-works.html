@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 층화 표본 추출과 기존 라벨 가져오기</span>
+    <span>마지막 반영: 회고 후보의 공식 발표 메타데이터 가져오기</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -818,7 +818,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <div class="part-head"><h2>평가용 정답 세트</h2></div>
   <article class="module">
     <h3>사례와 라벨 저장</h3>
-    <p class="files"><code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
+    <p class="files"><code>evals/retro-candidates.jsonl</code> · <code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
     <p>PostgreSQL의 <code>gold_item</code>에 사례를 저장한다. 사례 ID는 정규화한 URL을 해시해 만들고, URL이 없으면 출처 구분과 제목을 해시한다. 사례 ID의 해시로 개발 세트와 보류 세트를 재현 가능하게 나눈다. 보류 할당 비율은 25%다.</p>
     <p><code>gold_label</code>은 사례당 라벨 하나(<code>must</code>, <code>useful</code>, <code>skip</code>, <code>unknown</code>)와 메모를 저장한다. 같은 사례에 라벨을 다시 쓰면 최신 입력으로 덮어쓴다. 조회는 라벨이 없는 사례도 포함하며, 개발 또는 보류 세트만 불러올 수 있다.</p>
   </article>

@@ -133,3 +133,13 @@ def test_stratified_selection_covers_small_groups_and_is_seeded():
     assert sum(i >= 10 for i in first) >= 2
     with pytest.raises(ValueError):
         stratified(groups, 3, 3)
+
+
+def test_retro_public_corpus():
+    from pathlib import Path
+    from radar.gold import retro_items
+
+    rows = retro_items(Path("evals/retro-candidates.jsonl"))
+    assert 40 <= len(rows) <= 50
+    assert len({row["url"] for row in rows}) == len(rows)
+    assert all(row["origin"] == "retro" for row in rows)

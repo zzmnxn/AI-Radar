@@ -183,6 +183,8 @@ def import_legacy(db, events, rows):
                     urls[canonical_url(url)] = event
         titles[event.title.casefold().strip()] = event
     for row in rows:
+        if row["l"] == "-":
+            continue
         event = urls.get(canonical_url(row["url"])) if row.get("url") else None
         event = event or titles.get(row["title"].casefold().strip())
         item = (
@@ -202,9 +204,7 @@ def import_legacy(db, events, rows):
             [
                 dict(
                     case_id=key,
-                    label={"m": "must", "u": "useful", "s": "skip", "-": "unknown"}[
-                        row["l"]
-                    ],
+                    label={"m": "must", "u": "useful", "s": "skip"}[row["l"]],
                 )
             ],
         )
@@ -219,6 +219,9 @@ def register(commands):
     cmd.add_argument("--seed", type=int, default=1)
     cmd.add_argument("--legacy", type=Path)
     cmd.add_argument("--data", type=Path, default=Path("data"))
+    cmd = gold.add_parser("import")
+    cmd.add_argument("--origin", required=True, choices=["retro"])
+    cmd.add_argument("file", type=Path)
     return gold
 
 
@@ -229,6 +232,11 @@ def command(args):
     from .deduplicate import load_events
     from .ingest_store import connect
     from .prefilter import load_candidate_settings
+
+    if args.mode == "import":
+        with connect() as db:
+            upsert_items(db, retro_items(args.file))
+        return
 
     events = load_events(args.data)
     sources = {s.id: s for s in load_sources(Path("config/sources.yaml"))}
@@ -248,3 +256,26 @@ def command(args):
         Counter(tuple(item["stratum"].values()) for item in items).items()
     ):
         print(*layer, count, sep="\t")
+
+
+def retro_items(path):
+    from datetime import date
+    from urllib.parse import urlsplit
+
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        if set(row) != {
+            "title",
+            "published_at",
+            "url",
+            "description",
+            "why_candidate",
+        } or not all(isinstance(v, str) and v.strip() for v in row.values()):
+            raise ValueError("invalid retro metadata")
+        url = urlsplit(row["url"])
+        if url.scheme != "https" or not url.hostname or url.username or url.password:
+            raise ValueError("invalid retro URL")
+        date.fromisoformat(row["published_at"])
+        rows.append({**row, "origin": "retro", "source_kind": "official"})
+    return rows
