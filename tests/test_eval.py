@@ -92,3 +92,28 @@ def test_experiment_cache_and_caps(db, tmp_path):
         summarize=lambda p: dict(count=len(p)),
     )
     assert result["status"] == "capped" and result["metrics"] == {"count": 0}
+
+
+def test_replay_metrics_with_missing_and_unknown(db, tmp_path):
+    from radar.evaluate_gold import evaluate, metrics
+
+    rows = [
+        dict(
+            case_id=str(i),
+            title="Synthetic",
+            description="",
+            label=label,
+            source_kind="fixture",
+            origin="retro",
+        )
+        for i, label in enumerate(["must", "skip", "unknown"])
+    ]
+    result = evaluate(
+        db, adapter(tmp_path, response), rows, "dev", "baseline", "fixture"
+    )
+    scores = result["metrics"]["overall"]
+    assert scores["precision"] == 0.5 and scores["must_recall"] == 1
+    assert scores["interruption_rate"] == 1 and scores["f1"] == pytest.approx(2 / 3)
+    assert metrics(rows, {})["coverage"] == 0
+    assert metrics(rows[2:], {})["coverage"] is None
+    assert result["metrics"]["by_origin"]["retro"] == scores

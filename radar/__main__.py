@@ -289,8 +289,9 @@ def _run_command(arguments, data):
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m radar")
     commands = parser.add_subparsers(dest="command", required=True)
-    from . import gold
+    from . import evaluate_gold, gold
 
+    evaluate_gold.register(commands)
     gold.register(commands)
     ingest = commands.add_parser("ingest-db", help="Manage PostgreSQL collection state")
     ingest.add_argument(
@@ -331,6 +332,9 @@ def main() -> None:
     )
     arguments = parser.parse_args()
 
+    if arguments.command == "eval":
+        evaluate_gold.command(arguments)
+        return
     if arguments.command == "gold":
         gold.command(arguments)
         return
