@@ -313,6 +313,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
     <li><a href="#example">실제 깔때기</a></li>
     <li><a href="#gold">평가용 정답 세트</a></li>
+    <li><a href="#replay">오프라인 재생</a></li>
+    <li><a href="#observation">운영 관측</a></li>
     <li><a href="#knobs">조정 손잡이</a></li>
     <li><a href="#maintain">갱신 규칙</a></li>
   </ol>
@@ -325,7 +327,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 운영 단계별 토큰·비용과 1차 판정 기록</span>
+    <span>마지막 반영: 정답 세트 표본·라벨링, 오프라인 재생과 운영 관측</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -818,9 +820,27 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <div class="part-head"><h2>평가용 정답 세트</h2></div>
   <article class="module">
     <h3>사례와 라벨 저장</h3>
-    <p class="files"><code>radar/evaluate_gold.py</code> · <code>radar/experiment.py</code> · <code>radar/label_page.html</code> · <code>evals/retro-candidates.jsonl</code> · <code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
-    <p>PostgreSQL의 <code>gold_item</code>에 사례를 저장한다. 사례 ID는 정규화한 URL을 해시해 만들고, URL이 없으면 출처 구분과 제목을 해시한다. 사례 ID의 해시로 개발 세트와 보류 세트를 재현 가능하게 나눈다. 보류 할당 비율은 25%다.</p>
+    <p class="files"><code>radar/prefilter.py</code> · <code>radar/label_page.html</code> · <code>evals/retro-candidates.jsonl</code> · <code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
+    <p>PostgreSQL의 <code>gold_item</code>에 사례를 저장한다. 사례 ID는 정규화한 URL을 해시해 만들고, URL이 없으면 출처 구분과 제목을 해시한다. 사례 ID의 해시로 개발 세트와 보류 세트를 재현 가능하게 나눈다. 보류 할당 비율은 25%다. 기존 라벨(legacy91)은 개발 세트에 고정한다.</p>
     <p><code>gold_label</code>은 사례당 라벨 하나(<code>must</code>, <code>useful</code>, <code>skip</code>, <code>unknown</code>)와 메모를 저장한다. 같은 사례에 라벨을 다시 쓰면 최신 입력으로 덮어쓴다. 조회는 라벨이 없는 사례도 포함하며, 개발 또는 보류 세트만 불러올 수 있다.</p>
+  </article>
+</section>
+
+<section class="part" id="replay">
+  <div class="part-head"><h2>오프라인 재생</h2></div>
+  <article class="module"><h3>표본을 만들고 같은 입력으로 screen을 비교한다</h3>
+    <p class="files"><code>radar/__main__.py</code> · <code>radar/evaluate_gold.py</code> · <code>radar/experiment.py</code> · <code>radar/llm.py</code> · <code>prompts/screen.md</code> · <code>radar/migrations/002_eval.sql</code></p>
+    <p><code>gold sample</code>은 저장된 사건을 출처 등급·엔지니어링 여부·첫 관심 분류·사전 점수 구간으로 나눠 추출한다. 기존 라벨 파일은 <code>--legacy</code>로 지정한다. <code>gold import --origin retro</code>는 원 발표 후보를 추가한다. <code>gold label-page --out</code>으로 만든 HTML에서 1/2/3/0으로 필독·유용·불필요·모름을 표시한다. 브라우저에 진행을 저장하고 내보낸 JSON을 <code>gold import-labels</code>로 가져온다.</p>
+    <p><code>eval --split dev --variant baseline</code>은 라벨이 있는 사례의 제목·설명을 최대 60건씩 현재 screen에 넣는다. 엔지니어링 표본에는 해당 표식을 붙인다. drop은 불필요, must_read는 필독, 나머지 성공 판정은 유용으로 계산한다. 미표시와 모름은 제외한다.</p>
+    <p>관련 글 정밀도는 관련 정답을 맞힌 수를 관련 판정 수로, 재현율은 관련 정답 수로 나눈다. 필독 재현율과 방해 글 유입률은 각각 필독 정답 중 필독 판정 비율, 불필요 정답 중 남긴 비율이다. 판정 실패는 커버리지·정확도 분모에 남는다. 분모가 0이면 대시로 표시한다. 전체·출처 유형·origin별 표에서 retro의 필독 재현율을 확인할 수 있다.</p>
+    <p><code>experiment_run</code>에 변형·상태·지표·비용을 저장한다. <code>judgment_cache</code>는 같은 프롬프트 해시·모델·입력 배치의 성공 결과를 재사용한다. 월 장부 접근은 잠금으로 직렬화한다. 비용 한도에 도달하면 capped 상태와 부분 지표를 저장한다. 실험 중 프로세스가 중단되면 선예약한 금액이 장부에 남을 수 있다.</p>
+  </article>
+</section>
+<section class="part" id="observation">
+  <div class="part-head"><h2>운영 관측</h2></div>
+  <article class="module"><h3>실행 ID로 단계별 비용과 판정을 조회한다</h3>
+    <p class="files"><code>radar/__main__.py</code> · <code>radar/llm.py</code> · <code>radar/ingest_store.py</code> · <code>radar/migrations/002_eval.sql</code></p>
+    <p>PostgreSQL 백엔드는 발행 트랜잭션이 끝난 뒤 <code>run_stage_usage</code>에 concepts·screen·evaluate·judge·headline의 호출·토큰·비용을 기록한다. 사용량 응답이 없으면 운영 장부와 같은 추정 비용이 남는다. <code>screen_verdict</code>에는 성공한 배치의 사건별 판정과 프롬프트 해시를 저장한다. 모델이 사유를 반환하는 drop에만 사유가 있다. 관측용 DB 연결 또는 쓰기가 실패하면 경고를 남긴다.</p>
   </article>
 </section>
 
