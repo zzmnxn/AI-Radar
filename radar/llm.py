@@ -173,10 +173,11 @@ def _structured_schema(node):
 
 
 class OpenAIEvaluator:
-    def __init__(self, config, key, data: Path, now, *, post=_post):
+    def __init__(self, config, key, data: Path, now, *, post=_post, budget_path=None):
         self.config = config
         self.key = key
-        self.path = data / "state" / "llm-budget.json"
+        self.eval_budget = budget_path is not None
+        self.path = budget_path or data / "state" / "llm-budget.json"
         self.day = now.astimezone(ZoneInfo("Asia/Seoul")).date().isoformat()
         self.post = post
         prompt_dir = Path(__file__).resolve().parent.parent / "prompts"
@@ -419,6 +420,10 @@ class OpenAIEvaluator:
         reserve = (0 if is_headline else headline) + (
             judgment if reserve_judgment else 0
         )
+        if self.eval_budget:
+            # UTF-8 byte length bounds input tokens conservatively for evaluation.
+            estimate = self._cost(size + 1024, max_output_tokens)
+            reserve = 0
         reservation = estimate + reserve
         budget = self.budget_state()
         if (

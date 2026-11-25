@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 로컬 키보드 라벨링과 JSON 가져오기</span>
+    <span>마지막 반영: 평가 장부와 배치 결과 캐시</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -844,6 +844,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>검증 엄격도</td><td><code>judge_mode</code></td><td>normal</td></tr>
       <tr><td>점수 가중치</td><td><code>radar/analysis.py WEIGHTS</code></td><td>30/25/20/15/10</td></tr>
       <tr><td>평가 기준·제외 출구</td><td><code>prompts/evaluate.md</code></td><td>—</td></tr>
+      <tr><td>평가 비용 한도</td><td><code>radar/experiment.py</code></td><td>1회 $0.30, 한국 시간 월 $5. 동일 프롬프트·모델·입력 배치는 캐시 재사용.</td></tr>
       <tr><td>표본 추출</td><td><code>gold sample --n 100 --seed 1</code></td><td>층마다 최대 2건 우선 확보. 문턱 ±5점은 잔여 추첨 가중치 3배. 기존 사건과 URL 제외.</td></tr>
       <tr><td>정답 세트 보류 할당</td><td><code>radar/gold.py</code>의 <code>split_for</code></td><td>25%</td></tr>
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
