@@ -140,11 +140,16 @@ def test_stratified_selection_covers_small_groups_and_is_seeded():
 
 
 def test_retro_public_corpus():
+    from collections import Counter
     from pathlib import Path
     from radar.gold import retro_items
 
     rows = retro_items(Path("evals/retro-candidates.jsonl"))
-    assert 40 <= len(rows) <= 50
+    assert 45 <= len(rows) <= 55
+    kinds = Counter(row["source_kind"] for row in rows)
+    assert kinds["community"] >= 0.30 * len(rows)
+    assert kinds["official"] <= 0.60 * len(rows)
+    assert 4 <= sum("대비군" in row["why_candidate"] for row in rows) <= 6
     assert len({row["url"] for row in rows}) == len(rows)
     assert all(row["origin"] == "retro" for row in rows)
 

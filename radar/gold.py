@@ -287,7 +287,12 @@ def retro_items(path):
         if url.scheme != "https" or not url.hostname or url.username or url.password:
             raise ValueError("invalid retro URL")
         date.fromisoformat(row["published_at"])
-        rows.append({**row, "origin": "retro", "source_kind": "official"})
+        # Older retro files contain only official announcements and have no prefix.
+        attribution = row["why_candidate"].partition(" · ")[0]
+        kind = {"커뮤니티 원문": "community", "기관 연구": "research"}.get(
+            attribution, "official"
+        )
+        rows.append({**row, "origin": "retro", "source_kind": kind})
     return rows
 
 
