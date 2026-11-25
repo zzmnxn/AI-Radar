@@ -143,3 +143,34 @@ def test_retro_public_corpus():
     assert 40 <= len(rows) <= 50
     assert len({row["url"] for row in rows}) == len(rows)
     assert all(row["origin"] == "retro" for row in rows)
+
+
+def test_label_page_export_roundtrip(tmp_path):
+    if "RADAR_TEST_DATABASE_URL" not in os.environ:
+        pytest.skip("requires disposable PostgreSQL")
+    import json
+    import psycopg
+    from radar import gold
+
+    with psycopg.connect(os.environ["RADAR_TEST_DATABASE_URL"]) as db:
+        db.execute("CREATE SCHEMA radar_label_page")
+        db.execute("SET LOCAL search_path TO radar_label_page")
+        ingest_store.migrate(db)
+        gold.upsert_items(
+            db, [{"origin": "sample", "title": f"</script>{i}"} for i in range(4)]
+        )
+        page = gold.label_page(gold.load(db))
+        assert "</script>0" not in page
+        assert "localStorage" in page
+        rows = [
+            dict(case_id=r["case_id"], label=label)
+            for r, label in zip(
+                gold.load(db), ["must", "useful", "skip", "unknown"], strict=True
+            )
+        ]
+        path = tmp_path / "export.json"
+        path.write_text(json.dumps(rows))
+        gold.import_labels(db, path)
+        assert [r["label"] for r in gold.load(db)] == [r["label"] for r in rows]
+        assert not any(r["case_id"] in gold.label_page(gold.load(db)) for r in rows)
+        db.rollback()

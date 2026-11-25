@@ -222,6 +222,8 @@ def register(commands):
     cmd = gold.add_parser("import")
     cmd.add_argument("--origin", required=True, choices=["retro"])
     cmd.add_argument("file", type=Path)
+    gold.add_parser("label-page").add_argument("--out", required=True, type=Path)
+    gold.add_parser("import-labels").add_argument("file", type=Path)
     return gold
 
 
@@ -233,6 +235,14 @@ def command(args):
     from .ingest_store import connect
     from .prefilter import load_candidate_settings
 
+    if args.mode == "label-page":
+        with connect() as db:
+            args.out.write_text(label_page(load(db)), encoding="utf-8")
+        return
+    if args.mode == "import-labels":
+        with connect() as db:
+            import_labels(db, args.file)
+        return
     if args.mode == "import":
         with connect() as db:
             upsert_items(db, retro_items(args.file))
@@ -279,3 +289,25 @@ def retro_items(path):
         date.fromisoformat(row["published_at"])
         rows.append({**row, "origin": "retro", "source_kind": "official"})
     return rows
+
+
+def label_page(items):
+    from pathlib import Path
+
+    rows = [
+        {k: r.get(k) for k in ("case_id", "title", "description", "url")}
+        for r in items
+        if r["label"] is None
+    ]
+    for row in rows:
+        if not (row["url"] or "").startswith(("http://", "https://")):
+            row["url"] = None
+    data = json.dumps(rows, ensure_ascii=False).replace("<", r"\u003c")
+    template = Path(__file__).with_name("label_page.html").read_text()
+    return template.replace(
+        "__HASH__", hashlib.sha256(data.encode()).hexdigest()
+    ).replace("__CASES__", data)
+
+
+def import_labels(db, path):
+    upsert_labels(db, json.loads(path.read_text(encoding="utf-8")))
