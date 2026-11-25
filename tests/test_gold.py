@@ -120,3 +120,16 @@ def test_gold_round_trip_and_label_overwrite():
         with pytest.raises(psycopg.errors.CheckViolation), db.transaction():
             db.execute("UPDATE gold_label SET label = 'invalid'")
         db.rollback()
+
+
+def test_stratified_selection_covers_small_groups_and_is_seeded():
+    from radar.gold import stratified
+
+    groups = {("a",): list(range(9)), ("near",): list(range(10, 20))}
+    first = stratified(groups, 6, 3)
+    assert first == stratified(groups, 6, 3)
+    assert len(set(first)) == 6
+    assert sum(i < 10 for i in first) >= 2
+    assert sum(i >= 10 for i in first) >= 2
+    with pytest.raises(ValueError):
+        stratified(groups, 3, 3)

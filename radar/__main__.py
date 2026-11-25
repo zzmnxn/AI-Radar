@@ -289,6 +289,9 @@ def _run_command(arguments, data):
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m radar")
     commands = parser.add_subparsers(dest="command", required=True)
+    from . import gold
+
+    gold.register(commands)
     ingest = commands.add_parser("ingest-db", help="Manage PostgreSQL collection state")
     ingest.add_argument(
         "mode", choices=["dry-run", "migrate", "import", "compare", "export", "stats"]
@@ -328,6 +331,9 @@ def main() -> None:
     )
     arguments = parser.parse_args()
 
+    if arguments.command == "gold":
+        gold.command(arguments)
+        return
     if arguments.command == "ingest-db":
         from .ingest_store import command
 

@@ -353,6 +353,13 @@ def _allocate(ranked, n, percentages, cached, paid_limit):
     return selected
 
 
+def prescore(interest, source, trending, official, independent, hn, stars):
+    score = interest * 10 + source.trust + 5 * bool(trending) + 5 * official
+    if source.engineering:
+        score += ENGINEERING_BONUS
+    return score + min(independent, 5) + min(hn // 25, 10) + min(stars, 10)
+
+
 def build_candidates(
     events: Iterable[EventRecord],
     sources: Mapping[str, Source],
@@ -452,11 +459,9 @@ def build_candidates(
                 reasons.append(f"hn_points:{hn}")
             if stars:
                 reasons.append(f"star_growth_7d:{stars}")
-        score = interest * 10 + source.trust + 5 * bool(trending) + 5 * official
+        score = prescore(interest, source, trending, official, independent, hn, stars)
         if source.engineering:
             reasons.append("engineering")
-            score += ENGINEERING_BONUS
-        score += min(independent, 5) + min(hn // 25, 10) + min(stars, 10)
         if (
             "explore" in pools
             and not trending
