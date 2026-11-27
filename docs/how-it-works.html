@@ -328,7 +328,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 리서치 근거 재검증(아직 발행에 미연결)</span>
+    <span>마지막 반영: 리서치 카드 합성(아직 발행에 미연결)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -833,6 +833,13 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/research_verify.py</code> · <code>radar/enrich.py</code> · <code>prompts/judge.md</code></p>
     <p>사건에 속한 모든 주장을 원문으로 다시 확인한다. 고유 URL마다 한 번만 가져오고(본문은 메모리에만 둔다), 실행당 fetch 상한을 넘은 URL은 <code>unfetched</code>다. 단계는 원문 획득 → 인용 존재 → 숫자 일치 → judge 의미 판정(10건씩)이다. 인용이 없거나 20자 미만이거나 원문에 없으면 <code>unsupported</code>, 숫자가 다르면 <code>partial</code>이다.</p>
     <p><code>what</code> 주장 중 하나 이상이 <code>supported</code>여야 사건이 남는다. 나머지가 모두 <code>supported</code>면 <code>verified</code>, 아니면 <code>partial</code>이다. <code>reddit.com</code>·<code>redd.it</code> 주장은 가져오지 않고 <code>community_unverified</code>로 두며, <code>what</code>이 전부 이것이면 <code>community</code> 사건으로 남긴다. 제외 사유는 <code>what_unsupported</code> 또는 <code>judge_failed</code>다.</p>
+  </article>
+  <article class="module">
+    <h3>카드 합성</h3>
+    <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
+    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
+    <p>인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
+    <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
   </article>
 </section>
 

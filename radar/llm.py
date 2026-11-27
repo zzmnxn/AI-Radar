@@ -11,12 +11,14 @@ from .config import SCHEMA_VERSION
 from .models import Contract, Count, EvalResult, Usage
 from .queue import Failure
 from .ranking import RANK_OUTPUT_TOKENS, RANK_PROMPT, RANK_TEXT_CHARS, Scores
+from .research_cards import SynthCard
 from .research_events import Clusters
 from .storage import write_json_atomic
 from .verify import VERSION, Support
 
 MAX_OUTPUT_TOKENS = 1600
 CLUSTER_OUTPUT_TOKENS = 2_000
+SYNTH_OUTPUT_TOKENS = 3_000
 JUDGE_OUTPUT_TOKENS = 256
 HEADLINE_OUTPUT_TOKENS = 256
 HEADLINE_INPUT_TOKENS = 4500
@@ -160,9 +162,17 @@ def _structured_schema(node):
         return node
     # Keep the numeric and array limits Structured Outputs enforces; string lengths are
     # unsupported, so they live in descriptions and are validated locally.
-    constraints = {"default", "format", "minLength", "maxLength", "pattern", "title"}
+    constraints = {
+        "default",
+        "discriminator",
+        "format",
+        "minLength",
+        "maxLength",
+        "pattern",
+        "title",
+    }
     schema = {
-        key: (
+        "anyOf" if key == "oneOf" else key: (
             {name: _structured_schema(value) for name, value in value.items()}
             if key in {"properties", "$defs"}
             else _structured_schema(value)
@@ -191,6 +201,7 @@ class OpenAIEvaluator:
         self.screen_prompt = (prompt_dir / "screen.md").read_text(encoding="utf-8")
         self.rank_prompt = RANK_PROMPT.read_text(encoding="utf-8")
         self.cluster_prompt = (prompt_dir / "cluster.md").read_text(encoding="utf-8")
+        self.synth_prompt = (prompt_dir / "synthesize.md").read_text(encoding="utf-8")
         self.schema = _structured_schema(EvalResult.model_json_schema())
         self.judge_schema = _structured_schema(Judgment.model_json_schema())
         version_inputs = [
@@ -317,6 +328,22 @@ class OpenAIEvaluator:
             stage="cluster",
         )
         return result.groups if result else None
+
+    def synthesize(self, payload):
+        """One card per event; a schema-invalid answer is retried once."""
+        for _ in range(2):
+            result = self._request(
+                self.synth_prompt,
+                _structured_schema(SynthCard.model_json_schema()),
+                SynthCard,
+                "radar_card",
+                self._untrusted(payload),
+                SYNTH_OUTPUT_TOKENS,
+                stage="synthesize",
+            )
+            if result is not None or self.last_failure != "schema_error":
+                break
+        return result
 
     def concepts(self, rows):
         """Name new technical concepts in (event_id, title) rows.

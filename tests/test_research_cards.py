@@ -1,0 +1,125 @@
+from radar.llm import ModelConfig, OpenAIEvaluator, _structured_schema
+from radar.research_cards import SynthCard, build_card
+
+from test_research_verify import NOW, REDDIT, claim, event, run
+
+
+def checked(*claims, **options):
+    return run([event(*claims)], **options)[0]
+
+
+def answer(**changes):
+    return SynthCard.model_validate(
+        {
+            "title_ko": "예약 작업 30일",
+            "category": "AI 코딩 도구",
+            "tags": ["loop"],
+            "tier": "worth_trying",
+            "what": [{"text": "30일로 늘었다.", "claim_ids": ["f:1#0"]}],
+            "why": [],
+            "how": [],
+            "detail": None,
+            "constraints": [],
+            "blocks": [],
+        }
+        | changes
+    )
+
+
+def build(result, response, allow_partial_why=True):
+    return build_card(
+        result, lambda payload: response, allow_partial_why=allow_partial_why
+    )
+
+
+def sentence(text, ref):
+    return {"text": text, "claim_ids": [ref]}
+
+
+MIXED = [
+    claim(),
+    claim(field="why", text="90일 자동화가 가능하다."),
+    claim(field="how", quote=None),
+]
+
+
+def test_card_carries_only_cited_claims_and_provenance():
+    card = build(checked(claim()), answer())
+    assert [c.claim_id for c in card.claims] == ["f:1#0"]
+    assert str(card.sources[0].url) == "https://example.org/post"
+    assert card.found_by[0].agent == "claude_scheduled"
+    assert (card.event_id, card.revision, card.verification) == ("e1", 1, "verified")
+
+
+def test_sentences_citing_unverified_claims_are_dropped():
+    response = answer(
+        why=[sentence("부분 근거", "f:1#1"), sentence("없는 id", "nope")],
+        how=[sentence("미검증", "f:1#2")],
+    )
+    card = build(checked(*MIXED), response)
+    assert [s.text for s in card.why] == ["부분 근거"] and card.how == []
+    assert build(checked(*MIXED), response, allow_partial_why=False).why == []
+
+
+def test_card_without_what_is_discarded():
+    response = answer(what=[sentence("근거 없음", "f:1#2")])
+    assert build(checked(*MIXED), response) is None
+
+
+def test_code_blocks_need_a_supported_how_claim():
+    blocks = [
+        {"type": "code", "lang": "sh", "code": "run"},
+        {"type": "steps", "items": [{"title": "a", "body": "b", "code": "run"}]},
+    ]
+    card = build(checked(claim()), answer(blocks=blocks))
+    assert [b.type for b in card.blocks] == ["steps"]
+    assert card.blocks[0].items[0].code is None
+    how = claim(field="how")
+    card = build(
+        checked(claim(), how),
+        answer(blocks=blocks, how=[sentence("실행한다.", "f:1#1")]),
+    )
+    assert [b.type for b in card.blocks] == ["code", "steps"]
+
+
+def test_community_event_is_watch_only():
+    card = build(checked(claim(url=REDDIT)), answer(tier="must_know"))
+    assert card.tier == "worth_watching" and card.verification == "community"
+    assert card.claims[0].status == "community_unverified"
+
+
+def test_failed_synthesis_gives_no_card():
+    assert build(checked(claim()), None) is None
+
+
+def test_schema_is_accepted_by_structured_outputs():
+    text = str(_structured_schema(SynthCard.model_json_schema()))
+    assert "oneOf" not in text and "discriminator" not in text and "anyOf" in text
+
+
+def test_synthesis_retries_a_schema_error_once(tmp_path):
+    calls = []
+
+    def post(payload, key):
+        calls.append(payload)
+        text = "{}" if len(calls) == 1 else answer().model_dump_json()
+        return {
+            "status": "completed",
+            "usage": {"input_tokens": 10, "output_tokens": 10},
+            "output": [
+                {
+                    "type": "message",
+                    "content": [{"type": "output_text", "text": text}],
+                }
+            ],
+        }
+
+    config = ModelConfig(
+        model="m",
+        daily_budget_usd=1,
+        input_usd_per_million=1,
+        output_usd_per_million=1,
+    )
+    evaluator = OpenAIEvaluator(config, "k", tmp_path, NOW, post=post)
+    assert evaluator.synthesize({"claims": []}) == answer()
+    assert len(calls) == 2
