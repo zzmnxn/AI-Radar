@@ -328,7 +328,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 예약 리서치 프롬프트 v3.1과 랜딩 읽기(아직 발행에 미연결)</span>
+    <span>마지막 반영: 리서치 사건 묶기(아직 발행에 미연결)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -820,6 +820,13 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>v2 카드는 개수 상한이 없고 등급(<code>must_know</code>·<code>worth_trying</code>·<code>worth_watching</code>)을 갖는다. 문장마다 카드 안의 주장 id를 하나 이상 가리켜야 한다. <code>coverage</code>에 기대·확인 실행 수, 누락·미완료 실행, 거부한 행 수를 담는다.</p>
     <p>블록은 <code>steps</code>·<code>code</code>·<code>comparison</code>·<code>checklist</code>·<code>callout</code>·<code>advisory</code>·<code>timeline</code> 7종이며 카드당 최대 4개다. 길이는 제목 80자, 본문 400자, 코드 2000자, 목록 10개까지다. 코드 외 문자열의 HTML·마크다운 링크는 거부한다.</p>
     <p><code>load_briefing</code>이 v1과 v2를 모두 읽고, 발행 검증의 분석 기록 대조는 v1 카드에만 한다. 화면은 아직 v2를 렌더하지 않는다.</p>
+  </article>
+  <article class="module">
+    <h3>사건 묶기</h3>
+    <p class="files"><code>radar/research_events.py</code> · <code>prompts/cluster.md</code> · <code>radar/llm.py</code> (<code>cluster</code>)</p>
+    <p>먼저 URL 규칙으로 후보군을 만든다. canonical URL이나 외부 키(GitHub 릴리스, arXiv id)가 같으면 같은 후보군이다. 저장소 루트, <code>/releases</code> 목록, <code>CHANGELOG.md</code>는 병합 근거로 쓰지 않는다.</p>
+    <p>모델 호출 1회(출력 상한 2000토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓰고 revision을 1 올린다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
+    <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
   </article>
 </section>
 

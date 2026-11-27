@@ -11,10 +11,12 @@ from .config import SCHEMA_VERSION
 from .models import Contract, Count, EvalResult, Usage
 from .queue import Failure
 from .ranking import RANK_OUTPUT_TOKENS, RANK_PROMPT, RANK_TEXT_CHARS, Scores
+from .research_events import Clusters
 from .storage import write_json_atomic
 from .verify import VERSION, Support
 
 MAX_OUTPUT_TOKENS = 1600
+CLUSTER_OUTPUT_TOKENS = 2_000
 JUDGE_OUTPUT_TOKENS = 256
 HEADLINE_OUTPUT_TOKENS = 256
 HEADLINE_INPUT_TOKENS = 4500
@@ -188,6 +190,7 @@ class OpenAIEvaluator:
         self.concept_prompt = (prompt_dir / "concepts.md").read_text(encoding="utf-8")
         self.screen_prompt = (prompt_dir / "screen.md").read_text(encoding="utf-8")
         self.rank_prompt = RANK_PROMPT.read_text(encoding="utf-8")
+        self.cluster_prompt = (prompt_dir / "cluster.md").read_text(encoding="utf-8")
         self.schema = _structured_schema(EvalResult.model_json_schema())
         self.judge_schema = _structured_schema(Judgment.model_json_schema())
         version_inputs = [
@@ -301,6 +304,19 @@ class OpenAIEvaluator:
             self.last_failure = "schema_error"
             return None
         return result.verdicts
+
+    def cluster(self, findings, recent):
+        """Group research findings; None on failure so the caller keeps URL rules."""
+        result = self._request(
+            self.cluster_prompt,
+            _structured_schema(Clusters.model_json_schema()),
+            Clusters,
+            "radar_cluster",
+            self._untrusted({"findings": findings, "recent": recent}),
+            CLUSTER_OUTPUT_TOKENS,
+            stage="cluster",
+        )
+        return result.groups if result else None
 
     def concepts(self, rows):
         """Name new technical concepts in (event_id, title) rows.
