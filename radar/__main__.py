@@ -13,6 +13,7 @@ from .llm import ModelConfig, OpenAIEvaluator
 from .models import (
     AnalysisRecord,
     Briefing,
+    BriefingV2,
     Card,
     EvalResult,
     EventRecord,
@@ -21,6 +22,7 @@ from .models import (
     RawItem,
     SourceCounts,
     YearIndex,
+    load_briefing,
 )
 from .prefilter import load_candidate_settings
 from .prune import RETENTION_DAYS, prune
@@ -31,6 +33,7 @@ from .storage import upsert_jsonl, write_json_atomic
 SCHEMAS = {
     "analysis-record": AnalysisRecord,
     "briefing": Briefing,
+    "briefing-v2": BriefingV2,
     "card": Card,
     "eval-result": EvalResult,
     "event-record": EventRecord,
@@ -222,9 +225,7 @@ def _run_command(arguments, data):
                         card.event_id
                         for name in manifest.published.files
                         if name.startswith("briefings/") and Path(name).stem >= cutoff
-                        for card in Briefing.model_validate_json(
-                            (stage / name).read_bytes()
-                        ).cards
+                        for card in load_briefing((stage / name).read_bytes()).cards
                     }
                     prune(stage, day, protected_events=active_references)
                     enter("publish")

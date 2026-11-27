@@ -814,6 +814,13 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p><code>load_batch(db, batch_date)</code>는 <code>run_id</code>의 묶음 날짜로 행을 읽는다. 기대 실행은 6개(2 에이전트 × 3 슬롯)다. 완료 마커를 믿지 않고 읽는 시점의 발견 행을 모두 쓰며, 마커의 <code>finding_count</code>와 실제 수의 차이·마커 뒤에 들어온 행을 경고로 남긴다. 완료 마커가 없는 실행은 <code>incomplete</code>다.</p>
     <p>형식이 틀린 행(필수 필드 누락, http(s)가 아닌 URL, 다른 <code>schema_version</code>)은 <code>entry_key</code>와 사유를 <code>rejected</code>에 남기고 나머지를 계속 처리한다. 모르는 키는 무시한다. 인용은 200자에서 자르고 표시하며, 인용이 없는 주장도 받는다.</p>
   </article>
+  <article class="module">
+    <h3>브리핑 v2 형식과 GenUI 블록</h3>
+    <p class="files"><code>radar/models.py</code> (<code>BriefingV2</code>, <code>ResearchCard</code>, <code>Block</code>) · <code>schemas/briefing-v2.schema.json</code></p>
+    <p>v2 카드는 개수 상한이 없고 등급(<code>must_know</code>·<code>worth_trying</code>·<code>worth_watching</code>)을 갖는다. 문장마다 카드 안의 주장 id를 하나 이상 가리켜야 한다. <code>coverage</code>에 기대·확인 실행 수, 누락·미완료 실행, 거부한 행 수를 담는다.</p>
+    <p>블록은 <code>steps</code>·<code>code</code>·<code>comparison</code>·<code>checklist</code>·<code>callout</code>·<code>advisory</code>·<code>timeline</code> 7종이며 카드당 최대 4개다. 길이는 제목 80자, 본문 400자, 코드 2000자, 목록 10개까지다. 코드 외 문자열의 HTML·마크다운 링크는 거부한다.</p>
+    <p><code>load_briefing</code>이 v1과 v2를 모두 읽고, 발행 검증의 분석 기록 대조는 v1 카드에만 한다. 화면은 아직 v2를 렌더하지 않는다.</p>
+  </article>
 </section>
 
 <section class="part" id="example">

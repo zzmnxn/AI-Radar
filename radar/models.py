@@ -1,7 +1,10 @@
+import json
+import re
 from datetime import date
 from typing import Annotated, Literal
 
 from pydantic import (
+    AfterValidator,
     AwareDatetime,
     BaseModel,
     BeforeValidator,
@@ -9,6 +12,7 @@ from pydantic import (
     Field,
     HttpUrl,
     RootModel,
+    model_validator,
 )
 
 from .config import DEADLINE_KST, SCHEMA_VERSION
@@ -293,10 +297,181 @@ class Briefing(Contract):
     emerging: list[EmergingItem] = Field(max_length=3)
 
 
+Tier = Literal["must_know", "worth_trying", "worth_watching"]
+# GenUI strings are rendered as text; markup and links are refused so they
+# never look like something the reader can follow.
+MARKUP = r"<[A-Za-z/!]|\]\("
+
+
+def _plain(value):
+    if re.search(MARKUP, value):
+        raise ValueError("HTML and markdown links are not allowed")
+    return value
+
+
+Plain = AfterValidator(_plain)
+Label = Annotated[str, Field(min_length=1, max_length=80), Plain]
+Body = Annotated[str, Field(min_length=1, max_length=400), Plain]
+# Code is shown verbatim, so angle brackets are legitimate there.
+Code = Annotated[str, Field(min_length=1, max_length=2000)]
+
+
+class StepItem(Contract):
+    title: Label
+    body: Body
+    code: Code | None = None
+
+
+class StepsBlock(Contract):
+    type: Literal["steps"]
+    items: list[StepItem] = Field(min_length=1, max_length=10)
+
+
+class CodeBlock(Contract):
+    type: Literal["code"]
+    lang: Annotated[str, Field(max_length=30)]
+    code: Code
+
+
+class ComparisonBlock(Contract):
+    type: Literal["comparison"]
+    columns: list[Label] = Field(min_length=2, max_length=4)
+    rows: list[list[Body]] = Field(min_length=1, max_length=10)
+
+    @model_validator(mode="after")
+    def rows_match_columns(self):
+        if any(len(row) != len(self.columns) for row in self.rows):
+            raise ValueError("Every row needs one cell per column")
+        return self
+
+
+class ChecklistBlock(Contract):
+    type: Literal["checklist"]
+    items: list[Body] = Field(min_length=1, max_length=10)
+
+
+class CalloutBlock(Contract):
+    type: Literal["callout"]
+    tone: Literal["info", "warn", "security"]
+    text: Body
+
+
+class AdvisoryBlock(Contract):
+    type: Literal["advisory"]
+    ids: list[Label] = Field(max_length=10)
+    affected: Body
+    fixed: Body | None = None
+    action: Body
+    exploited: bool | None = None
+
+
+class TimelineItem(Contract):
+    date: Label
+    label: Body
+
+
+class TimelineBlock(Contract):
+    type: Literal["timeline"]
+    items: list[TimelineItem] = Field(min_length=1, max_length=10)
+
+
+Block = Annotated[
+    StepsBlock
+    | CodeBlock
+    | ComparisonBlock
+    | ChecklistBlock
+    | CalloutBlock
+    | AdvisoryBlock
+    | TimelineBlock,
+    Field(discriminator="type"),
+]
+
+
+class CitedSentence(Contract):
+    text: str = Field(min_length=1)
+    claim_ids: list[str] = Field(min_length=1)
+
+
+class CardClaim(Contract):
+    claim_id: str
+    text: str
+    url: HttpUrl
+    quote: Quote | None = None
+    status: Literal["supported", "partial", "community_unverified"]
+
+
+class ResearchSource(Contract):
+    url: HttpUrl
+    title: str
+
+
+class AgentRun(Contract):
+    agent: str
+    slot: str
+
+
+class ResearchCard(Contract):
+    card_id: str
+    event_id: str
+    revision: Revision
+    update_of: str | None = None
+    title_ko: str
+    category: Category
+    tags: list[str]
+    tier: Tier
+    published_at: AwareDatetime | None = None
+    what: list[CitedSentence] = Field(min_length=1)
+    why: list[CitedSentence]
+    how: list[CitedSentence]
+    detail: str | None = None
+    constraints: list[str] = Field(default_factory=list)
+    sources: list[ResearchSource] = Field(min_length=1)
+    found_by: list[AgentRun] = Field(min_length=1)
+    claims: list[CardClaim] = Field(min_length=1)
+    verification: Literal["verified", "partial", "community"]
+    score: Annotated[float, Field(ge=0, le=100)]
+    blocks: list[Block] = Field(default_factory=list, max_length=4)
+
+    @model_validator(mode="after")
+    def sentences_cite_known_claims(self):
+        known = {claim.claim_id for claim in self.claims}
+        for sentence in (*self.what, *self.why, *self.how):
+            if not known.issuperset(sentence.claim_ids):
+                raise ValueError("A sentence cites an unknown claim")
+        return self
+
+
+class Coverage(Contract):
+    runs_expected: Count
+    runs_seen: Count
+    missing: list[AgentRun]
+    incomplete: list[AgentRun]
+    rejected_rows: Count
+
+
+class BriefingV2(Contract):
+    """Research pipeline briefing: tiers instead of a fixed card count."""
+
+    schema_version: Literal[2]
+    date: date
+    run_id: str
+    generated_at: AwareDatetime
+    headline_ko: str
+    cards: list[ResearchCard]
+    emerging: list[EmergingItem] = Field(max_length=3)
+    coverage: Coverage
+
+
+def load_briefing(data: str | bytes) -> Briefing | BriefingV2:
+    """Published files are immutable, so both versions stay readable."""
+    version = json.loads(data).get("schema_version")
+    return (BriefingV2 if version == 2 else Briefing).model_validate_json(data)
+
+
 class IndexEntry(Contract):
     path: str
     headline_ko: str
-    card_count: Annotated[int, Field(ge=0, le=5)]
+    card_count: Count
     categories: list[str]
     tags: list[str]
     titles: list[str] = Field(default_factory=list)
