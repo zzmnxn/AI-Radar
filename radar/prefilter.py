@@ -57,6 +57,8 @@ class Pipeline(Contract):
     exclude: dict[str, list[str]] = Field(default_factory=dict)
     keep: list[str] = Field(default_factory=list)
     signal_sources: set[str] = Field(default_factory=set)
+    # Validated by research_select.ResearchSettings.
+    research: dict = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def check_limits(self):

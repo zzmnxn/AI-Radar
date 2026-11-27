@@ -328,7 +328,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 리서치 카드 합성(아직 발행에 미연결)</span>
+    <span>마지막 반영: 리서치 선별과 등급(아직 발행에 미연결)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -841,6 +841,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
     <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
   </article>
+  <article class="module">
+    <h3>선별과 등급</h3>
+    <p class="files"><code>radar/research_select.py</code> · <code>config/pipeline.yaml</code> (<code>research:</code>) · <code>radar/prefilter.py</code> (<code>Pipeline.research</code>)</p>
+    <p>점수는 멤버 중 가장 높은 <code>importance.level</code>×15, 두 에이전트가 모두 찾으면 +15, 공식 확인 발견의 주장이 검증되면 +10, 검증 수준이 <code>partial</code>이면 −10이며 0~100으로 자른다. 40점 미만은 뺀다(<code>community</code> 카드는 예외).</p>
+    <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. 합성이 정한 등급을 쓰되 70점 미만의 <code>must_know</code>는 <code>worth_trying</code>으로, 50점 미만은 <code>worth_watching</code>으로 낮춘다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
+  </article>
 </section>
 
 <section class="part" id="example">
@@ -915,6 +921,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
+      <tr><td>리서치 선별(미연결)</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 60</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
     </tbody>
