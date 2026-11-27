@@ -311,6 +311,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-analyze"><a href="#analyze"><span class="dot"></span>5 분석·검증</a></li>
     <li class="cat-publish"><a href="#publish"><span class="dot"></span>6 선정·발행</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
+    <li><a href="#research">리서치 흐름(전환 중)</a></li>
     <li><a href="#example">실제 깔때기</a></li>
     <li><a href="#gold">평가용 정답 세트</a></li>
     <li><a href="#replay">오프라인 재생</a></li>
@@ -326,8 +327,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <h1>AI Radar 작동 원리</h1>
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 루브릭 순위, 출처 문턱, 오프라인 비교 추가 및 브리핑·아카이브 좌우 판형 및 날짜별 미리보기 적용</span>
+    <span>최종 갱신 2026-11-27</span>
+    <span>마지막 반영: 예약 리서치 프롬프트 v3.1과 랜딩 읽기(아직 발행에 미연결)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -803,6 +804,18 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 </section>
 
 <!-- ============ EXAMPLE ============ -->
+<section class="part" id="research">
+  <div class="part-head"><h2>리서치 흐름 (전환 중)</h2></div>
+  <p>수집을 웹 예약 리서치로 바꾸는 중이다. 이 섹션의 모듈은 아직 <code>radar run</code>에 연결되지 않았고, 매일 발행은 위 1~7 흐름이 한다.</p>
+  <article class="module">
+    <h3>예약 리서치와 랜딩 읽기</h3>
+    <p class="files"><code>prompts/research/slot-a.md</code> · <code>slot-b.md</code> · <code>slot-c.md</code> · <code>radar/research.py</code></p>
+    <p>GPT·Claude 예약 실행이 슬롯 A(22:00)·B(23:00)·C(00:00 KST)에 발견을 <code>radar_research_landing</code>에 INSERT한다. 프롬프트 v3.1은 완료 기록을 마지막 SQL로, <code>original_url</code>을 가장 구체적인 원문으로, 한 릴리스의 여러 기능을 별도 발견으로 쓰게 한다.</p>
+    <p><code>load_batch(db, batch_date)</code>는 <code>run_id</code>의 묶음 날짜로 행을 읽는다. 기대 실행은 6개(2 에이전트 × 3 슬롯)다. 완료 마커를 믿지 않고 읽는 시점의 발견 행을 모두 쓰며, 마커의 <code>finding_count</code>와 실제 수의 차이·마커 뒤에 들어온 행을 경고로 남긴다. 완료 마커가 없는 실행은 <code>incomplete</code>다.</p>
+    <p>형식이 틀린 행(필수 필드 누락, http(s)가 아닌 URL, 다른 <code>schema_version</code>)은 <code>entry_key</code>와 사유를 <code>rejected</code>에 남기고 나머지를 계속 처리한다. 모르는 키는 무시한다. 인용은 200자에서 자르고 표시하며, 인용이 없는 주장도 받는다.</p>
+  </article>
+</section>
+
 <section class="part" id="example">
   <div class="part-head"><h2>실제 깔때기 — 2026-11-22</h2></div>
   <p class="part-summary">출처: <code>data/runs/2026-11.jsonl</code>, <code>data/briefings/2026-11-22.json</code></p>
