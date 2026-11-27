@@ -328,7 +328,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 리서치 사건 묶기(아직 발행에 미연결)</span>
+    <span>마지막 반영: 리서치 근거 재검증(아직 발행에 미연결)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -827,6 +827,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>먼저 URL 규칙으로 후보군을 만든다. canonical URL이나 외부 키(GitHub 릴리스, arXiv id)가 같으면 같은 후보군이다. 저장소 루트, <code>/releases</code> 목록, <code>CHANGELOG.md</code>는 병합 근거로 쓰지 않는다.</p>
     <p>모델 호출 1회(출력 상한 2000토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓰고 revision을 1 올린다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
     <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
+  </article>
+  <article class="module">
+    <h3>근거 재검증</h3>
+    <p class="files"><code>radar/research_verify.py</code> · <code>radar/enrich.py</code> · <code>prompts/judge.md</code></p>
+    <p>사건에 속한 모든 주장을 원문으로 다시 확인한다. 고유 URL마다 한 번만 가져오고(본문은 메모리에만 둔다), 실행당 fetch 상한을 넘은 URL은 <code>unfetched</code>다. 단계는 원문 획득 → 인용 존재 → 숫자 일치 → judge 의미 판정(10건씩)이다. 인용이 없거나 20자 미만이거나 원문에 없으면 <code>unsupported</code>, 숫자가 다르면 <code>partial</code>이다.</p>
+    <p><code>what</code> 주장 중 하나 이상이 <code>supported</code>여야 사건이 남는다. 나머지가 모두 <code>supported</code>면 <code>verified</code>, 아니면 <code>partial</code>이다. <code>reddit.com</code>·<code>redd.it</code> 주장은 가져오지 않고 <code>community_unverified</code>로 두며, <code>what</code>이 전부 이것이면 <code>community</code> 사건으로 남긴다. 제외 사유는 <code>what_unsupported</code> 또는 <code>judge_failed</code>다.</p>
   </article>
 </section>
 
