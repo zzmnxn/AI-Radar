@@ -312,6 +312,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-publish"><a href="#publish"><span class="dot"></span>6 선정·발행</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
     <li><a href="#example">실제 깔때기</a></li>
+    <li><a href="#gold">평가용 정답 세트</a></li>
+    <li><a href="#replay">오프라인 재생</a></li>
+    <li><a href="#observation">운영 관측</a></li>
     <li><a href="#knobs">조정 손잡이</a></li>
     <li><a href="#maintain">갱신 규칙</a></li>
   </ol>
@@ -324,7 +327,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-25</span>
-    <span>마지막 반영: 브리핑·아카이브 좌우 판형 및 날짜별 레이더 미리보기</span>
+    <span>마지막 반영: 루브릭 순위, 출처 문턱, 오프라인 비교 추가 및 브리핑·아카이브 좌우 판형 및 날짜별 미리보기 적용</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -453,6 +456,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module" id="m-collectors">
     <h3>수집기와 안전한 HTTP</h3>
     <p class="files"><code>radar/newsletters.py</code> · <code>radar/ingest_store.py</code> · <code>radar/migrations/001_ingest.sql</code></p>
+    <p><code>python -m radar ingest-db migrate</code>는 <code>radar/migrations/*.sql</code>을 파일 이름순으로 실행한다. 운영 수집은 준비된 DB의 상태를 읽고 저장한다.</p>
     <p>Simon Willison·Latent Space·GeekNews의 소개 글과 본문에 명시된 저장소·릴리스·arXiv 링크를 별도 항목으로 보관한다. 원문 링크가 없는 GeekNews 항목은 소개 글을 보존한다. 원격 DB 연결이 실패하면 DSN·호스트를 숨긴 채 원인 범주(auth·tls·dns·timeout·other)만 로그에 남긴다. TLS는 verify-full이며 신뢰 저장소는 파이썬이 아는 CA 번들 파일 경로로 지정한다(없으면 <code>system</code>).</p>
     <p><code>RADAR_INGEST_BACKEND=postgres</code>로 설정하면 Actions의 수집 단계가 전용 DB에 발견 경로·사건과 커서를 함께 저장한다. TLDR AI는 기존 관심 용어가 없는 기사도 탐색 후보로 평가하며 한 번에 최대 2개를 후보에 넣는다. 실행당 최대 3개의 원문을 추가 조회하며 최근 7일간의 소개문·원문 발췌를 선별에 사용한다. 실패한 조회는 최대 3회 시도한다. 발행 결과와 예산은 기존 JSON 형식으로 보관한다.</p>
     <p class="files"><code>radar/collect.py</code> · <code>radar/github.py</code> · <code>radar/normalize.py</code> · <code>radar/http.py</code></p>
@@ -604,13 +608,14 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 
   <article class="module" id="m-allocate">
     <h3>배분 · 예산 · 재시도 큐</h3>
-    <p class="files"><code>radar/prefilter.py</code> (<code>_allocate</code>) · <code>radar/queue.py</code> · <code>data/state/analysis_queue.json</code></p>
+    <p class="files"><code>radar/prefilter.py</code> (<code>_allocate</code>) · <code>radar/ranking.py</code> · <code>radar/slice.py</code> · <code>config/pipeline.yaml</code> · <code>radar/queue.py</code> · <code>data/state/analysis_queue.json</code></p>
     <div class="flow">
       <div class="step"><b>① 1차 판정·정렬·상한</b><small>공식 이벤트 외 후보를 <code>prompts/screen.md</code>로 60건씩 판정해 담론·무관 글을 drop(이유는 실행 요약 <code>screened_out</code>). <code>must_read</code>로 고른 글은 사전 점수 +100으로 맨 위(제목은 실행 요약 <code>must_read</code>). 실패하면 아래 기존 규칙. 사전 점수 → 신선도, 소스별 <code>max_candidates</code> 초과 제외</small></div><span class="arrow">→</span>
       <div class="step"><b>② 건수 결정</b><small>1차 판정이 성공하면 풀 비율·15건 상한 없이 min(남은 후보 수, 예산으로 가능한 수 + 캐시). 실패 시 min(목표 15, …)</small></div><span class="arrow">→</span>
       <div class="step"><b>③ 재시도 우선</b><small>대기 후보가 슬롯의 1/3까지 먼저</small></div><span class="arrow">→</span>
       <div class="step"><b>④ 풀 채우기</b><small>1차 판정 실패 시에만: 풀마다 최소 1→2건, 나머지는 40/35/25. explore는 소스당 1건. 판정 성공 시 점수 순으로 예산 한도까지</small></div>
     </div>
+    <p>기본 순위는 <code>baseline</code>이다. <code>config/pipeline.yaml</code>에서 <code>ranking: rubric</code>을 선택하면 후보 자격 관문을 통과한 공식 사건도 채점한다. 실행 시 <code>RADAR_GOLD_DATABASE_URL</code>로 개발 세트만 읽는다. 출처 문턱을 통과하면 점수·신선도 순으로 놓고, 같은 조직의 세 번째 후보부터 뒤로 보낸다. 유료 분석 슬롯이 둘 이상이면 탐색 문턱을 넘은 후보 한 건을 앞쪽에 배치한다. 채점 후 남은 예산과 호출 수를 다시 계산하고 분석하지 못한 후보는 기존 큐로 보낸다. 첫 채점에 실패하면 사전 점수와 풀 배분을 사용한다.</p>
     <div class="table-wrap"><table>
       <thead><tr><th>큐 상태</th><th>언제</th><th>다음</th></tr></thead>
       <tbody>
@@ -813,6 +818,35 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="files">막대 길이는 비례가 아니라 단계 구분용이다.</p>
 </section>
 
+<section class="part" id="gold">
+  <div class="part-head"><h2>평가용 정답 세트</h2></div>
+  <article class="module">
+    <h3>사례와 라벨 저장</h3>
+    <p class="files"><code>radar/prefilter.py</code> · <code>radar/label_page.html</code> · <code>evals/retro-candidates.jsonl</code> · <code>radar/gold.py</code> · <code>radar/migrations/002_eval.sql</code> · <code>radar/normalize.py</code></p>
+    <p>PostgreSQL의 <code>gold_item</code>에 사례를 저장한다. 사례 ID는 정규화한 URL을 해시해 만들고, URL이 없으면 출처 구분과 제목을 해시한다. 사례 ID의 해시로 개발 세트와 보류 세트를 재현 가능하게 나눈다. 보류 할당 비율은 25%다. 기존 라벨(legacy91)은 개발 세트에 고정한다.</p>
+    <p><code>gold_label</code>은 사례당 라벨 하나(<code>must</code>, <code>useful</code>, <code>skip</code>, <code>unknown</code>)와 메모를 저장한다. 같은 사례에 라벨을 다시 쓰면 최신 입력으로 덮어쓴다. 조회는 라벨이 없는 사례도 포함하며, 개발 또는 보류 세트만 불러올 수 있다.</p>
+  </article>
+</section>
+
+<section class="part" id="replay">
+  <div class="part-head"><h2>오프라인 재생</h2></div>
+  <article class="module"><h3>표본을 만들고 기존 선별과 루브릭을 비교한다</h3>
+    <p class="files"><code>radar/__main__.py</code> · <code>radar/evaluate_gold.py</code> · <code>radar/experiment.py</code> · <code>radar/llm.py</code> · <code>radar/ranking.py</code> · <code>prompts/rank.md</code> · <code>prompts/screen.md</code> · <code>radar/migrations/002_eval.sql</code></p>
+    <p><code>gold sample</code>은 저장된 사건을 출처 등급·엔지니어링 여부·첫 관심 분류·사전 점수 구간으로 나눠 추출한다. 기존 라벨 파일은 <code>--legacy</code>로 지정한다. <code>gold import --origin retro</code>는 원 발표 후보를 추가한다. 다섯 필드를 유지하면서 <code>why_candidate</code> 첫머리의 “커뮤니티 원문 · ”과 “기관 연구 · ”를 각각 community와 research로 가져온다. 기존 공식 발표 파일에는 official을 적용한다. 대비군 표시는 라벨과 독립적이다. <code>gold label-page --out</code>으로 만든 HTML에서 1/2/3/0으로 필독·유용·불필요·모름을 표시한다. 브라우저에 진행을 저장하고 내보낸 JSON을 <code>gold import-labels</code>로 가져온다.</p>
+    <p><code>eval --split dev --variant baseline</code>은 라벨이 있는 사례의 제목·설명을 최대 60건씩 현재 screen에 넣는다. 엔지니어링 표본에는 해당 표식을 붙인다. drop은 불필요, must_read는 필독, 나머지 성공 판정은 유용으로 계산한다. 미표시와 모름은 제외한다.</p>
+    <p><code>eval --split dev --variant rubric</code>은 같은 평가 사례를 최대 30건씩 보내 실용성 40점, 기술 흐름 변화 40점, 신뢰도 20점으로 채점한다. 개발 세트에서 필독·유용·불필요 예시를 라벨별 최대 2건 골라 넣고, 현재 배치와 ID나 제목이 겹치는 예시를 제외한다. 보류 평가에서도 예시는 개발 세트에서만 가져온다. 공식 55점, 연구·제품 60점, 커뮤니티 70점, 그 외 75점부터 유용으로 보고, 85점부터 필독으로 본다. 문턱이나 필독 경계 ±3점은 해당 후보만 한 번 더 채점해 평균을 사용한다. 재채점이 실패하면 첫 점수를 사용하며 해당 배치는 캐시에 넣지 않는다.</p>
+    <p>관련 글 정밀도는 관련 정답을 맞힌 수를 관련 판정 수로, 재현율은 관련 정답 수로 나눈다. 필독 재현율과 방해 글 유입률은 각각 필독 정답 중 필독 판정 비율, 불필요 정답 중 남긴 비율이다. 판정 실패는 커버리지·정확도 분모에 남는다. 분모가 0이면 대시로 표시한다. 전체·출처 유형·origin별 표에서 retro의 필독 재현율을 확인할 수 있다.</p>
+    <p><code>experiment_run</code>에 변형·상태·지표·비용을 저장한다. 루브릭 결과에는 사례별 점수와 적용한 문턱 설정도 남긴다. <code>judgment_cache</code>는 같은 프롬프트 해시·모델·입력 배치의 성공 결과를 재사용한다. 루브릭은 예시와 문턱 설정도 캐시 키에 포함한다. 월 장부 접근은 잠금으로 직렬화한다. 비용 한도에 도달하면 capped 상태와 부분 지표를 저장한다. 실험 중 프로세스가 중단되면 선예약한 금액이 장부에 남을 수 있다.</p>
+  </article>
+</section>
+<section class="part" id="observation">
+  <div class="part-head"><h2>운영 관측</h2></div>
+  <article class="module"><h3>실행 ID로 단계별 비용과 판정을 조회한다</h3>
+    <p class="files"><code>radar/__main__.py</code> · <code>radar/llm.py</code> · <code>radar/ingest_store.py</code> · <code>radar/migrations/002_eval.sql</code></p>
+    <p>PostgreSQL 백엔드는 발행 트랜잭션이 끝난 뒤 <code>run_stage_usage</code>에 concepts·screen·rank·evaluate·judge·headline의 호출·토큰·비용을 기록한다. 사용량 응답이 없으면 운영 장부와 같은 추정 비용이 남는다. <code>screen_verdict</code>에는 성공한 배치의 사건별 판정과 프롬프트 해시를 저장한다. 기본 선별은 drop 사유를 남기고, 루브릭은 판정마다 점수를 남긴다. 관측용 DB 연결 또는 쓰기가 실패하면 경고를 남긴다.</p>
+  </article>
+</section>
+
 <!-- ============ KNOBS ============ -->
 <section class="part" id="knobs">
   <div class="part-head"><h2>조정 손잡이</h2></div>
@@ -833,6 +867,11 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>검증 엄격도</td><td><code>judge_mode</code></td><td>normal</td></tr>
       <tr><td>점수 가중치</td><td><code>radar/analysis.py WEIGHTS</code></td><td>30/25/20/15/10</td></tr>
       <tr><td>평가 기준·제외 출구</td><td><code>prompts/evaluate.md</code></td><td>—</td></tr>
+      <tr><td>루브릭 채점</td><td><code>prompts/rank.md</code>, <code>radar/ranking.py</code></td><td>40/40/20점, 배치 30건, 제목·설명 최대 220자, 출력 상한 900토큰, 라벨별 예시 2건. 공식 55·연구와 제품 60·커뮤니티 70·기타 75·필독 85점, 경계 ±3점 재채점.</td></tr>
+      <tr><td>루브릭 운영 선택</td><td><code>config/pipeline.yaml ranking</code></td><td>기본 baseline. rubric은 같은 조직의 세 번째 후보부터 뒤로 보내고, 유료 분석 슬롯이 둘 이상이면 탐색 기준 70점 이상 한 건을 우선 배치한다.</td></tr>
+      <tr><td>평가 비용 한도</td><td><code>radar/experiment.py</code></td><td>1회 $0.30, 한국 시간 월 $5. 동일 프롬프트·모델·입력 배치는 캐시 재사용.</td></tr>
+      <tr><td>표본 추출</td><td><code>gold sample --n 100 --seed 1</code></td><td>층마다 최대 2건 우선 확보. 문턱 ±5점은 잔여 추첨 가중치 3배. 기존 사건과 URL 제외.</td></tr>
+      <tr><td>정답 세트 보류 할당</td><td><code>radar/gold.py</code>의 <code>split_for</code></td><td>25%</td></tr>
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>

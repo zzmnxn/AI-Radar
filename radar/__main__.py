@@ -179,6 +179,15 @@ def _run_command(arguments, data):
                         settings, os.environ["OPENAI_API_KEY"], data, started
                     )
                     budget_before = evaluator.budget_state()
+                    rubric = candidates.pipeline.ranking == "rubric"
+                    if rubric:
+                        from . import gold, ingest_store
+
+                        with ingest_store.connect(
+                            url_env="RADAR_GOLD_DATABASE_URL"
+                        ) as db:
+                            db.execute("SET TRANSACTION READ ONLY")
+                            options["ranking_examples"] = gold.load(db, "dev")
                     results, grouped = _collect_events(
                         load_sources(arguments.config),
                         now,
@@ -198,7 +207,7 @@ def _run_command(arguments, data):
                     options.update(
                         evaluate=evaluator,
                         analyzer_version=evaluator.version,
-                        limit=candidates.pipeline.max,
+                        limit=settings.max_calls if rubric else candidates.pipeline.max,
                         candidate_settings=candidates,
                         events=grouped.observed,
                         emerging=grouped.emerging,
@@ -264,6 +273,23 @@ def _run_command(arguments, data):
         if manifest.last_run.outcome != "skipped":
             upsert_jsonl(stage / "runs" / f"{day:%Y-%m}.jsonl", [summary], "run_id")
 
+    if evaluator is not None and os.environ.get("RADAR_INGEST_BACKEND") == "postgres":
+        import logging
+        from . import ingest_store
+
+        try:
+            with ingest_store.connect() as db:
+                ingest_store.record_run_usage(
+                    db,
+                    manifest.last_run.run_id,
+                    evaluator.usage_by_stage,
+                    evaluator.verdicts,
+                )
+        except Exception as exc:
+            logging.warning(
+                "Run observation connection failed (%s)", type(exc).__name__
+            )
+
     write_json_atomic(
         Path("out/run-log.json"),
         {
@@ -289,6 +315,10 @@ def _run_command(arguments, data):
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m radar")
     commands = parser.add_subparsers(dest="command", required=True)
+    from . import evaluate_gold, gold
+
+    evaluate_gold.register(commands)
+    gold.register(commands)
     ingest = commands.add_parser("ingest-db", help="Manage PostgreSQL collection state")
     ingest.add_argument(
         "mode", choices=["dry-run", "migrate", "import", "compare", "export", "stats"]
@@ -328,6 +358,12 @@ def main() -> None:
     )
     arguments = parser.parse_args()
 
+    if arguments.command == "eval":
+        evaluate_gold.command(arguments)
+        return
+    if arguments.command == "gold":
+        gold.command(arguments)
+        return
     if arguments.command == "ingest-db":
         from .ingest_store import command
 

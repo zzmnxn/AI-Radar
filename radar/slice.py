@@ -37,6 +37,7 @@ from .prefilter import (
 )
 from .publish import injection
 from .queue import QUEUE, RETRY_WINDOW, fetch_failure, transition
+from .ranking import rank_candidates
 from .select import SHOWN_DAYS, recent_shown, select, shown_rows
 from .storage import write_json_atomic
 from .verify import verify
@@ -215,6 +216,7 @@ def run_slice(
     force=False,
     stats=None,
     saved_descriptions=None,
+    ranking_examples=(),
 ):
     if limit < 1:
         raise ValueError("The candidate limit must be positive")
@@ -255,6 +257,7 @@ def run_slice(
             force=force,
             stats=stats,
             saved_descriptions=saved_descriptions,
+            ranking_examples=ranking_examples,
         )
 
 
@@ -274,6 +277,7 @@ def _run_slice(
     force,
     stats,
     saved_descriptions,
+    ranking_examples,
 ):
     def enter(name):
         if stats is not None:
@@ -369,6 +373,7 @@ def _run_slice(
         remaining, estimate, reserve, calls = evaluate.candidate_budget()
         snippets = {key: item.snippet for key, item in collected.items()}
         snippets.update(saved_descriptions or {})
+        rubric = candidate_settings.pipeline.ranking == "rubric"
         plan = build_candidates(
             events,
             sources,
@@ -383,7 +388,7 @@ def _run_slice(
             budget_left=remaining,
             estimate=estimate,
             headline_reserve=reserve,
-            call_slots=min(limit, calls),
+            call_slots=limit if rubric else min(limit, calls),
             queue=queue,
             shown={(row["event_id"], row["revision"]) for row in shown},
             emerging_terms=(item.tag for item in emerging),
@@ -392,7 +397,11 @@ def _run_slice(
             ),
             current_stars=github_stars(results),
             cached=set(cached),
-            screen=getattr(evaluate, "screen", None),
+            screen=None if rubric else getattr(evaluate, "screen", None),
+            rank=partial(rank_candidates, evaluate, development=ranking_examples)
+            if rubric
+            else None,
+            budget_after_rank=evaluate.candidate_budget if rubric else None,
         )
         for candidate in plan.deferred:
             update_queue(candidate.event, "budget")

@@ -10,6 +10,7 @@ from pydantic import Field, ValidationError
 from .config import SCHEMA_VERSION
 from .models import Contract, Count, EvalResult, Usage
 from .queue import Failure
+from .ranking import RANK_OUTPUT_TOKENS, RANK_PROMPT, RANK_TEXT_CHARS, Scores
 from .storage import write_json_atomic
 from .verify import VERSION, Support
 
@@ -173,10 +174,11 @@ def _structured_schema(node):
 
 
 class OpenAIEvaluator:
-    def __init__(self, config, key, data: Path, now, *, post=_post):
+    def __init__(self, config, key, data: Path, now, *, post=_post, budget_path=None):
         self.config = config
         self.key = key
-        self.path = data / "state" / "llm-budget.json"
+        self.eval_budget = budget_path is not None
+        self.path = budget_path or data / "state" / "llm-budget.json"
         self.day = now.astimezone(ZoneInfo("Asia/Seoul")).date().isoformat()
         self.post = post
         prompt_dir = Path(__file__).resolve().parent.parent / "prompts"
@@ -185,6 +187,7 @@ class OpenAIEvaluator:
         self.headline_prompt = (prompt_dir / "headline.md").read_text(encoding="utf-8")
         self.concept_prompt = (prompt_dir / "concepts.md").read_text(encoding="utf-8")
         self.screen_prompt = (prompt_dir / "screen.md").read_text(encoding="utf-8")
+        self.rank_prompt = RANK_PROMPT.read_text(encoding="utf-8")
         self.schema = _structured_schema(EvalResult.model_json_schema())
         self.judge_schema = _structured_schema(Judgment.model_json_schema())
         version_inputs = [
@@ -197,6 +200,8 @@ class OpenAIEvaluator:
             VERSION,
         ]
         self.version = sha256(json.dumps(version_inputs).encode()).hexdigest()[:8]
+        self.usage_by_stage = {}
+        self.verdicts = {}
         self.last_error = None
         self.last_budget_block = False
         self.last_failure = None
@@ -276,6 +281,7 @@ class OpenAIEvaluator:
                 ensure_ascii=False,
             ),
             MAX_OUTPUT_TOKENS,
+            stage="evaluate",
             reserve_judgment=True,
         )
 
@@ -287,6 +293,7 @@ class OpenAIEvaluator:
             "radar_judgment",
             self._untrusted(evidence),
             JUDGE_OUTPUT_TOKENS,
+            stage="judge",
         )
         if result is None:
             return None
@@ -322,6 +329,7 @@ class OpenAIEvaluator:
             "radar_concepts",
             self._untrusted(titles),
             CONCEPT_OUTPUT_TOKENS,
+            stage="concepts",
         )
         found = {}
         for concept in result.concepts if result else []:
@@ -352,6 +360,7 @@ class OpenAIEvaluator:
                 "radar_screen",
                 self._untrusted(texts),
                 SCREEN_OUTPUT_TOKENS,
+                stage="screen",
             )
             if result is None:
                 return None
@@ -363,7 +372,52 @@ class OpenAIEvaluator:
                 for n in result.must_read
                 if 1 <= n <= len(batch) and batch[n - 1][0] not in dropped
             )
+            prompt_hash = sha256(self.screen_prompt.encode()).hexdigest()
+            for event_id, _ in batch:
+                verdict = (
+                    "drop"
+                    if event_id in dropped
+                    else "must_read"
+                    if event_id in must
+                    else "keep"
+                )
+                self.verdicts[event_id] = (verdict, dropped.get(event_id), prompt_hash)
         return dropped, must
+
+    def rank(self, rows, examples):
+        result = self._request(
+            self.rank_prompt,
+            _structured_schema(Scores.model_json_schema()),
+            Scores,
+            "radar_ranking",
+            self._untrusted(
+                {
+                    "examples": [
+                        {"title": title, "label": label} for title, label in examples
+                    ],
+                    "candidates": [
+                        {
+                            "number": number,
+                            "text": " ".join(text.split())[:RANK_TEXT_CHARS],
+                            "source": source,
+                        }
+                        for number, (_, text, source) in enumerate(rows, start=1)
+                    ],
+                }
+            ),
+            RANK_OUTPUT_TOKENS,
+            stage="rank",
+            reserve_analysis=not self.eval_budget,
+        )
+        if result is None:
+            return None
+        by_number = {item.number: item.score for item in result.scores}
+        if len(result.scores) != len(rows) or set(by_number) != set(
+            range(1, len(rows) + 1)
+        ):
+            self.last_failure = "schema_error"
+            return None
+        return {row[0]: by_number[number] for number, row in enumerate(rows, start=1)}
 
     def headline(self, cards):
         result = self._request(
@@ -373,6 +427,7 @@ class OpenAIEvaluator:
             "radar_headline",
             self._untrusted([" ".join(card.title_ko.split())[:60] for card in cards]),
             HEADLINE_OUTPUT_TOKENS,
+            stage="headline",
             is_headline=True,
         )
         return " ".join(result.headline_ko.split()) if result else None
@@ -386,7 +441,9 @@ class OpenAIEvaluator:
         body,
         max_output_tokens,
         *,
+        stage="evaluate",
         reserve_judgment=False,
+        reserve_analysis=False,
         is_headline=False,
     ):
         self.last_error = None
@@ -419,15 +476,23 @@ class OpenAIEvaluator:
         reserve = (0 if is_headline else headline) + (
             judgment if reserve_judgment else 0
         )
+        if reserve_analysis:
+            reserve += self.candidate_budget()[1]
+        if self.eval_budget:
+            # UTF-8 byte length bounds input tokens conservatively for evaluation.
+            estimate = self._cost(size + 1024, max_output_tokens)
+            reserve = 0
         reservation = estimate + reserve
         budget = self.budget_state()
         if (
-            budget.calls + (2 if reserve_judgment else 1) > self.config.max_calls
+            budget.calls + 1 + reserve_judgment + 3 * reserve_analysis
+            > self.config.max_calls
             or budget.estimated_usd + reservation > self.config.daily_budget_usd
         ):
             self.last_budget_block = True
             self.last_failure = "budget"
             return None
+        before_input, before_output = budget.input_tokens, budget.output_tokens
         budget.calls += 1
         budget.estimated_usd += reservation
         write_json_atomic(self.path, budget.model_dump(mode="json"))
@@ -476,5 +541,13 @@ class OpenAIEvaluator:
             return None
         finally:
             # Keep the estimate when the provider did not report usage.
+            totals = self.usage_by_stage.setdefault(
+                stage,
+                dict(calls=0, input_tokens=0, output_tokens=0, cost_usd=Decimal(0)),
+            )
+            totals["calls"] += 1
+            totals["input_tokens"] += budget.input_tokens - before_input
+            totals["output_tokens"] += budget.output_tokens - before_output
+            totals["cost_usd"] += cost
             budget.estimated_usd += cost - reservation
             write_json_atomic(self.path, budget.model_dump(mode="json"))

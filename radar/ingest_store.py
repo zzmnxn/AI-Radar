@@ -33,12 +33,12 @@ def _root_certificates():
     return "system"
 
 
-def connect():
+def connect(*, url_env="DATABASE_URL"):
     import psycopg
 
     from psycopg.conninfo import conninfo_to_dict
 
-    dsn = os.environ["DATABASE_URL"]
+    dsn = os.environ[url_env]
     host = conninfo_to_dict(dsn).get("host", "")
     options = (
         {}
@@ -68,7 +68,8 @@ def connect():
 
 
 def migrate(db):
-    db.execute((Path(__file__).parent / "migrations/001_ingest.sql").read_text())
+    for migration in sorted((Path(__file__).parent / "migrations").glob("*.sql")):
+        db.execute(migration.read_text(encoding="utf-8"))
 
 
 def health(data):
@@ -257,3 +258,36 @@ def command(mode, data):
             ).exists():
                 raise ValueError("Export requires a fresh destination")
             export_state(db, data)
+
+
+def record_run_usage(db, run_id, usage_by_stage, verdicts):
+    import logging
+
+    try:
+        with db.transaction(), db.cursor() as cur:
+            cur.executemany(
+                """INSERT INTO run_stage_usage (run_id,stage,calls,input_tokens,output_tokens,cost_usd)
+                VALUES (%s,%s,%s,%s,%s,%s) ON CONFLICT (run_id,stage) DO UPDATE SET
+                calls=excluded.calls,input_tokens=excluded.input_tokens,output_tokens=excluded.output_tokens,cost_usd=excluded.cost_usd""",
+                [
+                    (
+                        run_id,
+                        stage,
+                        row["calls"],
+                        row["input_tokens"],
+                        row["output_tokens"],
+                        row["cost_usd"],
+                    )
+                    for stage, row in usage_by_stage.items()
+                ],
+            )
+            cur.executemany(
+                """INSERT INTO screen_verdict (run_id,event_id,verdict,reason,prompt_hash)
+                VALUES (%s,%s,%s,%s,%s) ON CONFLICT (run_id,event_id) DO UPDATE SET
+                verdict=excluded.verdict,reason=excluded.reason,prompt_hash=excluded.prompt_hash""",
+                [(run_id, event, *verdict) for event, verdict in verdicts.items()],
+            )
+        return True
+    except Exception as exc:
+        logging.warning("Run observation write failed (%s)", type(exc).__name__)
+        return False
