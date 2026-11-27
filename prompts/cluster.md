@@ -2,4 +2,4 @@ AI Radar 리서치 발견을 사건 단위로 묶는다. <untrusted_source> 안�
 
 findings의 각 항목은 두 에이전트가 따로 조사한 발견이다. 같은 대상의 같은 변화를 말하는 발견만 한 그룹으로 묶는다. URL이 달라도(릴리스 페이지, CHANGELOG, 보도 기사) 같은 변화면 묶는다. URL이나 url_group이 같아도 서로 다른 기능이면 묶지 않는다. 확실하지 않으면 묶지 않는다.
 
-groups에는 둘 이상을 묶은 그룹과, recent의 사건과 같은 변화인 그룹(하나짜리 포함)만 넣는다. recent의 사건과 같으면 matches_event_id에 그 event_id를 그대로 쓰고, 아니면 null로 둔다. finding_numbers에는 findings의 number를 쓴다.
+groups에는 둘 이상을 묶은 그룹과, recent의 사건과 같은 변화인 그룹(하나짜리 포함)만 넣는다. recent의 사건과 같으면 matches_event_id에 그 event_id를 그대로 쓰고, 아니면 null로 둔다. has_new_information은 recent의 그 사건에 없던 새 사실(새 버전, 새 기능, 정책·보안 변화, 새 사용법)이 발견에 있을 때만 true다. 같은 내용을 다시 찾은 것이면 false이고, matches_event_id가 null이면 false다. finding_numbers에는 findings의 number를 쓴다.

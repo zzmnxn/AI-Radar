@@ -12,6 +12,8 @@ from .research import BatchFinding
 class Cluster(Contract):
     finding_numbers: list[int] = Field(min_length=1, max_length=100)
     matches_event_id: str | None
+    # Only meaningful with a match: a re-discovery alone is not an update.
+    has_new_information: bool
 
 
 class Clusters(Contract):
@@ -81,7 +83,7 @@ def group_events(findings: list[BatchFinding], cluster, *, recent=()):
     known = {row["event_id"]: row["revision"] for row in recent}
     grouped, used, matched = [], set(), set()
     if fallback:
-        grouped = [(group, None) for group in rule_groups]
+        grouped = [(group, None, False) for group in rule_groups]
         used = set(range(len(findings)))
     else:
         for entry in answer:
@@ -97,15 +99,15 @@ def group_events(findings: list[BatchFinding], cluster, *, recent=()):
                 prior = None
             matched.add(prior)
             used.update(indexes)
-            grouped.append((indexes, prior))
-    grouped += [([i], None) for i in range(len(findings)) if i not in used]
+            grouped.append((indexes, prior, entry.has_new_information))
+    grouped += [([i], None, False) for i in range(len(findings)) if i not in used]
     events = []
-    for indexes, prior in grouped:
+    for indexes, prior, updated in grouped:
         members = [findings[i] for i in indexes]
         events.append(
             ResearchEvent(
                 event_id=prior or _event_id(members),
-                revision=known[prior] + 1 if prior else 1,
+                revision=known[prior] + updated if prior else 1,
                 members=members,
             )
         )

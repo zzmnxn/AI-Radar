@@ -825,7 +825,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>사건 묶기</h3>
     <p class="files"><code>radar/research_events.py</code> · <code>prompts/cluster.md</code> · <code>radar/llm.py</code> (<code>cluster</code>)</p>
     <p>먼저 URL 규칙으로 후보군을 만든다. canonical URL이나 외부 키(GitHub 릴리스, arXiv id)가 같으면 같은 후보군이다. 저장소 루트, <code>/releases</code> 목록, <code>CHANGELOG.md</code>는 병합 근거로 쓰지 않는다.</p>
-    <p>모델 호출 1회(출력 상한 2000토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓰고 revision을 1 올린다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
+    <p>모델 호출 1회(출력 상한 2000토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓴다. 모델이 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올리고, 아니면 같은 revision이라 선별에서 빠진다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
     <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
   </article>
   <article class="module">

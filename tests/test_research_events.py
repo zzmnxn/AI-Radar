@@ -25,7 +25,11 @@ def test_llm_groups_across_agents_and_urls():
 
     def cluster(listing, recent):
         seen.extend(listing)
-        return [Cluster(finding_numbers=skills, matches_event_id=None)]
+        return [
+            Cluster(
+                finding_numbers=skills, matches_event_id=None, has_new_information=False
+            )
+        ]
 
     events, fallback = group_events(items, cluster)
     assert not fallback
@@ -43,9 +47,17 @@ def test_match_with_recent_event_raises_revision():
     items = findings()
     recent = [{"event_id": "event_old", "revision": 2, "title": "이전"}]
     answer = [
-        Cluster(finding_numbers=[1], matches_event_id="event_old"),
-        Cluster(finding_numbers=[2], matches_event_id="event_old"),
-        Cluster(finding_numbers=[3], matches_event_id="event_unknown"),
+        Cluster(
+            finding_numbers=[1], matches_event_id="event_old", has_new_information=True
+        ),
+        Cluster(
+            finding_numbers=[2], matches_event_id="event_old", has_new_information=True
+        ),
+        Cluster(
+            finding_numbers=[3],
+            matches_event_id="event_unknown",
+            has_new_information=True,
+        ),
     ]
     events, _ = group_events(items, lambda *a: answer, recent=recent)
     old = [e for e in events if e.event_id == "event_old"]
@@ -56,8 +68,12 @@ def test_match_with_recent_event_raises_revision():
 def test_unknown_and_repeated_numbers_are_ignored():
     items = findings()
     answer = [
-        Cluster(finding_numbers=[1, 99, 0], matches_event_id=None),
-        Cluster(finding_numbers=[1, 2], matches_event_id=None),
+        Cluster(
+            finding_numbers=[1, 99, 0], matches_event_id=None, has_new_information=False
+        ),
+        Cluster(
+            finding_numbers=[1, 2], matches_event_id=None, has_new_information=False
+        ),
     ]
     events, _ = group_events(items, lambda *a: answer)
     assert sum(len(e.members) for e in events) == len(items)
@@ -76,3 +92,16 @@ def test_event_id_is_stable():
     first, _ = group_events(findings(), lambda *a: None)
     second, _ = group_events(findings(), lambda *a: None)
     assert [e.event_id for e in first] == [e.event_id for e in second]
+
+
+def test_match_without_new_information_keeps_the_revision():
+    recent = [{"event_id": "event_old", "revision": 2, "title": "이전"}]
+    answer = [
+        Cluster(
+            finding_numbers=[1],
+            matches_event_id="event_old",
+            has_new_information=False,
+        )
+    ]
+    events, _ = group_events(findings(), lambda *a: answer, recent=recent)
+    assert next(e for e in events if e.event_id == "event_old").revision == 2
