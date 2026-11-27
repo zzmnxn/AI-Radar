@@ -134,3 +134,64 @@ def test_stage_usage_and_screen_records(db, tmp_path):
     assert not record_run_usage(
         None, "run", evaluator.usage_by_stage, evaluator.verdicts
     )
+
+
+def test_rubric_replay_caches_scores_but_reloads_changed_examples(db, tmp_path):
+    from radar.evaluate_gold import evaluate
+
+    batches = []
+
+    def post(payload, key):
+        batches.append(payload["input"])
+        result = response(payload, key)
+        result["output"][0]["content"][0]["text"] = json.dumps(
+            {"scores": [{"number": 1, "score": 96}, {"number": 2, "score": 62}]}
+        )
+        return result
+
+    rows = [
+        dict(
+            case_id="a",
+            title="Candidate one",
+            description="",
+            label="must",
+            source_kind="official",
+            origin="sample",
+        ),
+        dict(
+            case_id="b",
+            title="Candidate two",
+            description="",
+            label="skip",
+            source_kind="community",
+            origin="sample",
+        ),
+    ]
+    dev_example = dict(
+        case_id="x", title="Development example", label="must", split="dev"
+    )
+    holdout_example = dict(
+        case_id="y", title="Hidden holdout answer", label="skip", split="holdout"
+    )
+    results = []
+    for i, label in enumerate(("must", "must", "useful")):
+        results.append(
+            evaluate(
+                db,
+                adapter(tmp_path / str(i), post),
+                rows,
+                "holdout",
+                "rubric",
+                "",
+                development=[{**dev_example, "label": label}, holdout_example],
+            )
+        )
+
+    assert [row["calls"] for row in results] == [1, 0, 1]
+    assert results[0]["metrics"]["scores"] == {"a": 96, "b": 62}
+    assert results[0]["metrics"]["overall"]["accuracy"] == 1
+    assert all(
+        "Development example" in batch and "Hidden holdout answer" not in batch
+        for batch in batches
+    )
+    assert db.execute("SELECT count(*) FROM judgment_cache").fetchone()[0] == 2

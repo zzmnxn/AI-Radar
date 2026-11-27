@@ -583,3 +583,48 @@ def test_engineering_blog_agent_post_passes_the_ai_gate_only_for_blogs():
     key = events[0].members[0].ref.source_id
     sources[key] = sources[key].model_copy(update={"engineering": True})
     assert select(events, sources, "10").selected
+
+
+def test_rubric_threshold_budget_order_and_deferral():
+    official, a = sample(1, label="rankofficial", title="OpenAI releases a model")
+    community, b = sample(
+        3, label="rankcommunity", title="OpenAI model benchmark", kind="community"
+    )
+    scores = dict(
+        zip(
+            [row.event_id for row in official + community],
+            [62, 96, 63, 88],
+            strict=True,
+        )
+    )
+    plan = select(
+        official + community,
+        a | b,
+        "4",
+        rank=lambda rows: {key: scores[key] for key, _, _ in rows},
+        budget_after_rank=lambda: (Decimal("2"), Decimal("1"), Decimal("0"), 2),
+    )
+    assert [c.event_id for c in plan.selected] == [
+        community[0].event_id,
+        community[2].event_id,
+    ]
+    assert [c.event_id for c in plan.deferred] == [official[0].event_id]
+    assert set(plan.screen_drops) == {community[1].event_id}
+
+
+def test_rubric_gives_other_organizations_priority_over_third_item():
+    from radar.prefilter import primary_ref
+
+    events, sources = sample(4, label="rankdiversity")
+    for event in events[:3]:
+        primary_ref(event).org = "Same organization"
+    scores = dict(
+        zip([event.event_id for event in events], [100, 95, 90, 80], strict=True)
+    )
+    plan = select(events, sources, "3", rank=lambda rows: scores)
+    assert [candidate.event_id for candidate in plan.selected] == [
+        events[0].event_id,
+        events[1].event_id,
+        events[3].event_id,
+    ]
+    assert [candidate.event_id for candidate in plan.deferred] == [events[2].event_id]

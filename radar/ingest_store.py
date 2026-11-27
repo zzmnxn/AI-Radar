@@ -33,12 +33,12 @@ def _root_certificates():
     return "system"
 
 
-def connect():
+def connect(*, url_env="DATABASE_URL"):
     import psycopg
 
     from psycopg.conninfo import conninfo_to_dict
 
-    dsn = os.environ["DATABASE_URL"]
+    dsn = os.environ[url_env]
     host = conninfo_to_dict(dsn).get("host", "")
     options = (
         {}

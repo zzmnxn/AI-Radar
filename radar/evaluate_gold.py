@@ -1,4 +1,4 @@
-"""Offline replay of the production screen against labeled cases."""
+"""Offline replay of baseline screening and rubric ranking against labeled cases."""
 
 import os
 from datetime import datetime, timezone
@@ -37,7 +37,7 @@ def metrics(rows, predictions):
     )
 
 
-def evaluate(db, evaluator, rows, split, variant, label):
+def evaluate(db, evaluator, rows, split, variant, label, *, development=()):
     from psycopg.types.json import Jsonb
     from .experiment import replay
 
@@ -68,6 +68,11 @@ def evaluate(db, evaluator, rows, split, variant, label):
         )
         for r in rows
     ]
+    if variant == "rubric":
+        batch = [
+            (key, text, row["source_kind"])
+            for (key, text), row in zip(batch, rows, strict=True)
+        ]
     result = replay(
         db,
         evaluator,
@@ -76,6 +81,7 @@ def evaluate(db, evaluator, rows, split, variant, label):
         variant=variant,
         label=label,
         summarize=summarize,
+        development=development,
     )
     usage = {key: result[key] for key in ("calls", "input_tokens", "output_tokens")}
     usage["cost_usd"] = str(result["cost_usd"])
@@ -93,7 +99,7 @@ def evaluate(db, evaluator, rows, split, variant, label):
 def register(commands):
     cmd = commands.add_parser("eval")
     cmd.add_argument("--split", choices=["dev", "holdout"], default="dev")
-    cmd.add_argument("--variant", choices=["baseline"], default="baseline")
+    cmd.add_argument("--variant", choices=["baseline", "rubric"], default="baseline")
     cmd.add_argument("--prompt", type=Path)
     cmd.add_argument("--model")
     cmd.add_argument("--label", default="")
@@ -121,9 +127,23 @@ def command(args):
             budget_path=path / "eval-budget.json",
         )
         if args.prompt:
-            evaluator.screen_prompt = args.prompt.read_text(encoding="utf-8")
+            prompt = args.prompt.read_text(encoding="utf-8")
+            if args.variant == "rubric":
+                evaluator.rank_prompt = prompt
+            else:
+                evaluator.screen_prompt = prompt
+        rows = load(db, args.split)
+        development = ()
+        if args.variant == "rubric":
+            development = rows if args.split == "dev" else load(db, "dev")
         result = evaluate(
-            db, evaluator, load(db, args.split), args.split, args.variant, args.label
+            db,
+            evaluator,
+            rows,
+            args.split,
+            args.variant,
+            args.label,
+            development=development,
         )
     report = result["metrics"]
     print(result["run_id"], result["status"])

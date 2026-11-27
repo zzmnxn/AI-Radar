@@ -4,6 +4,7 @@ from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import Field, model_validator
@@ -16,6 +17,7 @@ from .normalize import canonical_url, external_key, hn_discussion_only, title_to
 from .queue import QUEUE as QUEUE
 from .queue import RETRY_WINDOW as RETRY_WINDOW
 from .queue import QueueEntry as QueueEntry
+from .ranking import verdict
 from .verify import JudgeMode
 
 POOLS: tuple[Pool, ...] = ("interest", "impact", "explore")
@@ -48,6 +50,7 @@ class Pipeline(Contract):
     hn_min_points: int = Field(ge=1)
     impact_top: int = Field(ge=1)
     judge_mode: JudgeMode = "normal"
+    ranking: Literal["baseline", "rubric"] = "baseline"
     explore_min_score: float = Field(default=70, ge=0, le=100)
     explore_min_prescore: int = Field(default=0, ge=0)
     min_card_score: float = Field(default=0, ge=0, le=100)
@@ -378,6 +381,8 @@ def build_candidates(
     descriptions: Mapping[str, str] | None = None,
     cached: set[str] | None = None,
     screen: Callable[[list[tuple[str, str]]], tuple[dict, set] | None] | None = None,
+    rank=None,
+    budget_after_rank=None,
 ) -> CandidatePlan:
     interests, pipeline = settings.interests, settings.pipeline
     if estimate <= 0:
@@ -403,6 +408,7 @@ def build_candidates(
         eligible, pipeline, growth if affordable else None, current_stars or {}
     )
     ranked = []
+    model_selection = screen is not None or rank is not None
     emerging = set(emerging_terms)
     for event, source, tags, retry in eligible:
         weights = {category.id: category.weight for category in interests.categories}
@@ -438,7 +444,7 @@ def build_candidates(
                 trending
                 or not matches
                 or source.discovery_mode == "open"
-                or screen is not None
+                or model_selection
             ):
                 if not (trending or not matches or source.discovery_mode == "open"):
                     reasons.append("screen_only")
@@ -470,7 +476,7 @@ def build_candidates(
         ):
             # Outside-interest items need a new-trend concept or a strong signal,
             # unless the model screen is there to judge them.
-            if screen is None:
+            if not model_selection:
                 pools.remove("explore")
             else:
                 reasons.append("screen_only")
@@ -484,7 +490,60 @@ def build_candidates(
     )
     drops = {}
     must = ()
-    if screen is not None:
+    rubric = False
+    unscored = []
+    if rank is not None and ranked:
+        # One score per event, including official candidates.
+        unique = {}
+        for candidate in ranked:
+            unique.setdefault(candidate.event_id, candidate)
+        ranked = list(unique.values())
+        rows = [
+            (
+                c.event_id,
+                c.event.title + " " + descriptions.get(c.event_id, ""),
+                primary_ref(c.event).source_class,
+            )
+            for c in ranked
+        ]
+        scores = rank(rows)
+        if budget_after_rank is not None:
+            remaining, estimate, reserve, slots = budget_after_rank()
+            affordable = max(
+                0, min(call_slots, slots, int((remaining - reserve) // estimate))
+            )
+        if scores is not None:
+            rubric = True
+            labels = {
+                key: verdict(scores[key], source)
+                for key, _, source in rows
+                if key in scores
+            }
+            must = tuple(
+                sorted(key for key, label in labels.items() if label == "must")
+            )
+            drops = {
+                key: f"루브릭 {scores[key]:g}점: 출처 문턱 미달"
+                for key, label in labels.items()
+                if label == "skip"
+            }
+            unscored = [c for c in ranked if c.event_id not in labels]
+            ranked = sorted(
+                (c for c in ranked if c.event_id in labels and c.event_id not in drops),
+                key=lambda c: (
+                    -scores[c.event_id],
+                    -freshness(c.event).timestamp(),
+                    c.event_id,
+                ),
+            )
+            excluded["ranked_out"] = len(drops)
+        else:
+            ranked = [
+                c
+                for c in ranked
+                if "screen_only" not in c.reasons or c.pool_tags != ("explore",)
+            ]
+    elif screen is not None:
         # Official releases skip the screen; a failed screen keeps the old rules.
         rows = [
             (
@@ -533,15 +592,38 @@ def build_candidates(
         per_source[source.id] += 1
         capped.append(candidate)
     ranked = capped
+    if rubric:
+        # Spread early analysis slots across organizations while keeping all
+        # qualified candidates available if the budget permits.
+        counts = Counter()
+        first, rest = [], []
+        for candidate in ranked:
+            org = primary_ref(candidate.event).org.casefold().strip()
+            counts[org] += 1
+            (first if counts[org] <= 2 else rest).append(candidate)
+        ranked = first + rest
+        if affordable >= 2:
+            explore = next(
+                (
+                    c
+                    for c in ranked
+                    if c.pool == "explore"
+                    and scores[c.event_id] >= pipeline.explore_min_score
+                ),
+                None,
+            )
+            if explore is not None and explore != ranked[0]:
+                ranked.remove(explore)
+                ranked.insert(1, explore)
     target = (
         len(ranked)
-        if screen is not None
+        if screen is not None or rubric
         else min(pipeline.target, pipeline.max, len(ranked))
     )
     cached = cached or set()
     free = sum(candidate.event_id in cached for candidate in ranked)
     n = min(target, affordable + free)
-    if screen is not None:
+    if screen is not None or rubric:
         # Screened candidates are all worth evaluating; only the budget limits them.
         selected, paid = [], 0
         for candidate in ranked:
@@ -549,9 +631,13 @@ def build_candidates(
             if len(selected) == n or (fresh and paid >= affordable):
                 continue
             paid += fresh
-            selected.append(replace(candidate, pool=candidate.pool))
+            selected.append(candidate)
     else:
         selected = _allocate(ranked, n, pipeline.pool_percent, cached, affordable)
+    if rubric:
+        chosen = {c.event_id for c in selected}
+        deferred = [c for c in ranked + unscored if c.event_id not in chosen]
+        return CandidatePlan(selected, deferred, dict(excluded), drops, must)
     if affordable:
         return CandidatePlan(selected, [], dict(excluded), drops, must)
     new = [c for c in ranked if not c.retry and c.event_id not in cached]

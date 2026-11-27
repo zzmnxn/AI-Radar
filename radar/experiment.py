@@ -1,4 +1,4 @@
-"""Replay screen batches with a separate ledger and a durable cost reservation."""
+"""Replay ranking batches with a separate ledger and a durable cost reservation."""
 
 import hashlib
 import json
@@ -8,6 +8,7 @@ from uuid import uuid4
 from psycopg.types.json import Jsonb
 
 from .llm import SCREEN_BATCH
+from .ranking import RANK_BATCH, example_rows, policy, rank_batch, verdict
 
 RUN_CAP = Decimal("0.30")
 MONTH_CAP = Decimal("5")
@@ -19,12 +20,28 @@ def digest(value):
     ).hexdigest()
 
 
-def replay(db, evaluator, rows, *, split, variant, label, summarize):
+def replay(db, evaluator, rows, *, split, variant, label, summarize, development=()):
     run_id = uuid4().hex
-    prompt_hash = hashlib.sha256(evaluator.screen_prompt.encode()).hexdigest()
+    rubric = variant == "rubric"
+    prompt = evaluator.rank_prompt if rubric else evaluator.screen_prompt
+    prompt_hash = hashlib.sha256(prompt.encode()).hexdigest()
+    batch_size = RANK_BATCH if rubric else SCREEN_BATCH
     model = evaluator.config.model
     spec = {"name": variant, "model": model, "prompt_hash": prompt_hash}
+    if rubric:
+        spec["policy"] = policy()
     predictions = {}
+    scores = {}
+
+    def record(batch, output):
+        if rubric:
+            scores.update(output)
+            predictions.update(
+                {key: verdict(output[key], source) for key, _, source in batch}
+            )
+        else:
+            predictions.update(output)
+
     status = "complete"
     # Autocommit connections persist the reservation before making a paid request.
     # A terminated process leaves a conservative charge for the unfinished run.
@@ -43,21 +60,36 @@ def replay(db, evaluator, rows, *, split, variant, label, summarize):
             VALUES (%s,%s,%s,%s,'running')""",
             (run_id, label, Jsonb(spec), split),
         )
-        for start in range(0, len(rows), SCREEN_BATCH):
-            batch = rows[start : start + SCREEN_BATCH]
-            case_hash = digest(batch)
+        for start in range(0, len(rows), batch_size):
+            batch = rows[start : start + batch_size]
+            examples = example_rows(development, batch) if rubric else []
+            case_hash = digest([spec, examples, batch]) if rubric else digest(batch)
             key = digest([prompt_hash, model, case_hash])
             cached = db.execute(
                 "SELECT output FROM judgment_cache WHERE cache_key=%s", (key,)
             ).fetchone()
             if cached:
-                predictions.update(cached[0])
+                record(batch, cached[0])
                 continue
             before = evaluator.budget_state()
             db.execute(
                 "UPDATE experiment_run SET cost_usd=%s WHERE run_id=%s", (limit, run_id)
             )
-            verdict = evaluator.screen(batch)
+            if rubric:
+                output = rank_batch(evaluator, batch, examples)
+            else:
+                screened = evaluator.screen(batch)
+                output = None
+                if screened is not None:
+                    drop, must = screened
+                    output = {
+                        key: "skip"
+                        if key in drop
+                        else "must"
+                        if key in must
+                        else "useful"
+                        for key, _ in batch
+                    }
             after = evaluator.budget_state()
             with db.transaction():
                 db.execute(
@@ -70,12 +102,7 @@ def replay(db, evaluator, rows, *, split, variant, label, summarize):
                         run_id,
                     ),
                 )
-                if verdict is not None:
-                    drop, must = verdict
-                    output = {
-                        k: "skip" if k in drop else "must" if k in must else "useful"
-                        for k, _ in batch
-                    }
+                if output is not None and evaluator.last_failure is None:
                     db.execute(
                         """INSERT INTO judgment_cache (cache_key,prompt_hash,model,case_hash,output,input_tokens,output_tokens)
                         VALUES (%s,%s,%s,%s,%s,%s,%s)""",
@@ -89,11 +116,14 @@ def replay(db, evaluator, rows, *, split, variant, label, summarize):
                             after.output_tokens - before.output_tokens,
                         ),
                     )
-                    predictions.update(output)
+            if output is not None:
+                record(batch, output)
             if evaluator.last_budget_block:
                 status = "capped"
                 break
         metrics = summarize(predictions)
+        if rubric:
+            metrics["scores"] = scores
         state = evaluator.budget_state()
         db.execute(
             "UPDATE experiment_run SET status=%s,finished_at=now(),metrics=%s WHERE run_id=%s",

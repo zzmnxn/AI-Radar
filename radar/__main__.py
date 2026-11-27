@@ -179,6 +179,15 @@ def _run_command(arguments, data):
                         settings, os.environ["OPENAI_API_KEY"], data, started
                     )
                     budget_before = evaluator.budget_state()
+                    rubric = candidates.pipeline.ranking == "rubric"
+                    if rubric:
+                        from . import gold, ingest_store
+
+                        with ingest_store.connect(
+                            url_env="RADAR_GOLD_DATABASE_URL"
+                        ) as db:
+                            db.execute("SET TRANSACTION READ ONLY")
+                            options["ranking_examples"] = gold.load(db, "dev")
                     results, grouped = _collect_events(
                         load_sources(arguments.config),
                         now,
@@ -198,7 +207,7 @@ def _run_command(arguments, data):
                     options.update(
                         evaluate=evaluator,
                         analyzer_version=evaluator.version,
-                        limit=candidates.pipeline.max,
+                        limit=settings.max_calls if rubric else candidates.pipeline.max,
                         candidate_settings=candidates,
                         events=grouped.observed,
                         emerging=grouped.emerging,
