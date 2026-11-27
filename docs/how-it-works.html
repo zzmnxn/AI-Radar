@@ -328,7 +328,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 리서치 선별과 등급(아직 발행에 미연결)</span>
+    <span>마지막 반영: 리서치 브리핑 v2 화면과 GenUI 블록 렌더</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -801,6 +801,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <div class="step"><b>날짜 선택</b><small>그날 <code>briefings/</code> 파일을 오늘 페이지와 같은 레이더·항목 형식으로</small></div>
     </div>
   </article>
+  <article class="module">
+    <h3>리서치 브리핑(v2) 화면</h3>
+    <p class="files"><code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
+    <p><code>schema_version</code> 2는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)으로 나눠 그리고, 레이더 링도 점수가 아니라 등급을 따른다. 카드에는 찾은 에이전트(GPT·Claude), 커뮤니티 미검증·일부 확인 표시, GenUI 블록, 인용별 확인 상태가 보인다. 누락·미완료 실행이나 형식 오류 행이 있으면 상단에 알린다.</p>
+    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다. 아직 v2를 발행하는 실행 경로는 없다.</p>
+  </article>
 </section>
 
 <!-- ============ EXAMPLE ============ -->
@@ -819,7 +825,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/models.py</code> (<code>BriefingV2</code>, <code>ResearchCard</code>, <code>Block</code>) · <code>schemas/briefing-v2.schema.json</code></p>
     <p>v2 카드는 개수 상한이 없고 등급(<code>must_know</code>·<code>worth_trying</code>·<code>worth_watching</code>)을 갖는다. 문장마다 카드 안의 주장 id를 하나 이상 가리켜야 한다. <code>coverage</code>에 기대·확인 실행 수, 누락·미완료 실행, 거부한 행 수를 담는다.</p>
     <p>블록은 <code>steps</code>·<code>code</code>·<code>comparison</code>·<code>checklist</code>·<code>callout</code>·<code>advisory</code>·<code>timeline</code> 7종이며 카드당 최대 4개다. 길이는 제목 80자, 본문 400자, 코드 2000자, 목록 10개까지다. 코드 외 문자열의 HTML·마크다운 링크는 거부한다.</p>
-    <p><code>load_briefing</code>이 v1과 v2를 모두 읽고, 발행 검증의 분석 기록 대조는 v1 카드에만 한다. 화면은 아직 v2를 렌더하지 않는다.</p>
+    <p><code>load_briefing</code>이 v1과 v2를 모두 읽고, 발행 검증의 분석 기록 대조는 v1 카드에만 한다.</p>
   </article>
   <article class="module">
     <h3>사건 묶기</h3>

@@ -1,0 +1,87 @@
+import assert from "node:assert/strict";
+import test, { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer, type ViteDevServer } from "vite";
+
+// Components are TSX, so they are loaded through the Vite already used to build.
+let server: ViteDevServer;
+let Edition: any, Blocks: any;
+before(async () => {
+  server = await createServer({
+    root: fileURLToPath(new URL("../..", import.meta.url)),
+    server: { middlewareMode: true, hmr: false, ws: false },
+    appType: "custom", logLevel: "error",
+  });
+  ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
+  ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
+});
+after(() => server.close());
+
+const html = (component: any, props: object) => renderToStaticMarkup(createElement(component, props));
+
+const blocks = [
+  { type: "steps", items: [{ title: "설치하기", body: "내려받는다", code: "npm i x" }] },
+  { type: "code", lang: "toml", code: "<script>alert(1)</script>" },
+  { type: "comparison", columns: ["이전", "이후"], rows: [["7일", "30일"]] },
+  { type: "checklist", items: ["버전 확인"] },
+  { type: "callout", tone: "warn", text: "베타 기능" },
+  { type: "advisory", ids: ["CVE-2026-1"], affected: "1.x", fixed: "2.0", action: "갱신한다", exploited: null },
+  { type: "timeline", items: [{ date: "11-30", label: "기본값 변경" }] },
+];
+
+test("all seven blocks render and text stays text", () => {
+  const out = html(Blocks, { blocks });
+  for (const text of ["설치하기", "npm i x", "30일", "버전 확인", "베타 기능", "CVE-2026-1", "기본값 변경"]) {
+    assert.ok(out.includes(text), text);
+  }
+  assert.ok(out.includes("&lt;script&gt;") && !out.includes("<script>"));
+});
+
+test("unknown block types are ignored", () => {
+  assert.equal(html(Blocks, { blocks: [{ type: "iframe", src: "https://x" }] }), "");
+});
+
+const card = (id: string, tier: string, score: number, extra: object = {}) => ({
+  card_id: id, event_id: id, revision: 1, title_ko: `제목 ${id}`, category: "에이전트 확장", tags: [], tier,
+  what: [{ text: "바뀌었다.", claim_ids: ["c"] }], why: [], how: [], constraints: [],
+  sources: [{ url: "javascript:alert(1)", title: "원문" }],
+  found_by: [{ agent: "claude_scheduled", slot: "A" }, { agent: "chatgpt_scheduled", slot: "B" }],
+  claims: [{ claim_id: "c", text: "바뀌었다.", url: "https://example.org", quote: "Changed", status: "supported" }],
+  verification: "verified", score, ...extra,
+});
+
+const v2 = {
+  schema_version: 2, date: "2026-11-27", run_id: "r", generated_at: "2026-11-27T01:07:00+09:00",
+  headline_ko: "제목", emerging: [],
+  cards: [card("watch", "worth_watching", 99, { verification: "community" }), card("must", "must_know", 75), card("try", "worth_trying", 80)],
+  coverage: { runs_expected: 6, runs_seen: 5, missing: [{ agent: "claude_scheduled", slot: "C" }], incomplete: [], rejected_rows: 0 },
+};
+
+test("a v2 briefing groups by tier and reports missing runs", () => {
+  const out = html(Edition, { briefing: v2 });
+  const order = ["제목 must", "제목 try", "제목 watch"].map((title) => out.indexOf(title));
+  assert.ok(order[0] >= 0 && order[0] < order[1] && order[1] < order[2], String(order));
+  assert.ok(out.includes("6개 중 5개") && out.includes("Claude C"));
+  assert.ok(out.includes("GPT") && out.includes("커뮤니티 주장"));
+  assert.ok(!out.includes("javascript:"));
+});
+
+test("a v1 archive still renders", () => {
+  const out = html(Edition, {
+    archived: true,
+    briefing: {
+      schema_version: "1.0.0", date: "2026-11-22", run_id: "r", generated_at: "2026-11-22T01:00:00+09:00",
+      headline_ko: "제목", emerging: [],
+      counts: { raw: 10, events: 5, candidates: 3, analyzed: 2, accepted: 1, selected: 1, deferred: 0 },
+      cards: [{
+        card_id: "c1", event_id: "e", revision: 1, analysis_id: "a", title_ko: "예전 카드", category: "새 모델·API", tags: [],
+        sources: [{ source_id: "s", source_class: "official", org: "Org", url: "https://example.org", title: "t" }],
+        what: ["공개했다."], why: ["쓸 수 있다."], how: [], availability: "beta", access: { type: "open" },
+        verification_summary: { level: "verified", claims: [] }, score: 80, pool: "interest",
+      }],
+    },
+  });
+  assert.ok(out.includes("예전 카드") && out.includes("지난 AI 레이더"));
+});

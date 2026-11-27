@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { byImportance, layout, RING_LABELS, ringOf, SIZE, type Ring } from "./lib/radar";
+import { Blocks } from "./blocks/blocks";
+import type { AnyBriefing } from "./lib/data";
+import { byImportance, cardRing, layout, RING_LABELS, SIZE, TIER_LABELS, TIERS, type Dot, type Ring } from "./lib/radar";
 import { splitCode } from "./lib/text";
-import type { Access, Briefing, Card } from "./lib/types.gen";
+import type { Access, Briefing, BriefingV2, Card, ResearchCard } from "./lib/types.gen";
 
 const availability: Record<Card["availability"], string> = {
   available: "이용 가능", beta: "베타", preview: "프리뷰", research: "연구",
@@ -42,9 +44,10 @@ function Sentences({ items }: { items: string[] }) {
 const no = (index: number) => String(index + 1);
 
 export function Radar({ cards, emerging, active, onPick, compact = false }: {
-  cards: Card[]; emerging: Briefing["emerging"]; active?: string | null; onPick?: (id: string) => void; compact?: boolean;
+  cards: (Dot & { card_id: string; category: string })[]; emerging: Briefing["emerging"]; active?: string | null; onPick?: (id: string) => void; compact?: boolean;
 }) {
   const { blips, emerging: marks } = layout(cards, emerging.length);
+  const ringLabels = cards.some((card) => card.tier) ? TIER_LABELS : RING_LABELS;
   const { width, cx, cy, bands } = SIZE;
   return (
     <svg className={compact ? "radar compact" : "radar"} viewBox={`-8 -8 ${width + 16} ${width + 16}`} aria-hidden="true">
@@ -54,7 +57,7 @@ export function Radar({ cards, emerging, active, onPick, compact = false }: {
       ))}
       <line className="axis" x1={cx - bands[2]} y1={cy} x2={cx + bands[2]} y2={cy} />
       <line className="axis" x1={cx} y1={cy - bands[2]} x2={cx} y2={cy + bands[2]} />
-      {RING_LABELS.map((label, ring) => (
+      {ringLabels.map((label, ring) => (
         <text key={label} className="ring-label" x={cx} y={cy + (ring ? (bands[ring - 1] + bands[ring]) / 2 : bands[0] / 2)} textAnchor="middle">{label}</text>
       ))}
       {marks.map((p, i) => (
@@ -63,7 +66,7 @@ export function Radar({ cards, emerging, active, onPick, compact = false }: {
         </path>
       ))}
       {cards.map((card, i) => (
-        <g key={card.card_id} className={`blip ring-${ringOf(card.score)}${active === card.card_id ? " active" : ""}`}
+        <g key={card.card_id} className={`blip ring-${cardRing(card)}${active === card.card_id ? " active" : ""}`}
           onClick={onPick && (() => onPick(card.card_id))}>
           <circle cx={blips[i].x} cy={blips[i].y} r={active === card.card_id ? 11 : 9} />
           <text x={blips[i].x} y={blips[i].y + 3.5} textAnchor="middle">{no(i)}</text>
@@ -76,7 +79,7 @@ export function Radar({ cards, emerging, active, onPick, compact = false }: {
 function Item({ card, index, open, onToggle, onHover }: {
   card: Card; index: number; open: boolean; onToggle: (open: boolean) => void; onHover: (on: boolean) => void;
 }) {
-  const ring: Ring = ringOf(card.score);
+  const ring: Ring = cardRing(card);
   const claims = card.verification_summary.claims;
   const [why, ...moreWhy] = card.why;
   return (
@@ -133,12 +136,84 @@ function Item({ card, index, open, onToggle, onHover }: {
   );
 }
 
-export function Edition({ briefing, success, archived = false }: { briefing: Briefing; success?: string; archived?: boolean }) {
-  const cards = byImportance(briefing.cards);
+const agents: Record<string, string> = { chatgpt_scheduled: "GPT", claude_scheduled: "Claude" };
+const claimStatus = { supported: "원문 확인", partial: "일부 확인", community_unverified: "커뮤니티 · 미검증" };
+const tierTitles = { must_know: "꼭 알아야 할 것", worth_trying: "직접 써볼 것", worth_watching: "지켜볼 것" };
+
+const run = (item: { agent: string; slot: string }) => `${agents[item.agent] ?? item.agent} ${item.slot}`;
+
+type ItemState = { open: boolean; onToggle: (open: boolean) => void; onHover: (on: boolean) => void };
+
+function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { card: ResearchCard; index: number }) {
+  const sentences = (items: ResearchCard["what"]) => <Sentences items={items.map((item) => item.text)} />;
+  return (
+    <li className={`item ring-${cardRing(card)}`} id={card.card_id}
+      onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)}>
+      <details open={open} onToggle={(event) => onToggle(event.currentTarget.open)}>
+        <summary>
+          <span className="item-no">{String(index + 1).padStart(2, "0")}</span>
+          <span className="item-head">
+            <span className="item-category">{card.category}</span>
+            <span className="item-title">{card.title_ko}{card.update_of && <span className="update"> 업데이트</span>}</span>
+            <span className="item-what"><Text sentence={card.what[0].text} /></span>
+            <span className="item-facts">
+              {[...new Set(card.found_by.map((item) => agents[item.agent] ?? item.agent))].map((name) => <span key={name}>{name}</span>)}
+              {card.verification === "community" && <span>커뮤니티 주장 · 원문 미검증</span>}
+              {card.verification === "partial" && <span>일부만 확인</span>}
+            </span>
+          </span>
+        </summary>
+        <div className="item-body">
+          {card.published_at && <p className="metadata"><time dateTime={card.published_at}>{dateTime.format(new Date(card.published_at))}</time></p>}
+          {card.what.length > 1 && sentences(card.what.slice(1))}
+          {!!card.why.length && <div className="item-why-full"><b>{labels.why}</b>{sentences(card.why)}</div>}
+          {!!card.how.length && <div className="item-why-full"><b>{labels.how}</b>{sentences(card.how)}</div>}
+          <Blocks blocks={card.blocks ?? []} />
+          <p className="sources">
+            {card.sources.map((source) => (
+              <a key={source.url} href={safeLink(source.url)} target="_blank" rel="noreferrer">
+                {source.title} <span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </p>
+          <details className="more">
+            <summary>자세히 · 인용 근거 {card.claims.length}개</summary>
+            <dl>
+              {card.detail && <><dt>설명</dt><dd><p>{card.detail}</p></dd></>}
+              {!!card.constraints?.length && <><dt>제약</dt><dd>{card.constraints.map((text, i) => <p key={i}>{text}</p>)}</dd></>}
+              <dt>인용 근거</dt>
+              <dd>{card.claims.map((claim) => (
+                <blockquote key={claim.claim_id}>
+                  <a href={safeLink(claim.url)} target="_blank" rel="noreferrer">{claimStatus[claim.status]}</a> {claim.quote}
+                </blockquote>
+              ))}</dd>
+              {!!card.tags.length && <><dt>태그</dt><dd className="tags">{card.tags.map((tag) => <span key={tag}>#{tag}</span>)}</dd></>}
+            </dl>
+          </details>
+        </div>
+      </details>
+    </li>
+  );
+}
+
+function CoverageNotice({ coverage }: { coverage: BriefingV2["coverage"] }) {
+  const { missing, incomplete, rejected_rows: rejected } = coverage;
+  if (!missing.length && !incomplete.length && !rejected) return null;
+  return (
+    <p className="notice coverage" role="status">
+      <strong>리서치 실행 {coverage.runs_expected}개 중 {coverage.runs_seen}개 반영</strong>
+      {!!missing.length && <span>누락 {missing.map(run).join(", ")}</span>}
+      {!!incomplete.length && <span>미완료 {incomplete.map(run).join(", ")}</span>}
+      {!!rejected && <span>형식 오류 {rejected}건 제외</span>}
+    </p>
+  );
+}
+
+export function Edition({ briefing, success, archived = false }: { briefing: AnyBriefing; success?: string; archived?: boolean }) {
+  const cards: (Card | ResearchCard)[] = byImportance<Card | ResearchCard>(briefing.cards);
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [hovered, setHovered] = useState<string | null>(null);
   const [concept, setConcept] = useState<string | null>(null);
-  const counts = briefing.counts;
   const toggle = (id: string, open: boolean) => setOpened((prev) => {
     if (prev.has(id) === open) return prev;
     const next = new Set(prev);
@@ -150,6 +225,16 @@ export function Edition({ briefing, success, archived = false }: { briefing: Bri
     document.getElementById(id)?.scrollIntoView({ block: "nearest" });
   };
   const active = hovered ?? [...opened].at(-1) ?? null;
+  const itemState = (id: string): ItemState => ({
+    open: opened.has(id),
+    onToggle: (open) => toggle(id, open),
+    onHover: (on) => setHovered(on ? id : null),
+  });
+  const heading = archived ? "이날 포착된 소식" : "오늘 포착된 소식";
+  const sections = briefing.schema_version === 2
+    ? TIERS.map((tier) => ({ key: tier as string, title: tierTitles[tier], members: cards.filter((card) => "tier" in card && card.tier === tier) }))
+      .filter((section) => section.members.length)
+    : [{ key: "all", title: heading, members: cards }].filter((section) => section.members.length);
   const selectedConcept = briefing.emerging.find((item) => item.tag === concept);
 
   return (
@@ -170,16 +255,16 @@ export function Edition({ briefing, success, archived = false }: { briefing: Bri
           </div>
         </aside>
         <div className="reading-column">
-      {!!cards.length && <section className="signal-list">
-        <div className="signals-heading"><div><span>DAILY SIGNALS</span><h2>{archived ? "이날 포착된 소식" : "오늘 포착된 소식"}</h2></div><span>{cards.length}건 · 중요도순</span></div>
-        <ol className="items" aria-label="브리핑 기사">
-          {cards.map((card, i) => (
-            <Item key={card.card_id} card={card} index={i} open={opened.has(card.card_id)}
-              onToggle={(open) => toggle(card.card_id, open)}
-              onHover={(on) => setHovered(on ? card.card_id : null)} />
-          ))}
+      {briefing.schema_version === 2 && <CoverageNotice coverage={briefing.coverage} />}
+      {briefing.schema_version === 2 && !cards.length && <p className="muted">{briefing.headline_ko}</p>}
+      {sections.map((section) => <section className="signal-list" key={section.key}>
+        <div className="signals-heading"><div><span>DAILY SIGNALS</span><h2>{section.title}</h2></div><span>{section.members.length}건 · 중요도순</span></div>
+        <ol className="items" aria-label={section.title}>
+          {section.members.map((card) => "tier" in card
+            ? <ResearchItem key={card.card_id} card={card} index={cards.indexOf(card)} {...itemState(card.card_id)} />
+            : <Item key={card.card_id} card={card} index={cards.indexOf(card)} {...itemState(card.card_id)} />)}
         </ol>
-      </section>}
+      </section>)}
       {!!briefing.emerging.length && <div className="concepts">
         <span className="concepts-label">▲ 떠오르는 개념</span>
         {briefing.emerging.map((item) => (
@@ -193,7 +278,7 @@ export function Edition({ briefing, success, archived = false }: { briefing: Bri
           })}</ul> : <p className="muted">이 브리핑에는 관련 자료가 저장되어 있지 않습니다.</p>}
         </div>}
       </div>}
-        <p className="lead-note">원본 {counts.raw.toLocaleString("ko-KR")}건 중 {counts.analyzed.toLocaleString("ko-KR")}건을 평가해 {counts.selected}건을 골랐습니다.</p>
+        {briefing.schema_version !== 2 && <p className="lead-note">원본 {briefing.counts.raw.toLocaleString("ko-KR")}건 중 {briefing.counts.analyzed.toLocaleString("ko-KR")}건을 평가해 {briefing.counts.selected}건을 골랐습니다.</p>}
         </div>
       </div>
     </section>

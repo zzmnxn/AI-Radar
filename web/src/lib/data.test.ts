@@ -41,3 +41,16 @@ test("only the requested listed index and briefing are read and hashes are check
   fixtures["/data/index/2026.json"] = "{}";
   await assert.rejects(loadArchive(manifest, "2026", signal), /checksum/);
 });
+
+test("version 2 briefings are readable and later versions are not", async (t) => {
+  const day = "2026-11-27";
+  for (const version of [2, 3]) {
+    const body = JSON.stringify({ schema_version: version, date: day, run_id: "run" });
+    const digest = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(body))).toString("hex");
+    t.mock.method(globalThis, "fetch", async () => new Response(body));
+    const manifest = { published: { date: day, run_id: "run", files: { [`briefings/${day}.json`]: digest } } } as unknown as Manifest;
+    const read = loadBriefing(manifest, day, new AbortController().signal);
+    if (version === 2) assert.equal((await read).schema_version, 2);
+    else await assert.rejects(read, SchemaVersionError);
+  }
+});

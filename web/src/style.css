@@ -428,3 +428,22 @@ blockquote { padding: .25rem .8rem; font-size: .95rem; }
   .scope-caption { margin: 0; padding: 0; border: 0; }
   .reading-column { padding: 0; border: 0; }
 }
+
+/* Research briefing: coverage and GenUI blocks */
+.notice.coverage { margin: 0 0 1.25rem; }
+.signal-list + .signal-list { margin-top: 2rem; }
+.block { margin: 1rem 0 0; }
+.block p { margin: .2rem 0 0; }
+.block pre { margin: .4rem 0 0; padding: .7rem .85rem; overflow-x: auto; background: var(--code-bg); border-radius: .4rem; }
+.block pre code { padding: 0; background: none; word-break: normal; overflow-wrap: normal; white-space: pre; }
+.block figcaption { color: var(--muted); font-size: .8rem; font-weight: 700; }
+.block-steps, .block-timeline { padding-left: 1.25rem; }
+.block-checklist { list-style: "□  "; padding-left: 1.4rem; }
+.block-table { overflow-x: auto; }
+.block table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+.block th, .block td { border: 1px solid var(--line); padding: .35rem .6rem; text-align: left; vertical-align: top; }
+.block-callout { padding: .6rem .85rem; border-inline-start: 3px solid var(--line); background: var(--code-bg); }
+.block-callout.warn, .block-callout.security { border-color: var(--ink); }
+.block-advisory { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem .8rem; }
+.block-advisory dt { font-weight: 750; font-size: .85rem; }
+.block-advisory dd { margin: 0; }

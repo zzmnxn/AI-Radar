@@ -11,6 +11,17 @@ export function ringOf(score: number): Ring {
   return score >= MUST_KNOW ? 0 : score >= GOOD_TO_KNOW ? 1 : 2;
 }
 
+export const TIERS = ["must_know", "worth_trying", "worth_watching"] as const;
+export type Tier = (typeof TIERS)[number];
+/** Ring names for research briefings, where the tier decides the ring. */
+export const TIER_LABELS = ["꼭 알기", "써볼 것", "지켜볼 것"] as const;
+
+export type Dot = { score: number; tier?: Tier };
+
+export function cardRing(card: Dot): Ring {
+  return card.tier ? (TIERS.indexOf(card.tier) as Ring) : ringOf(card.score);
+}
+
 /** Interest categories in config/interests.yaml order; each gets a fixed slice of the half circle. */
 export const CATEGORIES = [
   "AI 코딩 도구", "에이전트 확장", "MCP·도구 연결", "에이전트 설계·스택", "컨텍스트·메모리",
@@ -61,10 +72,10 @@ function point(angle: number, radius: number): Point {
 }
 
 /** Blip positions for cards (same order as input) and evenly spaced emerging markers. */
-export function layout(cards: { category: string; score: number }[], emergingCount: number) {
+export function layout(cards: (Dot & { category: string })[], emergingCount: number) {
   const blips = new Array<Point>(cards.length);
   for (const ring of [0, 1, 2] as Ring[]) {
-    const members = cards.map((card, i) => [card, i] as const).filter(([card]) => ringOf(card.score) === ring);
+    const members = cards.map((card, i) => [card, i] as const).filter(([card]) => cardRing(card) === ring);
     const angles = spread(members.map(([card]) => categoryAngle(card.category)), RADIUS[ring]);
     members.forEach(([, index], i) => { blips[index] = point(angles[i], RADIUS[ring]); });
   }
@@ -74,6 +85,6 @@ export function layout(cards: { category: string; score: number }[], emergingCou
 }
 
 /** Briefing order: ring first, then score; equals score descending. Stable for ties. */
-export function byImportance<T extends { score: number }>(cards: T[]): T[] {
-  return [...cards].sort((a, b) => b.score - a.score);
+export function byImportance<T extends Dot>(cards: T[]): T[] {
+  return [...cards].sort((a, b) => cardRing(a) - cardRing(b) || b.score - a.score);
 }
