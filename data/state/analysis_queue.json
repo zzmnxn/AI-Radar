@@ -1,16 +1,7 @@
 {
-  "043994e0282055e1042e8d5115dd9805e93f1c7a265337d8a3047243244f941b": {
+  "02029b64cf0a22a5196696d455ef207bb6224cff8694f7feea4274ab0e638fb1": {
     "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "0499abb8c5416c346f2d830df1e1e1f0265c32331566ea247d405292200777ca": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:45:49.272551Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -30,10 +21,10 @@
     "attempts": 1,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-28T00:14:28.887918Z",
-    "reason": "schema_error",
+    "next_attempt_after": null,
+    "reason": null,
     "revision": 1,
-    "status": "deferred"
+    "status": "done"
   },
   "0cc5bf515567013e33d187887ae86ad6aaf5220aaa0517732fdd9b44d2c3e1ef": {
     "attempts": 0,
@@ -53,54 +44,9 @@
     "revision": 1,
     "status": "failed"
   },
-  "1802317d576a813e5052eadf7ee754a39e5ea02db7a555d8e30dc81c5b51da19": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:45:49.272551Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
   "18ea0e7dd673de1798e28a3176ebbecfb2c71528d2c6ce230d12b6e87f137e36": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "1a3b1e9e56558c8705cc9508d487e856a9b7beb72d9a6812012dc16f580417e9": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "1c5fd9f9a1bd3780163e14968ca3199f969e49da5fc38bbea57cd254d97f5724": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "1d6754d3a6efbbc31600838d2da012827f0fcf7731a6c94272b1fe31f3449d37": {
-    "attempts": 1,
-    "first_queued_at": "2026-11-25T00:34:13.919578Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "fetch_transient",
-    "revision": 1,
-    "status": "expired"
-  },
-  "1edadb33eea57c9cd15c7e83b675f503fde7c0b9d2ff8cc8870898f159420aa9": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -114,29 +60,29 @@
     "next_attempt_after": null,
     "reason": "budget",
     "revision": 2,
+    "status": "expired"
+  },
+  "26b236e505a3cf56d995e12b727a3d5fc673049ec9bc75de4b0a4b0e02758edf": {
+    "attempts": 1,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 1,
+    "next_attempt_after": "2026-11-28T22:42:42.227121Z",
+    "reason": "schema_error",
+    "revision": 1,
     "status": "deferred"
   },
-  "23cca4fa3769fb5efb336ec8b6e96a68ec9abb80c8f1d56f642ca00dc98a263e": {
+  "2b833c9f754d616c7d1ef56d6cce2eea03c1056b83c1db29f73ed3070daa59bc": {
     "attempts": 0,
-    "first_queued_at": "2026-11-27T00:30:01.972117Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
     "revision": 1,
     "status": "done"
   },
-  "27454ecd3dc1f8708bb96008b09bc6f9769556636aceddfa0d4330c889f7efaa": {
+  "2c0d32ce1430a8d512a489f8546cd8a16357b8e6747feaa9f50c441f74759e4c": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "2b6258563847ef5d64ff4c27a81c56d36d8030156534432fedd970d59443107d": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -152,36 +98,18 @@
     "revision": 1,
     "status": "done"
   },
-  "2cc034689d9f6e87d417dd717de8032579e27fa86cd1a13b4b46bf911623e390": {
+  "31b78933f3baa86f5b3fb2df01d48f6db261bc88eb427c628f8d3c0475105617": {
     "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
     "revision": 1,
     "status": "done"
-  },
-  "3122d8b93102b5f040198439008c491a9ed2dfa8fd8be12135ef932d69f0fcab": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "budget",
-    "revision": 1,
-    "status": "expired"
   },
   "3290065d7de2793fa1db33996a49f9ce72577fd1a9b5f8cbdef8e11264a04b7f": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "33141ad55443d1a175eab86d347ef558250e8bddae2b95ccc1a5133b6ababd9a": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -197,6 +125,24 @@
     "revision": 1,
     "status": "done"
   },
+  "3c4e85b266902f019d64e571c64b2191b12c31b1d4b4f99cbcdf43349d1e988a": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
+  },
+  "41a96544d38b02e26823f47c3e1e55bcffe27e24401c8b3c9c2db4ae9380ba46": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
+  },
   "41cb14a43f10106d9b03728300d5f4ff7563eb85d04d64637d57d9cbc18f8653": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
@@ -206,9 +152,18 @@
     "revision": 1,
     "status": "done"
   },
-  "452a3f3e1d663f19e297000d626e0f86d40e300c7bcee7ba5b297890f52716de": {
+  "46b70a9b533653e9c3ea45105a84ccc5463f947056e609e6a52a96d1f4ead60c": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
+  },
+  "4bb2428f28dbb49ed4021e79c8c3edc87911e1d7d1067d33b4b248129bd4e940": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -237,28 +192,19 @@
     "attempts": 1,
     "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-26T00:26:18.592936Z",
+    "next_attempt_after": null,
     "reason": "schema_error",
     "revision": 1,
-    "status": "deferred"
-  },
-  "4fb72c3ac8ed9908bd92551096db04ed2bd4365f939ef3395811f519180358de": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
+    "status": "expired"
   },
   "5185bc6fbac99fee9077a756ebf248d690def48886b41e783c3881c330fbed6f": {
     "attempts": 1,
     "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-26T00:26:18.592936Z",
+    "next_attempt_after": null,
     "reason": "schema_error",
     "revision": 1,
-    "status": "deferred"
+    "status": "expired"
   },
   "5188ed790b3bd7f74a8b745e0a46f58c7ab7dc66581994a5ca60189c5c601499": {
     "attempts": 0,
@@ -278,9 +224,9 @@
     "revision": 1,
     "status": "done"
   },
-  "550a5faba564be9b65ba35776e30bf08a35721f29e04bd9e421f1eb38c7f12f3": {
+  "5448432473a7ce937ba9a339f5843a5b7d8235fdcb3178afba8d4678412f9641": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -305,9 +251,9 @@
     "revision": 1,
     "status": "done"
   },
-  "5b5230fa758613ade1099ff5751ac1018d7b293b9f1af02bc379ce933f2c9985": {
+  "5a0196b35552c13394241c3f7c5a55f8743edb426dcdf57eaaa6213c4f7607d6": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -318,10 +264,19 @@
     "attempts": 1,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-28T00:14:28.887918Z",
-    "reason": "schema_error",
+    "next_attempt_after": null,
+    "reason": null,
     "revision": 1,
-    "status": "deferred"
+    "status": "done"
+  },
+  "62f19bd39a4f2fec6c687af0fafcc4da3735f55c795e1e2f2841b91fae49234b": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
   },
   "6787d15990c8961f0b613f44fbd639448977da1d4f107b03d28436c99ceb3418": {
     "attempts": 0,
@@ -335,15 +290,6 @@
   "67c9e709c0576805e6fe087a4b28f23e8ff49512e29cdb6f2f6086bc859cd9f0": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "6c6217992729e8a8881f12fd9e434006e0c8e4926ff08ea61d8365a93d176f43": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -368,50 +314,32 @@
     "revision": 1,
     "status": "done"
   },
-  "7758c04a629331bf96383fb7f46e256dce8c50dc19007956b18ca6b429d0aeb8": {
+  "73799bbbd8d4c43df33bf474b92d9b0f41d6b3c020dd0abbe2e33e9b5edc4354": {
     "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "budget",
-    "revision": 1,
-    "status": "expired"
-  },
-  "795d1d4958e536abaef69096d0170ae66c2c5c5099db104bc69e9d03c3798cde": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
     "revision": 1,
     "status": "done"
   },
-  "7bb391b5e8058774ceaa2b5de98826ccca1b17f990197c4916b25000ed9636ed": {
+  "7da56084d5658e0c40fbbb85e10d82853d5bf3e6c9c2e36f6b77ae3ddab250dc": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
     "revision": 1,
     "status": "done"
   },
-  "80b226c168a21572e86ae5742754a54daa126302d6de589a8afac6ce2a950193": {
+  "8733bb8a8c715b3bed5378df801378e111ea2909fc62490063427c156a2c32bc": {
     "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
-    "reason": "budget",
+    "reason": null,
     "revision": 1,
-    "status": "expired"
-  },
-  "859ca16906b5629165eb49c939c344d441f320e4e7a53f5cc1187c99ed250e2d": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "budget",
-    "revision": 1,
-    "status": "expired"
+    "status": "done"
   },
   "878f9176e2b83b6cf17f834f1f455552b6704364bdaa82ba1d995852aefea204": {
     "attempts": 0,
@@ -431,27 +359,9 @@
     "revision": 1,
     "status": "done"
   },
-  "8b3afedc919fa6a00a38c1387ca21afe261624bb8ac71ba51f49e7a669378e42": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
   "8b957f41f9e047901dc0fe69a48daff2f4d97c9f4b511f3118b240e558cfc343": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "8eb4a3acf03deae3d22276e00ed148b74c109ca387e8cab23e5de2c73d682647": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -476,6 +386,15 @@
     "revision": 1,
     "status": "done"
   },
+  "93d94140ae31a29847fe7b0a1d9748e59358acb0675f0e0b18af21f3a6f26077": {
+    "attempts": 1,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 1,
+    "next_attempt_after": "2026-11-28T22:42:42.227121Z",
+    "reason": "schema_error",
+    "revision": 1,
+    "status": "deferred"
+  },
   "9639e66f3d7ad8a97d209afdbc6eb8f2b4f8c538abcc22b7aac1ede82eae2a69": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
@@ -494,6 +413,15 @@
     "revision": 1,
     "status": "done"
   },
+  "a19421c998137973546d971ceae60a0dbb1b1aee085b1fa8755a5e13b8e47f03": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
+  },
   "a1c958020e74d8bd2e490d7789753b3ecbcabc0af4e2933bcb6473395d2c9e83": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
@@ -503,27 +431,9 @@
     "revision": 1,
     "status": "done"
   },
-  "a3c9028eefd69cfd15ff27f48e02556532b9ed7a8c483b2a5ba430ca611a8783": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "budget",
-    "revision": 1,
-    "status": "expired"
-  },
   "a8004f5e7c90f63fcfd69731b530349c183fca3579cd554d1816408cc2b82092": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "a9bc069d7df2112171f7d581825bc11505d2b27a06782707707dc394915d0333": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -566,15 +476,6 @@
     "revision": 1,
     "status": "done"
   },
-  "b3db646d86cce70fafc8b4dd1e9bdf3dec99882cc3fb01d42f24187a48909126": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
   "b51f96722030edb9b240a6132d67b4ae112ecebbbb5078158c0aa54bc7572168": {
     "attempts": 0,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
@@ -593,9 +494,9 @@
     "revision": 1,
     "status": "done"
   },
-  "bb96065f8b2c746b35d9c2a9747738877ef2247276544a646e48733de0c4f386": {
+  "b9b43c001953a7565465c5c56e3677f9124810e7a711dab498e1deafe521f283": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -611,15 +512,6 @@
     "revision": 1,
     "status": "done"
   },
-  "bfb37b8719ef1cf9bd1c0cb31ae57c809e2b52b27e7a33253d8d41d89dd0b516": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
   "c00f6ec82133488668aad74f7ea4e30f8cadd9a2934d0909fe6cdf146e927cca": {
     "attempts": 1,
     "first_queued_at": "2026-11-27T00:30:01.972117Z",
@@ -629,36 +521,18 @@
     "revision": 1,
     "status": "deferred"
   },
-  "c2f8857c12a9a24c5afb32a92953f95f3c3bfa4787d327010689c907c7c162c4": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
-  "cabd39398b466dfb51ce2efcd7dfe06c36e49b4f6483ae80b05ee253dad25d3c": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": null,
-    "revision": 1,
-    "status": "done"
-  },
   "cb353ef2d3dc40be3c543f137370fb44f1d5eb0054a839051afac5302add7ebc": {
-    "attempts": 1,
+    "attempts": 2,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
-    "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-28T00:14:28.887918Z",
+    "invalid_attempts": 2,
+    "next_attempt_after": null,
     "reason": "schema_error",
     "revision": 1,
-    "status": "deferred"
+    "status": "failed"
   },
-  "ce4cba2850dee4250ab457c8635879b78bfe48aab12404bfb3d4dd4784b4de63": {
+  "cb9c58904170486c8df4ceb65d16fe7185c666e3f23686d550b3e49a08ce9655": {
     "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -681,25 +555,25 @@
     "next_attempt_after": null,
     "reason": "budget",
     "revision": 1,
-    "status": "deferred"
+    "status": "expired"
   },
   "d8bbd9ec7496b1c4b1169d7a968767b5aa6ce78122b879341e85fed027eb3847": {
     "attempts": 1,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-28T00:14:28.887918Z",
-    "reason": "schema_error",
-    "revision": 1,
-    "status": "deferred"
-  },
-  "dcf9953451f26c80e5514decc4220a9ed47f485c755cdb04be760004d9d1def4": {
-    "attempts": 1,
-    "first_queued_at": "2026-11-25T04:45:49.272551Z",
-    "invalid_attempts": 1,
     "next_attempt_after": null,
-    "reason": "schema_error",
+    "reason": null,
     "revision": 1,
-    "status": "expired"
+    "status": "done"
+  },
+  "d9ae9fa778ead7d1b65e2e00433571d06af156cfe256d794b68b0329dc466433": {
+    "attempts": 0,
+    "first_queued_at": "2026-11-28T22:27:42.227121Z",
+    "invalid_attempts": 0,
+    "next_attempt_after": null,
+    "reason": null,
+    "revision": 1,
+    "status": "done"
   },
   "e09ef4180191c4678867424648fa6a49e04963baf8d32d483a767516f78fa8cd": {
     "attempts": 0,
@@ -714,23 +588,14 @@
     "attempts": 1,
     "first_queued_at": "2026-11-27T23:59:28.887918Z",
     "invalid_attempts": 1,
-    "next_attempt_after": "2026-11-28T00:14:28.887918Z",
-    "reason": "schema_error",
-    "revision": 1,
-    "status": "deferred"
-  },
-  "ea1348c2855120ec208c0a9746560fdc33f41b305cc540550ca4de17e7c2d410": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-27T00:30:01.972117Z",
-    "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
     "revision": 1,
     "status": "done"
   },
-  "ed0c3a1b25d933712659a22f8a621b2f17b3c4d0fb8de513fbae34c98305f651": {
+  "ea1348c2855120ec208c0a9746560fdc33f41b305cc540550ca4de17e7c2d410": {
     "attempts": 0,
-    "first_queued_at": "2026-11-26T00:11:18.592936Z",
+    "first_queued_at": "2026-11-27T00:30:01.972117Z",
     "invalid_attempts": 0,
     "next_attempt_after": null,
     "reason": null,
@@ -745,15 +610,6 @@
     "reason": null,
     "revision": 1,
     "status": "done"
-  },
-  "f0d79b2d32bba3411c27c07fbcd527de824ffd87341c342d476fbbc48f7012b5": {
-    "attempts": 0,
-    "first_queued_at": "2026-11-25T04:30:50.134594Z",
-    "invalid_attempts": 0,
-    "next_attempt_after": null,
-    "reason": "budget",
-    "revision": 1,
-    "status": "expired"
   },
   "f511dd8afc2c8b5d704da46171ea7da272ad0e4e016aa17d21f867a93bb0addb": {
     "attempts": 1,
