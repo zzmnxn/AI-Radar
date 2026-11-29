@@ -17,7 +17,10 @@ from .storage import write_json_atomic
 from .verify import VERSION, Support
 
 MAX_OUTPUT_TOKENS = 1600
-CLUSTER_OUTPUT_TOKENS = 2_000
+CLUSTER_OUTPUT_TOKENS = 4_000
+# A night has 100+ findings, above the default per-call input ceiling.
+# The daily budget still bounds the cost.
+RESEARCH_INPUT_TOKENS = 60_000
 SYNTH_OUTPUT_TOKENS = 3_000
 JUDGE_OUTPUT_TOKENS = 256
 HEADLINE_OUTPUT_TOKENS = 256
@@ -326,6 +329,7 @@ class OpenAIEvaluator:
             self._untrusted({"findings": findings, "recent": recent}),
             CLUSTER_OUTPUT_TOKENS,
             stage="cluster",
+            input_limit=RESEARCH_INPUT_TOKENS,
         )
         return result.groups if result else None
 
@@ -340,6 +344,7 @@ class OpenAIEvaluator:
                 self._untrusted(payload),
                 SYNTH_OUTPUT_TOKENS,
                 stage="synthesize",
+                input_limit=RESEARCH_INPUT_TOKENS,
             )
             if result is not None or self.last_failure != "schema_error":
                 break
@@ -488,6 +493,7 @@ class OpenAIEvaluator:
         reserve_judgment=False,
         reserve_analysis=False,
         is_headline=False,
+        input_limit=None,
     ):
         self.last_error = None
         self.last_budget_block = False
@@ -509,7 +515,7 @@ class OpenAIEvaluator:
         }
         size = len(json.dumps(payload, ensure_ascii=False).encode())
         input_estimate = size // BYTES_PER_TOKEN + 1024
-        if input_estimate > self.config.max_input_tokens:
+        if input_estimate > (input_limit or self.config.max_input_tokens):
             self.last_failure = "schema_error"
             self.last_error = f"input_too_large:{input_estimate}"
             return None

@@ -311,7 +311,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-analyze"><a href="#analyze"><span class="dot"></span>5 분석·검증</a></li>
     <li class="cat-publish"><a href="#publish"><span class="dot"></span>6 선정·발행</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
-    <li><a href="#research">리서치 흐름(전환 중)</a></li>
+    <li><a href="#research">리서치 흐름</a></li>
     <li><a href="#example">실제 깔때기</a></li>
     <li><a href="#gold">평가용 정답 세트</a></li>
     <li><a href="#replay">오프라인 재생</a></li>
@@ -325,10 +325,11 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 <main>
 <header class="hero" id="overview">
   <h1>AI Radar 작동 원리</h1>
-  <p class="lede">넓게 모으고 → 규칙으로 싸게 줄이고 → 남은 후보에만 LLM을 쓰고 → 원문 인용으로 확인된 것만 보여준다.</p>
+  <p class="lede">GPT·Claude 예약 리서치가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
+  <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-11-27</span>
-    <span>마지막 반영: 리서치 브리핑 v2 화면과 GenUI 블록 렌더</span>
+    <span>최종 갱신 2026-11-30</span>
+    <span>마지막 반영: <code>radar run</code>을 리서치 흐름으로 교체</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -343,12 +344,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <a class="stage cat-publish" href="#publish"><span class="k">06 PUBLISH</span><strong>선정·발행</strong><span class="n">4</span><span class="u">카드 (최대 5)</span><span class="chip llm">LLM 헤드라인</span></a>
   <a class="stage cat-view" href="#view"><span class="k">07 VIEW</span><strong>화면</strong><span class="n">Pages</span><span class="u">오늘·아카이브</span></a>
 </div>
-<div class="legend"><span>숫자: 2026-11-22 실행</span><span><span class="chip llm">LLM</span> 비용 발생 지점</span><span>진입점 <code>python -m radar run</code> → 순서는 <code>radar/slice.py</code>의 <code>run_slice</code></span></div>
+<div class="legend"><span>숫자: 2026-11-22 실행</span><span><span class="chip llm">LLM</span> 비용 발생 지점</span><span>위 그림은 이전 직접 수집 흐름이다. 지금 진입점은 <code>python -m radar run</code> → <code>radar/research_slice.py</code>의 <code>run_research</code></span></div>
 
 <!-- ============ 1 RUN ============ -->
 <section class="part cat-run" id="run">
   <div class="part-head"><span class="part-no">1</span><h2>실행·운영</h2></div>
-  <p class="part-summary">Actions는 기본 파일 저장 또는 PostgreSQL 수집 저장을 사용한다. Pages는 검증된 JSON을 읽는다. 실패해도 이전 브리핑은 지킨다.</p>
+  <p class="part-summary">Actions는 Research DB를 읽기 전용(<code>RESEARCH_DATABASE_URL</code>)으로 읽고 결과를 파일로 저장한다. Pages는 검증된 JSON을 읽는다. 실패해도 이전 브리핑은 지킨다.</p>
 
   <article class="module" id="m-actions">
     <h3>하루 실행 흐름</h3>
@@ -388,6 +389,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
         <div class="file"><code>state/analyses/</code><span>LLM 평가 캐시</span></div>
         <div class="file"><code>state/analysis_queue.json</code><span>재시도 큐</span></div>
         <div class="file"><code>state/shown.json</code><span>보여준 카드</span></div>
+        <div class="file"><code>state/research/</code><span>그날 사건별 검증 판정·원문 메타(본문 없음)</span></div>
         <div class="file"><code>state/trends/</code><span>개념 집계</span></div></div>
       <div class="filegroup"><h4>운영 <span class="chip">관측</span></h4>
         <div class="file"><code>state/source_health.json</code><span>소스 상태·누락 구간</span></div>
@@ -398,25 +400,27 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 
   <article class="module" id="m-failure">
     <h3>실패하면 무엇이 남나</h3>
-    <p class="files"><code>radar/slice.py</code> (<code>finish</code>) · <code>radar/publish.py</code></p>
+    <p class="files"><code>radar/research_slice.py</code> (<code>run_research</code>) · <code>radar/__main__.py</code> · <code>radar/publish.py</code></p>
     <div class="table-wrap"><table class="matrix">
       <thead><tr><th>상황</th><th>공개 브리핑</th><th>manifest.last_run</th><th>화면</th></tr></thead>
       <tbody>
         <tr><td>정상</td><td>오늘 것으로 교체</td><td><span class="chip ok">ok</span></td><td>오늘 카드</td></tr>
-        <tr><td>카드가 0~4장</td><td>있는 만큼 교체</td><td><span class="chip ok">ok</span></td><td>적은 카드</td></tr>
-        <tr><td>소스 절반 이상 실패</td><td>유지</td><td><span class="chip bad">failed · collect</span></td><td>직전 브리핑 + 실패 배너</td></tr>
-        <tr><td>후보는 있는데 분석 0건</td><td>유지</td><td><span class="chip bad">failed · budget/verify</span></td><td>직전 브리핑 + 실패 배너</td></tr>
+        <tr><td>검증 통과 0건</td><td>"주목할 변화 적음"으로 교체</td><td><span class="chip ok">ok</span></td><td>카드 없음</td></tr>
+        <tr><td>리서치 실행 일부 누락</td><td>교체</td><td><span class="chip ok">ok</span></td><td>카드 + 누락 알림</td></tr>
+        <tr><td>발견 0건(실행 0개 포함)</td><td>유지</td><td><span class="chip bad">failed · research</span></td><td>직전 브리핑 + 실패 배너</td></tr>
+        <tr><td>모델 실패·예산으로 카드 0건</td><td>유지</td><td><span class="chip bad">failed · budget/verify</span></td><td>직전 브리핑 + 실패 배너</td></tr>
         <tr><td>오늘 이미 발행됨</td><td>유지</td><td><span class="chip">skipped</span></td><td>오늘 카드</td></tr>
         <tr><td>데이터 검증 실패</td><td colspan="2">커밋·배포 안 함</td><td>이전 빌드 그대로</td></tr>
       </tbody>
     </table></div>
-    <p class="files">실행 단계: <code>collect → group → tag → prefilter → enrich → evaluate → verify → select → assemble → prune → publish</code> · 드릴: dispatch 입력 <code>fail_stage</code></p>
+    <p class="files">실행 단계: <code>research → cluster → verify → synthesize → select → assemble → prune → publish</code> · 드릴: dispatch 입력 <code>fail_stage</code></p>
   </article>
 </section>
 
 <!-- ============ 2 COLLECT ============ -->
 <section class="part cat-collect" id="collect">
   <div class="part-head"><span class="part-no">2</span><h2>수집</h2></div>
+  <div class="callout warn">이전 직접 수집 흐름이다. <code>radar run</code>은 더 이상 이 단계를 실행하지 않는다(지금 흐름은 <a href="#research">리서치 흐름</a>).</div>
   <p class="part-summary">설정 파일 하나가 볼 곳을 정한다. 소스의 성격(class)·신뢰도(trust)·탐색 방식(mode)이 뒤에서 점수와 풀을 바꾼다.</p>
 
   <article class="module" id="m-sources">
@@ -488,6 +492,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 <!-- ============ 3 ORGANIZE ============ -->
 <section class="part cat-organize" id="organize">
   <div class="part-head"><span class="part-no">3</span><h2>정리</h2></div>
+  <div class="callout warn">이전 직접 수집 흐름이다. <code>radar run</code>은 더 이상 이 단계를 실행하지 않는다(지금 흐름은 <a href="#research">리서치 흐름</a>).</div>
   <p class="part-summary">같은 소식을 하나의 "사건"으로 묶고, 태그와 신흥 개념을 붙여 Emerging Radar를 만든다.</p>
 
   <article class="module" id="m-dedupe">
@@ -548,6 +553,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 <!-- ============ 4 SELECT ============ -->
 <section class="part cat-select" id="select">
   <div class="part-head"><span class="part-no">4</span><h2>후보 선별</h2></div>
+  <div class="callout warn">이전 직접 수집 흐름이다. <code>radar run</code>은 더 이상 이 단계를 실행하지 않는다(지금 흐름은 <a href="#research">리서치 흐름</a>).</div>
   <p class="part-summary">LLM 없이 규칙으로 15건 안팎까지 줄인다. 비용이 0인 단계라 <b>여기서 살아남는 것이 브리핑 성격을 가장 크게 정한다.</b></p>
 
   <article class="module" id="m-gates">
@@ -631,6 +637,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 <!-- ============ 5 ANALYZE ============ -->
 <section class="part cat-analyze" id="analyze">
   <div class="part-head"><span class="part-no">5</span><h2>분석·검증</h2></div>
+  <div class="callout warn">이전 직접 수집 흐름이다. <code>radar run</code>은 더 이상 이 단계를 실행하지 않는다(지금 흐름은 <a href="#research">리서치 흐름</a>).</div>
   <p class="part-summary">원문을 읽어 LLM이 점수와 한국어 요약을 만들고, 모든 문장에 원문 인용을 붙인다. 인용이 확인되지 않은 문장은 지운다.</p>
 
   <article class="module" id="m-enrich">
@@ -720,6 +727,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 <!-- ============ 6 PUBLISH ============ -->
 <section class="part cat-publish" id="publish">
   <div class="part-head"><span class="part-no">6</span><h2>선정·발행</h2></div>
+  <div class="callout warn">이전 직접 수집 흐름이다. <code>radar run</code>은 더 이상 이 단계를 실행하지 않는다(지금 흐름은 <a href="#research">리서치 흐름</a>).</div>
   <p class="part-summary">검증된 카드에서 최대 5장을 고르고, 파일을 한 번에 교체한 뒤 커밋·배포한다.</p>
 
   <article class="module" id="m-pick">
@@ -805,14 +813,21 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>리서치 브리핑(v2) 화면</h3>
     <p class="files"><code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
     <p><code>schema_version</code> 2는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)으로 나눠 그리고, 레이더 링도 점수가 아니라 등급을 따른다. 카드에는 찾은 에이전트(GPT·Claude), 커뮤니티 미검증·일부 확인 표시, GenUI 블록, 인용별 확인 상태가 보인다. 누락·미완료 실행이나 형식 오류 행이 있으면 상단에 알린다.</p>
-    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다. 아직 v2를 발행하는 실행 경로는 없다.</p>
+    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다.</p>
   </article>
 </section>
 
 <!-- ============ EXAMPLE ============ -->
 <section class="part" id="research">
-  <div class="part-head"><h2>리서치 흐름 (전환 중)</h2></div>
-  <p>수집을 웹 예약 리서치로 바꾸는 중이다. 이 섹션의 모듈은 아직 <code>radar run</code>에 연결되지 않았고, 매일 발행은 위 1~7 흐름이 한다.</p>
+  <div class="part-head"><h2>리서치 흐름</h2></div>
+  <p>매일 발행하는 흐름이다. <code>radar run</code>이 발행일 전날 묶음을 읽어 v2 브리핑 하나를 만든다.</p>
+  <article class="module">
+    <h3>실행 순서</h3>
+    <p class="files"><code>radar/research_slice.py</code> · <code>radar/__main__.py</code> · <code>radar/demo.py</code> (<code>demo_research</code>) · <code>.github/workflows/daily.yml</code></p>
+    <p>KST 발행일 D는 묶음 D−1을 읽는다. 필요한 설정은 <code>RADAR_MODEL</code>·예산·단가, <code>OPENAI_API_KEY</code>, <code>RESEARCH_DATABASE_URL</code>이다. 순서는 읽기 → 묶기 → 사건별 (재검증 → 합성) → 선별 → 헤드라인 → 발행이다.</p>
+    <p>묶기에는 최근 7일 v2 카드(최대 150개)의 제목과 첫 what 문장을 함께 넘긴다. 이미 보여준 revision 그대로인 사건은 재검증 전에 뺀다. 남은 사건은 중요도, 합의, 발견 수 순으로 하나씩 처리하고, 예산에 막히면 멈추며 남은 수를 <code>deferred</code>로 남긴다. 다음 날로 이월하지 않는다.</p>
+    <p>실행 요약의 소스 수는 리서치 실행 6개 기준(완료·미완료·누락)이다. <code>--no-llm</code>은 합성 리서치 행과 스텁 모델로 미리보기를 만든다. 신흥 개념 목록은 v2에서 비어 있다.</p>
+  </article>
   <article class="module">
     <h3>예약 리서치와 랜딩 읽기</h3>
     <p class="files"><code>prompts/research/slot-a.md</code> · <code>slot-b.md</code> · <code>slot-c.md</code> · <code>radar/research.py</code></p>
@@ -831,7 +846,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>사건 묶기</h3>
     <p class="files"><code>radar/research_events.py</code> · <code>prompts/cluster.md</code> · <code>radar/llm.py</code> (<code>cluster</code>)</p>
     <p>먼저 URL 규칙으로 후보군을 만든다. canonical URL이나 외부 키(GitHub 릴리스, arXiv id)가 같으면 같은 후보군이다. 저장소 루트, <code>/releases</code> 목록, <code>CHANGELOG.md</code>는 병합 근거로 쓰지 않는다.</p>
-    <p>모델 호출 1회(출력 상한 2000토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓴다. 모델이 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올리고, 아니면 같은 revision이라 선별에서 빠진다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
+    <p>모델 호출 1회(출력 상한 4000토큰, 입력 상한 6만 토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓴다. 모델이 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올리고, 아니면 같은 revision이라 선별에서 빠진다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
     <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
   </article>
   <article class="module">
@@ -843,7 +858,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>카드 합성</h3>
     <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
-    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
+    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
     <p>인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
     <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
   </article>
@@ -927,7 +942,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
-      <tr><td>리서치 선별(미연결)</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 60</td></tr>
+      <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 60</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
     </tbody>

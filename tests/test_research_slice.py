@@ -1,0 +1,122 @@
+from datetime import date, datetime, timedelta, timezone
+
+from radar.demo import demo_research
+from radar.models import BriefingV2, load_briefing
+from radar.research import parse_batch
+from radar.research_select import ResearchSettings
+from radar.research_slice import run_research
+from radar.slice import validate_snapshot
+
+NOW = datetime(2026, 11, 29, 16, 7, tzinfo=timezone.utc)  # 11-30 01:07 KST
+
+
+def run(data, now=NOW, **changes):
+    load, evaluator, fetch = demo_research(now)
+    options = dict(
+        load=load, evaluator=evaluator, fetch=fetch, settings=ResearchSettings()
+    )
+    return run_research(data, now, **options | changes)
+
+
+def briefing(data, manifest):
+    path = data / f"briefings/{manifest.published.date}.json"
+    return load_briefing(path.read_bytes())
+
+
+def test_publishes_a_v2_briefing_from_the_previous_batch(tmp_path):
+    asked = []
+    load, _, _ = demo_research(NOW)
+    stats = {}
+    manifest = run(
+        tmp_path, load=lambda day: asked.append(day) or load(day), stats=stats
+    )
+    assert asked == [date(2026, 11, 29)]
+    assert manifest.last_run.outcome == "ok"
+    published = briefing(tmp_path, manifest)
+    assert isinstance(published, BriefingV2) and len(published.cards) == 1
+    assert published.coverage.runs_seen == 1
+    assert len(published.coverage.missing) == 5
+    counts = manifest.last_run.sources
+    assert (counts.active, counts.complete, counts.failed) == (6, 1, 5)
+    assert stats["selected"] == 1 and stats["findings"] == 1
+    validate_snapshot(tmp_path, references=True)
+    assert list((tmp_path / "state/research").glob("*.json"))
+
+
+def test_empty_batch_keeps_the_previous_briefing(tmp_path):
+    first = run(tmp_path)
+    failed = run(
+        tmp_path, NOW + timedelta(days=1), load=lambda day: parse_batch([], day)
+    )
+    assert (failed.last_run.outcome, failed.last_run.failed_stage) == (
+        "failed",
+        "research",
+    )
+    assert failed.published == first.published
+
+
+def test_rerun_is_skipped_and_force_republishes_the_same_cards(tmp_path):
+    first = run(tmp_path)
+    assert run(tmp_path).last_run.outcome == "skipped"
+    again = run(tmp_path, force=True)
+    assert again.last_run.outcome == "ok"
+    assert len(briefing(tmp_path, again).cards) == 1
+    assert again.published.run_id != first.published.run_id
+
+
+def test_next_day_passes_recent_cards_and_drops_unchanged_events(tmp_path):
+    first = briefing(tmp_path, run(tmp_path))
+    later = NOW + timedelta(days=1)
+    _, evaluator, _ = demo_research(later)
+    seen, judged = [], []
+
+    def cluster(listing, recent):
+        seen.extend(recent)
+        return [
+            Cluster(
+                finding_numbers=[1],
+                matches_event_id=recent[0]["event_id"],
+                has_new_information=False,
+            )
+        ]
+
+    from radar.research_events import Cluster
+
+    evaluator.cluster = cluster
+    evaluator.judge = lambda rows: judged.append(rows)
+    stats = {}
+    manifest = run(tmp_path, later, evaluator=evaluator, stats=stats)
+    assert seen[0]["event_id"] == first.cards[0].event_id
+    assert seen[0]["what"] and seen[0]["title"]
+    assert judged == [] and stats["unchanged"] == 1
+    second = briefing(tmp_path, manifest)
+    assert second.cards == [] and second.headline_ko == "주목할 변화 적음"
+
+
+def test_nothing_verified_still_publishes(tmp_path):
+    manifest = run(tmp_path, fetch=lambda item, *, now: None)
+    assert manifest.last_run.outcome == "ok"
+    assert briefing(tmp_path, manifest).cards == []
+
+
+def test_budget_block_without_cards_fails(tmp_path):
+    _, evaluator, _ = demo_research(NOW)
+
+    def blocked(payload):
+        evaluator.last_budget_block = True
+
+    evaluator.synthesize = blocked
+    manifest = run(tmp_path, evaluator=evaluator)
+    assert (manifest.last_run.outcome, manifest.last_run.failed_stage) == (
+        "failed",
+        "budget",
+    )
+    assert "deferred=1" in manifest.last_run.message
+
+
+def test_model_failure_for_every_event_fails(tmp_path):
+    _, evaluator, _ = demo_research(NOW)
+    evaluator.judge = lambda rows: None
+    manifest = run(tmp_path, evaluator=evaluator)
+    assert manifest.last_run.failed_stage == "verify"
+    assert manifest.published is None

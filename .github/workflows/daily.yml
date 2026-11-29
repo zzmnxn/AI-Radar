@@ -21,7 +21,7 @@ on:
         description: Inject a failure for a recovery drill
         type: choice
         default: none
-        options: [none, collect, group, tag, prefilter, enrich, evaluate, verify, select, assemble, prune, publish]
+        options: [none, research, cluster, verify, synthesize, select, assemble, prune, publish]
       deploy_only:
         description: Redeploy the last validated snapshot
         type: boolean
@@ -61,6 +61,7 @@ jobs:
         env:
           RADAR_INGEST_BACKEND: ${{ !inputs.no_llm && vars.RADAR_INGEST_BACKEND || 'json' }}
           DATABASE_URL: ${{ !inputs.no_llm && vars.RADAR_INGEST_BACKEND == 'postgres' && secrets.RADAR_DATABASE_URL || '' }}
+          RESEARCH_DATABASE_URL: ${{ !inputs.no_llm && secrets.RESEARCH_DATABASE_URL || '' }}
           GITHUB_TOKEN: ${{ !inputs.no_llm && github.token || '' }}
           OPENAI_API_KEY: ${{ !inputs.no_llm && secrets.OPENAI_API_KEY || '' }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}

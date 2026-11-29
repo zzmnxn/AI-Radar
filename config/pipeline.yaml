@@ -33,7 +33,7 @@ keep: [regulation, regulator, regulators, policy, AI Act, FTC, antitrust]
 # Sources that are AI by nature; their items need an interest category, HN points or
 # a second organisation before they become candidates.
 signal_sources: [arxiv-cs-cl, huggingface-daily-papers, mcp-registry]
-# Research pipeline selection (not wired into `radar run` yet).
+# Research pipeline selection.
 research:
   importance_weight: 15 # times the highest member importance level (1-5)
   agreement_bonus: 15

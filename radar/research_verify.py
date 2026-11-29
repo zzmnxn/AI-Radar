@@ -143,6 +143,12 @@ def _verify(event, judge, sources):
     )
 
 
-def verify_events(events, judge, *, now, max_fetches, fetch=enrich):
+def verifier(judge, *, now, max_fetches, fetch=enrich):
+    """One event at a time, sharing fetched pages and the fetch cap."""
     sources = _Sources(now, fetch, max_fetches)
-    return [_verify(event, judge, sources) for event in events]
+    return lambda event: _verify(event, judge, sources)
+
+
+def verify_events(events, judge, *, now, max_fetches, fetch=enrich):
+    check = verifier(judge, now=now, max_fetches=max_fetches, fetch=fetch)
+    return [check(event) for event in events]
