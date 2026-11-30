@@ -62,6 +62,10 @@ def prune(data, day, *, protected_events=()):
     year, month_offset = divmod(max(12, day.year * 12 + day.month - 7), 12)
     month = month_offset + 1
     oldest = date(year, month, min(day.day, monthrange(year, month)[1]))
-    for path in (data / "state/trends").glob("????-??-??.json"):
+    for path in (
+        path
+        for name in ("trends", "research_trends")
+        for path in (data / "state" / name).glob("????-??-??.json")
+    ):
         if date.fromisoformat(path.stem) < oldest:
             path.unlink()

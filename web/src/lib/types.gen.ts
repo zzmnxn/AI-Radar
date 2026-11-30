@@ -6,6 +6,20 @@ export type Access = {
   "type": "open" | "signup" | "waitlist" | "paid" | "enterprise" | "region_limited" | "api_only" | "unknown";
 };
 
+export type AdvisoryBlock = {
+  "action": string;
+  "affected": string;
+  "exploited"?: boolean | null;
+  "fixed"?: string | null;
+  "ids": Array<string>;
+  "type": "advisory";
+};
+
+export type AgentRun = {
+  "agent": string;
+  "slot": string;
+};
+
 export type AnalysisRecord = {
   "analysis_id": string;
   "analyzer_version": string;
@@ -41,6 +55,23 @@ export type BriefingCounts = {
   "selected": number;
 };
 
+export type BriefingV2 = {
+  "cards": Array<ResearchCard>;
+  "coverage": Coverage;
+  "date": string;
+  "emerging": Array<EmergingItem>;
+  "generated_at": string;
+  "headline_ko": string;
+  "run_id": string;
+  "schema_version": 2;
+};
+
+export type CalloutBlock = {
+  "text": string;
+  "tone": "info" | "warn" | "security";
+  "type": "callout";
+};
+
 export type Card = {
   "access": Access;
   "analysis_id": string;
@@ -62,12 +93,30 @@ export type Card = {
   "why": Array<string>;
 };
 
+export type CardClaim = {
+  "claim_id": string;
+  "quote"?: string | null;
+  "status": "supported" | "partial" | "community_unverified";
+  "text": string;
+  "url": string;
+};
+
 export type CardSource = {
   "org": string;
   "source_class": "official" | "community" | "research" | "product" | "aggregator";
   "source_id": string;
   "title": string;
   "url": string;
+};
+
+export type ChecklistBlock = {
+  "items": Array<string>;
+  "type": "checklist";
+};
+
+export type CitedSentence = {
+  "claim_ids": Array<string>;
+  "text": string;
 };
 
 export type Claim = {
@@ -84,6 +133,26 @@ export type ClaimCheck = {
   "role": "what" | "why" | "how" | "availability" | "access";
   "sentence_index"?: number | null;
   "support": "supported" | "partial" | "unsupported" | "nei" | "not_checked";
+};
+
+export type CodeBlock = {
+  "code": string;
+  "lang": string;
+  "type": "code";
+};
+
+export type ComparisonBlock = {
+  "columns": Array<string>;
+  "rows": Array<Array<string>>;
+  "type": "comparison";
+};
+
+export type Coverage = {
+  "incomplete": Array<AgentRun>;
+  "missing": Array<AgentRun>;
+  "rejected_rows": number;
+  "runs_expected": number;
+  "runs_seen": number;
 };
 
 export type EmergingItem = {
@@ -213,6 +282,34 @@ export type RawMetrics = {
   "hn_points"?: number | null;
 };
 
+export type ResearchCard = {
+  "blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock>;
+  "card_id": string;
+  "category": "AI 코딩 도구" | "에이전트 확장" | "MCP·도구 연결" | "에이전트 설계·스택" | "컨텍스트·메모리" | "GenUI·AI 인터페이스" | "AI 개발 워크플로" | "새 모델·API" | "로컬·오픈 모델" | "새 AI 서비스" | "에이전트 작업 환경" | "AI 활용 패턴" | "기타";
+  "claims": Array<CardClaim>;
+  "constraints"?: Array<string>;
+  "detail"?: string | null;
+  "event_id": string;
+  "found_by": Array<AgentRun>;
+  "how": Array<CitedSentence>;
+  "published_at"?: string | null;
+  "revision": number;
+  "score": number;
+  "sources": Array<ResearchSource>;
+  "tags": Array<string>;
+  "tier": "must_know" | "worth_trying" | "worth_watching";
+  "title_ko": string;
+  "update_of"?: string | null;
+  "verification": "verified" | "partial" | "community";
+  "what": Array<CitedSentence>;
+  "why": Array<CitedSentence>;
+};
+
+export type ResearchSource = {
+  "title": string;
+  "url": string;
+};
+
 export type Scores = {
   "impact": number;
   "interest": number;
@@ -247,6 +344,27 @@ export type SourceRef = {
   "source_updated_at"?: string | null;
   "title": string;
   "url": string;
+};
+
+export type StepItem = {
+  "body": string;
+  "code"?: string | null;
+  "title": string;
+};
+
+export type StepsBlock = {
+  "items": Array<StepItem>;
+  "type": "steps";
+};
+
+export type TimelineBlock = {
+  "items": Array<TimelineItem>;
+  "type": "timeline";
+};
+
+export type TimelineItem = {
+  "date": string;
+  "label": string;
 };
 
 export type Usage = {

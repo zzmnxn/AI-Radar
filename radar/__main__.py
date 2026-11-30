@@ -7,12 +7,14 @@ from zoneinfo import ZoneInfo
 
 from .collect import collect, load_sources
 from .deduplicate import load_merge_config, record_events
-from .demo import demo_inputs
+from .demo import demo_research
+from .enrich import enrich
 from .health import collect_with_health
 from .llm import ModelConfig, OpenAIEvaluator
 from .models import (
     AnalysisRecord,
     Briefing,
+    BriefingV2,
     Card,
     EvalResult,
     EventRecord,
@@ -21,16 +23,19 @@ from .models import (
     RawItem,
     SourceCounts,
     YearIndex,
+    load_briefing,
 )
-from .prefilter import load_candidate_settings
 from .prune import RETENTION_DAYS, prune
 from .publish import SnapshotConflict, injection, reset_stage, transaction
-from .slice import run_slice, validate_snapshot
+from .research_select import load_research_settings
+from .research_slice import run_research
+from .slice import validate_snapshot
 from .storage import upsert_jsonl, write_json_atomic
 
 SCHEMAS = {
     "analysis-record": AnalysisRecord,
     "briefing": Briefing,
+    "briefing-v2": BriefingV2,
     "card": Card,
     "eval-result": EvalResult,
     "event-record": EventRecord,
@@ -93,7 +98,7 @@ def _collect_events(
 
 
 KST = ZoneInfo("Asia/Seoul")
-# Sources only return recent items, so older backfills produce empty briefings.
+# Recent-card matching and shown history assume near-current publishing.
 MAX_BACKFILL_DAYS = 7
 MODEL_SETTINGS = {
     "model": "RADAR_MODEL",
@@ -101,6 +106,15 @@ MODEL_SETTINGS = {
     "input_usd_per_million": "RADAR_INPUT_USD_PER_MILLION",
     "output_usd_per_million": "RADAR_OUTPUT_USD_PER_MILLION",
 }
+
+
+def _load_research(batch_date):
+    from . import ingest_store
+    from .research import load_batch
+
+    with ingest_store.connect(url_env="RESEARCH_DATABASE_URL") as db:
+        db.execute("SET TRANSACTION READ ONLY")
+        return load_batch(db, batch_date)
 
 
 def _run_command(arguments, data):
@@ -112,14 +126,8 @@ def _run_command(arguments, data):
         else datetime.combine(day, time(7), KST)
     )
     stats = {}
-    results = []
-    grouped = None
     evaluator = None
     budget_before = None
-
-    def enter(stage):
-        stats["stage"] = stage
-        injection(stage)
 
     with transaction(data) as stage:
         path = stage / "manifest.json"
@@ -138,12 +146,7 @@ def _run_command(arguments, data):
                     outcome=outcome,
                     failed_stage=failed_stage,
                     message=message,
-                    sources=SourceCounts(
-                        active=len(results),
-                        complete=sum(row.completeness == "complete" for row in results),
-                        partial=sum(row.completeness == "partial" for row in results),
-                        failed=sum(row.completeness == "failed" for row in results),
-                    ),
+                    sources=SourceCounts(active=0, complete=0, partial=0, failed=0),
                 ),
             )
 
@@ -153,87 +156,57 @@ def _run_command(arguments, data):
             manifest = run_status("skipped")
         else:
             try:
-                enter("collect")
-                options = {}
+                stats["stage"] = "research"
                 if arguments.no_llm:
-                    results, fetch, evaluate = demo_inputs(now)
-                    options.update(
-                        fetch=fetch, evaluate=evaluate, analyzer_version="demo", limit=1
-                    )
+                    load, model, fetch = demo_research(now)
+                    settings = load_research_settings(arguments.merge_config)
                 else:
-                    missing = [
-                        name
-                        for name in (*MODEL_SETTINGS.values(), "OPENAI_API_KEY")
-                        if not os.environ.get(name)
-                    ]
+                    required = (
+                        *MODEL_SETTINGS.values(),
+                        "OPENAI_API_KEY",
+                        "RESEARCH_DATABASE_URL",
+                    )
+                    missing = [name for name in required if not os.environ.get(name)]
                     if missing:
                         raise ValueError("Missing settings: " + ", ".join(missing))
-                    settings = ModelConfig(
+                    config = ModelConfig(
                         **{
                             key: os.environ[name]
                             for key, name in MODEL_SETTINGS.items()
                         }
                     )
-                    candidates = load_candidate_settings(Path("config"))
+                    settings = load_research_settings(arguments.merge_config)
                     evaluator = OpenAIEvaluator(
-                        settings, os.environ["OPENAI_API_KEY"], data, started
+                        config, os.environ["OPENAI_API_KEY"], data, started
                     )
                     budget_before = evaluator.budget_state()
-                    rubric = candidates.pipeline.ranking == "rubric"
-                    if rubric:
-                        from . import gold, ingest_store
-
-                        with ingest_store.connect(
-                            url_env="RADAR_GOLD_DATABASE_URL"
-                        ) as db:
-                            db.execute("SET TRANSACTION READ ONLY")
-                            options["ranking_examples"] = gold.load(db, "dev")
-                    results, grouped = _collect_events(
-                        load_sources(arguments.config),
-                        now,
-                        stage,
-                        arguments.merge_config,
-                        enter=enter,
-                        details=results,
-                        concepts=evaluator.concepts,
-                    )
-                    if os.environ.get("RADAR_INGEST_BACKEND") == "postgres":
-                        from . import ingest_store
-
-                        with ingest_store.connect() as db:
-                            options["saved_descriptions"] = (
-                                ingest_store.recent_descriptions(db, now)
-                            )
-                    options.update(
-                        evaluate=evaluator,
-                        analyzer_version=evaluator.version,
-                        limit=settings.max_calls if rubric else candidates.pipeline.max,
-                        candidate_settings=candidates,
-                        events=grouped.observed,
-                        emerging=grouped.emerging,
-                    )
-                manifest = run_slice(
-                    results, now, stage, force=arguments.force, stats=stats, **options
+                    load, model, fetch = _load_research, evaluator, enrich
+                manifest = run_research(
+                    stage,
+                    now,
+                    load=load,
+                    evaluator=model,
+                    fetch=fetch,
+                    settings=settings,
+                    force=arguments.force,
+                    stats=stats,
                 )
                 if manifest.last_run.outcome == "ok":
-                    enter("prune")
+                    stats["stage"] = "prune"
+                    injection("prune")
                     cutoff = (day - timedelta(days=RETENTION_DAYS)).isoformat()
                     active_references = {
                         card.event_id
                         for name in manifest.published.files
                         if name.startswith("briefings/") and Path(name).stem >= cutoff
-                        for card in Briefing.model_validate_json(
-                            (stage / name).read_bytes()
-                        ).cards
+                        for card in load_briefing((stage / name).read_bytes()).cards
                     }
                     prune(stage, day, protected_events=active_references)
-                    enter("publish")
+                    stats["stage"] = "publish"
                     validate_snapshot(stage, references=True)
-                elif manifest.last_run.failed_stage in {"collect", "group"}:
-                    reset_stage(data, stage)
             except Exception as exc:
                 reset_stage(data, stage)
-                stage_name = stats.get("stage", "collect")
+                stage_name = stats.get("stage", "research")
                 message = (
                     str(exc)
                     if str(exc).startswith("Missing settings: ")
@@ -273,7 +246,7 @@ def _run_command(arguments, data):
         if manifest.last_run.outcome != "skipped":
             upsert_jsonl(stage / "runs" / f"{day:%Y-%m}.jsonl", [summary], "run_id")
 
-    if evaluator is not None and os.environ.get("RADAR_INGEST_BACKEND") == "postgres":
+    if evaluator is not None and os.environ.get("DATABASE_URL"):
         import logging
         from . import ingest_store
 
@@ -290,25 +263,7 @@ def _run_command(arguments, data):
                 "Run observation connection failed (%s)", type(exc).__name__
             )
 
-    write_json_atomic(
-        Path("out/run-log.json"),
-        {
-            "run": summary,
-            "sources": [
-                dict(
-                    source_id=row.source.id,
-                    completeness=row.completeness,
-                    items=len(row.items),
-                    requests=row.requests,
-                    elapsed_ms=row.elapsed_ms,
-                    partial_reasons=row.partial_reasons,
-                    error=row.error,
-                )
-                for row in results
-            ],
-            "merge_log": grouped.merge_log if grouped else [],
-        },
-    )
+    write_json_atomic(Path("out/run-log.json"), {"run": summary})
     return manifest
 
 
@@ -351,7 +306,6 @@ def main() -> None:
     run.add_argument("--data", type=Path)
     run.add_argument("--date", type=date.fromisoformat, help="Briefing date in Korea")
     run.add_argument("--force", action="store_true", help="Regenerate the latest date")
-    run.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
     run.add_argument("--merge-config", type=Path, default=Path("config"))
     run.add_argument(
         "--no-llm", action="store_true", help="Publish synthetic preview data locally"
@@ -386,7 +340,7 @@ def main() -> None:
         ):
             parser.error(
                 f"--date can go back at most {MAX_BACKFILL_DAYS} days; "
-                "sources only return recent items"
+                "only recent research batches are published"
             )
         try:
             manifest = _run_command(arguments, data)
@@ -396,6 +350,10 @@ def main() -> None:
         if output := os.environ.get("GITHUB_OUTPUT"):
             with Path(output).open("a", encoding="utf-8") as stream:
                 print(f"outcome={outcome}", file=stream)
+                runs = manifest.last_run.sources
+                if runs.active:
+                    seen = runs.active - runs.failed
+                    print(f"coverage={seen}/{runs.active}", file=stream)
         print(f"{manifest.last_run.date}: {outcome}")
         raise SystemExit(1 if outcome == "failed" else 0)
 

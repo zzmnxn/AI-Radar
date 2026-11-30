@@ -4,7 +4,7 @@ import { byImportance } from "./lib/radar";
 import { archiveYears, filterArchive } from "./lib/archive";
 import { loadArchive, loadBriefing, SchemaVersionError } from "./lib/data";
 import { useResource } from "./lib/resource";
-import type { Manifest, YearIndex } from "./lib/types.gen";
+import type { Card, Manifest, ResearchCard, YearIndex } from "./lib/types.gen";
 
 export function DataMessage({ resource }: { resource: { error: unknown } | null }) {
   return <p className="muted" role="status">{
@@ -45,7 +45,7 @@ function ArchiveDial({ manifest, day, large = false }: { manifest: Manifest; day
   const result = useResource(read);
   const briefing = result && "data" in result && result.data;
   return <span className={large ? "cover-scope" : "archive-dial"} ref={ref} aria-hidden="true">
-    {briefing && <Radar compact={!large} cards={byImportance(briefing.cards)} emerging={briefing.emerging} />}
+    {briefing && <Radar compact={!large} cards={byImportance<Card | ResearchCard>(briefing.cards)} emerging={briefing.emerging} />}
   </span>;
 }
 

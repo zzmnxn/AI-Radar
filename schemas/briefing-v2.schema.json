@@ -1,0 +1,829 @@
+{
+  "$defs": {
+    "AdvisoryBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "affected": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Affected",
+          "type": "string"
+        },
+        "exploited": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exploited"
+        },
+        "fixed": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixed"
+        },
+        "ids": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Ids",
+          "type": "array"
+        },
+        "type": {
+          "const": "advisory",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "ids",
+        "affected",
+        "action"
+      ],
+      "title": "AdvisoryBlock",
+      "type": "object"
+    },
+    "AgentRun": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "slot": {
+          "title": "Slot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "slot"
+      ],
+      "title": "AgentRun",
+      "type": "object"
+    },
+    "CalloutBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "tone": {
+          "enum": [
+            "info",
+            "warn",
+            "security"
+          ],
+          "title": "Tone",
+          "type": "string"
+        },
+        "type": {
+          "const": "callout",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "tone",
+        "text"
+      ],
+      "title": "CalloutBlock",
+      "type": "object"
+    },
+    "CardClaim": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "title": "Claim Id",
+          "type": "string"
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "description": "원문에서 그대로 복사한 연속 구간, 20~200자",
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "partial",
+            "community_unverified"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "text": {
+          "title": "Text",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "claim_id",
+        "text",
+        "url",
+        "status"
+      ],
+      "title": "CardClaim",
+      "type": "object"
+    },
+    "ChecklistBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "checklist",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "ChecklistBlock",
+      "type": "object"
+    },
+    "CitedSentence": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "claim_ids"
+      ],
+      "title": "CitedSentence",
+      "type": "object"
+    },
+    "CodeBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Code",
+          "type": "string"
+        },
+        "lang": {
+          "maxLength": 30,
+          "title": "Lang",
+          "type": "string"
+        },
+        "type": {
+          "const": "code",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "lang",
+        "code"
+      ],
+      "title": "CodeBlock",
+      "type": "object"
+    },
+    "ComparisonBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "columns": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "title": "Columns",
+          "type": "array"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Rows",
+          "type": "array"
+        },
+        "type": {
+          "const": "comparison",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "columns",
+        "rows"
+      ],
+      "title": "ComparisonBlock",
+      "type": "object"
+    },
+    "Coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "incomplete": {
+          "items": {
+            "$ref": "#/$defs/AgentRun"
+          },
+          "title": "Incomplete",
+          "type": "array"
+        },
+        "missing": {
+          "items": {
+            "$ref": "#/$defs/AgentRun"
+          },
+          "title": "Missing",
+          "type": "array"
+        },
+        "rejected_rows": {
+          "minimum": 0,
+          "title": "Rejected Rows",
+          "type": "integer"
+        },
+        "runs_expected": {
+          "minimum": 0,
+          "title": "Runs Expected",
+          "type": "integer"
+        },
+        "runs_seen": {
+          "minimum": 0,
+          "title": "Runs Seen",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "runs_expected",
+        "runs_seen",
+        "missing",
+        "incomplete",
+        "rejected_rows"
+      ],
+      "title": "Coverage",
+      "type": "object"
+    },
+    "EmergingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "discovery",
+            "watch"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "reason_ko": {
+          "title": "Reason Ko",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/EmergingSource"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "tag": {
+          "title": "Tag",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tag",
+        "kind",
+        "reason_ko"
+      ],
+      "title": "EmergingItem",
+      "type": "object"
+    },
+    "EmergingSource": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "org": {
+          "title": "Org",
+          "type": "string"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "event_id",
+        "title",
+        "org",
+        "url"
+      ],
+      "title": "EmergingSource",
+      "type": "object"
+    },
+    "ResearchCard": {
+      "additionalProperties": false,
+      "properties": {
+        "blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "advisory": "#/$defs/AdvisoryBlock",
+                "callout": "#/$defs/CalloutBlock",
+                "checklist": "#/$defs/ChecklistBlock",
+                "code": "#/$defs/CodeBlock",
+                "comparison": "#/$defs/ComparisonBlock",
+                "steps": "#/$defs/StepsBlock",
+                "timeline": "#/$defs/TimelineBlock"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/StepsBlock"
+              },
+              {
+                "$ref": "#/$defs/CodeBlock"
+              },
+              {
+                "$ref": "#/$defs/ComparisonBlock"
+              },
+              {
+                "$ref": "#/$defs/ChecklistBlock"
+              },
+              {
+                "$ref": "#/$defs/CalloutBlock"
+              },
+              {
+                "$ref": "#/$defs/AdvisoryBlock"
+              },
+              {
+                "$ref": "#/$defs/TimelineBlock"
+              }
+            ]
+          },
+          "maxItems": 4,
+          "title": "Blocks",
+          "type": "array"
+        },
+        "card_id": {
+          "title": "Card Id",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "AI 코딩 도구",
+            "에이전트 확장",
+            "MCP·도구 연결",
+            "에이전트 설계·스택",
+            "컨텍스트·메모리",
+            "GenUI·AI 인터페이스",
+            "AI 개발 워크플로",
+            "새 모델·API",
+            "로컬·오픈 모델",
+            "새 AI 서비스",
+            "에이전트 작업 환경",
+            "AI 활용 패턴",
+            "기타"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "claims": {
+          "items": {
+            "$ref": "#/$defs/CardClaim"
+          },
+          "minItems": 1,
+          "title": "Claims",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Detail"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "found_by": {
+          "items": {
+            "$ref": "#/$defs/AgentRun"
+          },
+          "minItems": 1,
+          "title": "Found By",
+          "type": "array"
+        },
+        "how": {
+          "items": {
+            "$ref": "#/$defs/CitedSentence"
+          },
+          "title": "How",
+          "type": "array"
+        },
+        "published_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published At"
+        },
+        "revision": {
+          "minimum": 1,
+          "title": "Revision",
+          "type": "integer"
+        },
+        "score": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/ResearchSource"
+          },
+          "minItems": 1,
+          "title": "Sources",
+          "type": "array"
+        },
+        "tags": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tags",
+          "type": "array"
+        },
+        "tier": {
+          "enum": [
+            "must_know",
+            "worth_trying",
+            "worth_watching"
+          ],
+          "title": "Tier",
+          "type": "string"
+        },
+        "title_ko": {
+          "title": "Title Ko",
+          "type": "string"
+        },
+        "update_of": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Update Of"
+        },
+        "verification": {
+          "enum": [
+            "verified",
+            "partial",
+            "community"
+          ],
+          "title": "Verification",
+          "type": "string"
+        },
+        "what": {
+          "items": {
+            "$ref": "#/$defs/CitedSentence"
+          },
+          "minItems": 1,
+          "title": "What",
+          "type": "array"
+        },
+        "why": {
+          "items": {
+            "$ref": "#/$defs/CitedSentence"
+          },
+          "title": "Why",
+          "type": "array"
+        }
+      },
+      "required": [
+        "card_id",
+        "event_id",
+        "revision",
+        "title_ko",
+        "category",
+        "tags",
+        "tier",
+        "what",
+        "why",
+        "how",
+        "sources",
+        "found_by",
+        "claims",
+        "verification",
+        "score"
+      ],
+      "title": "ResearchCard",
+      "type": "object"
+    },
+    "ResearchSource": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "format": "uri",
+          "maxLength": 2083,
+          "minLength": 1,
+          "title": "Url",
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "title"
+      ],
+      "title": "ResearchSource",
+      "type": "object"
+    },
+    "StepItem": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "code": {
+          "anyOf": [
+            {
+              "maxLength": 2000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Code"
+        },
+        "title": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "body"
+      ],
+      "title": "StepItem",
+      "type": "object"
+    },
+    "StepsBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/StepItem"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "steps",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "StepsBlock",
+      "type": "object"
+    },
+    "TimelineBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/TimelineItem"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "timeline",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "TimelineBlock",
+      "type": "object"
+    },
+    "TimelineItem": {
+      "additionalProperties": false,
+      "properties": {
+        "date": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Date",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "date",
+        "label"
+      ],
+      "title": "TimelineItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Research pipeline briefing: tiers instead of a fixed card count.",
+  "properties": {
+    "cards": {
+      "items": {
+        "$ref": "#/$defs/ResearchCard"
+      },
+      "title": "Cards",
+      "type": "array"
+    },
+    "coverage": {
+      "$ref": "#/$defs/Coverage"
+    },
+    "date": {
+      "format": "date",
+      "title": "Date",
+      "type": "string"
+    },
+    "emerging": {
+      "items": {
+        "$ref": "#/$defs/EmergingItem"
+      },
+      "maxItems": 3,
+      "title": "Emerging",
+      "type": "array"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "headline_ko": {
+      "title": "Headline Ko",
+      "type": "string"
+    },
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 2,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema_version",
+    "date",
+    "run_id",
+    "generated_at",
+    "headline_ko",
+    "cards",
+    "emerging",
+    "coverage"
+  ],
+  "title": "BriefingV2",
+  "type": "object"
+}

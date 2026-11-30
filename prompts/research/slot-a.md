@@ -1,6 +1,6 @@
 # AI Radar Research — Slot A: AI Tools & Coding Agents
 
-매일 22:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3-A`
+매일 22:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.1-A`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 
@@ -35,7 +35,6 @@ AI 제품, 코딩 에이전트, 개발 도구, 모델 API의 중요한 변화와
 
 - 고정 키워드·사이트만 돌지 않는다. 흥미로운 기술·용어·구현을 발견하면 그것을 단서로 후속 검색한다(관련 프로젝트, 대안, 공식 문서, 사용자 반응, 실제 사례).
 - 제목만 읽지 말고 원문에서 실제로 무엇이 바뀌었는지 확인한다.
-- 버전 릴리스는 버전 번호가 아니라 **바뀐 기능 단위**로 발견을 만든다. 한 릴리스에 중요한 기능이 여럿이면 각각 별도 발견으로 기록할 수 있다.
 
 ## 3. 조사 기간 (KST)
 
@@ -75,6 +74,8 @@ AI 제품, 코딩 에이전트, 개발 도구, 모델 API의 중요한 변화와
 
 ## 6. 원문과 근거
 
+- `original_url`은 그 변화를 담은 **가장 구체적인 원문**이다. GitHub 릴리스는 `…/releases/tag/<tag>`를 쓰고, `…/releases` 목록이나 `CHANGELOG.md` 전체 파일을 쓰지 않는다. 태그 릴리스가 없어 CHANGELOG만 있으면 해당 버전 제목의 앵커(`#…`)까지 붙인다. 접근이 막혀 다른 URL로 읽었더라도 `original_url`에는 이 규칙의 URL을 쓰고, 실제로 읽은 URL은 `sources`와 `claims[].url`에 남긴다.
+- 버전 릴리스는 버전 번호가 아니라 **바뀐 기능 단위**로 발견을 만든다. 한 릴리스에 중요한 기능이 여럿이면 **기능마다 별도 발견**으로 기록한다(`original_url`은 같고 `topic_key`는 다르게).
 - 가능한 한 최초 출처를 확인한다. 공식 기능은 공식 문서·릴리스 노트, 프로젝트는 원본 저장소, 커뮤니티 사례는 원본 게시물과 공개 코드, 보안은 공급사 공지.
 - 공식 발표 / 공개 구현 / 커뮤니티 실사용 주장 / AI의 추론을 섞지 않는다.
 - **직접 실행하지 않은 것을 테스트했다고 쓰지 않는다.**
@@ -88,7 +89,7 @@ AI 제품, 코딩 에이전트, 개발 도구, 모델 API의 중요한 변화와
 ```json
 {
   "schema_version": "radar-landing-v1",
-  "prompt_version": "radar-research-v3-A",
+  "prompt_version": "radar-research-v3.1-A",
   "model_id": null,
   "batch_date_kst": "YYYY-MM-DD",
   "topic_key": "영문-kebab-case-기능-또는-사건-이름",
@@ -164,7 +165,7 @@ SELECT to_char((now() AT TIME ZONE 'Asia/Seoul') - interval '6 hours', 'YYYY-MM-
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__started__', '<agent>', 'A', 'run_started',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3-A","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.1-A","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 
@@ -206,10 +207,12 @@ WHERE run_id = '<run_id>' AND entry_type = 'finding';
 
 ### 8-7. 완료 기록 (조사를 끝내고 8-6을 확인한 경우에만)
 
+이 INSERT는 **이번 실행의 마지막 SQL**이다. 모든 발견 INSERT(재시도 포함)가 끝나고 8-6 결과를 받은 **뒤에만** 실행한다. 발견 INSERT나 8-6과 동시에(병렬로) 실행하지 않으며, 완료 기록 뒤에는 발견을 더 저장하지 않는다.
+
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__completed__', '<agent>', 'A', 'run_completed',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3-A","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.1-A","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 

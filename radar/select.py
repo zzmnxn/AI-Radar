@@ -3,7 +3,7 @@ from collections import Counter
 from datetime import timedelta
 
 from .assemble import briefing_path
-from .models import Briefing
+from .models import load_briefing
 from .normalize import title_tokens
 
 SHOWN_DAYS = 120
@@ -21,7 +21,7 @@ def recent_shown(data, day, published):
         if date <= published.date and (
             name in published.files if indexed else path.is_file()
         ):
-            briefing = Briefing.model_validate_json(path.read_bytes())
+            briefing = load_briefing(path.read_bytes())
             rows.extend(shown_rows(briefing))
     return rows
 

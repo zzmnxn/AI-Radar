@@ -19,7 +19,7 @@ from .enrich import enrich
 from .http import FetchError, check_link
 from .models import (
     AnalysisRecord,
-    Briefing,
+    BriefingV2,
     Card,
     LastRun,
     Manifest,
@@ -28,6 +28,7 @@ from .models import (
     SourceCounts,
     Usage,
     YearIndex,
+    load_briefing,
 )
 from .prefilter import (
     build_candidates,
@@ -134,14 +135,19 @@ def validate_snapshot(data: Path, *, references=False) -> Manifest:
                 contents = (data / name).read_bytes()
                 if sha256(contents).hexdigest() != digest:
                     raise ValueError("Briefing hash mismatch")
-                briefing = Briefing.model_validate_json(contents)
+                briefing = load_briefing(contents)
                 if briefing.date != day or (
                     day == snapshot.date
                     and (briefing.run_id, briefing.generated_at)
                     != (snapshot.run_id, snapshot.generated_at)
                 ):
                     raise ValueError("Briefing metadata differs from the manifest")
-                if references and day >= snapshot.date - timedelta(days=SHOWN_DAYS):
+                # Analysis records back only v1 cards; v2 cards carry claims.
+                if (
+                    references
+                    and not isinstance(briefing, BriefingV2)
+                    and day >= snapshot.date - timedelta(days=SHOWN_DAYS)
+                ):
                     recent_cards.extend(briefing.cards)
             elif name.startswith("index/"):
                 year = Path(name).stem
@@ -667,7 +673,7 @@ def _publish_archive(data, published, briefing, shown, commit):
             if day > published.date:
                 continue
             contents = path.read_bytes()
-            past = Briefing.model_validate_json(contents)
+            past = load_briefing(contents)
             if past.date != day:
                 raise ValueError("Archive date does not match its path")
             name = f"index/{day.year:04}.json"
@@ -681,7 +687,7 @@ def _publish_archive(data, published, briefing, shown, commit):
             entry for entry in rows.values() if "titles" not in entry.model_fields_set
         ]
         for entry in missing:
-            past = Briefing.model_validate_json((data / entry.path).read_bytes())
+            past = load_briefing((data / entry.path).read_bytes())
             rows = update_index(rows, past)
         if missing or name == current_index:
             indexes[name] = rows
@@ -690,7 +696,7 @@ def _publish_archive(data, published, briefing, shown, commit):
     with TemporaryDirectory(dir=data / ".staging") as work:
         stage = Path(work)
         write_json_atomic(stage / relative, briefing.model_dump(mode="json"))
-        Briefing.model_validate_json((stage / relative).read_bytes())
+        load_briefing((stage / relative).read_bytes())
         for name, rows in indexes.items():
             write_json_atomic(stage / name, YearIndex(rows).model_dump(mode="json"))
             YearIndex.model_validate_json((stage / name).read_bytes())

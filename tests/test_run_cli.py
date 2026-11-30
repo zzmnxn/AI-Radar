@@ -47,13 +47,13 @@ def test_explicit_dates_force_and_failure_preserve_snapshot(tmp_path):
     assert run("2025-12-31").returncode == 0
     first = validate_snapshot(data, references=True)
     first_files = {name: (data / name).read_bytes() for name in first.published.files}
-    analyses = list((data / "state/analyses").glob("*.jsonl"))
-    assert len(analyses) == 1
-    initial_lines = analyses[0].read_bytes()
+    records = data / "state/research/2025-12-31.json"
+    assert records.is_file()
+    initial = records.read_bytes()
     manifest_before = (data / "manifest.json").read_bytes()
     assert run("2025-12-31").stdout.strip().endswith(b"skipped")
     assert (data / "manifest.json").read_bytes() == manifest_before
-    assert analyses[0].read_bytes() == initial_lines
+    assert records.read_bytes() == initial
     assert len((data / "runs/2025-12.jsonl").read_text().splitlines()) == 1
 
     assert run("2025-12-31", "--force").returncode == 0
@@ -69,13 +69,10 @@ def test_explicit_dates_force_and_failure_preserve_snapshot(tmp_path):
         name: (data / name).read_bytes() for name in current.published.files
     }
     for stage in (
-        "collect",
-        "group",
-        "tag",
-        "prefilter",
-        "enrich",
-        "evaluate",
+        "research",
+        "cluster",
         "verify",
+        "synthesize",
         "select",
         "assemble",
         "prune",

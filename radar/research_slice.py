@@ -1,0 +1,271 @@
+"""Publish one briefing from the previous night's scheduled research."""
+
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+from fcntl import LOCK_EX, flock
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+from .assemble import briefing_path
+from .models import (
+    AgentRun,
+    BriefingV2,
+    Coverage,
+    LastRun,
+    Manifest,
+    SourceCounts,
+    load_briefing,
+)
+from .publish import injection
+from .research_cards import build_card
+from .research_events import group_events
+from .research_select import select_cards
+from .research_trends import record_research_trends
+from .research_verify import verifier
+from .select import recent_shown
+from .slice import _publish_archive, validate_snapshot
+from .storage import write_json_atomic
+
+KST = ZoneInfo("Asia/Seoul")
+RECENT_DAYS = 7
+RECENT_CARDS = 150
+QUIET = "주목할 변화 적음"
+
+
+def recent_events(data, day, published):
+    """Cards of the last week, newest first, for the model to match against."""
+    rows = {}
+    for offset in range(1, RECENT_DAYS + 1):
+        name = briefing_path(day - timedelta(days=offset))
+        if published is None or name not in published.files:
+            continue
+        briefing = load_briefing((data / name).read_bytes())
+        if not isinstance(briefing, BriefingV2):
+            continue
+        for card in briefing.cards:
+            rows.setdefault(
+                card.event_id,
+                dict(
+                    event_id=card.event_id,
+                    revision=card.revision,
+                    title=card.title_ko,
+                    what=card.what[0].text[:100],
+                ),
+            )
+    return list(rows.values())[:RECENT_CARDS]
+
+
+def _priority(event):
+    # The most important events are processed first, so a budget cut drops the tail.
+    return (
+        -max(m.finding.importance.level for m in event.members),
+        -len(event.agents),
+        -len(event.members),
+        event.event_id,
+    )
+
+
+def _coverage(batch):
+    def runs(rows):
+        return [AgentRun(agent=r.agent, slot=r.slot) for r in rows]
+
+    missing = [r for r in batch.runs if r.missing]
+    return Coverage(
+        runs_expected=len(batch.runs),
+        runs_seen=len(batch.runs) - len(missing),
+        missing=runs(missing),
+        incomplete=runs(r for r in batch.runs if r.incomplete),
+        rejected_rows=len(batch.rejected),
+    )
+
+
+def run_research(
+    data,
+    now,
+    *,
+    load,
+    evaluator,
+    fetch,
+    settings,
+    force=False,
+    stats=None,
+):
+    stats = {} if stats is None else stats
+    staging = data / ".staging"
+    staging.mkdir(parents=True, exist_ok=True)
+    with (staging / "publish.lock").open("a") as lock:
+        flock(lock, LOCK_EX)
+        return _run(data, now, load, evaluator, fetch, settings, force, stats)
+
+
+def _run(data, now, load, evaluator, fetch, settings, force, stats):
+    def enter(name):
+        stats["stage"] = name
+        injection(name)
+
+    day: date = now.astimezone(KST).date()
+    run_id = uuid4().hex
+    path = data / "manifest.json"
+    old = validate_snapshot(data) if path.exists() else None
+    published = old.published if old else None
+    counts = SourceCounts(active=0, complete=0, partial=0, failed=0)
+
+    def finish(outcome, stage=None, snapshot=published, message=None):
+        manifest = Manifest(
+            published=snapshot,
+            last_success_at=now
+            if outcome == "ok"
+            else (old.last_success_at if old else None),
+            last_run=LastRun(
+                run_id=run_id,
+                date=day,
+                started_at=now,
+                finished_at=max(now, datetime.now(timezone.utc)),
+                outcome=outcome,
+                failed_stage=stage,
+                message=message,
+                sources=counts,
+            ),
+        )
+        write_json_atomic(path, manifest.model_dump(mode="json"))
+        return manifest
+
+    if published and (published.date > day or (published.date == day and not force)):
+        return finish("skipped")
+
+    enter("research")
+    # Runs at 22:00, 23:00 and 00:00 write the batch dated the day before publishing.
+    batch = load(day - timedelta(days=1))
+    coverage = _coverage(batch)
+    incomplete = len(coverage.incomplete)
+    counts = SourceCounts(
+        active=coverage.runs_expected,
+        complete=coverage.runs_seen - incomplete,
+        partial=incomplete,
+        failed=len(coverage.missing),
+    )
+    stats.update(
+        findings=len(batch.findings),
+        rejected_rows=len(batch.rejected),
+        runs_seen=coverage.runs_seen,
+        warnings=batch.warnings,
+    )
+    summary = f"runs={coverage.runs_seen}/{coverage.runs_expected}"
+    if not batch.findings:
+        return finish("failed", "research", message=summary)
+
+    enter("cluster")
+    shown = recent_shown(data, day, published)
+    recent = recent_events(data, day, published)
+    events, fallback = group_events(batch.findings, evaluator.cluster, recent=recent)
+    # An event already shown at this revision has nothing new: skip before paying.
+    seen = {(row["event_id"], row["revision"]) for row in shown}
+    seen |= {(row["event_id"], row["revision"]) for row in recent}
+    fresh = sorted(
+        (e for e in events if (e.event_id, e.revision) not in seen), key=_priority
+    )
+    stats.update(
+        events=len(events),
+        unchanged=len(events) - len(fresh),
+        cluster_fallback=fallback,
+        observed_ids=sorted(e.event_id for e in events),
+    )
+
+    emerging = record_research_trends(
+        data / "state/research_trends",
+        day,
+        events,
+        coverage.runs_seen,
+        evaluator.concepts,
+    )
+
+    check = verifier(
+        evaluator.judge, now=now, max_fetches=settings.max_fetches, fetch=fetch
+    )
+    items, records = [], []
+    rejected, failures, deferred = Counter(), Counter(), 0
+    for index, event in enumerate(fresh):
+        enter("verify")
+        checked = check(event)
+        card = None
+        blocked = checked.rejection == "judge_failed" and evaluator.last_budget_block
+        if checked.rejection == "judge_failed":
+            failures["verify"] += 1
+        elif checked.rejection:
+            rejected[checked.rejection] += 1
+        else:
+            enter("synthesize")
+            card = build_card(
+                checked,
+                evaluator.synthesize,
+                allow_partial_why=settings.allow_partial_why,
+            )
+            if card is None:
+                blocked = evaluator.last_budget_block
+                failures["synthesize"] += 1
+        items.append((checked, card))
+        records.append(
+            dict(
+                event_id=event.event_id,
+                revision=event.revision,
+                entry_keys=[m.entry_key for m in event.members],
+                verification=checked.verification,
+                rejection=checked.rejection,
+                card_id=card.card_id if card else None,
+                verdicts=[v.model_dump() for v in checked.verdicts],
+                evidence=[e.model_dump(mode="json") for e in checked.evidence],
+            )
+        )
+        if blocked:
+            deferred = len(fresh) - index
+            break
+    cards = [card for _, card in items if card]
+    stats.update(
+        candidate_ids=[e.event_id for e in fresh],
+        analyzed=len(items),
+        accepted=len(cards),
+        deferred=deferred,
+        rejected=dict(rejected),
+        failures=dict(failures),
+    )
+    summary += (
+        f" findings={len(batch.findings)} events={len(events)}"
+        f" unchanged={stats['unchanged']} accepted={len(cards)} deferred={deferred}"
+    )
+    if fallback:
+        summary += " cluster_fallback"
+    for reason, count in sorted((rejected + failures).items()):
+        summary += f" {reason}={count}"
+    # Nothing verified is a quiet day; nothing processed because of us is a failure.
+    if not cards and (deferred or failures):
+        return finish("failed", "budget" if deferred else "verify", message=summary)
+
+    enter("select")
+    selected = select_cards(items, shown, settings)
+    stats["selected"] = len(selected)
+    enter("assemble")
+    headline = (evaluator.headline(selected) if selected else None) or (
+        "오늘의 AI 브리핑" if selected else QUIET
+    )
+    briefing = BriefingV2(
+        schema_version=2,
+        date=day,
+        run_id=run_id,
+        generated_at=now,
+        headline_ko=headline,
+        cards=selected,
+        emerging=emerging,
+        coverage=coverage,
+    )
+    enter("publish")
+    write_json_atomic(
+        data / f"state/research/{day.isoformat()}.json",
+        {"run_id": run_id, "events": records},
+    )
+    return _publish_archive(
+        data,
+        published,
+        briefing,
+        shown,
+        lambda snapshot: finish("ok", snapshot=snapshot, message=summary),
+    )

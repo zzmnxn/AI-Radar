@@ -1,5 +1,5 @@
 import { isoDay } from "./archive.ts";
-import { SCHEMA_VERSION, type Briefing, type Manifest, type YearIndex } from "./types.gen.ts";
+import { SCHEMA_VERSION, type Briefing, type BriefingV2, type Manifest, type YearIndex } from "./types.gen.ts";
 
 export interface Snapshot {
   manifest: Manifest;
@@ -10,6 +10,7 @@ const base = import.meta.env?.BASE_URL ?? "/";
 const headers = { Accept: "application/json" };
 
 export class SchemaVersionError extends Error {}
+export type AnyBriefing = Briefing | BriefingV2;
 
 function verifyVersion(version: string | undefined) {
   if (version?.split(".")[0] !== SCHEMA_VERSION.split(".")[0]) throw new SchemaVersionError();
@@ -41,8 +42,11 @@ async function readPublished<T>(manifest: Manifest, path: string, signal: AbortS
 
 export async function loadBriefing(manifest: Manifest, day: string, signal: AbortSignal) {
   if (!isoDay.test(day)) throw new Error("Invalid briefing date");
-  const briefing = await readPublished<Briefing>(manifest, `briefings/${day}.json`, signal);
-  verifyVersion(briefing.schema_version);
+  const briefing = await readPublished<AnyBriefing>(manifest, `briefings/${day}.json`, signal);
+  // Research briefings are version 2; older files keep the manifest's major.
+  if (briefing.schema_version !== 2) {
+    verifyVersion(String(briefing.schema_version ?? ""));
+  }
   if (
     briefing.date !== day ||
     (day === manifest.published?.date && briefing.run_id !== manifest.published.run_id)

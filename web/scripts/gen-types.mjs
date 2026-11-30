@@ -11,6 +11,7 @@ function typeOf(schema) {
   }
   if ("const" in schema) return JSON.stringify(schema.const);
   if (schema.enum) return schema.enum.map((value) => JSON.stringify(value)).join(" | ");
+  if (schema.oneOf) return schema.oneOf.map(typeOf).join(" | ");
   if (schema.anyOf) return schema.anyOf.map(typeOf).join(" | ");
 
   switch (schema.type) {

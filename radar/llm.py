@@ -11,10 +11,17 @@ from .config import SCHEMA_VERSION
 from .models import Contract, Count, EvalResult, Usage
 from .queue import Failure
 from .ranking import RANK_OUTPUT_TOKENS, RANK_PROMPT, RANK_TEXT_CHARS, Scores
+from .research_cards import SynthCard
+from .research_events import Clusters
 from .storage import write_json_atomic
 from .verify import VERSION, Support
 
 MAX_OUTPUT_TOKENS = 1600
+CLUSTER_OUTPUT_TOKENS = 4_000
+# A night has 100+ findings, above the default per-call input ceiling.
+# The daily budget still bounds the cost.
+RESEARCH_INPUT_TOKENS = 60_000
+SYNTH_OUTPUT_TOKENS = 3_000
 JUDGE_OUTPUT_TOKENS = 256
 HEADLINE_OUTPUT_TOKENS = 256
 HEADLINE_INPUT_TOKENS = 4500
@@ -158,9 +165,17 @@ def _structured_schema(node):
         return node
     # Keep the numeric and array limits Structured Outputs enforces; string lengths are
     # unsupported, so they live in descriptions and are validated locally.
-    constraints = {"default", "format", "minLength", "maxLength", "pattern", "title"}
+    constraints = {
+        "default",
+        "discriminator",
+        "format",
+        "minLength",
+        "maxLength",
+        "pattern",
+        "title",
+    }
     schema = {
-        key: (
+        "anyOf" if key == "oneOf" else key: (
             {name: _structured_schema(value) for name, value in value.items()}
             if key in {"properties", "$defs"}
             else _structured_schema(value)
@@ -188,6 +203,8 @@ class OpenAIEvaluator:
         self.concept_prompt = (prompt_dir / "concepts.md").read_text(encoding="utf-8")
         self.screen_prompt = (prompt_dir / "screen.md").read_text(encoding="utf-8")
         self.rank_prompt = RANK_PROMPT.read_text(encoding="utf-8")
+        self.cluster_prompt = (prompt_dir / "cluster.md").read_text(encoding="utf-8")
+        self.synth_prompt = (prompt_dir / "synthesize.md").read_text(encoding="utf-8")
         self.schema = _structured_schema(EvalResult.model_json_schema())
         self.judge_schema = _structured_schema(Judgment.model_json_schema())
         version_inputs = [
@@ -301,6 +318,37 @@ class OpenAIEvaluator:
             self.last_failure = "schema_error"
             return None
         return result.verdicts
+
+    def cluster(self, findings, recent):
+        """Group research findings; None on failure so the caller keeps URL rules."""
+        result = self._request(
+            self.cluster_prompt,
+            _structured_schema(Clusters.model_json_schema()),
+            Clusters,
+            "radar_cluster",
+            self._untrusted({"findings": findings, "recent": recent}),
+            CLUSTER_OUTPUT_TOKENS,
+            stage="cluster",
+            input_limit=RESEARCH_INPUT_TOKENS,
+        )
+        return result.groups if result else None
+
+    def synthesize(self, payload):
+        """One card per event; a schema-invalid answer is retried once."""
+        for _ in range(2):
+            result = self._request(
+                self.synth_prompt,
+                _structured_schema(SynthCard.model_json_schema()),
+                SynthCard,
+                "radar_card",
+                self._untrusted(payload),
+                SYNTH_OUTPUT_TOKENS,
+                stage="synthesize",
+                input_limit=RESEARCH_INPUT_TOKENS,
+            )
+            if result is not None or self.last_failure != "schema_error":
+                break
+        return result
 
     def concepts(self, rows):
         """Name new technical concepts in (event_id, title) rows.
@@ -445,6 +493,7 @@ class OpenAIEvaluator:
         reserve_judgment=False,
         reserve_analysis=False,
         is_headline=False,
+        input_limit=None,
     ):
         self.last_error = None
         self.last_budget_block = False
@@ -466,7 +515,7 @@ class OpenAIEvaluator:
         }
         size = len(json.dumps(payload, ensure_ascii=False).encode())
         input_estimate = size // BYTES_PER_TOKEN + 1024
-        if input_estimate > self.config.max_input_tokens:
+        if input_estimate > (input_limit or self.config.max_input_tokens):
             self.last_failure = "schema_error"
             self.last_error = f"input_too_large:{input_estimate}"
             return None
