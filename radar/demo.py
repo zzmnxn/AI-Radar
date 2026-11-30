@@ -156,6 +156,7 @@ def demo_research(now):
         judge=lambda rows: ["supported"] * len(rows),
         synthesize=synthesize,
         headline=lambda cards: None,
+        concepts=lambda rows: {},
         last_budget_block=False,
     )
     return load, evaluator, fetch

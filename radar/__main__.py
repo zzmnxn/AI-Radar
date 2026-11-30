@@ -246,7 +246,7 @@ def _run_command(arguments, data):
         if manifest.last_run.outcome != "skipped":
             upsert_jsonl(stage / "runs" / f"{day:%Y-%m}.jsonl", [summary], "run_id")
 
-    if evaluator is not None and os.environ.get("RADAR_INGEST_BACKEND") == "postgres":
+    if evaluator is not None and os.environ.get("DATABASE_URL"):
         import logging
         from . import ingest_store
 
@@ -350,6 +350,10 @@ def main() -> None:
         if output := os.environ.get("GITHUB_OUTPUT"):
             with Path(output).open("a", encoding="utf-8") as stream:
                 print(f"outcome={outcome}", file=stream)
+                runs = manifest.last_run.sources
+                if runs.active:
+                    seen = runs.active - runs.failed
+                    print(f"coverage={seen}/{runs.active}", file=stream)
         print(f"{manifest.last_run.date}: {outcome}")
         raise SystemExit(1 if outcome == "failed" else 0)
 

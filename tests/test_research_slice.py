@@ -1,5 +1,7 @@
 from datetime import date, datetime, timedelta, timezone
 
+from pydantic import HttpUrl
+
 from radar.demo import demo_research
 from radar.models import BriefingV2, load_briefing
 from radar.research import parse_batch
@@ -120,3 +122,22 @@ def test_model_failure_for_every_event_fails(tmp_path):
     manifest = run(tmp_path, evaluator=evaluator)
     assert manifest.last_run.failed_stage == "verify"
     assert manifest.published is None
+
+
+def test_emerging_concepts_are_published(tmp_path):
+    _, evaluator, _ = demo_research(NOW)
+    load, _, _ = demo_research(NOW)
+
+    def two_origins(day):
+        batch = load(day)
+        other = batch.findings[0].model_copy(deep=True)
+        other.entry_key = "f:other"
+        other.finding.original_url = HttpUrl("https://other.example.net/post")
+        batch.findings.append(other)
+        return batch
+
+    evaluator.concepts = lambda rows: {
+        event_id: ["agent skills"] for event_id, _ in rows
+    }
+    manifest = run(tmp_path, load=two_origins, evaluator=evaluator)
+    assert [e.tag for e in briefing(tmp_path, manifest).emerging] == ["agent skills"]

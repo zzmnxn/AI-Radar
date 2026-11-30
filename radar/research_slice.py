@@ -20,6 +20,7 @@ from .publish import injection
 from .research_cards import build_card
 from .research_events import group_events
 from .research_select import select_cards
+from .research_trends import record_research_trends
 from .research_verify import verifier
 from .select import recent_shown
 from .slice import _publish_archive, validate_snapshot
@@ -170,6 +171,14 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
         observed_ids=sorted(e.event_id for e in events),
     )
 
+    emerging = record_research_trends(
+        data / "state/research_trends",
+        day,
+        events,
+        coverage.runs_seen,
+        evaluator.concepts,
+    )
+
     check = verifier(
         evaluator.judge, now=now, max_fetches=settings.max_fetches, fetch=fetch
     )
@@ -245,7 +254,7 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
         generated_at=now,
         headline_ko=headline,
         cards=selected,
-        emerging=[],
+        emerging=emerging,
         coverage=coverage,
     )
     enter("publish")

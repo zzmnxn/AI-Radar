@@ -329,7 +329,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-30</span>
-    <span>마지막 반영: <code>radar run</code>을 리서치 흐름으로 교체</span>
+    <span>마지막 반영: v2 떠오르는 개념, Actions 운영 설정(coverage·관측 env)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -826,7 +826,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/research_slice.py</code> · <code>radar/__main__.py</code> · <code>radar/demo.py</code> (<code>demo_research</code>) · <code>.github/workflows/daily.yml</code></p>
     <p>KST 발행일 D는 묶음 D−1을 읽는다. 필요한 설정은 <code>RADAR_MODEL</code>·예산·단가, <code>OPENAI_API_KEY</code>, <code>RESEARCH_DATABASE_URL</code>이다. 순서는 읽기 → 묶기 → 사건별 (재검증 → 합성) → 선별 → 헤드라인 → 발행이다.</p>
     <p>묶기에는 최근 7일 v2 카드(최대 150개)의 제목과 첫 what 문장을 함께 넘긴다. 이미 보여준 revision 그대로인 사건은 재검증 전에 뺀다. 남은 사건은 중요도, 합의, 발견 수 순으로 하나씩 처리하고, 예산에 막히면 멈추며 남은 수를 <code>deferred</code>로 남긴다. 다음 날로 이월하지 않는다.</p>
-    <p>실행 요약의 소스 수는 리서치 실행 6개 기준(완료·미완료·누락)이다. <code>--no-llm</code>은 합성 리서치 행과 스텁 모델로 미리보기를 만든다. 신흥 개념 목록은 v2에서 비어 있다.</p>
+    <p>실행 요약의 소스 수는 리서치 실행 6개 기준(완료·미완료·누락)이다. <code>--no-llm</code>은 합성 리서치 행과 스텁 모델로 미리보기를 만든다. 실행마다 report job 표에 리서치 실행 수(<code>coverage</code>)를 남긴다. <code>DATABASE_URL</code>은 실행 사용량 기록에만 쓴다. Actions 제한 시간은 40분이다.</p>
+  </article>
+  <article class="module">
+    <h3>떠오르는 개념(v2)</h3>
+    <p class="files"><code>radar/research_trends.py</code> · <code>radar/trends.py</code> (<code>emerging</code>) · <code>prompts/concepts.md</code> · <code>radar/prune.py</code></p>
+    <p>그날 사건의 첫 발견 제목을 개념 추출에 넘기고 <code>state/research_trends/</code>에 쌓는다. 분모는 리서치 실행 수다. 최근 14일에 처음 나타나 사건 2건·독립 출처 2곳(GitHub은 저장소 소유자, 그 외 호스트) 이상이면 <code>discovery</code>, 30일 이상 기록이 쌓이면 증가율로 <code>watch</code>를 고른다. 최대 3개이며 근거 링크는 발견의 제목과 URL이다(원문 재검증 대상이 아니다).</p>
   </article>
   <article class="module">
     <h3>예약 리서치와 랜딩 읽기</h3>
@@ -910,7 +915,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <div class="part-head"><h2>운영 관측</h2></div>
   <article class="module"><h3>실행 ID로 단계별 비용과 판정을 조회한다</h3>
     <p class="files"><code>radar/__main__.py</code> · <code>radar/llm.py</code> · <code>radar/ingest_store.py</code> · <code>radar/migrations/002_eval.sql</code></p>
-    <p>PostgreSQL 백엔드는 발행 트랜잭션이 끝난 뒤 <code>run_stage_usage</code>에 concepts·screen·rank·evaluate·judge·headline의 호출·토큰·비용을 기록한다. 사용량 응답이 없으면 운영 장부와 같은 추정 비용이 남는다. <code>screen_verdict</code>에는 성공한 배치의 사건별 판정과 프롬프트 해시를 저장한다. 기본 선별은 drop 사유를 남기고, 루브릭은 판정마다 점수를 남긴다. 관측용 DB 연결 또는 쓰기가 실패하면 경고를 남긴다.</p>
+    <p><code>DATABASE_URL</code>이 있으면 발행 트랜잭션이 끝난 뒤 <code>run_stage_usage</code>에 cluster·concepts·judge·synthesize·headline 단계의 호출·토큰·비용을 기록한다. 사용량 응답이 없으면 운영 장부와 같은 추정 비용이 남는다. <code>screen_verdict</code>에는 성공한 배치의 사건별 판정과 프롬프트 해시를 저장한다. 기본 선별은 drop 사유를 남기고, 루브릭은 판정마다 점수를 남긴다. 관측용 DB 연결 또는 쓰기가 실패하면 경고를 남긴다.</p>
   </article>
 </section>
 
