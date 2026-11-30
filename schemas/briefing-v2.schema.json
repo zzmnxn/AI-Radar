@@ -413,9 +413,62 @@
       "title": "EmergingSource",
       "type": "object"
     },
+    "FactItem": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "value"
+      ],
+      "title": "FactItem",
+      "type": "object"
+    },
+    "FactsBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/FactItem"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "type": {
+          "const": "facts",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "items"
+      ],
+      "title": "FactsBlock",
+      "type": "object"
+    },
     "ResearchCard": {
       "additionalProperties": false,
       "properties": {
+        "actively_exploited": {
+          "default": false,
+          "title": "Actively Exploited",
+          "type": "boolean"
+        },
         "blocks": {
           "items": {
             "discriminator": {
@@ -425,7 +478,9 @@
                 "checklist": "#/$defs/ChecklistBlock",
                 "code": "#/$defs/CodeBlock",
                 "comparison": "#/$defs/ComparisonBlock",
+                "facts": "#/$defs/FactsBlock",
                 "steps": "#/$defs/StepsBlock",
+                "text": "#/$defs/TextBlock",
                 "timeline": "#/$defs/TimelineBlock"
               },
               "propertyName": "type"
@@ -451,6 +506,12 @@
               },
               {
                 "$ref": "#/$defs/TimelineBlock"
+              },
+              {
+                "$ref": "#/$defs/FactsBlock"
+              },
+              {
+                "$ref": "#/$defs/TextBlock"
               }
             ]
           },
@@ -509,6 +570,56 @@
           "default": null,
           "title": "Detail"
         },
+        "detail_blocks": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "advisory": "#/$defs/AdvisoryBlock",
+                "callout": "#/$defs/CalloutBlock",
+                "checklist": "#/$defs/ChecklistBlock",
+                "code": "#/$defs/CodeBlock",
+                "comparison": "#/$defs/ComparisonBlock",
+                "facts": "#/$defs/FactsBlock",
+                "steps": "#/$defs/StepsBlock",
+                "text": "#/$defs/TextBlock",
+                "timeline": "#/$defs/TimelineBlock"
+              },
+              "propertyName": "type"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/StepsBlock"
+              },
+              {
+                "$ref": "#/$defs/CodeBlock"
+              },
+              {
+                "$ref": "#/$defs/ComparisonBlock"
+              },
+              {
+                "$ref": "#/$defs/ChecklistBlock"
+              },
+              {
+                "$ref": "#/$defs/CalloutBlock"
+              },
+              {
+                "$ref": "#/$defs/AdvisoryBlock"
+              },
+              {
+                "$ref": "#/$defs/TimelineBlock"
+              },
+              {
+                "$ref": "#/$defs/FactsBlock"
+              },
+              {
+                "$ref": "#/$defs/TextBlock"
+              }
+            ]
+          },
+          "maxItems": 6,
+          "title": "Detail Blocks",
+          "type": "array"
+        },
         "event_id": {
           "title": "Event Id",
           "type": "string"
@@ -527,6 +638,20 @@
           },
           "title": "How",
           "type": "array"
+        },
+        "interest_fit": {
+          "anyOf": [
+            {
+              "maximum": 3,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Interest Fit"
         },
         "published_at": {
           "anyOf": [
@@ -719,6 +844,35 @@
         "items"
       ],
       "title": "StepsBlock",
+      "type": "object"
+    },
+    "TextBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Body",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "type": {
+          "const": "text",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "body"
+      ],
+      "title": "TextBlock",
       "type": "object"
     },
     "TimelineBlock": {

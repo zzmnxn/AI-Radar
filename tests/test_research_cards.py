@@ -24,6 +24,9 @@ def answer(**changes):
             "detail": None,
             "constraints": [],
             "blocks": [],
+            "detail_blocks": [],
+            "interest_fit": 2,
+            "actively_exploited": False,
         }
         | changes
     )
@@ -147,3 +150,20 @@ def test_synthesis_prompt_defines_every_category():
         encoding="utf-8"
     )
     assert [name for name in CATEGORIES if f"- {name}:" not in prompt] == []
+
+
+def test_detail_components_never_carry_commands():
+    detail_blocks = [
+        {"type": "facts", "items": [{"label": "버전", "value": "0.172.0"}]},
+        {"type": "text", "title": "배경", "body": "설명"},
+        {"type": "code", "lang": "sh", "code": "run"},
+        {"type": "steps", "items": [{"title": "a", "body": "b", "code": "run"}]},
+    ]
+    how = claim(field="how")
+    card = build(
+        checked(claim(), how),
+        answer(detail_blocks=detail_blocks, how=[sentence("실행한다.", "f:1#1")]),
+    )
+    # Memo content is unchecked, so no command is ever shown from it.
+    assert [b.type for b in card.detail_blocks] == ["facts", "text", "steps"]
+    assert card.detail_blocks[2].items[0].code is None

@@ -377,6 +377,22 @@ class TimelineBlock(Contract):
     items: list[TimelineItem] = Field(min_length=1, max_length=10)
 
 
+class FactItem(Contract):
+    label: Label
+    value: Body
+
+
+class FactsBlock(Contract):
+    type: Literal["facts"]
+    items: list[FactItem] = Field(min_length=1, max_length=10)
+
+
+class TextBlock(Contract):
+    type: Literal["text"]
+    title: Label
+    body: Body
+
+
 Block = Annotated[
     StepsBlock
     | CodeBlock
@@ -384,7 +400,9 @@ Block = Annotated[
     | ChecklistBlock
     | CalloutBlock
     | AdvisoryBlock
-    | TimelineBlock,
+    | TimelineBlock
+    | FactsBlock
+    | TextBlock,
     Field(discriminator="type"),
 ]
 
@@ -431,8 +449,13 @@ class ResearchCard(Contract):
     found_by: list[AgentRun] = Field(min_length=1)
     claims: list[CardClaim] = Field(min_length=1)
     verification: Literal["verified", "partial", "community"]
+    # How well the news fits the reader's taste (0-3); None before it was judged.
+    interest_fit: Annotated[int, Field(ge=0, le=3)] | None = None
+    actively_exploited: bool = False
     score: Annotated[float, Field(ge=0, le=100)]
     blocks: list[Block] = Field(default_factory=list, max_length=4)
+    # Components built from the agents' notes; shown as unchecked.
+    detail_blocks: list[Block] = Field(default_factory=list, max_length=6)
 
     @model_validator(mode="after")
     def sentences_cite_known_claims(self):

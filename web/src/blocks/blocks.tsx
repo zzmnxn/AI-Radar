@@ -23,8 +23,9 @@ function BlockView({ block }: { block: Block }) {
     case "callout":
       return <p className={`block block-callout ${block.tone}`}><b>{tones[block.tone]}</b> {block.text}</p>;
     case "advisory":
+      const ids = block.ids.filter((id) => !/^f:[^\s]+#\d+$/.test(id));
       return <dl className="block block-advisory">
-        {!!block.ids.length && <><dt>식별자</dt><dd>{block.ids.join(", ")}</dd></>}
+        {!!ids.length && <><dt>식별자</dt><dd>{ids.join(", ")}</dd></>}
         <dt>영향</dt><dd>{block.affected}</dd>
         {block.fixed && <><dt>수정 버전</dt><dd>{block.fixed}</dd></>}
         <dt>조치</dt><dd>{block.action}</dd>
@@ -32,6 +33,12 @@ function BlockView({ block }: { block: Block }) {
       </dl>;
     case "timeline":
       return <ol className="block block-timeline">{block.items.map((item, i) => <li key={i}><b>{item.date}</b> {item.label}</li>)}</ol>;
+    case "facts":
+      return <dl className="block block-facts">{block.items.map((item, i) => (
+        <div key={i}><dt>{item.label}</dt><dd>{item.value}</dd></div>
+      ))}</dl>;
+    case "text":
+      return <section className="block block-text"><b>{block.title}</b><p>{block.body}</p></section>;
     default:
       return null;
   }

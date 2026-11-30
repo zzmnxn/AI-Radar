@@ -9,11 +9,18 @@ from test_research_verify import REDDIT, claim, event, run
 SETTINGS = ResearchSettings()
 
 
-def item(event_id="e1", *claims, level=3, revision=1, tier="worth_trying"):
+def item(
+    event_id="e1",
+    *claims,
+    level=3,
+    revision=1,
+    tier="worth_trying",
+    **answered,
+):
     source = event(*(claims or [claim()]), event_id=event_id)
     source.members[0].finding.importance.level = level
     result = run([source.model_copy(update={"revision": revision})])[0]
-    return result, build(result, answer(tier=tier))
+    return result, build(result, answer(tier=tier, **answered))
 
 
 def both_agents(event_id):
@@ -30,15 +37,15 @@ def ids(cards):
 
 
 def test_score_and_agreement_order():
-    # level 3 = 45, official +10; agreement +15
+    # fit 2 = 40, level 3 = 24, official +5; agreement +10
     cards = select_cards([item("solo"), both_agents("both")], [], SETTINGS)
     assert ids(cards) == ["both", "solo"]
-    assert [c.score for c in cards] == [70, 55]
+    assert [c.score for c in cards] == [79, 69]
 
 
 def test_threshold_boundary():
-    at = SETTINGS.model_copy(update={"min_score": 55})
-    above = SETTINGS.model_copy(update={"min_score": 56})
+    at = SETTINGS.model_copy(update={"min_score": 69})
+    above = SETTINGS.model_copy(update={"min_score": 70})
     assert ids(select_cards([item()], [], at)) == ["e1"]
     assert select_cards([item()], [], above) == []
 
@@ -52,21 +59,37 @@ def test_shown_revision_is_blocked_and_higher_revision_is_an_update():
     assert card.update_of == "card_old"
 
 
-def test_tier_is_corrected_by_score_and_grouped():
-    cards = select_cards(
-        [
-            item("low", level=2, tier="must_know"),
-            item("mid", level=3, tier="must_know"),
-            item("high", level=5, tier="must_know"),
-        ],
-        [],
-        SETTINGS,
-    )
-    assert [(c.event_id, c.tier) for c in cards] == [
-        ("high", "must_know"),
-        ("mid", "worth_trying"),
-        ("low", "worth_watching"),
-    ]
+def tiers(*items):
+    return {c.event_id: c.tier for c in select_cards(list(items), [], SETTINGS)}
+
+
+def test_must_know_needs_a_direct_taste_fit():
+    assert tiers(
+        item("direct", interest_fit=3, level=4, tier="must_know"),
+        item("related", interest_fit=2, level=5, tier="must_know"),
+        item("general", interest_fit=1, level=5, tier="must_know"),
+        item("weak", interest_fit=3, level=1, tier="must_know"),
+        item("early", interest_fit=3, level=5, tier="worth_watching"),
+    ) == {
+        "direct": "must_know",
+        "related": "worth_trying",
+        "general": "worth_watching",
+        "weak": "worth_trying",
+        "early": "worth_watching",
+    }
+
+
+def test_security_is_must_know_for_my_tools_or_real_exploitation():
+    security = dict(category="보안·운영", tier="worth_trying")
+    assert tiers(
+        item("mine", interest_fit=3, **security),
+        item("exploited", interest_fit=0, level=1, actively_exploited=True, **security),
+        item("other", interest_fit=2, level=5, **security),
+    ) == {"mine": "must_know", "exploited": "must_know", "other": "worth_watching"}
+
+
+def test_off_interest_news_is_dropped():
+    assert tiers(item("off", interest_fit=0, level=3)) == {}
 
 
 def test_no_card_cap_and_community_stays_watch():

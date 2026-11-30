@@ -226,6 +226,16 @@ export type EvidenceMeta = {
   "url": string;
 };
 
+export type FactItem = {
+  "label": string;
+  "value": string;
+};
+
+export type FactsBlock = {
+  "items": Array<FactItem>;
+  "type": "facts";
+};
+
 export type IndexEntry = {
   "card_count": number;
   "categories": Array<string>;
@@ -283,15 +293,18 @@ export type RawMetrics = {
 };
 
 export type ResearchCard = {
-  "blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock>;
+  "actively_exploited"?: boolean;
+  "blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
   "card_id": string;
   "category": "AI 코딩 도구" | "에이전트 확장" | "MCP·도구 연결" | "에이전트 설계·스택" | "컨텍스트·메모리" | "GenUI·AI 인터페이스" | "AI 개발 워크플로" | "새 모델·API" | "로컬·오픈 모델" | "새 AI 서비스" | "에이전트 작업 환경" | "AI 활용 패턴" | "보안·운영" | "기타";
   "claims": Array<CardClaim>;
   "constraints"?: Array<string>;
   "detail"?: string | null;
+  "detail_blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
   "event_id": string;
   "found_by": Array<AgentRun>;
   "how": Array<CitedSentence>;
+  "interest_fit"?: number | null;
   "published_at"?: string | null;
   "revision": number;
   "score": number;
@@ -355,6 +368,12 @@ export type StepItem = {
 export type StepsBlock = {
   "items": Array<StepItem>;
   "type": "steps";
+};
+
+export type TextBlock = {
+  "body": string;
+  "title": string;
+  "type": "text";
 };
 
 export type TimelineBlock = {

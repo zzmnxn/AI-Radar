@@ -8,19 +8,20 @@ from pydantic import Field
 from .models import Contract
 
 TIERS = ("must_know", "worth_trying", "worth_watching")
+SECURITY = "보안·운영"
 
 
 class ResearchSettings(Contract):
-    importance_weight: float = 15
-    agreement_bonus: float = 15
-    official_bonus: float = 10
+    # Taste fit (0-3) leads the score; the agents' importance only refines it.
+    fit_weight: float = 20
+    importance_weight: float = 8
+    agreement_bonus: float = 10
+    official_bonus: float = 5
     partial_penalty: float = 10
-    # Cards below this score are dropped; community cards are exempt.
+    # Cards below this score are dropped; community and exploited cards are exempt.
     min_score: float = Field(default=40, ge=0, le=100)
-    # A must_know card below this score becomes worth_trying.
-    must_know_score: float = Field(default=70, ge=0, le=100)
-    # Any card below this score becomes worth_watching.
-    worth_trying_score: float = Field(default=50, ge=0, le=100)
+    # A direct-fit card needs this score to be must_know.
+    must_know_score: float = Field(default=75, ge=0, le=100)
     allow_partial_why: bool = True
     max_fetches: int = Field(default=200, ge=1)
 
@@ -30,7 +31,11 @@ def load_research_settings(directory: Path) -> ResearchSettings:
     return ResearchSettings.model_validate(document.get("research", {}))
 
 
-def _score(checked, settings):
+def _fit(card):
+    return 2 if card.interest_fit is None else card.interest_fit
+
+
+def _score(checked, card, settings):
     members = checked.event.members
     supported = {v.claim_ref for v in checked.verdicts if v.status == "supported"}
     official = any(
@@ -38,7 +43,8 @@ def _score(checked, settings):
         and any(ref.startswith(f"{m.entry_key}#") for ref in supported)
         for m in members
     )
-    score = max(m.finding.importance.level for m in members) * (
+    score = _fit(card) * settings.fit_weight
+    score += max(m.finding.importance.level for m in members) * (
         settings.importance_weight
     )
     score += settings.agreement_bonus * (len(checked.event.agents) > 1)
@@ -48,11 +54,17 @@ def _score(checked, settings):
 
 
 def _tier(card, score, settings):
-    if card.verification == "community" or score < settings.worth_trying_score:
+    fit = _fit(card)
+    if card.verification == "community":
         return "worth_watching"
-    if card.tier == "must_know" and score < settings.must_know_score:
-        return "worth_trying"
-    return card.tier
+    if card.category == SECURITY:
+        # The reader's own tools, or confirmed exploitation; nothing else.
+        return "must_know" if card.actively_exploited or fit == 3 else "worth_watching"
+    if fit <= 1 or card.tier == "worth_watching":
+        return "worth_watching"
+    if fit == 3 and score >= settings.must_know_score:
+        return "must_know"
+    return "worth_trying"
 
 
 def select_cards(items, shown, settings: ResearchSettings):
@@ -65,8 +77,9 @@ def select_cards(items, shown, settings: ResearchSettings):
     for checked, card in items:
         if card is None or (card.event_id, card.revision) in seen:
             continue
-        score = _score(checked, settings)
-        if card.verification != "community" and score < settings.min_score:
+        score = _score(checked, card, settings)
+        exempt = card.verification == "community" or card.actively_exploited
+        if not exempt and score < settings.min_score:
             continue
         prior = previous.get(card.event_id)
         if prior and prior["revision"] > card.revision:

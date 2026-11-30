@@ -169,6 +169,14 @@ function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { ca
           {!!card.why.length && <div className="item-why-full"><b>{labels.why}</b>{sentences(card.why)}</div>}
           {!!card.how.length && <div className="item-why-full"><b>{labels.how}</b>{sentences(card.how)}</div>}
           <Blocks blocks={card.blocks ?? []} />
+          {(card.detail || !!card.detail_blocks?.length || !!card.constraints?.length) && (
+            <section className="unverified" aria-label="AI 정리, 원문 확인 안 됨">
+              <p className="unverified-label">AI 정리 · 원문 확인 안 됨</p>
+              <Blocks blocks={card.detail_blocks ?? []} />
+              {!!card.constraints?.length && <><b>주의할 조건</b><ul>{card.constraints.map((text, i) => <li key={i}><Text sentence={text} /></li>)}</ul></>}
+              {card.detail && <details className="background"><summary>배경 더 읽기</summary><p><Text sentence={card.detail} /></p></details>}
+            </section>
+          )}
           <p className="sources">
             {card.sources.map((source) => (
               <a key={source.url} href={safeLink(source.url)} target="_blank" rel="noreferrer">
@@ -179,8 +187,6 @@ function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { ca
           <details className="more">
             <summary>자세히 · 인용 근거 {card.claims.length}개</summary>
             <dl>
-              {card.detail && <><dt>설명</dt><dd><p>{card.detail}</p></dd></>}
-              {!!card.constraints?.length && <><dt>제약</dt><dd>{card.constraints.map((text, i) => <p key={i}>{text}</p>)}</dd></>}
               <dt>인용 근거</dt>
               <dd>{card.claims.map((claim) => (
                 <blockquote key={claim.claim_id}>
