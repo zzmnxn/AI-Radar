@@ -329,7 +329,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-30</span>
-    <span>마지막 반영: v2 떠오르는 개념, Actions 운영 설정(coverage·관측 env)</span>
+    <span>마지막 반영: 보안·운영 분류 추가와 합성 단계의 분류 기준</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $0.60/일</span>
   </div>
@@ -864,7 +864,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>카드 합성</h3>
     <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
     <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
-    <p>인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
+    <p>분류는 관심 12개에 <code>보안·운영</code>과 <code>기타</code>를 더한 14개 중 하나이며, 프롬프트가 각 뜻을 알려 주고 발견의 <code>proposed_categories</code>를 참고로 넘긴다. 인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
     <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
   </article>
   <article class="module">
@@ -928,6 +928,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <tbody>
       <tr><td>수집 소스</td><td><code>config/sources.yaml</code></td><td>32곳</td></tr>
       <tr><td>관심 분류·별칭·가중치</td><td><code>config/interests.yaml</code></td><td>12개, ×3/×2</td></tr>
+      <tr><td>카드 분류</td><td><code>radar/models.py</code> <code>CATEGORIES</code>, <code>prompts/synthesize.md</code>, <code>web/src/lib/radar.ts</code></td><td>관심 12개 + 보안·운영 + 기타</td></tr>
       <tr><td>interest 풀 기준</td><td><code>interests.yaml threshold</code></td><td>2</td></tr>
       <tr><td>후보 수 (1차 판정 실패 시)</td><td><code>pipeline.yaml min/target/max</code></td><td>8 / 15 / 25</td></tr>
       <tr><td>풀 비율 (1차 판정 실패 시)</td><td><code>pipeline.yaml pool_percent</code></td><td>40 / 35 / 25</td></tr>

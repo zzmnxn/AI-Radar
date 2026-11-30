@@ -24,9 +24,9 @@ TITLES = {
 
 
 def test_twelve_categories_with_fallback():
-    assert len(CATEGORIES) == 13 and CATEGORIES[-1] == "기타"
+    assert len(CATEGORIES) == 14 and CATEGORIES[-2:] == ("보안·운영", "기타")
     assert [c.id for c in INTERESTS.categories] == list(TITLES)
-    assert [c.name for c in INTERESTS.categories] == list(CATEGORIES[:-1])
+    assert [c.name for c in INTERESTS.categories] == list(CATEGORIES[:-2])
 
 
 @pytest.mark.parametrize("expected,title", TITLES.items())
