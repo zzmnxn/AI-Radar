@@ -35,12 +35,12 @@ keep: [regulation, regulator, regulators, policy, AI Act, FTC, antitrust]
 signal_sources: [arxiv-cs-cl, huggingface-daily-papers, mcp-registry]
 # Research pipeline selection.
 research:
-  importance_weight: 15 # times the highest member importance level (1-5)
-  agreement_bonus: 15
-  official_bonus: 10
+  fit_weight: 20 # times the taste fit (0-3) judged during synthesis
+  importance_weight: 8 # times the highest member importance level (1-5)
+  agreement_bonus: 10
+  official_bonus: 5
   partial_penalty: 10
   min_score: 40
-  must_know_score: 70
-  worth_trying_score: 50
+  must_know_score: 75
   allow_partial_why: true
   max_fetches: 200

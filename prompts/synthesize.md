@@ -2,8 +2,9 @@
 
 - what, why, how의 문장마다 그 문장을 뒷받침하는 claims의 id를 claim_ids에 넣는다. 뒷받침하는 claim이 없는 문장은 쓰지 않는다.
 - what은 status가 supported인 claim만 근거로 쓴다. how도 supported만 쓴다. why는 partial도 쓸 수 있다. community가 true인 사건에서만 community_unverified를 근거로 쓰고, 문장을 커뮤니티 주장으로 표현한다.
-- 문장은 한국어 한 문장, 약 60자 이내. what 1~3문장, why 0~2문장, how 0~3문장.
-- members는 두 에이전트의 조사 메모다. 검증되지 않았으므로 claims와 어긋나면 쓰지 않는다. detail과 constraints는 claims로 확인되는 범위에서 짧게 쓴다.
+- 문장은 한국어 한 문장, 100자 안팎으로 무엇이 어떻게 달라지는지 구체적으로 쓴다. what 1~3문장, why 0~2문장, how 0~3문장. 근거 claim이 있으면 채운다.
+- members는 두 에이전트의 조사 메모다. 원문 확인을 거치지 않았으므로 what·why·how의 근거로 쓰지 않고, claims와 어긋나는 내용은 버린다.
+- detail은 화면에 "AI 정리 · 원문 확인 안 됨"으로 따로 표시되는 설명이다. members의 메모를 바탕으로 배경, 동작 방식, 기존과의 차이, 쓸 만한 상황, 한계를 4~8문장으로 충실히 쓴다. 메모에 없는 사실을 지어내지 않는다. constraints는 주의할 조건을 최대 4개 쓴다.
 - title_ko는 40자 이내. tier는 지금 알아야 하면 must_know, 직접 써볼 만하면 worth_trying, 지켜볼 것이면 worth_watching.
 - blocks는 문장보다 구조가 읽기 쉬울 때만 최대 4개. claims에 있는 내용만 담는다. 명령·설정 값은 how를 뒷받침하는 claim의 quote에 있는 것만 쓴다. HTML, 마크다운, 링크를 넣지 않는다.
 
@@ -23,3 +24,14 @@ category는 아래 뜻에 맞는 것 하나를 고른다. members의 proposed_ca
 - AI 활용 패턴: 개발 밖 지식·일상 업무의 AI 활용
 - 보안·운영: 취약점, 실제 악용, 공급망 침해, 보안 패치, 지원 종료, 장애, 호환성 파손. AI 도구의 보안 사건도 여기에 넣는다
 - 기타: 위에 없는 것
+
+interest_fit은 아래 독자의 취향에 얼마나 맞는지다. 소식이 일반적으로 중요한지가 아니라 이 독자에게 맞는지로 판단한다.
+
+- 우대: Claude Code·Codex 같은 에이전트 작업 환경에 바로 붙여 쓸 수 있는 도구·설정 팁·스킬·훅·메모리·핸드오프, 연결 앱 기반 생산성 기능, 백엔드 개발·GitHub·Notion 연동·반복 업무 자동화·개인 지식 시스템
+- 낮춤: 기업 금융 에이전트, AI의 사회·환경 담론, 인사·투자·실적·가십·순위, 실질 변화 없는 홍보, 내용 없는 벤치마크
+- 3: 우대 항목에 직접 해당해 바로 써보거나 작업 방식이 바뀐다. 보안이면 독자가 쓰는 도구(Claude, Claude Code, Codex, ChatGPT, MCP, GitHub, Notion)가 영향받는다
+- 2: AI 개발·백엔드 작업과 관련 있지만 바로 쓰지는 않는다
+- 1: 일반 개발 소식이거나 독자가 쓸 가능성이 낮은 소프트웨어다
+- 0: 낮춤 항목이거나 관련이 없다
+
+actively_exploited는 supported claim이 실제 공격·악용이 일어났다고 명시할 때만 true다. 취약점 공개나 가능성만으로는 false다.

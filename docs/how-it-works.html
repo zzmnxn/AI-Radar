@@ -329,7 +329,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-30</span>
-    <span>마지막 반영: 하루 한도 250회·$1.00, 과거 날짜 재생성</span>
+    <span>마지막 반영: 취향 중심 선별, AI 정리 영역 분리와 설명 확충</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -868,15 +868,15 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>카드 합성</h3>
     <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
-    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
+    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 4000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(설명·기술 세부는 필드당 1500자, 사용 사례 5개)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
     <p>분류는 관심 12개에 <code>보안·운영</code>과 <code>기타</code>를 더한 14개 중 하나이며, 프롬프트가 각 뜻을 알려 주고 발견의 <code>proposed_categories</code>를 참고로 넘긴다. 인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
-    <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
+    <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 대조하지 않으며, 화면은 제목을 뺀 이 부분을 "AI 정리 · 원문 확인 안 됨" 영역에 따로 보여준다. <code>detail</code>은 메모를 바탕으로 4~8문장으로 쓴다.</p>
   </article>
   <article class="module">
     <h3>선별과 등급</h3>
     <p class="files"><code>radar/research_select.py</code> · <code>config/pipeline.yaml</code> (<code>research:</code>) · <code>radar/prefilter.py</code> (<code>Pipeline.research</code>)</p>
-    <p>점수는 멤버 중 가장 높은 <code>importance.level</code>×15, 두 에이전트가 모두 찾으면 +15, 공식 확인 발견의 주장이 검증되면 +10, 검증 수준이 <code>partial</code>이면 −10이며 0~100으로 자른다. 40점 미만은 뺀다(<code>community</code> 카드는 예외).</p>
-    <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. 합성이 정한 등급을 쓰되 70점 미만의 <code>must_know</code>는 <code>worth_trying</code>으로, 50점 미만은 <code>worth_watching</code>으로 낮춘다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
+    <p>점수는 취향 적합도(0~3)×20이 중심이고, 가장 높은 <code>importance.level</code>×8, 두 에이전트 합의 +10, 공식 확인 +5, 검증 <code>partial</code> −10을 더해 0~100으로 자른다. 40점 미만은 뺀다(<code>community</code>와 실제 악용 카드는 예외). 취향 적합도와 실제 악용 여부는 합성 단계에서 판정한다.</p>
+    <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. <code>must_know</code>는 적합도 3이면서 75점 이상일 때다. 적합도 1 이하이거나 합성이 <code>worth_watching</code>으로 본 것은 지켜볼 것, 나머지는 써볼 것이다. <code>보안·운영</code>은 독자의 도구(적합도 3)이거나 실제 악용이 확인되면 <code>must_know</code>, 아니면 지켜볼 것이다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
   </article>
 </section>
 
@@ -953,7 +953,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $1.00, 250회</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
-      <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 200</td></tr>
+      <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>적합도×20, level×8, 합의 +10, 공식 +5, partial −10, 최저 40, must_know 75, why partial 허용, 원문 fetch 200</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
     </tbody>

@@ -431,6 +431,9 @@ class ResearchCard(Contract):
     found_by: list[AgentRun] = Field(min_length=1)
     claims: list[CardClaim] = Field(min_length=1)
     verification: Literal["verified", "partial", "community"]
+    # How well the news fits the reader's taste (0-3); None before it was judged.
+    interest_fit: Annotated[int, Field(ge=0, le=3)] | None = None
+    actively_exploited: bool = False
     score: Annotated[float, Field(ge=0, le=100)]
     blocks: list[Block] = Field(default_factory=list, max_length=4)
 

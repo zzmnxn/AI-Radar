@@ -24,6 +24,8 @@ def answer(**changes):
             "detail": None,
             "constraints": [],
             "blocks": [],
+            "interest_fit": 2,
+            "actively_exploited": False,
         }
         | changes
     )

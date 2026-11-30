@@ -134,6 +134,8 @@ def demo_research(now):
             detail=None,
             constraints=[],
             blocks=[],
+            interest_fit=2,
+            actively_exploited=False,
         )
 
     def fetch(item, *, now):

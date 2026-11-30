@@ -21,7 +21,7 @@ CLUSTER_OUTPUT_TOKENS = 4_000
 # A night has 100+ findings, above the default per-call input ceiling.
 # The daily budget still bounds the cost.
 RESEARCH_INPUT_TOKENS = 60_000
-SYNTH_OUTPUT_TOKENS = 3_000
+SYNTH_OUTPUT_TOKENS = 4_000
 JUDGE_OUTPUT_TOKENS = 256
 HEADLINE_OUTPUT_TOKENS = 256
 HEADLINE_INPUT_TOKENS = 4500

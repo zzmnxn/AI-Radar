@@ -78,6 +78,7 @@ class ResearchFinding(BaseModel):
     model_id: str | None = None
     prompt_version: str | None = None
     constraints: Strings = Field(default_factory=list)
+    use_cases: Strings = Field(default_factory=list)
     proposed_categories: Strings = Field(default_factory=list)
     tags: Strings = Field(default_factory=list)
     sources: Annotated[list[dict], List_] = Field(default_factory=list)

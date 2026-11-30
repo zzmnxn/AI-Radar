@@ -68,6 +68,15 @@ test("a v2 briefing groups by tier and reports missing runs", () => {
   assert.ok(!out.includes("javascript:"));
 });
 
+test("unchecked AI text is shown apart from the verified sentences", () => {
+  const extra = { detail: "배경 설명", constraints: ["베타"], blocks: [{ type: "checklist", items: ["확인할 것"] }] };
+  const out = html(Edition, { briefing: { ...v2, cards: [card("a", "must_know", 90, extra)] } });
+  const label = out.indexOf("원문 확인 안 됨");
+  assert.ok(label > out.indexOf("바뀌었다."));
+  for (const text of ["배경 설명", "베타", "확인할 것"]) assert.ok(out.indexOf(text) > label, text);
+  assert.ok(!html(Edition, { briefing: v2 }).includes("원문 확인 안 됨"));
+});
+
 test("a v1 archive still renders", () => {
   const out = html(Edition, {
     archived: true,
