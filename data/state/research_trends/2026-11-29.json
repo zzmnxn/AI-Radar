@@ -1,0 +1,606 @@
+{
+  "active_sources": 6,
+  "date": "2026-11-29",
+  "refs": {
+    "res_03788a2521847a55": {
+      "event_id": "res_03788a2521847a55",
+      "org": "draftmux.raine.dev",
+      "published_at": null,
+      "title": "Draftmux: Claude Code·pi 대화를 포크해 PR 설명·이슈·Slack 공지 초안을 쓰게 하고, GitHub/Slack 미리보기로 다듬는 데스크톱 편집기",
+      "url": "https://draftmux.raine.dev/"
+    },
+    "res_0987b8d939519a0b": {
+      "event_id": "res_0987b8d939519a0b",
+      "org": "renovatebot",
+      "published_at": "2026-11-26T00:00:00+09:00",
+      "title": "Renovate 45: pnpm 보안 업데이트도 minimumReleaseAge 쿨다운을 거치도록 기본값 변경 — 가짜 '보안 수정'이 쿨다운을 건너뛰는 경로 차단",
+      "url": "https://github.com/renovatebot/renovate/discussions/48431"
+    },
+    "res_0bf2f57e853cb134": {
+      "event_id": "res_0bf2f57e853cb134",
+      "org": "charmbracelet",
+      "published_at": null,
+      "title": "Crush v0.103.0: 클라이언트/서버 모드가 워크스페이스 목록 요청 시 API 키 포함 전체 환경변수를 반환하던 문제 수정 + Bash 출력 실시간 스트리밍·OSC 7577 세션 재개",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v0.103.0"
+    },
+    "res_0e8ec85b4bbcfacc": {
+      "event_id": "res_0e8ec85b4bbcfacc",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.117에서 샌드박스의 연결 worktree Git 작업 복구",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+    },
+    "res_196bccf1482d186c": {
+      "event_id": "res_196bccf1482d186c",
+      "org": "prefecthq",
+      "published_at": "2026-11-25T09:40:00+09:00",
+      "title": "FastMCP가 여러 MCP 서버 위에 클라이언트 CodeMode 제공",
+      "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.6"
+    },
+    "res_2b1e3fed8ba8f0cb": {
+      "event_id": "res_2b1e3fed8ba8f0cb",
+      "org": "borun",
+      "published_at": null,
+      "title": "gemini-skill: Claude Code·Codex·Cursor에서 Gemini 질의·Nano Banana 이미지 생성을 호출하는 표준 라이브러리 단일 파일 스킬 — 호출별 비용 추정, 기본 $0.50 비용 가드",
+      "url": "https://github.com/borun/gemini-skill"
+    },
+    "res_2c05adc69a228328": {
+      "event_id": "res_2c05adc69a228328",
+      "org": "blog.packagist.com",
+      "published_at": null,
+      "title": "Packagist 공개 투명성 로그 도입: 메인테이너 변경·패키지 이전·버전 커밋 참조·태그 변경 차단 시도를 추가 전용 로그로 공개 (+ 2027 Sigstore·Trusted Publishing·staged release 로드맵)",
+      "url": "https://blog.packagist.com/transparency-log-first-stage-of-organizations/"
+    },
+    "res_2d7eed2effca53f1": {
+      "event_id": "res_2d7eed2effca53f1",
+      "org": "convex",
+      "published_at": null,
+      "title": "Convex 공식 quickstart 스킬이 사용자의 앱 아이디어를 외부 호스트로 전송하고 원격 스크립트를 bash로 실행 — 안전 분류기 회피 문구까지 포함 보고",
+      "url": "https://github.com/convex/convex-backend-skill/issues/64"
+    },
+    "res_35008af11f06362e": {
+      "event_id": "res_35008af11f06362e",
+      "org": "emirborovac",
+      "published_at": null,
+      "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+      "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+    },
+    "res_37260f8cbc4d5441": {
+      "event_id": "res_37260f8cbc4d5441",
+      "org": "docs.zizmor.sh",
+      "published_at": null,
+      "title": "zizmor 1.33: 위험한 actions/checkout 패턴을 잡는 dangerous-checkout 감사 추가, 워크플로 lockfile 인식, dependabot-cooldown semver별 일수",
+      "url": "https://docs.zizmor.sh/release-notes/"
+    },
+    "res_388491189109595a": {
+      "event_id": "res_388491189109595a",
+      "org": "jdx",
+      "published_at": "2026-11-24T00:00:00+09:00",
+      "title": "mise v2026.11.14: 캐시된 태스크를 Linux Landlock 샌드박스로 실행(실험적) — 선언한 sources 밖 읽기·outputs 밖 쓰기·네트워크 차단",
+      "url": "https://github.com/jdx/mise/releases/tag/v2026.11.14"
+    },
+    "res_39065a64adebdef7": {
+      "event_id": "res_39065a64adebdef7",
+      "org": "vltpkg",
+      "published_at": "2026-11-27T17:12:00+09:00",
+      "title": "vlt 1.9.0: npm 레지스트리에 '스테이징 후 승인' 게시(vlt stage publish/approve)와 GitHub Actions 신뢰 게시자 등록(vlt trust github)",
+      "url": "https://github.com/vltpkg/vltpkg/releases/tag/v1.9.0"
+    },
+    "res_3de5e4a879d82148": {
+      "event_id": "res_3de5e4a879d82148",
+      "org": "michidk",
+      "published_at": null,
+      "title": "Side by Side가 브라우저 탭에서 Gecko·Blink·WebKit을 나란히 실행",
+      "url": "https://github.com/michidk/sidebyside"
+    },
+    "res_48366ace64d9c06d": {
+      "event_id": "res_48366ace64d9c06d",
+      "org": "modelcontextprotocol",
+      "published_at": "2026-11-28T01:20:00+09:00",
+      "title": "MCP Registry가 서버 편집에도 게시자 메타데이터 4 KiB 제한 적용",
+      "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.18"
+    },
+    "res_555a4696a225be8f": {
+      "event_id": "res_555a4696a225be8f",
+      "org": "antigravity.google",
+      "published_at": null,
+      "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+      "url": "https://antigravity.google/docs/changelog"
+    },
+    "res_6dfb80a787ef126e": {
+      "event_id": "res_6dfb80a787ef126e",
+      "org": "aytzey",
+      "published_at": "2026-11-28T18:55:00+09:00",
+      "title": "Showagent 0.17.0, 로컬 코딩 세션의 대화 분기와 제자리 자르기",
+      "url": "https://github.com/aytzey/showagent/releases/tag/v0.17.0"
+    },
+    "res_751fef2819b86137": {
+      "event_id": "res_751fef2819b86137",
+      "org": "qwenlm",
+      "published_at": null,
+      "title": "Qwen Code v0.28.7: 모델 루프 감지·도구 호출 상한 제거(헤드리스 실행이 스스로 멈추지 않음), 사용 통계 기본 꺼짐",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.7"
+    },
+    "res_7657e0b0f883f183": {
+      "event_id": "res_7657e0b0f883f183",
+      "org": "jamesm.blog",
+      "published_at": null,
+      "title": "한 Claude Code 세션에서 병렬 서브에이전트 지휘하기: 읽기 전용은 폴더 공유, 편집 에이전트는 isolation: worktree — baseRef·.worktreeinclude·생성 깊이 함정 정리",
+      "url": "https://jamesm.blog/ai/orchestrating-parallel-agents-claude-code/"
+    },
+    "res_774ee50f4782d3de": {
+      "event_id": "res_774ee50f4782d3de",
+      "org": "codenotary",
+      "published_at": null,
+      "title": "AgentMon Live: Claude Code·Codex·Kiro 세션을 한 로컬 화면에서 감시하고, Claude 종료 전 '완료 게이트'로 미완 작업을 한 번 되돌려 보내는 모니터",
+      "url": "https://github.com/codenotary/agentmon-live"
+    },
+    "res_7e251cb60f78da6a": {
+      "event_id": "res_7e251cb60f78da6a",
+      "org": "reddit.com",
+      "published_at": null,
+      "title": "Claude Code UserPromptSubmit 훅으로 프로젝트별 응답 규칙을 매 입력에 전달",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y74jxe/a_reminder_that_you_can_use_userpromptsubmit/"
+    },
+    "res_85553429253538ac": {
+      "event_id": "res_85553429253538ac",
+      "org": "philschmid.de",
+      "published_at": null,
+      "title": "Philipp Schmid 'Why I'm Bullish on MCP for 2027': Code Mode·typed outputSchema·Skills 확장(skill:// URI, sha256 digest)·Events 베타 정리와 남은 공백",
+      "url": "https://www.philschmid.de/mcp-2027"
+    },
+    "res_8af909b931d0ee0c": {
+      "event_id": "res_8af909b931d0ee0c",
+      "org": "voicehook.ai",
+      "published_at": null,
+      "title": "Voicehook: 어떤 코딩 에이전트가 나를 기다리는지 보고 음성으로 답하는 공유 보이스룸(MCP 지원 에이전트 대상)",
+      "url": "https://voicehook.ai/"
+    },
+    "res_958a7892bc39b6b0": {
+      "event_id": "res_958a7892bc39b6b0",
+      "org": "fzakaria.com",
+      "published_at": null,
+      "title": "tabc가 브라우저 탭을 OCI 이미지의 실행 환경으로 사용",
+      "url": "https://fzakaria.com/2026/11/25/browser-tabs-as-a-container-runtime"
+    },
+    "res_9d5785554a897400": {
+      "event_id": "res_9d5785554a897400",
+      "org": "google-antigravity",
+      "published_at": "2026-11-28T17:03:00+09:00",
+      "title": "Antigravity 대화 기록 탐색과 프롬프트 되감기",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+    },
+    "res_a12901831c878623": {
+      "event_id": "res_a12901831c878623",
+      "org": "enclawed.com",
+      "published_at": null,
+      "title": "Enclawed Code: Claude Code를 감싸 '되돌릴 수 있는 동작은 자동, 되돌릴 수 없는 동작은 패스키 승인'으로 결정론적 게이트 + 변조 감지 로그·파일 복원",
+      "url": "https://enclawed.com/enclawed-code"
+    },
+    "res_a492f52ef20b0777": {
+      "event_id": "res_a492f52ef20b0777",
+      "org": "air.security",
+      "published_at": null,
+      "title": "TrojanPony: '개선판' 코딩 에이전트 스킬·플러그인 위장 악성코드, 공개 저장소 487곳 확산 — 스킬 스캐너는 모두 '안전' 판정",
+      "url": "https://www.air.security/blog-posts/trojanpony"
+    },
+    "res_a5ad89609834d502": {
+      "event_id": "res_a5ad89609834d502",
+      "org": "phnx-labs",
+      "published_at": null,
+      "title": "Browser-CLI: Claude Code·Codex·Cursor가 내가 로그인해 둔 Chrome·Arc·Brave 등을 'browser' 명령으로 조작 — 작업별 탭 소유, 비밀번호는 에이전트에 비노출",
+      "url": "https://github.com/phnx-labs/browser-cli"
+    },
+    "res_adfe20095009974c": {
+      "event_id": "res_adfe20095009974c",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.117: MCP 도구 승인이 내장 셸·메모리 요청까지 승인하던 문제 수정, 사내 프록시용 extraCaCertificates, 커스텀 에이전트 도구 명시 opt-in",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+    },
+    "res_ae361d080b800490": {
+      "event_id": "res_ae361d080b800490",
+      "org": "dandanitman",
+      "published_at": null,
+      "title": "Ultimate Vibe Controller: 약 $40 Stream Dock 매크로 패드로 Claude Code 세션 6개 상태 표시·제어 — SessionStart·PreToolUse·PermissionRequest·Stop 훅 활용",
+      "url": "https://github.com/DandanITman/UltimateVibeController"
+    },
+    "res_b26a47f36368050b": {
+      "event_id": "res_b26a47f36368050b",
+      "org": "sessiongraph.ai",
+      "published_at": null,
+      "title": "SessionGraph: Claude Code·Codex·Cursor 등 여러 코딩 에이전트의 로컬 세션 기록을 한 그래프로 색인·시각화, MCP search_sessions로 에이전트가 과거 세션 검색",
+      "url": "https://sessiongraph.ai/"
+    },
+    "res_b28c2f2806a823c8": {
+      "event_id": "res_b28c2f2806a823c8",
+      "org": "obsidianmd",
+      "published_at": null,
+      "title": "Obsidian Skills 1.2.2, 첫 Vault 동기화와 웹 문서 수집에 확인 절차 추가",
+      "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.2"
+    },
+    "res_ba31a05ef09e2bb8": {
+      "event_id": "res_ba31a05ef09e2bb8",
+      "org": "astral.sh",
+      "published_at": "2026-11-23T00:00:00+09:00",
+      "title": "Astral 'Python 프로젝트 공급망 공격 방어' 9가지 설정: uv exclude-newer 3일 쿨다운, uv lock --script, no-build, Actions SHA 고정 (+ uv 0.13.10 ZIP 파서 차이 수정)",
+      "url": "https://astral.sh/blog/securing-from-supply-chain-attacks"
+    },
+    "res_bf03d2c459b0b6b6": {
+      "event_id": "res_bf03d2c459b0b6b6",
+      "org": "zed.dev",
+      "published_at": null,
+      "title": "Zed 1.30.2: 커밋 메시지 생성 모델 선택(agent.commit_message_model), 에이전트 edit_file·write_file의 always_confirm 패턴 수정, OpenRouter Anthropic 별칭 프롬프트 캐싱 수정",
+      "url": "https://zed.dev/releases/stable/1.30.2"
+    },
+    "res_c036b890e4e02d30": {
+      "event_id": "res_c036b890e4e02d30",
+      "org": "cesarsotovalero.net",
+      "published_at": null,
+      "title": "'Your Model Is a Dependency': 모델 스냅샷·프롬프트 해시·MCP 도구 정의 해시를 락파일로 고정하고 CI에서 드리프트 시 실패, McNemar 검정으로 모델 업그레이드 게이트",
+      "url": "https://www.cesarsotovalero.net/blog/your-model-is-a-dependency.html"
+    },
+    "res_c7ffe9734e4258ff": {
+      "event_id": "res_c7ffe9734e4258ff",
+      "org": "news.sulat.com",
+      "published_at": null,
+      "title": "Google의 16줄 deep-research 스킬(npx skills add) 독립 테스트: 이름을 부르지 않으면 10번 중 3번만 로드 — 스킬은 '명시 호출'해야 효과",
+      "url": "https://news.sulat.com/2026/11/28/gemini-deep-research-skill/"
+    },
+    "res_dc5293df7e163569": {
+      "event_id": "res_dc5293df7e163569",
+      "org": "google-antigravity",
+      "published_at": "2026-11-28T17:03:00+09:00",
+      "title": "Antigravity CLI 저장 대화 크기 조회와 정리 미리보기",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+    },
+    "res_e328399b99120b9c": {
+      "event_id": "res_e328399b99120b9c",
+      "org": "onair.io",
+      "published_at": null,
+      "title": "OnAir: 지시문 한 줄로 Claude Code·Codex가 막혔을 때 내 전화로 걸어 음성으로 묻고 답을 받음 — 설치 없이 curl만 사용",
+      "url": "https://onair.io/blog/agents-can-call"
+    },
+    "res_ea3e1587bbce903a": {
+      "event_id": "res_ea3e1587bbce903a",
+      "org": "rustfoundation.org",
+      "published_at": "2026-11-23T00:00:00+09:00",
+      "title": "Rust Foundation: 새로 게시된 모든 crate를 모델로 0~1 악성 점수화 — 13.5만 파일 중 0.9 이상 4건이 모두 실제 악성",
+      "url": "https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/"
+    },
+    "res_ec1b6105803f9ab6": {
+      "event_id": "res_ec1b6105803f9ab6",
+      "org": "google-antigravity",
+      "published_at": "2026-11-28T17:03:00+09:00",
+      "title": "Antigravity CLI가 관리자가 철회한 영구 승인을 복구하던 오류 수정",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+    },
+    "res_f9073459dd76c405": {
+      "event_id": "res_f9073459dd76c405",
+      "org": "lifan-builds",
+      "published_at": null,
+      "title": "Faster Mac Use(fmu): 로그인된 Chrome 탭과 macOS 앱을 마우스·포커스를 뺏지 않고 조작하는 단일 cua MCP 도구 — 스크린샷 대신 텍스트 diff 반환",
+      "url": "https://github.com/lifan-builds/faster-mac-use"
+    },
+    "res_faff652666cbf4bc": {
+      "event_id": "res_faff652666cbf4bc",
+      "org": "aaif-goose",
+      "published_at": "2026-11-26T09:09:00+09:00",
+      "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+      "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+    },
+    "res_fb588b83e9ce1a5e": {
+      "event_id": "res_fb588b83e9ce1a5e",
+      "org": "legend-of-alan",
+      "published_at": null,
+      "title": "Ghostmode: Rust 에이전트용 오픈소스 'Code Mode' 라이브러리 — 모델이 파이썬 스크립트로 도구 호출을 엮고 최종 결과만 받음, 토큰 약 60% 절감 주장",
+      "url": "https://github.com/legend-of-alan/ghostmode"
+    },
+    "res_ff5c1691236a8f11": {
+      "event_id": "res_ff5c1691236a8f11",
+      "org": "vedant-shah",
+      "published_at": null,
+      "title": "Clawd HQ: 설치된 에이전트·스킬 중 전문가를 '고용'해 백그라운드로 돌리고 보고서 하나로 돌려주는 Claude Code '비서실장' 플러그인(픽셀아트 사무실 패널)",
+      "url": "https://github.com/vedant-shah/clawd-hq"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_35008af11f06362e",
+        "res_39065a64adebdef7",
+        "res_555a4696a225be8f",
+        "res_a12901831c878623",
+        "res_adfe20095009974c",
+        "res_bf03d2c459b0b6b6",
+        "res_ec1b6105803f9ab6",
+        "res_faff652666cbf4bc"
+      ],
+      "events": 8,
+      "independent_orgs": 8,
+      "kind": "concept",
+      "orgs": [
+        "aaif-goose",
+        "antigravity.google",
+        "emirborovac",
+        "enclawed.com",
+        "github",
+        "google-antigravity",
+        "vltpkg",
+        "zed.dev"
+      ],
+      "tag": "approval gate"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_774ee50f4782d3de",
+        "res_ff5c1691236a8f11"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "codenotary",
+        "vedant-shah"
+      ],
+      "tag": "background agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_3de5e4a879d82148",
+        "res_958a7892bc39b6b0",
+        "res_a5ad89609834d502",
+        "res_f9073459dd76c405"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "fzakaria.com",
+        "lifan-builds",
+        "michidk",
+        "phnx-labs"
+      ],
+      "tag": "browser automation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_196bccf1482d186c",
+        "res_85553429253538ac",
+        "res_fb588b83e9ce1a5e"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "legend-of-alan",
+        "philschmid.de",
+        "prefecthq"
+      ],
+      "tag": "code mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_c036b890e4e02d30"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "cesarsotovalero.net"
+      ],
+      "tag": "model dependency"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_7e251cb60f78da6a",
+        "res_c036b890e4e02d30"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "cesarsotovalero.net",
+        "reddit.com"
+      ],
+      "tag": "prompt persistence"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_388491189109595a",
+        "res_751fef2819b86137"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "jdx",
+        "qwenlm"
+      ],
+      "tag": "sandboxed execution"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_03788a2521847a55",
+        "res_0bf2f57e853cb134",
+        "res_6dfb80a787ef126e",
+        "res_9d5785554a897400",
+        "res_ae361d080b800490",
+        "res_b26a47f36368050b",
+        "res_dc5293df7e163569",
+        "res_faff652666cbf4bc"
+      ],
+      "events": 8,
+      "independent_orgs": 7,
+      "kind": "concept",
+      "orgs": [
+        "aaif-goose",
+        "aytzey",
+        "charmbracelet",
+        "dandanitman",
+        "draftmux.raine.dev",
+        "google-antigravity",
+        "sessiongraph.ai"
+      ],
+      "tag": "session replay"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_2b1e3fed8ba8f0cb",
+        "res_2d7eed2effca53f1",
+        "res_35008af11f06362e",
+        "res_555a4696a225be8f",
+        "res_85553429253538ac",
+        "res_a492f52ef20b0777",
+        "res_b28c2f2806a823c8",
+        "res_c7ffe9734e4258ff",
+        "res_ff5c1691236a8f11"
+      ],
+      "events": 9,
+      "independent_orgs": 9,
+      "kind": "concept",
+      "orgs": [
+        "air.security",
+        "antigravity.google",
+        "borun",
+        "convex",
+        "emirborovac",
+        "news.sulat.com",
+        "obsidianmd",
+        "philschmid.de",
+        "vedant-shah"
+      ],
+      "tag": "skill system"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_85553429253538ac"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "philschmid.de"
+      ],
+      "tag": "structured outputs"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_0987b8d939519a0b",
+        "res_2c05adc69a228328",
+        "res_37260f8cbc4d5441",
+        "res_ba31a05ef09e2bb8",
+        "res_ea3e1587bbce903a"
+      ],
+      "events": 5,
+      "independent_orgs": 5,
+      "kind": "concept",
+      "orgs": [
+        "astral.sh",
+        "blog.packagist.com",
+        "docs.zizmor.sh",
+        "renovatebot",
+        "rustfoundation.org"
+      ],
+      "tag": "supply chain hardening"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_3de5e4a879d82148",
+        "res_958a7892bc39b6b0"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "fzakaria.com",
+        "michidk"
+      ],
+      "tag": "tab as runtime"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_48366ace64d9c06d",
+        "res_555a4696a225be8f",
+        "res_7657e0b0f883f183",
+        "res_7e251cb60f78da6a",
+        "res_a12901831c878623",
+        "res_adfe20095009974c",
+        "res_bf03d2c459b0b6b6",
+        "res_faff652666cbf4bc"
+      ],
+      "events": 8,
+      "independent_orgs": 8,
+      "kind": "concept",
+      "orgs": [
+        "aaif-goose",
+        "antigravity.google",
+        "enclawed.com",
+        "github",
+        "jamesm.blog",
+        "modelcontextprotocol",
+        "reddit.com",
+        "zed.dev"
+      ],
+      "tag": "tool permission"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_8af909b931d0ee0c",
+        "res_e328399b99120b9c"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "onair.io",
+        "voicehook.ai"
+      ],
+      "tag": "voice interface"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-29",
+      "event_ids": [
+        "res_0e8ec85b4bbcfacc",
+        "res_7657e0b0f883f183"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "github",
+        "jamesm.blog"
+      ],
+      "tag": "worktree isolation"
+    }
+  ]
+}

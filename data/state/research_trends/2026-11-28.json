@@ -1,0 +1,517 @@
+{
+  "active_sources": 6,
+  "date": "2026-11-28",
+  "refs": {
+    "res_013e950d6d5196a7": {
+      "event_id": "res_013e950d6d5196a7",
+      "org": "google-gemini",
+      "published_at": null,
+      "title": "Gemini CLI v0.70.0: 안전하지 않은 권한의 시스템 MCP 서버 건너뛰기, 셸 승인 정책 매칭 강화",
+      "url": "https://github.com/google-gemini/gemini-cli/releases"
+    },
+    "res_071c4a3abe7b7d37": {
+      "event_id": "res_071c4a3abe7b7d37",
+      "org": "fus3r",
+      "published_at": null,
+      "title": "MarginCue: Enter 전에 Claude Code·Codex가 프롬프트를 어떻게 읽을지 미리 보여주고, 저장소에 없는 이름을 잡아주는 플러그인",
+      "url": "https://github.com/fus3r/margincue"
+    },
+    "res_089c6c3547cee820": {
+      "event_id": "res_089c6c3547cee820",
+      "org": "openai",
+      "published_at": "2026-11-24T00:00:00Z",
+      "title": "OpenAI Agents SDK 0.26.0 Docker 샌드박스 세션 호환성 변경",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.0"
+    },
+    "res_12b30e0b7c1e0085": {
+      "event_id": "res_12b30e0b7c1e0085",
+      "org": "openai",
+      "published_at": "2026-11-24T00:00:00+09:00",
+      "title": "Codex, 연결 앱 도구별 승인 검토자 설정",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+    },
+    "res_22070acbf02586b3": {
+      "event_id": "res_22070acbf02586b3",
+      "org": "google-antigravity",
+      "published_at": null,
+      "title": "Antigravity CLI 파일 URI에도 권한 검사 적용",
+      "url": "https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md"
+    },
+    "res_2f84414d06cdf659": {
+      "event_id": "res_2f84414d06cdf659",
+      "org": "agentworkforce",
+      "published_at": "2026-11-19T15:32:00Z",
+      "title": "Agent Relay: Claude Code의 AskUserQuestion을 인박스로 라우팅해 원격 응답",
+      "url": "https://github.com/AgentWorkforce/relay/releases/tag/v18.11.0"
+    },
+    "res_32af39aae613f476": {
+      "event_id": "res_32af39aae613f476",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code, Skill 로딩 시 셸 명령 차단 Hook 신설",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+    },
+    "res_36a4fab3f77cb500": {
+      "event_id": "res_36a4fab3f77cb500",
+      "org": "genesisagentinfra",
+      "published_at": null,
+      "title": "Genesis: 에이전트 변경 중 테스트 안 된·위험한 부분을 비즈니스 흐름 지도로 보여주는 Claude Code·Codex 스킬 (인용-스냅샷 검증)",
+      "url": "https://github.com/GenesisAgentInfra/genesis"
+    },
+    "res_47462a356faf7f2f": {
+      "event_id": "res_47462a356faf7f2f",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex exec resume, 샌드박스 권한과 작업 루트 복원",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+    },
+    "res_4b842a52af14a266": {
+      "event_id": "res_4b842a52af14a266",
+      "org": "hatchet-dev",
+      "published_at": null,
+      "title": "Brickie(Hatchet): 내 K8s·클라우드 계정에서 스냅샷·포크 가능한 에이전트 샌드박스 운영",
+      "url": "https://github.com/hatchet-dev/brickie"
+    },
+    "res_4d9c4f06ce7fed7f": {
+      "event_id": "res_4d9c4f06ce7fed7f",
+      "org": "wakeshift",
+      "published_at": null,
+      "title": "Wakeshift: MCP Events(SEP-3415)로 Claude Code·Codex 에이전트를 외부 이벤트에 '깨우는' 오픈소스 서버",
+      "url": "https://github.com/wakeshift/server"
+    },
+    "res_52908dbef345e72f": {
+      "event_id": "res_52908dbef345e72f",
+      "org": "blog.modelcontextprotocol.io",
+      "published_at": "2026-11-11T00:00:00+09:00",
+      "title": "MCP 2주년: Events 베타(11월), Skills over MCP 베타, 6개월 주기 릴리스와 다음 스펙 2027-03-30",
+      "url": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/"
+    },
+    "res_59035549364468ce": {
+      "event_id": "res_59035549364468ce",
+      "org": "icons8",
+      "published_at": null,
+      "title": "Hub(Icons8): Claude Code·Codex 세션 최대 100개를 코디네이터 세션 하나로 지휘하고 결정만 웹·텔레그램으로 올리는 오픈소스 디스패처",
+      "url": "https://github.com/icons8/hub"
+    },
+    "res_5dd5550eb6b35ed7": {
+      "event_id": "res_5dd5550eb6b35ed7",
+      "org": "antigravity.google",
+      "published_at": "2026-11-23T00:00:00+09:00",
+      "title": "Antigravity 앱 v2.34~2.35: MCP Apps 지원, 에이전트용 대화 관리 API, 무제한 로컬 대화 기록, 턴 중 모델 전환",
+      "url": "https://antigravity.google/changelog"
+    },
+    "res_67f266c6478c2676": {
+      "event_id": "res_67f266c6478c2676",
+      "org": "harsh-1877",
+      "published_at": null,
+      "title": "Dev-Mem(dev-memo): 훅으로 결정·실패 시도를 캡처해 SQLite 지식 그래프로 세션 간 주입하는 코딩 에이전트 메모리",
+      "url": "https://github.com/HarsH-1877/Dev-Mem"
+    },
+    "res_698c10e21200fa45": {
+      "event_id": "res_698c10e21200fa45",
+      "org": "scarif-labs",
+      "published_at": null,
+      "title": "Horus: 오래된 안드로이드 폰을 루트 없이 Alpine Linux(PRoot) 기반 Claude Code·Codex·OpenCode 실행 박스로",
+      "url": "https://github.com/scarif-labs/horus"
+    },
+    "res_6e1e89aba6058537": {
+      "event_id": "res_6e1e89aba6058537",
+      "org": "masondata.ai",
+      "published_at": null,
+      "title": "Mason: 선택한 Postgres 테이블을 DuckDB로 동기화해 분석 쿼리를 가속하는 오픈소스 읽기 복제본, MCP 서버·컬럼/행 권한 내장",
+      "url": "https://masondata.ai/"
+    },
+    "res_723ea261c5c69e23": {
+      "event_id": "res_723ea261c5c69e23",
+      "org": "workspace.google.com",
+      "published_at": "2026-11-24T00:00:00Z",
+      "title": "Google Workspace: 2027년 2월 1일부터 AI 에이전트는 Gmail·Drive·Calendar 등 데이터에 Google MCP 서버(또는 Workspace CLI)로만 접근해야 함 — 8개 MCP 서버 GA·사용 티어 도입",
+      "url": "https://workspace.google.com/terms/ai-tools"
+    },
+    "res_75b3bfb895a98161": {
+      "event_id": "res_75b3bfb895a98161",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.328~2.1.329: mcp_tool 훅에 \"onFailure\": \"block\", Code Mode PreToolUse 훅 오류 시 기본 통과로 변경",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    "res_75f13a05c7524853": {
+      "event_id": "res_75f13a05c7524853",
+      "org": "learn.chatgpt.com",
+      "published_at": "2026-11-20T00:00:00+09:00",
+      "title": "Codex CLI 0.171.0: `codex exec --remote <ADDR>`와 /rc·/remote 원격 제어",
+      "url": "https://learn.chatgpt.com/docs/changelog"
+    },
+    "res_76be8416a1f23e39": {
+      "event_id": "res_76be8416a1f23e39",
+      "org": "mario12358",
+      "published_at": null,
+      "title": "Telesma: 스펙→명확화 질문→계획→구현·테스트·커밋을 파일 상태로 이어가는 Claude Code 자율 개발 루프",
+      "url": "https://github.com/mario12358/telesma"
+    },
+    "res_85868af561195420": {
+      "event_id": "res_85868af561195420",
+      "org": "anomalyco",
+      "published_at": "2026-11-26T09:59:00+09:00",
+      "title": "OpenCode 자동화는 한 번 실패해도 다음 회차 실행",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.2"
+    },
+    "res_88b8da351d0ce3aa": {
+      "event_id": "res_88b8da351d0ce3aa",
+      "org": "0x67",
+      "published_at": null,
+      "title": "Agent Playbook: 의존성·배포·DB 변경 전 승인 Hook",
+      "url": "https://github.com/0x67/agent-playbook"
+    },
+    "res_a579e2b7f7e9f6c3": {
+      "event_id": "res_a579e2b7f7e9f6c3",
+      "org": "havoptic.com",
+      "published_at": "2026-11-26T00:00:00+09:00",
+      "title": "Antigravity CLI v1.5.15~1.5.18: 자동 컴팩션 임계값 설정, ~/.agents/skills 교차 도구 스킬, -r 대화 재개, /thinking 스트리밍",
+      "url": "https://www.havoptic.com/releases/antigravity-cli/2026/11"
+    },
+    "res_a664ef74399681ab": {
+      "event_id": "res_a664ef74399681ab",
+      "org": "genesisagentinfra",
+      "published_at": null,
+      "title": "Genesis Map으로 커밋의 영향 경로와 테스트 공백 검토",
+      "url": "https://github.com/GenesisAgentInfra/genesis"
+    },
+    "res_a78c378ac40cf5b8": {
+      "event_id": "res_a78c378ac40cf5b8",
+      "org": "harsh-1877",
+      "published_at": null,
+      "title": "Dev-Mem: 코딩 에이전트용 로컬 SQLite 지식 그래프 메모리 (훅 주입 + MCP)",
+      "url": "https://github.com/HarsH-1877/Dev-Mem"
+    },
+    "res_adfe20095009974c": {
+      "event_id": "res_adfe20095009974c",
+      "org": "github",
+      "published_at": "2026-11-27T22:04:00+09:00",
+      "title": "Copilot CLI, MCP 서버 승인과 내장 도구 승인 분리",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+    },
+    "res_b7fcff587d4ca6ec": {
+      "event_id": "res_b7fcff587d4ca6ec",
+      "org": "anomalyco",
+      "published_at": "2026-11-23T18:22:00+09:00",
+      "title": "OpenCode, 타이머·cron·MCP 이벤트 자동화 추가",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.0"
+    },
+    "res_c0541e1caf06e470": {
+      "event_id": "res_c0541e1caf06e470",
+      "org": "support.claude.com",
+      "published_at": null,
+      "title": "Claude: 연결 앱(커넥터)으로 파일 보내기·가져오기 베타",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes"
+    },
+    "res_c90fedd56e8224db": {
+      "event_id": "res_c90fedd56e8224db",
+      "org": "charmbracelet",
+      "published_at": "2026-11-19T17:30:00Z",
+      "title": "Crush v0.102.0: MCP Channels(서버→세션 푸시 이벤트)와 서브에이전트별 프롬프트 교체",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v0.102.0"
+    },
+    "res_dbd409e89dd1fc24": {
+      "event_id": "res_dbd409e89dd1fc24",
+      "org": "openai",
+      "published_at": "2026-11-24T09:03:00+09:00",
+      "title": "Codex CLI에서 대화와 하위 에이전트 기록을 링크로 열기",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+    },
+    "res_dee0c6383f0f2b94": {
+      "event_id": "res_dee0c6383f0f2b94",
+      "org": "learn.chatgpt.com",
+      "published_at": null,
+      "title": "Codex CLI 0.171~0.172: TUI 워크스페이스 기본화, 스레드 링크로 저장 대화·중첩 에이전트 열기, 커스텀 MCP 상태줄",
+      "url": "https://learn.chatgpt.com/docs/changelog"
+    },
+    "res_e363023e52344de2": {
+      "event_id": "res_e363023e52344de2",
+      "org": "pydantic",
+      "published_at": null,
+      "title": "Pydantic AI 실시간 세션의 동적 도구 노출",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.76.0"
+    },
+    "res_e730c53309ac7f5e": {
+      "event_id": "res_e730c53309ac7f5e",
+      "org": "anthropics",
+      "published_at": "2026-11-24T00:00:00Z",
+      "title": "Claude Code, MCP 서버 제공 Skills 직접 노출(beta)",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+    },
+    "res_f1c7f81a7a2b035f": {
+      "event_id": "res_f1c7f81a7a2b035f",
+      "org": "anthropics",
+      "published_at": "2026-11-19T22:14:00Z",
+      "title": "Claude Code 2.1.329~2.1.330: 예약 작업·/loop 최대 30일로 연장, /tasks에서 예약 작업 관리",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    },
+    "res_ff491dfddc749951": {
+      "event_id": "res_ff491dfddc749951",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.327~2.1.332 권한·샌드박스 강화 묶음: 심볼릭 링크 거부, rm 승인 확대, 샌드박스 실패 시 Bash 거부, OAuth 토큰 접두사 oat02-",
+      "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_32af39aae613f476",
+        "res_75b3bfb895a98161",
+        "res_88b8da351d0ce3aa",
+        "res_ff491dfddc749951"
+      ],
+      "events": 4,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "0x67",
+        "anthropics"
+      ],
+      "tag": "approval hooks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_013e950d6d5196a7",
+        "res_12b30e0b7c1e0085",
+        "res_adfe20095009974c"
+      ],
+      "events": 3,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "github",
+        "google-gemini",
+        "learn.chatgpt.com",
+        "openai"
+      ],
+      "tag": "approval policy"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_85868af561195420",
+        "res_b7fcff587d4ca6ec",
+        "res_f1c7f81a7a2b035f"
+      ],
+      "events": 3,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco",
+        "anthropics"
+      ],
+      "tag": "background automation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_36a4fab3f77cb500",
+        "res_a664ef74399681ab"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "genesisagentinfra"
+      ],
+      "tag": "business flow map"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_59035549364468ce",
+        "res_5dd5550eb6b35ed7"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "antigravity.google",
+        "icons8"
+      ],
+      "tag": "conversation management"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_071c4a3abe7b7d37",
+        "res_a579e2b7f7e9f6c3"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "fus3r",
+        "havoptic.com"
+      ],
+      "tag": "cross tool skills"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_e363023e52344de2"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "pydantic"
+      ],
+      "tag": "dynamic tool exposure"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_67f266c6478c2676",
+        "res_a78c378ac40cf5b8"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "harsh-1877"
+      ],
+      "tag": "knowledge graph memory"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_4d9c4f06ce7fed7f",
+        "res_52908dbef345e72f",
+        "res_b7fcff587d4ca6ec",
+        "res_c90fedd56e8224db"
+      ],
+      "events": 4,
+      "independent_orgs": 5,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco",
+        "blog.modelcontextprotocol.io",
+        "charmbracelet",
+        "claude.com",
+        "wakeshift"
+      ],
+      "tag": "mcp events"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_6e1e89aba6058537",
+        "res_723ea261c5c69e23",
+        "res_c0541e1caf06e470"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "masondata.ai",
+        "support.claude.com",
+        "workspace.google.com"
+      ],
+      "tag": "protected data access"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_2f84414d06cdf659",
+        "res_75f13a05c7524853"
+      ],
+      "events": 2,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "agentworkforce",
+        "learn.chatgpt.com",
+        "openai"
+      ],
+      "tag": "remote control"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_089c6c3547cee820",
+        "res_22070acbf02586b3",
+        "res_47462a356faf7f2f",
+        "res_4b842a52af14a266",
+        "res_698c10e21200fa45"
+      ],
+      "events": 5,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity",
+        "hatchet-dev",
+        "openai",
+        "scarif-labs"
+      ],
+      "tag": "sandboxed execution"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_47462a356faf7f2f",
+        "res_dbd409e89dd1fc24",
+        "res_dee0c6383f0f2b94"
+      ],
+      "events": 3,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "learn.chatgpt.com",
+        "openai"
+      ],
+      "tag": "session replay"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_52908dbef345e72f",
+        "res_a579e2b7f7e9f6c3",
+        "res_e730c53309ac7f5e"
+      ],
+      "events": 3,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "blog.modelcontextprotocol.io",
+        "claude.com",
+        "havoptic.com"
+      ],
+      "tag": "skills over mcp"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-11-28",
+      "event_ids": [
+        "res_76be8416a1f23e39"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "mario12358"
+      ],
+      "tag": "spec driven development"
+    }
+  ]
+}
