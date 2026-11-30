@@ -1,3 +1,6 @@
+from pathlib import Path
+
+from radar.models import CATEGORIES
 from radar.llm import ModelConfig, OpenAIEvaluator, _structured_schema
 from radar.research_cards import SynthCard, build_card
 
@@ -123,3 +126,24 @@ def test_synthesis_retries_a_schema_error_once(tmp_path):
     evaluator = OpenAIEvaluator(config, "k", tmp_path, NOW, post=post)
     assert evaluator.synthesize({"claims": []}) == answer()
     assert len(calls) == 2
+
+
+def test_security_category_and_proposed_categories_reach_the_model():
+    result = checked(claim())
+    result.event.members[0].finding.proposed_categories = ["에이전트 확장 수단"]
+    seen = []
+
+    def synthesize(payload):
+        seen.append(payload)
+        return answer(category="보안·운영")
+
+    card = build_card(result, synthesize, allow_partial_why=True)
+    assert card.category == "보안·운영"
+    assert seen[0]["members"][0]["proposed_categories"] == ["에이전트 확장 수단"]
+
+
+def test_synthesis_prompt_defines_every_category():
+    prompt = (Path(__file__).parent.parent / "prompts/synthesize.md").read_text(
+        encoding="utf-8"
+    )
+    assert [name for name in CATEGORIES if f"- {name}:" not in prompt] == []

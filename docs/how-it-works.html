@@ -329,9 +329,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-30</span>
-    <span>마지막 반영: v2 떠오르는 개념, Actions 운영 설정(coverage·관측 env)</span>
+    <span>마지막 반영: 하루 한도 250회·$1.00, 과거 날짜 재생성</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
-    <span>예산 $0.60/일</span>
+    <span>예산 $1.00/일 · 250회</span>
   </div>
 </header>
 
@@ -715,7 +715,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>재사용과 예산</h3>
     <p class="files"><code>radar/analysis.py</code> (<code>save_analysis</code>, <code>recent_analyses</code>) · <code>radar/llm.py</code> (<code>_request</code>, <code>candidate_budget</code>) · Actions 변수 <code>RADAR_*</code></p>
     <div class="grid">
-      <div class="tile"><span class="big">$0.60</span><h4>일 예산</h4><p>호출 전 예약, 끝나면 실제 토큰으로 정산</p></div>
+      <div class="tile"><span class="big">$1.00</span><h4>일 예산</h4><p>호출 전 예약, 끝나면 실제 토큰으로 정산</p></div>
       <div class="tile"><span class="big">101</span><h4>하루 최대 호출</h4><p>후보 1건 = 평가 + 판정 2회, 헤드라인 1회분 예약, 1차 판정은 60건당 1회</p></div>
       <div class="tile"><span class="big">32</span><h4>11-22 호출</h4><p>입력 88k · 출력 12k 토큰, 약 $0.12</p></div>
       <div class="tile"><span class="big">캐시</span><h4>재평가 안 함</h4><p>(사건, 리비전, 분석기 버전)이 같으면 저장된 결과 재사용</p></div>
@@ -826,7 +826,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/research_slice.py</code> · <code>radar/__main__.py</code> · <code>radar/demo.py</code> (<code>demo_research</code>) · <code>.github/workflows/daily.yml</code></p>
     <p>KST 발행일 D는 묶음 D−1을 읽는다. 필요한 설정은 <code>RADAR_MODEL</code>·예산·단가, <code>OPENAI_API_KEY</code>, <code>RESEARCH_DATABASE_URL</code>이다. 순서는 읽기 → 묶기 → 사건별 (재검증 → 합성) → 선별 → 헤드라인 → 발행이다.</p>
     <p>묶기에는 최근 7일 v2 카드(최대 150개)의 제목과 첫 what 문장을 함께 넘긴다. 이미 보여준 revision 그대로인 사건은 재검증 전에 뺀다. 남은 사건은 중요도, 합의, 발견 수 순으로 하나씩 처리하고, 예산에 막히면 멈추며 남은 수를 <code>deferred</code>로 남긴다. 다음 날로 이월하지 않는다.</p>
-    <p>실행 요약의 소스 수는 리서치 실행 6개 기준(완료·미완료·누락)이다. <code>--no-llm</code>은 합성 리서치 행과 스텁 모델로 미리보기를 만든다. 실행마다 report job 표에 리서치 실행 수(<code>coverage</code>)를 남긴다. <code>DATABASE_URL</code>은 실행 사용량 기록에만 쓴다. Actions 제한 시간은 40분이다.</p>
+    <p>실행 요약의 소스 수는 리서치 실행 6개 기준(완료·미완료·누락)이다. <code>--no-llm</code>은 합성 리서치 행과 스텁 모델로 미리보기를 만든다. 실행마다 report job 표에 리서치 실행 수(<code>coverage</code>)를 남긴다. <code>DATABASE_URL</code>은 실행 사용량 기록에만 쓴다. Actions 제한 시간은 120분이다. 모델 호출 상한은 <code>RADAR_MAX_CALLS</code>(없으면 101, 최대 500)와 일 예산 <code>RADAR_DAILY_BUDGET_USD</code>이며 운영 값은 250회·$1.00이다.</p>
+  </article>
+  <article class="module">
+    <h3>과거 날짜 다시 만들기</h3>
+    <p class="files"><code>radar/rewind.py</code> · <code>.github/scripts/generate.sh</code> · <code>daily.yml</code></p>
+    <p><code>radar rewind --since D</code>는 D부터의 브리핑·인덱스·노출 기록·리서치 상태를 지우고 manifest를 그 전 발행일로 되돌린다(그 전 발행분이 없으면 거부). Actions 입력 <code>rebuild_since</code>는 되돌린 뒤 D부터 오늘까지 차례로 발행하고, 하루라도 실패하면 <code>data/</code>를 원래대로 복구한다(예산 장부는 남긴다). <code>max_calls</code>·<code>budget_usd</code> 입력은 그 실행에만 적용된다. <code>migrate_db</code>는 관측 DB의 없는 테이블을 만든다.</p>
   </article>
   <article class="module">
     <h3>떠오르는 개념(v2)</h3>
@@ -864,7 +869,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>카드 합성</h3>
     <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
     <p>남은 사건마다 모델을 1회 호출한다(출력 상한 3000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
-    <p>인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
+    <p>분류는 관심 12개에 <code>보안·운영</code>과 <code>기타</code>를 더한 14개 중 하나이며, 프롬프트가 각 뜻을 알려 주고 발견의 <code>proposed_categories</code>를 참고로 넘긴다. 인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
     <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 문장 단위로 대조하지 않는다.</p>
   </article>
   <article class="module">
@@ -928,6 +933,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <tbody>
       <tr><td>수집 소스</td><td><code>config/sources.yaml</code></td><td>32곳</td></tr>
       <tr><td>관심 분류·별칭·가중치</td><td><code>config/interests.yaml</code></td><td>12개, ×3/×2</td></tr>
+      <tr><td>카드 분류</td><td><code>radar/models.py</code> <code>CATEGORIES</code>, <code>prompts/synthesize.md</code>, <code>web/src/lib/radar.ts</code></td><td>관심 12개 + 보안·운영 + 기타</td></tr>
       <tr><td>interest 풀 기준</td><td><code>interests.yaml threshold</code></td><td>2</td></tr>
       <tr><td>후보 수 (1차 판정 실패 시)</td><td><code>pipeline.yaml min/target/max</code></td><td>8 / 15 / 25</td></tr>
       <tr><td>풀 비율 (1차 판정 실패 시)</td><td><code>pipeline.yaml pool_percent</code></td><td>40 / 35 / 25</td></tr>
@@ -944,10 +950,10 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>평가 비용 한도</td><td><code>radar/experiment.py</code></td><td>1회 $0.30, 한국 시간 월 $5. 동일 프롬프트·모델·입력 배치는 캐시 재사용.</td></tr>
       <tr><td>표본 추출</td><td><code>gold sample --n 100 --seed 1</code></td><td>층마다 최대 2건 우선 확보. 문턱 ±5점은 잔여 추첨 가중치 3배. 기존 사건과 URL 제외.</td></tr>
       <tr><td>정답 세트 보류 할당</td><td><code>radar/gold.py</code>의 <code>split_for</code></td><td>25%</td></tr>
-      <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $0.60</td></tr>
+      <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $1.00, 250회</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>16:07, 19:37 UTC (KST 01:07, 04:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
-      <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 60</td></tr>
+      <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>level×15, 합의 +15, 공식 +10, partial −10, 최저 40, must_know 70, worth_trying 50, why partial 허용, 원문 fetch 200</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
     </tbody>

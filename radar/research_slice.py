@@ -204,8 +204,12 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
                 blocked = evaluator.last_budget_block
                 failures["synthesize"] += 1
         items.append((checked, card))
+        failed = checked.rejection == "judge_failed" or (
+            card is None and not checked.rejection
+        )
         records.append(
             dict(
+                error=getattr(evaluator, "last_error", None) if failed else None,
                 event_id=event.event_id,
                 revision=event.revision,
                 entry_keys=[m.entry_key for m in event.members],

@@ -58,6 +58,7 @@ def _payload(checked, usable):
                     for name in ("title", "what", "why", "how", "detailed_explanation")
                 },
                 "constraints": m.finding.constraints[:10],
+                "proposed_categories": m.finding.proposed_categories[:5],
             }
             for m in checked.event.members
         ],
