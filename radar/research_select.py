@@ -22,7 +22,7 @@ class ResearchSettings(Contract):
     # Any card below this score becomes worth_watching.
     worth_trying_score: float = Field(default=50, ge=0, le=100)
     allow_partial_why: bool = True
-    max_fetches: int = Field(default=60, ge=1)
+    max_fetches: int = Field(default=200, ge=1)
 
 
 def load_research_settings(directory: Path) -> ResearchSettings:

@@ -169,12 +169,12 @@ def _run_command(arguments, data):
                     missing = [name for name in required if not os.environ.get(name)]
                     if missing:
                         raise ValueError("Missing settings: " + ", ".join(missing))
-                    config = ModelConfig(
-                        **{
-                            key: os.environ[name]
-                            for key, name in MODEL_SETTINGS.items()
-                        }
-                    )
+                    values = {
+                        key: os.environ[name] for key, name in MODEL_SETTINGS.items()
+                    }
+                    if limit := os.environ.get("RADAR_MAX_CALLS"):
+                        values["max_calls"] = limit
+                    config = ModelConfig(**values)
                     settings = load_research_settings(arguments.merge_config)
                     evaluator = OpenAIEvaluator(
                         config, os.environ["OPENAI_API_KEY"], data, started
@@ -310,7 +310,18 @@ def main() -> None:
     run.add_argument(
         "--no-llm", action="store_true", help="Publish synthetic preview data locally"
     )
+    rebuild = commands.add_parser(
+        "rewind", help="Drop publications from a date on so they can be rebuilt"
+    )
+    rebuild.add_argument("--since", type=date.fromisoformat, required=True)
+    rebuild.add_argument("--data", type=Path, default=Path("data"))
     arguments = parser.parse_args()
+    if arguments.command == "rewind":
+        from .rewind import rewind
+
+        rewind(arguments.data, arguments.since)
+        print(f"Rewound to before {arguments.since}")
+        return
 
     if arguments.command == "eval":
         evaluate_gold.command(arguments)

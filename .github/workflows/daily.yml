@@ -26,6 +26,19 @@ on:
         description: Redeploy the last validated snapshot
         type: boolean
         default: false
+      migrate_db:
+        description: Create missing tables in the observation database first
+        type: boolean
+        default: false
+      rebuild_since:
+        description: Drop and rebuild publications from this date through today (YYYY-MM-DD)
+        type: string
+      max_calls:
+        description: One-off model call limit for this run
+        type: string
+      budget_usd:
+        description: One-off daily budget for this run
+        type: string
 
 permissions: {}
 concurrency:
@@ -36,7 +49,7 @@ jobs:
   pipeline:
     if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 120
     permissions:
       contents: write
     outputs:
@@ -55,6 +68,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install ".[postgres]"
+      - name: Create missing observation tables
+        if: inputs.migrate_db
+        env:
+          DATABASE_URL: ${{ secrets.RADAR_DATABASE_URL }}
+        run: python -m radar ingest-db migrate
       - name: Generate briefing
         id: run
         if: '!inputs.deploy_only'
@@ -66,7 +84,9 @@ jobs:
           GITHUB_TOKEN: ${{ !inputs.no_llm && github.token || '' }}
           OPENAI_API_KEY: ${{ !inputs.no_llm && secrets.OPENAI_API_KEY || '' }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
-          RADAR_DAILY_BUDGET_USD: ${{ vars.RADAR_DAILY_BUDGET_USD }}
+          RADAR_DAILY_BUDGET_USD: ${{ inputs.budget_usd || vars.RADAR_DAILY_BUDGET_USD }}
+          RADAR_MAX_CALLS: ${{ inputs.max_calls || vars.RADAR_MAX_CALLS }}
+          REBUILD_SINCE: ${{ inputs.rebuild_since }}
           RADAR_INPUT_USD_PER_MILLION: ${{ vars.RADAR_INPUT_USD_PER_MILLION }}
           RADAR_OUTPUT_USD_PER_MILLION: ${{ vars.RADAR_OUTPUT_USD_PER_MILLION }}
           RADAR_FAIL_STAGE: ${{ inputs.fail_stage != 'none' && inputs.fail_stage || '' }}
@@ -80,7 +100,11 @@ jobs:
           if [[ "$RUN_PREVIEW" == true ]]; then
             args+=(--no-llm --data "$RUNNER_TEMP/radar-preview")
           fi
-          python -m radar run "${args[@]}"
+          if [[ -n "$REBUILD_SINCE" ]]; then
+            bash .github/scripts/generate.sh
+          else
+            python -m radar run "${args[@]}"
+          fi
       - name: Validate snapshot
         id: validate
         if: always()
