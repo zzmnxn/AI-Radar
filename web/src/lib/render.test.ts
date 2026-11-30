@@ -43,6 +43,12 @@ test("unknown block types are ignored", () => {
   assert.equal(html(Blocks, { blocks: [{ type: "iframe", src: "https://x" }] }), "");
 });
 
+test("advisories hide internal claim references but retain public identifiers", () => {
+  const out = html(Blocks, { blocks: [{ type: "advisory", ids: ["f:abc123#2", "CVE-2026-1"], affected: "1.x", fixed: null, action: "갱신", exploited: null }] });
+  assert.ok(!out.includes("f:abc123#2"));
+  assert.ok(out.includes("CVE-2026-1"));
+});
+
 const card = (id: string, tier: string, score: number, extra: object = {}) => ({
   card_id: id, event_id: id, revision: 1, title_ko: `제목 ${id}`, category: "에이전트 확장", tags: [], tier,
   what: [{ text: "바뀌었다.", claim_ids: ["c"] }], why: [], how: [], constraints: [],
@@ -69,12 +75,25 @@ test("a v2 briefing groups by tier and reports missing runs", () => {
 });
 
 test("unchecked AI text is shown apart from the verified sentences", () => {
-  const extra = { detail: "배경 설명", constraints: ["베타"], blocks: [{ type: "checklist", items: ["확인할 것"] }] };
+  const extra = { detail: "배경 설명", constraints: ["베타"], detail_blocks: [{ type: "checklist", items: ["확인할 것"] }] };
   const out = html(Edition, { briefing: { ...v2, cards: [card("a", "must_know", 90, extra)] } });
   const label = out.indexOf("원문 확인 안 됨");
   assert.ok(label > out.indexOf("바뀌었다."));
   for (const text of ["배경 설명", "베타", "확인할 것"]) assert.ok(out.indexOf(text) > label, text);
   assert.ok(!html(Edition, { briefing: v2 }).includes("원문 확인 안 됨"));
+});
+
+test("claim blocks sit outside the unchecked area and detail components inside", () => {
+  const extra = {
+    detail: "긴 배경",
+    blocks: [{ type: "callout", tone: "info", text: "확인된 블록" }],
+    detail_blocks: [{ type: "facts", items: [{ label: "버전", value: "0.172.0" }] }, { type: "text", title: "동작", body: "메모 설명" }],
+  };
+  const out = html(Edition, { briefing: { ...v2, cards: [card("a", "must_know", 90, extra)] } });
+  const label = out.indexOf("원문 확인 안 됨</p>");
+  assert.ok(out.indexOf("확인된 블록") < label);
+  for (const text of ["0.172.0", "메모 설명", "긴 배경"]) assert.ok(out.indexOf(text) > label, text);
+  assert.ok(out.includes("배경 더 읽기"));
 });
 
 test("a v1 archive still renders", () => {

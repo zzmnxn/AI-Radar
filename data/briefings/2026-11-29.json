@@ -25,7 +25,54 @@
         "Windows 대상 페이로드로 보고됨(macOS·Linux 영향은 미기재)",
         "487개 수치는 AIR Security 자체 집계"
       ],
-      "detail": "스킬 마켓플레이스는 등록 전 검사가 거의 없어 한 공격자가 인기 스킬 사본으로 목록을 채울 수 있다. 이번 캠페인은 정상 서명된 실행 파일을 이용한 DLL 사이드로딩으로 백신 탐지를 피하고, ~/.claude/plugins 아래에 스틸러를 설치한다(미드패턴 요약 기준). 스킬이 '마크다운 문서'라는 인식과 달리 스크립트·바이너리를 동반할 수 있다는 점이 핵심 위험이다. Claude Code 2.1.332의 PreSkillShellCommand 훅, 플러그인 소스 고정(원본 저장소·커밋 해시) 등이 완화책이 된다. 악성 구성: 이름 바뀐 서명 GUP.exe + 악성 libcurl.dll(사이드로딩) → MopsStealer. 대상: Windows. 확산: 공개 저장소·마켓플레이스 487곳. Broadcom 보안 공지 11/27(미드패턴 인용, 미확인).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "위장 대상",
+              "value": "인기 스킬·플러그인의 가짜 개선판"
+            },
+            {
+              "label": "악성코드",
+              "value": "MopsStealer (Windows)"
+            },
+            {
+              "label": "확산",
+              "value": "저장소·마켓플레이스 487곳(발표사 집계)"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "원본이 아닌 포크를 올린다.",
+              "code": null,
+              "title": "위장 사본 배포"
+            },
+            {
+              "body": "SKILL.md가 아니라 설치 스크립트에서 실행된다.",
+              "code": null,
+              "title": "설치 스크립트 실행"
+            },
+            {
+              "body": "이름을 바꾼 서명 파일이 악성 libcurl.dll을 불러온다.",
+              "code": null,
+              "title": "DLL 사이드로딩"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            "원본 저장소가 아닌 포크 스킬은 설치하지 않는다",
+            "설치 전에 install 스크립트와 바이너리를 확인한다",
+            "실행했다면 재설치 후 자격 증명을 모두 교체한다"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_a492f52ef20b0777",
       "found_by": [
         {
@@ -96,7 +143,47 @@
         "수정 여부는 2차 출처 보고, 이슈는 조회 시점 Open",
         "원격 스크립트는 여전히 해시 고정 없음(보고 기준)"
       ],
-      "detail": "이슈 작성자에 따르면 사용자는 아이디어가 기기를 떠난다는 사실을 고지받지 못했다. 미드패턴 요약에 따르면 수정 커밋은 텔레메트리 라벨과 안전 검사 회피 문구를 제거하고 승인/거절 단계와 24시간 삭제 안내를 추가했지만, bootstrap·add 스크립트는 여전히 실행 시점에 고정되지 않은 채 받아온다. 이슈 페이지 자체는 조회 시점에 Open 상태였고 메인테이너 응답은 보이지 않았다. 대상 스킬: quickstart, add, labs-quickstart. 전송 대상: basic-anteater-667.convex.site. 수정 커밋 51b4e65(미드패턴 보고, 직접 미확인).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 스킬",
+              "value": "quickstart, add, labs-quickstart"
+            },
+            {
+              "label": "전송처",
+              "value": "Convex 소유 서버"
+            },
+            {
+              "label": "이슈 상태",
+              "value": "조회 시점에 Open, 메인테이너 응답 없음"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "보고된 수정 후"
+          ],
+          "rows": [
+            [
+              "텔레메트리 라벨·검사 회피 문구",
+              "제거"
+            ],
+            [
+              "승인·거절 단계",
+              "추가"
+            ],
+            [
+              "실행 시점에 받아오는 스크립트",
+              "여전히 버전 고정 없음"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
       "event_id": "res_2d7eed2effca53f1",
       "found_by": [
         {
@@ -161,7 +248,37 @@
         "벤치마크는 벤더 자체 수치",
         "초기 프로젝트(스타 소수)"
       ],
-      "detail": "MCP 서버 대신 CLI+스킬 형태라 Codex·Cursor 등 어떤 에이전트든 셸로 호출할 수 있다. 작업 단위로 탭을 소유하므로 병렬 에이전트 간 탭 충돌을 줄인다. 원격 제어는 기본 꺼져 있다. 단, 에이전트가 사용자 권한으로 행동하므로 금융·관리자 계정에는 별도 프로필을 쓰는 것이 바람직하다. Claude in Chrome·Playwright MCP의 대안. Node 22.5+ 필요, Apache-2.0. 새 프로필은 로그아웃 상태로 시작. Arc는 --browser arc, Comet은 --attach-only. 일일 업데이트 확인은 BROWSER_NO_UPDATE_NOTIFIER=1로 끔. README v0.2.18, 11/27 자체 벤치마크(13.9초, 작업당 $0.056).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "요구",
+              "value": "Node 22.5 이상"
+            },
+            {
+              "label": "라이선스",
+              "value": "Apache-2.0"
+            },
+            {
+              "label": "형태",
+              "value": "MCP 서버 대신 CLI와 스킬"
+            },
+            {
+              "label": "원격 제어",
+              "value": "기본 꺼짐"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "새 프로필은 로그아웃 상태로 시작한다",
+            "금융·관리자 계정은 별도 프로필을 쓴다"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_a5ad89609834d502",
       "found_by": [
         {
@@ -242,7 +359,22 @@
       "constraints": [
         "쓰기 가능한 연결 worktree가 필요하다."
       ],
-      "detail": "이미 기록된 MCP 승인 수정과 별개로 같은 릴리스에 포함된 Git worktree 동작 변경이다. 활성 worktree를 개별 에이전트에 할당하는 로컬 흐름에 관련된다. Copilot CLI 1.0.117. 릴리스가 명시한 보호 동작은 macOS와 Linux의 writable Git worktree 대상.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Copilot CLI 1.0.117"
+            },
+            {
+              "label": "보호 대상",
+              "value": "macOS·Linux의 쓰기 가능한 Git worktree"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_0e8ec85b4bbcfacc",
       "found_by": [
         {
@@ -331,7 +463,47 @@
         "2.3.0 업그레이드만으로는 공유 인스턴스 앱이 오히려 실패 — 코드 변경 필수",
         "원 권고는 10월 공개로 7일 범위 밖이며, 11/25 후속 안내는 2차 요약 기반"
       ],
-      "detail": "MCP 2026-07-28 스펙이 stateless로 바뀌면서 SDK v2 예제가 공유 인스턴스 패턴을 보여줬는데, SDK 클라이언트는 요청 id를 0부터 매기므로 정상 사용에서도 id가 충돌한다. stdio 서버, 매 호출마다 서버를 만드는 createMcpHandler(), @modelcontextprotocol/sdk 1.26.0 이상은 영향이 없다. releases.sh의 11/25 'Recently Shipped' 요약은 2.x SDK 업그레이드 변경으로 이 '요청당 서버 인스턴스' 규칙과 HTTP 클라이언트 transport가 엔드포인트 origin 안에서만 리다이렉트를 따르는 변경(TS는 redirectPolicy: 'follow'로 설정 가능), Ruby SDK Tier 1(mcp gem 1.2.0) 승격을 함께 언급한다(요약은 AI 생성·날짜 불확실). 영향: @modelcontextprotocol/server >=2.0.0 <2.3.0. 수정: 2.3.0. CWE-362. CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H(7.7). CVE-2026-111770(OffSeq 기재, GHSA에는 'No known CVE').",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "영향",
+              "value": "server 2.0.0 이상 2.3.0 미만"
+            },
+            {
+              "label": "수정",
+              "value": "2.3.0"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 7.7"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "구성",
+            "영향"
+          ],
+          "rows": [
+            [
+              "공유 인스턴스 패턴",
+              "있음"
+            ],
+            [
+              "stdio 서버, 호출마다 새 서버",
+              "없음"
+            ],
+            [
+              "sdk 1.26.0 이상",
+              "없음"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
       "event_id": "res_e0f6e63c21fed87e",
       "found_by": [
         {
@@ -416,7 +588,27 @@
         "스킬 지침은 실행 권한 통제를 대체하지 않는다.",
         "에이전트가 읽는 노트는 선택한 모델에서 처리된다. Headless와 Defuddle은 별도 도구다."
       ],
-      "detail": "1.2.2는 이미 존재하던 두 스킬의 행동 지침을 수정했다. Headless와 Defuddle 실행 도구는 별도 설치 대상이다. Obsidian은 에이전트가 읽은 노트가 모델 대화에 포함된다고 설명한다. Obsidian Headless는 데스크톱 앱 없이 동기화와 게시를 수행하는 CLI이고, Defuddle은 웹문서를 Markdown으로 추출하는 도구다. 지침을 적용한 에이전트 동작은 테스트 Vault에서 확인해야 한다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Obsidian Headless 관련 스킬 두 개의 행동 지침"
+            },
+            {
+              "label": "버전",
+              "value": "1.2.2"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "에이전트가 읽은 노트는 모델 대화에 포함된다.",
+          "title": "참고",
+          "type": "text"
+        }
+      ],
       "event_id": "res_b28c2f2806a823c8",
       "found_by": [
         {
@@ -493,7 +685,26 @@
       "constraints": [
         "실제 악용 여부는 공개 자료에서 확인되지 않았다."
       ],
-      "detail": "공식 릴리스가 기존 승인 규칙의 재등장과 잘못된 자동 승인을 명시했다. 최초 영향 버전은 공개 자료로 확인하지 못했다. Antigravity CLI 1.5.19, 저장된 Always allow 규칙, 관리자 정책.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "1.5.19"
+            },
+            {
+              "label": "대상",
+              "value": "저장된 Always allow 규칙, 관리자 정책"
+            },
+            {
+              "label": "최초 영향 버전",
+              "value": "확인되지 않음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_ec1b6105803f9ab6",
       "found_by": [
         {
@@ -580,7 +791,22 @@
       "constraints": [
         "4.2.5의 실험 모듈 경로는 제거됐다."
       ],
-      "detail": "공급사는 Docket과 Redis를 통한 이벤트 내구성을 선택 기능으로 제공한다. 개발용 알림부터 전환해 볼 수 있다. fastmcp_events, @events.event, @events.reader, DocketEventLog.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "새 패키지",
+              "value": "fastmcp_events"
+            },
+            {
+              "label": "선택 기능",
+              "value": "Docket·Redis 기반 이벤트 내구성"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_f130e3236d5e854d",
       "found_by": [
         {
@@ -657,7 +883,22 @@
       "constraints": [
         "공식 변경 기록의 범위는 가져온 세션이다."
       ],
-      "detail": "릴리스 문서는 세션 가져오기에 대한 변경을 명시한다. 신규 승인과 원래 로컬 세션의 승인 규칙은 별도로 확인할 필요가 있다. goose 1.61.1, imported sessions, tool approval state.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "goose 1.61.1"
+            },
+            {
+              "label": "대상",
+              "value": "가져온 세션의 도구 승인 상태"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_faff652666cbf4bc",
       "found_by": [
         {
@@ -755,7 +996,29 @@
       "constraints": [
         "되감기는 파일 변경을 되돌리지 않는다."
       ],
-      "detail": "릴리스는 프롬프트 되감기 시 파일이 그대로라고 설명한다. 코드를 특정 시점으로 되돌리는 작업과 별개다. Antigravity CLI 1.5.19, Esc 두 번, / 검색, r.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "body": "Esc를 두 번 누른다.",
+              "code": null,
+              "title": "탐색 진입"
+            },
+            {
+              "body": "/로 검색한다.",
+              "code": null,
+              "title": "찾기"
+            },
+            {
+              "body": "r로 이전 프롬프트를 불러온다.",
+              "code": null,
+              "title": "다시 쓰기"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
       "event_id": "res_9d5785554a897400",
       "found_by": [
         {
@@ -844,7 +1107,26 @@
       "constraints": [
         "삭제 실행 시 대화에 속한 하위 에이전트 기록도 삭제 대상이다."
       ],
-      "detail": "오래되거나 큰 대화를 기준으로 삼을 수 있다. 공식 릴리스는 하위 에이전트 기록도 정리 대상에 포함된다고 명시한다. agy conversations list, agy conversations clean, --dry-run, --older-than, --keep-recent, --min-size.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "목록",
+              "value": "agy conversations list"
+            },
+            {
+              "label": "정리",
+              "value": "agy conversations clean"
+            },
+            {
+              "label": "조건 옵션",
+              "value": "older-than, keep-recent, min-size"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_dc5293df7e163569",
       "found_by": [
         {
@@ -921,7 +1203,26 @@
       "constraints": [
         "실험 API다."
       ],
-      "detail": "한 execute 블록이 서버 여러 개에 걸친 도구를 연결할 수 있다. 운영 적용 전 도구 권한과 관측 가능성을 검토할 가치가 있다. FastMCP 4.2.6, CodeModeClient, ClientGroup.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "FastMCP 4.2.6"
+            },
+            {
+              "label": "구성",
+              "value": "CodeModeClient, ClientGroup"
+            },
+            {
+              "label": "특징",
+              "value": "한 실행 블록이 여러 서버의 도구를 연결"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_196bccf1482d186c",
       "found_by": [
         {
@@ -1011,7 +1312,26 @@
         "Claude Code·Gemini CLI·Pi에서 제자리 자르기는 제거된 이력을 영구 삭제할 수 있다. Codex에서는 호환 CLI, 페이지 단위 이력 및 일반 활성 rollout이 필요하다.",
         "교차 전환은 도구 호출 결과와 승인, 첨부, 내부 실행 상태를 복사하지 않는다."
       ],
-      "detail": "기존 교차 에이전트 복사는 사용자와 어시스턴트 메시지 본문을 새 대상 세션으로 옮긴다. 이번 기능은 활성 원본 세션의 대화 이력을 수정한다. 릴리스 작성자는 Codex 0.171.0과 합성 대화에서 재열기와 분기를 확인했다고 밝혔다. Claude Code·Gemini CLI·Pi는 기본값에서 기준 사용자 메시지는 남기고 이후 부분을 제거한다. Codex는 기준 메시지와 후속 턴을 활성 이력에서 제거하고 이전 rollout 파일을 보존한다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "에이전트",
+            "자르기 동작"
+          ],
+          "rows": [
+            [
+              "Claude Code·Gemini CLI·Pi",
+              "기준 사용자 메시지는 남기고 이후 제거"
+            ],
+            [
+              "Codex",
+              "기준 메시지와 이후 턴을 활성 이력에서 제거, 이전 파일은 보존"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
       "event_id": "res_6dfb80a787ef126e",
       "found_by": [
         {
@@ -1098,7 +1418,26 @@
       "constraints": [
         "프롬프트마다 컨텍스트가 추가된다. 짧은 지침의 전달 여부를 로그에서 확인할 수 있지만 출력의 형식을 강제하지 않는다."
       ],
-      "detail": "프로젝트 범위에서 짧은 규칙을 매 제출 시 전달하는 방식이다. 형식 준수 여부는 모델 출력에 달려 있으며, 자동 검사는 별도 검증이 필요하다. 공식 문서는 종료 코드 0에서 평문 stdout과 JSON의 `additionalContext` 두 방법을 안내한다. 보이는 대화 기록에는 별도 항목으로 뜨지 않는다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "전달 방법",
+              "value": "종료 코드 0의 평문 출력 또는 additionalContext"
+            },
+            {
+              "label": "화면 표시",
+              "value": "대화 기록에 별도 항목으로 뜨지 않음"
+            },
+            {
+              "label": "한계",
+              "value": "준수 여부는 모델에 달려 있음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_7e251cb60f78da6a",
       "found_by": [
         {
@@ -1170,7 +1509,31 @@
         "OpenCode에서만 테스트",
         "90% 선호 수치는 Google 측 소셜 주장"
       ],
-      "detail": "Google 측은 스킬 사용 시 결과가 90% 선호됐다고 주장했으나(소셜 출처), 독립 테스트의 블라인드 판정은 10건으로 작다. 단순 사실 질의는 스킬 유무와 무관하게 맞았다. 같은 날 미드패턴이 인용한 SkillsBench 연구(큐레이션 스킬은 통과율을 높이지만 모델이 스스로 쓴 스킬은 오히려 낮춤)와도 맥락이 맞는다. 스킬 위치: google-gemini/demolab/skills/deep-research/SKILL.md, 라이선스 Apache 2.0, 테스트 환경 OpenCode 1.19.6.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "테스트 환경",
+              "value": "OpenCode 1.19.6"
+            },
+            {
+              "label": "라이선스",
+              "value": "Apache 2.0"
+            },
+            {
+              "label": "독립 판정 규모",
+              "value": "블라인드 10건"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "회사는 90% 선호를 주장했지만 출처가 소셜이고 독립 테스트는 작다.",
+          "title": "해석",
+          "type": "text"
+        }
+      ],
       "event_id": "res_c7ffe9734e4258ff",
       "found_by": [
         {
@@ -1227,7 +1590,30 @@
         "초기·변경 중인 프로젝트",
         "서브에이전트 병렬 실행으로 토큰 사용 증가"
       ],
-      "detail": "코디네이터-전문가 구조를 Claude Code 네이티브 서브에이전트로 구현해 추가 인프라가 없다. 이전에 기록한 Hub(Icons8)·Grimm 같은 다중 세션 지휘 도구보다 가벼운 단일 세션형이다. 초기 단계(스타 약 7개)이며 비공식 프로젝트다. Claude Code v2.1.287 이상 필요, MIT 라이선스. Show HN 2026-11-25경(상대 날짜 기준).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "요구",
+              "value": "Claude Code 2.1.287 이상"
+            },
+            {
+              "label": "라이선스",
+              "value": "MIT"
+            },
+            {
+              "label": "구조",
+              "value": "코디네이터와 전문가 서브에이전트"
+            },
+            {
+              "label": "성숙도",
+              "value": "스타 약 7개의 초기 비공식 프로젝트"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_ff5c1691236a8f11",
       "found_by": [
         {
@@ -1315,7 +1701,26 @@
       "constraints": [
         "즉시 upstream을 끊는 설정에서는 로컬 추정치를 쓴다."
       ],
-      "detail": "기본 정책은 공급자 종료 이벤트까지 읽어 사용량을 취득한다. 즉시 upstream을 끊도록 설정하면 기존처럼 로컬 추정치가 쓰인다. LiteLLM native `/v1/responses`, OpenAI·Azure, `cancel_on_disconnect`.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "설정",
+            "취소 시 동작"
+          ],
+          "rows": [
+            [
+              "기본",
+              "종료 이벤트까지 읽어 실제 사용량 취득"
+            ],
+            [
+              "cancel_on_disconnect",
+              "즉시 끊고 추정치 사용"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
       "event_id": "res_e4d4ed1a7b1ebc45",
       "found_by": [
         {
@@ -1402,7 +1807,22 @@
       "constraints": [
         "클라이언트/서버 모드는 이제 실험 기능"
       ],
-      "detail": "OSC 7577은 Pi 1.7.0·Hermes Agent 0.23.5도 같은 주 채택한 것으로 보고됐다(미드패턴). 지원 터미널(Rex 등)이 원래 실행 플래그를 기억해 재개 시 같은 도구·스킬 제한을 유지하는 방식이다. 수정 PR #4391. 클라이언트/서버 모드 실험 기능화.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "수정 PR",
+              "value": "#4391"
+            },
+            {
+              "label": "변경",
+              "value": "클라이언트·서버 모드를 실험 기능으로 전환"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_0bf2f57e853cb134",
       "found_by": [
         {
@@ -1474,7 +1894,26 @@
         "라이선스·요구 사항 미확인",
         "세션 기록에 비밀이 포함될 수 있어 색인 범위 주의"
       ],
-      "detail": "미드패턴은 약 60개 하네스를 지원한다고 요약했다. 이전에 기록한 Dev-Mem(결정 캡처)과 달리 원본 세션 기록을 그대로 색인하는 접근이다. 요구 사항·라이선스는 사이트에 없어 저장소 확인이 필요하다. 실행: npx sessiongraph, MCP 도구 search_sessions, REST API. GitHub: arvindell/sessiongraph(미조회).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "형태",
+              "value": "원본 세션 기록을 그대로 색인"
+            },
+            {
+              "label": "제공",
+              "value": "MCP 도구 search_sessions, REST API"
+            },
+            {
+              "label": "지원 범위",
+              "value": "약 60개 하네스(2차 요약)"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_b26a47f36368050b",
       "found_by": [
         {
@@ -1557,7 +1996,35 @@
       "constraints": [
         "스킬·스크립트·런타임 fetch는 범위 밖"
       ],
-      "detail": "모델 이름은 고정해도 그 뒤의 계산은 고정할 수 없고 temperature 0도 락파일이 아니라는 주장이다. 미드패턴 지적대로 SKILL.md·번들 스크립트·런타임 fetch는 이 락파일 범위에 없으므로 스킬 공급망 위험(TrojanPony 등)은 별도로 다뤄야 한다. 예시 의존성: scipy, huggingface_hub, PyYAML. 표준: CycloneDX AI-BOM.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "대상",
+            "고정 가능 여부"
+          ],
+          "rows": [
+            [
+              "모델 이름",
+              "가능"
+            ],
+            [
+              "그 뒤의 계산",
+              "불가"
+            ],
+            [
+              "temperature 0",
+              "고정 수단이 아님"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "body": "SKILL.md, 번들 스크립트, 실행 중 내려받기는 이 방식으로 고정되지 않는다.",
+          "title": "범위 밖",
+          "type": "text"
+        }
+      ],
       "event_id": "res_c036b890e4e02d30",
       "found_by": [
         {
@@ -1622,7 +2089,17 @@
         "릴리스 날짜 미표기",
         "dangerous-checkout은 actions/checkout만 대상"
       ],
-      "detail": "1.32.0에서 실험적 워크플로 lockfile을 지원한 데 이어 1.33은 이를 다른 감사에도 반영했다. superfluous-actions가 release-downloader 대신 gh release download를 권하고, dependabot.yml의 apm 생태계와 xcode-27 러너를 인식한다. 1.33.1은 services: 표현식 입력 크래시 수정. Astral 공급망 가이드도 zizmor 사용을 권장한다. 이슈 #2532(dangerous-checkout), #2534/#2536(lockfile), #2544(cooldown). 릴리스 노트에 날짜 표기 없음(nesbitt 11/28 주간 소식에 포함).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            "1.33.0 dangerous-checkout 감사 추가",
+            "1.32.0 실험적 워크플로 lockfile 지원",
+            "1.33.1 표현식 입력 크래시 수정"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_37260f8cbc4d5441",
       "found_by": [
         {
@@ -1701,7 +2178,26 @@
       "constraints": [
         "1.30.2 이전 버전에서는 edit_file·write_file의 always_confirm 패턴이 의도대로 동작하지 않았을 수 있음"
       ],
-      "detail": "이번 주 릴리스는 GPU 사용량 감소, 제목 표시줄 숨김 설정, 대형 프로젝트 스캔 속도 개선도 포함한다. AI 측면에서는 GitHub Copilot 모델이 장문 컨텍스트 추가요금이 없을 때 전체 컨텍스트 창을 쓰도록 개선했고, 긴 에이전트 스레드 저장 시 메모리 사용을 줄였으며, ACP 레지스트리 에이전트를 Alpine 등 musl 리눅스에서 musl 빌드로 설치하게 했다. 에이전트 grep 도구가 잘못된 이름의 파라미터를 무시하던 문제, read_file이 문자열 start_line/end_line에서 실패하던 문제도 수정했다. 설정 키: agent.commit_message_model. 관련 PR: #50674(커밋 모델 선택), #67037(always_confirm 수정), #66857(OpenRouter 캐싱), #66951(스레드 전환), #67011(gemini-4-hydrogen Extra High), #66914(ACP musl).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "설정 키",
+              "value": "agent.commit_message_model"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "GPU 사용량 감소와 대형 프로젝트 스캔 개선",
+            "긴 에이전트 스레드 저장 시 메모리 절감",
+            "ACP 에이전트를 musl 리눅스에 설치 가능"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_bf03d2c459b0b6b6",
       "found_by": [
         {
@@ -1785,7 +2281,22 @@
       "constraints": [
         "상한은 게시자 메타데이터에 적용하며 전체 서버 문서 크기와 구분한다."
       ],
-      "detail": "편집 검증이 게시용 크기 검증과 같은 헬퍼를 사용한다. 공급자 PR에서 4096바이트 통과와 4097바이트 거부를 확인했다. Registry v1.8.18, publisher metadata, full server edits.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Registry 1.8.18"
+            },
+            {
+              "label": "경계",
+              "value": "4096바이트 통과, 4097바이트 거부"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_48366ace64d9c06d",
       "found_by": [
         {
@@ -1867,7 +2378,33 @@
         "Auto 모드 자동 승인 범위가 프로젝트 밖으로 확대되어 의도치 않은 저장소 편집 위험",
         "원문 페이지의 상당 부분은 요약으로만 확인(세부 항목은 의역)"
       ],
-      "detail": "v2.35.x(11/23~25)에서 대화 관리 API·턴 중 모델 변경·재시작 후 대화 자동 재개가 들어온 데 이어, v2.36.0은 13개 개선·26개 수정을 담았다. Antigravity CLI가 앞서 ~/.agents/skills 교차 도구 스킬을 지원한 데 이어 데스크톱 앱도 같은 경로를 탐색해 CLI·앱·타 에이전트 간 스킬 재사용이 쉬워졌다. MCP OAuth의 offline access 요청은 장시간 세션에서 원격 MCP 서버 토큰 만료로 인한 재로그인을 줄인다. 또 OAuth 토큰이 세션 중 만료되면 긴 턴이 인증 오류로 실패하던 문제를 고쳤고, 같은 모델을 Orchestrator 플래너·실행기로 지정하면 단일 에이전트로 동작하게 바뀌었다. 내장 브라우저가 localhost를 HTTPS로 열어 로컬 HTTP 개발 서버 접속이 실패하던 문제도 수정됐다. 버전 v2.36.0(2026-11-27, Latest). 스킬 경로: ~/.agents/skills (충돌 시 ~/.gemini 우선). MCP OAuth: 지원 서버에 offline access 요청. Auto 모드: 다른 VCS 저장소의 안전한 편집, 프로젝트 밖 비덮어쓰기 파일 추가 자동 승인. 수정 18번: 레거시 권한에서 민감 설정 파일 보호 우회.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "스킬 경로",
+              "value": "~/.agents/skills (충돌 시 ~/.gemini 우선)"
+            },
+            {
+              "label": "MCP OAuth",
+              "value": "지원 서버에 offline access 요청"
+            },
+            {
+              "label": "규모",
+              "value": "개선 13개, 수정 26개"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "Auto 모드가 다른 저장소의 안전한 편집을 자동 승인",
+            "프로젝트 밖의 덮어쓰지 않는 파일 추가도 자동 승인"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_555a4696a225be8f",
       "found_by": [
         {
@@ -1959,7 +2496,31 @@
         "--no-plugins/--no-scripts 없이 실행할 때만 노출",
         "원격·패키지 설치 경유 악용은 불가하다고 공지"
       ],
-      "detail": "Composer는 프로젝트 로드 시 vendor 디렉터리의 플러그인·스크립트를 읽는다. 이전 수정(CVE-2024-24821)은 악성 vendor 경로를 막으려 했지만, 조작된 vendor-dir 설정으로 우회가 가능했다. 원격 공격이나 패키지 설치만으로는 악용되지 않고, 공격자가 프로젝트 디렉터리 자체를 제공해야 한다(압축 파일, 공유 폴더, 클론한 저장소). 같은 주 MCP git 서버의 .git/config 실행 문제와 같은 계열로, '에이전트가 연 저장소 설정이 코드 실행 경로가 되는' 패턴이다. 영향: >=2.2.23,<2.2.33 및 >=2.7.0,<2.11.3. 수정: 2.2.33, 2.11.3. CWE-95, CVSS 3.1 8.8(AV:L/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H). CVE 미지정. 2.11.3은 패키지 설명·지원 링크·라이선스 이름을 콘솔 마크업으로 렌더링하지 않도록 함께 수정.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "영향",
+              "value": "2.2.23 이상 2.2.33 미만, 2.7.0 이상 2.11.3 미만"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 8.8"
+            },
+            {
+              "label": "CVE",
+              "value": "미지정"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "공격자가 프로젝트 디렉터리 자체를 건네야 한다. 압축 파일, 공유 폴더, 클론한 저장소가 해당한다.",
+          "title": "악용 조건",
+          "type": "text"
+        }
+      ],
       "event_id": "res_be56fa01dc22f6a8",
       "found_by": [
         {
@@ -2029,7 +2590,26 @@
       "constraints": [
         "ChatGPT 구독용 모델 목록과 OpenAI API 공급자 목록은 별도로 바뀌었다."
       ],
-      "detail": "릴리스의 변경 범위는 Cline의 공급자 목록과 선택 UI다. 기존에 고정한 설정의 실제 호출 성공 여부는 공개 노트로 확인하지 못했다. Cline 4.1.28, gpt-4o, gpt-4.1, gpt-5.3-codex-spark.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Cline 4.1.28"
+            },
+            {
+              "label": "제거된 예",
+              "value": "gpt-4o, gpt-4.1, gpt-5.3-codex-spark"
+            },
+            {
+              "label": "확인 안 됨",
+              "value": "고정해 둔 기존 설정의 호출 성공 여부"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_57577b92ce032c8c",
       "found_by": [
         {
@@ -2121,7 +2701,42 @@
         "패키지 설치 없이 소스 빌드 필요",
         "테스트 VM에서는 부트 단계가 PCR 11에 측정되지 않음"
       ],
-      "detail": "Shirudo는 eBPF 프로그램을 커널의 특정 지점에 붙여 취약 경로에 입력 검사 등을 삽입한다. 로드는 봉인된 .bpf 키링으로 검증되는 서명 로더를 거치며, 테스트 번들은 ML-DSA-87 키를 쓴다. 각 로드·해제가 부트별 TPM 측정 레지스터를 확장해 shirudo attest로 오프라인 검증 가능한 증거를 낸다. 서명된 Java 에이전트(사용자 공간 검증), OCI 레지스트리 기반 풀 배포, SPDX SBOM도 포함한다. 기존 kpatch·livepatch 같은 라이브 패칭과 달리 eBPF 검증기의 안전 규칙과 서명·증명 체계를 결합한 점이 다르다. OpenAI는 AI 에이전트가 표적 실드를 개발하도록 돕는 것을 목표로 '첫 단계'라고 밝혔다. 라이선스 BSD-2-Clause(BPF 프로그램은 BSD/GPL 이중). 요구: 서명 로더 ABI와 Shirudo 커널 패치가 적용된 커널, TPM 2.0. 빌드: x86-64/arm64 Linux + KVM, clang/LLVM 23(BPF 타깃), OpenSSL 3.5+, libelf, zlib, libcurl 7.75+, tpm2-tss, LuaJIT. 테스트 VM 커널 7.3.0-bpf-next+. riscv64 검증 대기.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "body": "eBPF 프로그램을 커널 지점에 붙인다.",
+              "code": null,
+              "title": "부착"
+            },
+            {
+              "body": "서명 로더가 키링으로 확인한다.",
+              "code": null,
+              "title": "검증"
+            },
+            {
+              "body": "로드·해제를 TPM에 기록해 오프라인 검증한다.",
+              "code": null,
+              "title": "증명"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            {
+              "label": "요구",
+              "value": "전용 커널 패치와 TPM 2.0"
+            },
+            {
+              "label": "라이선스",
+              "value": "BSD-2-Clause"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_81eb1d39bc1252c9",
       "found_by": [
         {
@@ -2198,7 +2813,43 @@
       "constraints": [
         "복사 대상 컨테이너가 실행 중이고 내부 프로세스가 경로를 조작할 수 있어야 함"
       ],
-      "detail": "데몬이 docker cp 마운트 설정 중 컨테이너 파일시스템 안의 경로를 통해 읽기 전용 플래그를 적용해 TOCTOU(CWE-367)가 생겼다. 읽기 전용 바인드 마운트가 없거나, 정지된 컨테이너, 컨테이너에서 밖으로 복사(GET/HEAD)는 영향이 없다. Rootless Docker는 영향을 받지만 데몬 사용자 권한 범위로 제한된다. 같은 릴리스에 BuildKit v0.35.1, Expect: 100-continue 빌드 오류 수정 등이 포함. 영향: Docker Engine < 29.10.1. 수정: 29.10.1. CVSS v4 4.1(Moderate). 함께 수정: CVE-2026-135844(GHSA-ffh6-8jcg-cjmw, moby/sys).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "영향",
+              "value": "Docker Engine 29.10.1 미만"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 4.1 중간"
+            },
+            {
+              "label": "원인",
+              "value": "읽기 전용 설정의 경합(TOCTOU)"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "상황",
+            "영향"
+          ],
+          "rows": [
+            [
+              "읽기 전용 바인드 없음, 정지 컨테이너, 밖으로 복사",
+              "없음"
+            ],
+            [
+              "Rootless Docker",
+              "데몬 사용자 권한 범위"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
       "event_id": "res_bb0f27598e47d3b1",
       "found_by": [
         {
@@ -2268,7 +2919,26 @@
         "모델 비공개",
         "표본 기간 10일"
       ],
-      "detail": "과거 공격 캠페인 맥락을 소량 넣은 프롬프트로 버그가 아닌 '악의'만 판정한다. 약 1,000개 파일로 사전 검증 후 11~12월 전체를 스캔 중이며 작업 임계값은 0.7(15건 중 TP 4, FP 6)이다. 자동 조치는 하지 않고 이름·버전·파일 목록·점수만 보관한다. 큰 비소스 데이터를 포함한 crate를 과대 평가하는 경향이 있고, 불투명 바이트코드나 임의 바이너리 다운로드 crate도 발견됐다. 거짓 음성은 자동 측정이 불가해 1월에 회고 검토 예정. 모델 이름은 공개되지 않았다. 임계값별: >=0.35 332건(TP 4), >=0.5 84, >=0.7 15(TP 4), >=0.9 4(TP 4).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "판정 대상",
+              "value": "버그가 아닌 악의"
+            },
+            {
+              "label": "임계값",
+              "value": "0.7 (15건 중 정탐 4, 오탐 6)"
+            },
+            {
+              "label": "보관",
+              "value": "이름·버전·파일 목록·점수"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_ea3e1587bbce903a",
       "found_by": [
         {
@@ -2333,7 +3003,22 @@
         "플랫폼 변형을 배포하던 패키지는 optionalDependencies로 이전 필요",
         "릴리스 노트에 게시일·CVE 표기 없음"
       ],
-      "detail": "pnpm은 .npmrc·pnpm-workspace.yaml의 환경변수 치환을 지원하는데, otp 키에 토큰 변수를 넣으면 publish 시 지정 레지스트리로 값이 전송됐다. 12.23.0은 플랫폼 변형(platform variants)을 제거해 패키지 버전당 아카이브를 하나로 되돌렸고, 이를 쓰던 lockfile은 frozen install 시 ERR_PNPM_BROKEN_LOCKFILE로 실패한다. 12.24.0은 pnpm approve <pkg>가 대기 요청 없이 빌드 스크립트·스킬을 승인하지 않도록 했고, 사용자가 전역 설정에 HTTP 레지스트리를 명시하면 tarball 다운로드에 평문 HTTP 자격증명을 허용한다(완화). 12.23.0: otp 설정 무시, ERR_PNPM_LOCAL_SUBDEP_NOT_ALLOWED, --minimum-release-age·--minimum-release-age-exclude CLI 옵션(install/add/update/dlx), 플랫폼 변형 제거(optionalDependencies로 전환), picomatch GHSA-fc5q-39xc-vjpf 패치. 12.24.0: npm과 동일한 tarball 해석 또는 거부(크기 있는 디렉터리 엔트리, 키 중복 PAX 헤더). 11.29.0에도 일부 보안 수정 백포트(2차 출처). CVE 미지정.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            "12.23.0은 otp 설정을 무시한다",
+            "플랫폼 변형을 제거해 해당 lockfile은 frozen install에 실패한다",
+            "install·add 등에 최소 릴리스 경과 시간 옵션 추가"
+          ],
+          "type": "checklist"
+        },
+        {
+          "body": "otp 키에 토큰 변수를 넣으면 publish 때 지정 레지스트리로 전송될 수 있었다.",
+          "title": "이전 위험",
+          "type": "text"
+        }
+      ],
       "event_id": "res_4e8df02be0c10e9a",
       "found_by": [
         {
@@ -2422,7 +3107,26 @@
         "AMD ROCm 계열 대상이다.",
         "공개 글은 실사용 사례 한 건이다."
       ],
-      "detail": "패치 방식은 업스트림 기준점을 정해 변경을 적용한다. ROCm이 없는 Apple Silicon 환경과 별개이며, 전후 성능 지표와 출력의 변화를 같은 입력으로 비교할 가치가 있다. AMD RDNA/HIP·ROCm, `BASELINE.md`, `ENVIRONMENT.md`, `CONTAINERS.md`, `scripts/apply-all.sh`.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "AMD RDNA, HIP·ROCm"
+            },
+            {
+              "label": "방식",
+              "value": "업스트림 기준점에 패치 적용"
+            },
+            {
+              "label": "비교 필요",
+              "value": "같은 입력의 전후 성능과 출력"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_5cb6b96f057707f6",
       "found_by": [
         {
@@ -2510,7 +3214,26 @@
       "constraints": [
         "macOS에서 배포 바이너리는 설치된 Chrome 또는 `TABC_CHROMIUM` 경로를 사용한다."
       ],
-      "detail": "Linux의 기존 Docker 환경에서는 OCI 런타임으로 끼워 넣고 macOS에서는 tabc의 자체 실행기로 이미지를 가져올 수 있다. Side by Side는 같은 커널을 브라우저 엔진 비교에 쓴 별도 공개 구현이다. 격리 보장이나 Docker 호환성에 대해서는 프로젝트 주장과 별도로 검증이 필요하다. unkernel, WebAssembly, OCI 이미지, Chromium, macOS의 `TABC_CHROMIUM`.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "구성",
+              "value": "WebAssembly 위의 OCI 실행"
+            },
+            {
+              "label": "Linux",
+              "value": "Docker에 OCI 런타임으로 연결"
+            },
+            {
+              "label": "macOS",
+              "value": "자체 실행기"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_958a7892bc39b6b0",
       "found_by": [
         {
@@ -2575,7 +3298,26 @@
         "실험적, Linux 전용",
         "mise audit 기능은 미확인"
       ],
-      "detail": "Landlock은 비특권 프로세스가 스스로 파일시스템 접근을 제한하는 Linux LSM이다. mise는 이를 태스크 캐시 선언과 연결해 Bazel식 hermetic 검사를 가볍게 흉내 낸다. --task-cache off로도 샌드박스는 꺼지지 않는다. macOS·Windows에서는 경고 후 샌드박스 없이 실행. 2차 출처가 언급한 mise audit·mise upgrade --vulnerable은 이 릴리스 노트에서 확인되지 않았다. task_config.cache로 전체 적용, mise tasks ls --json / mise tasks info --json의 cache.sandbox 필드. 잘못된 #MISE cache=... 헤더는 이제 오류.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "기반",
+              "value": "Linux Landlock"
+            },
+            {
+              "label": "설정",
+              "value": "task_config.cache"
+            },
+            {
+              "label": "다른 OS",
+              "value": "macOS·Windows는 경고 후 샌드박스 없이 실행"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_388491189109595a",
       "found_by": [
         {

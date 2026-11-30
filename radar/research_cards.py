@@ -32,6 +32,7 @@ class SynthCard(Contract):
     detail: str | None
     constraints: list[str]
     blocks: list[Block] = Field(max_length=4)
+    detail_blocks: list[Block] = Field(max_length=6)
     interest_fit: int = Field(ge=0, le=3)
     actively_exploited: bool
 
@@ -66,7 +67,6 @@ def _payload(checked, usable):
                         "technical_details",
                     )
                 },
-                "use_cases": m.finding.use_cases[:5],
                 "constraints": m.finding.constraints[:10],
                 "proposed_categories": m.finding.proposed_categories[:5],
             }
@@ -184,4 +184,5 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         actively_exploited=answer.actively_exploited and not community,
         score=0,
         blocks=_blocks(answer.blocks, bool(how) and not community),
+        detail_blocks=_blocks(answer.detail_blocks, grounded_how=False),
     )

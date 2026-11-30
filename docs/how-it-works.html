@@ -329,7 +329,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-11-30</span>
-    <span>마지막 반영: 취향 중심 선별, AI 정리 영역 분리와 설명 확충</span>
+    <span>마지막 반영: 상세 내용을 성격별 컴포넌트로 구성</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -813,7 +813,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>리서치 브리핑(v2) 화면</h3>
     <p class="files"><code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
     <p><code>schema_version</code> 2는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)으로 나눠 그리고, 레이더 링도 점수가 아니라 등급을 따른다. 카드에는 찾은 에이전트(GPT·Claude), 커뮤니티 미검증·일부 확인 표시, GenUI 블록, 인용별 확인 상태가 보인다. 누락·미완료 실행이나 형식 오류 행이 있으면 상단에 알린다.</p>
-    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다.</p>
+    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 보안 권고의 내부 claim 식별자는 화면에서 숨긴다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다.</p>
   </article>
 </section>
 
@@ -849,14 +849,14 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>브리핑 v2 형식과 GenUI 블록</h3>
     <p class="files"><code>radar/models.py</code> (<code>BriefingV2</code>, <code>ResearchCard</code>, <code>Block</code>) · <code>schemas/briefing-v2.schema.json</code></p>
     <p>v2 카드는 개수 상한이 없고 등급(<code>must_know</code>·<code>worth_trying</code>·<code>worth_watching</code>)을 갖는다. 문장마다 카드 안의 주장 id를 하나 이상 가리켜야 한다. <code>coverage</code>에 기대·확인 실행 수, 누락·미완료 실행, 거부한 행 수를 담는다.</p>
-    <p>블록은 <code>steps</code>·<code>code</code>·<code>comparison</code>·<code>checklist</code>·<code>callout</code>·<code>advisory</code>·<code>timeline</code> 7종이며 카드당 최대 4개다. 길이는 제목 80자, 본문 400자, 코드 2000자, 목록 10개까지다. 코드 외 문자열의 HTML·마크다운 링크는 거부한다.</p>
+    <p>블록은 <code>steps</code>·<code>code</code>·<code>comparison</code>·<code>checklist</code>·<code>callout</code>·<code>advisory</code>·<code>timeline</code>·<code>facts</code>·<code>text</code> 9종이다. <code>blocks</code>(claim 내용, 최대 4개)와 <code>detail_blocks</code>(조사 메모, 최대 6개, 명령 코드 제거)로 나눈다. 길이는 제목 80자, 본문 400자, 코드 2000자, 목록 10개까지다. 코드 외 문자열의 HTML·마크다운 링크는 거부한다.</p>
     <p><code>load_briefing</code>이 v1과 v2를 모두 읽고, 발행 검증의 분석 기록 대조는 v1 카드에만 한다.</p>
   </article>
   <article class="module">
     <h3>사건 묶기</h3>
     <p class="files"><code>radar/research_events.py</code> · <code>prompts/cluster.md</code> · <code>radar/llm.py</code> (<code>cluster</code>)</p>
     <p>먼저 URL 규칙으로 후보군을 만든다. canonical URL이나 외부 키(GitHub 릴리스, arXiv id)가 같으면 같은 후보군이다. 저장소 루트, <code>/releases</code> 목록, <code>CHANGELOG.md</code>는 병합 근거로 쓰지 않는다.</p>
-    <p>모델 호출 1회(출력 상한 4000토큰, 입력 상한 6만 토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓴다. 모델이 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올리고, 아니면 같은 revision이라 선별에서 빠진다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
+    <p>모델 호출 1회(출력 상한 5000토큰, 입력 상한 6만 토큰)에 발견 번호·제목·what 첫 문장·URL·후보군과 최근 발행 사건을 넘겨 최종 그룹을 받는다. 없는 번호와 중복 번호는 버리고, 빠진 발견은 단독 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓴다. 모델이 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올리고, 아니면 같은 revision이라 선별에서 빠진다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
     <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
   </article>
   <article class="module">
@@ -868,9 +868,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>카드 합성</h3>
     <p class="files"><code>radar/research_cards.py</code> · <code>prompts/synthesize.md</code> · <code>radar/llm.py</code> (<code>synthesize</code>)</p>
-    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 4000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(설명·기술 세부는 필드당 1500자, 사용 사례 5개)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
+    <p>남은 사건마다 모델을 1회 호출한다(출력 상한 5000토큰, 입력 상한 6만 토큰, 단계 이름 <code>synthesize</code>, 형식 오류면 1회 재시도). 재료는 에이전트별 조사 메모(설명·기술 세부는 필드당 1500자)와 <code>supported</code>·<code>partial</code> 주장이다.</p>
     <p>분류는 관심 12개에 <code>보안·운영</code>과 <code>기타</code>를 더한 14개 중 하나이며, 프롬프트가 각 뜻을 알려 주고 발견의 <code>proposed_categories</code>를 참고로 넘긴다. 인용한 주장이 조건에 맞지 않는 문장은 지운다. <code>what</code>·<code>how</code>는 <code>supported</code>만, <code>why</code>는 설정에 따라 <code>partial</code>도 허용한다. <code>what</code>이 모두 지워지면 카드를 버린다. 살아남은 <code>how</code>가 없으면 <code>code</code> 블록과 단계의 명령을 뺀다. <code>community</code> 사건은 미검증 주장을 근거로 허용하고 <code>worth_watching</code>으로 고정한다.</p>
-    <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 대조하지 않으며, 화면은 제목을 뺀 이 부분을 "AI 정리 · 원문 확인 안 됨" 영역에 따로 보여준다. <code>detail</code>은 메모를 바탕으로 4~8문장으로 쓴다.</p>
+    <p>제목·<code>detail</code>·<code>constraints</code>·블록 본문은 코드로 대조하지 않는다. <code>blocks</code>는 프롬프트가 claim 내용만 쓰게 하고 점선 영역 밖에 보이며, <code>detail_blocks</code>·<code>constraints</code>·<code>detail</code>(접힌 "배경 더 읽기")은 "AI 정리 · 원문 확인 안 됨" 영역에 보인다. 상세 내용은 긴 글 대신 성격에 맞는 컴포넌트를 고른다.</p>
   </article>
   <article class="module">
     <h3>선별과 등급</h3>

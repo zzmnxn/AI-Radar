@@ -40,7 +40,50 @@
         "승인 리뷰어 설정 키와 예시가 릴리스 노트에 없음",
         "code_mode_host_grpc는 Chores에 폐기 표기(사실상 breaking)"
       ],
-      "detail": "이 기능은 모든 연결 앱 도구에 하나의 승인 정책을 묶는 것보다 세밀한 구성이 가능하게 한다. 릴리스 노트에는 구체 TOML 키 구문이 없어 임의의 설정 예제를 작성하지 않았다. Codex 0.172.0; config.toml; per connected-app tool approval reviewer; PR #62360 같은 릴리스에 슬래시 커맨드 인자 Tab 완성(/mcp lo → /mcp login), 에이전트 커맨드 센터 작업 그룹 간 Shift+Up/Down 이동, 검색 결과·트랜스크립트의 스레드 링크 따라가기, app-server 클라이언트의 Amazon Bedrock Runtime 선택이 포함됐다. rust-v0.172.0 (2026-11-24 00:03 UTC). PR #62366(지연 시작), #62360(승인 리뷰어), #62476(gRPC).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "0.172.0"
+          ],
+          "rows": [
+            [
+              "승인 정책",
+              "연결 앱 도구 전체에 하나",
+              "도구마다 리뷰어 지정"
+            ],
+            [
+              "선택적 stdio MCP 서버",
+              "시작할 때 기동",
+              "첫 도구 호출 때 기동"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Codex 0.172.0"
+            },
+            {
+              "label": "설정 위치",
+              "value": "config.toml"
+            },
+            {
+              "label": "관련 PR",
+              "value": "#62360 승인 리뷰어, #62366 지연 시작"
+            },
+            {
+              "label": "폐기 예정",
+              "value": "code_mode_host_grpc"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_12b30e0b7c1e0085",
       "found_by": [
         {
@@ -155,7 +198,51 @@
         "npm은 날짜 버전을 숫자가 낮은 새 SemVer로 자동 갱신하지 않는다.",
         "Windows filesystem의 공식 문서에 남은 한계가 있다."
       ],
-      "detail": "Git의 작업 디렉터리와 자격 증명 격리를 보강하고 memory 저장의 파일 경계를 손봤다. Fetch는 robots.txt 처리 범위를 넓혔으며 filesystem 보완은 Windows에만 해당한다. git/fetch 2026.11.27, memory 2.2.2, Windows filesystem 2.4.1.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "서버",
+            "보완한 것"
+          ],
+          "rows": [
+            [
+              "Git",
+              "작업 디렉터리·자격 증명 격리"
+            ],
+            [
+              "memory",
+              "저장 파일의 경계"
+            ],
+            [
+              "Fetch",
+              "robots.txt 처리 범위 확대"
+            ],
+            [
+              "filesystem",
+              "Windows에 해당하는 보완"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "git/fetch",
+              "value": "2026.11.27"
+            },
+            {
+              "label": "memory",
+              "value": "2.2.2"
+            },
+            {
+              "label": "filesystem(Windows)",
+              "value": "2.4.1"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_a4ec0f71dd7d4ce8",
       "found_by": [
         {
@@ -271,7 +358,26 @@
         "조직 단위 기능은 GitHub를 쓰는 Team·Enterprise 대상이며 사용량 비용이 발생할 수 있다.",
         "/ship은 푸시와 PR 생성을 수반한다."
       ],
-      "detail": "팀 단위 PR 설정과 개발자 명령 경로가 있다. 최종 병합 가능 여부에는 기존 GitHub 권한과 브랜치 규칙이 적용된다. Claude Code /ship, GitHub, Claude Team·Enterprise 조직 기능.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "GitHub 저장소, Team·Enterprise 조직 기능"
+            },
+            {
+              "label": "명령",
+              "value": "/ship"
+            },
+            {
+              "label": "병합 권한",
+              "value": "기존 GitHub 권한과 브랜치 규칙이 그대로 적용"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_592dec9f2af80bc4",
       "found_by": [
         {
@@ -355,7 +461,47 @@
         "GitHub 저장소만 지원",
         "자동 승인은 거버넌스·감사 정책 검토 필요"
       ],
-      "detail": "PR Steward는 푸시할 때마다 무엇을 바꿨고 어떻게 되돌릴지 댓글을 남긴다. Claude Approvals는 Code Review 결과나 회사 자체 분류기를 정책 입력으로 쓸 수 있다. 개인 플랜(Pro/Max)에는 해당하지 않는다. 대상: GitHub 저장소. 리뷰 깊이 Quick/Standard/Deep. 승인 정책은 레포 내 파일(자연어). Code Review GA, PR Steward·Claude Approvals 베타.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "구성",
+            "상태",
+            "하는 일"
+          ],
+          "rows": [
+            [
+              "Code Review",
+              "정식",
+              "리뷰 깊이 Quick·Standard·Deep"
+            ],
+            [
+              "PR Steward",
+              "베타",
+              "푸시마다 변경 내용과 되돌리는 법을 댓글로 남김"
+            ],
+            [
+              "Claude Approvals",
+              "베타",
+              "리뷰 결과나 자체 분류기를 정책 입력으로 사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "승인 정책 위치",
+              "value": "저장소 안의 자연어 파일"
+            },
+            {
+              "label": "개인 플랜(Pro·Max)",
+              "value": "해당 없음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_b70705ca31d69c37",
       "found_by": [
         {
@@ -461,7 +607,31 @@
         "베타",
         "오프라인 동작·데이터 저장 방식 미확인"
       ],
-      "detail": "MCP 블로그(11/10)는 도구 인자에 x-mcp-file을 표시하고 upload_required 결과로 업로드 대상을 받는 파일 업로드·다운로드 확장 초안을 공개했고 연말 안정화를 목표로 했다. 이번 Claude 기능이 이 확장을 쓰는지는 확인하지 못했다. 플랜: Pro/Max/Ultra 점진 배포, Team/Enterprise 소유자 활성화. 관련 초안: MCP extension io.modelcontextprotocol/files(2026-07-28 이후 리비전). 아티팩트는 원래 claude.ai에서 호스팅되는 페이지다. 앱 설치는 데스크톱 진입점을 제공하는 것으로 보이며, 오프라인 동작·권한 범위는 확인하지 못했다. 지원 OS: Mac, Windows. 상태: 베타.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "개인 플랜",
+              "value": "Pro·Max·Ultra 점진 배포"
+            },
+            {
+              "label": "조직 플랜",
+              "value": "Team·Enterprise는 소유자가 활성화"
+            },
+            {
+              "label": "관련 초안",
+              "value": "MCP 파일 업로드·다운로드 확장"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "이번 Claude 기능이 MCP 파일 확장 초안을 쓰는지는 확인되지 않았다.",
+          "title": "확인되지 않은 점",
+          "type": "text"
+        }
+      ],
       "event_id": "res_c0541e1caf06e470",
       "found_by": [
         {
@@ -582,7 +752,26 @@
         "명시적으로 재정의한 설정은 복원보다 우선한다",
         "재개 작업의 실제 샌드박스 경계를 별도 확인해야 한다"
       ],
-      "detail": "기존 작업을 재개할 때 초기 실행 설정과 달라지는 문제를 완화한다. 복원되는 정책이 기대에 맞는지 확인해야 하며 권한을 더 넓게 요청하는 설정을 무검증으로 재사용해선 안 된다. Codex 0.172.0; codex exec resume; saved sandbox permissions; workspace roots",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "복원 대상",
+              "value": "샌드박스 권한, 작업 디렉터리, 워크스페이스 루트"
+            },
+            {
+              "label": "예외",
+              "value": "명시적으로 다른 값을 지정한 경우"
+            },
+            {
+              "label": "버전",
+              "value": "Codex 0.172.0"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_47462a356faf7f2f",
       "found_by": [
         {
@@ -698,7 +887,26 @@
         "원격 app server 노출 시 인증·네트워크 보안 별도 고려 필요",
         "상태줄 기능은 실험 플래그 필요"
       ],
-      "detail": "Codex는 app server 중심 구조로 이동 중이며, ChatGPT iOS 1.2026.314(11/18)는 페어링된 컴퓨터를 프로젝트 피커에서 고르고 사이드 챗을 그 컴퓨터에 저장한다. 0.172.0은 codex exec resume이 저장된 샌드박스 권한·cwd·워크스페이스 루트를 복원하도록 고쳤다. 플래그: codex exec --remote <ADDR> (#61707). 슬래시 커맨드: /rc, /remote (#62121). 관련: codex exec resume 복원 수정(0.172.0 #62194). 0.170.0(11/18)은 권한 업데이트와 자식 스레드가 기존 샌드박스 제한을 잃던 회귀를 수정했다는 서드파티 정리가 있어 0.170 이상 업그레이드가 권장된다. 0.171은 Rust 1.99.1 툴체인으로 빌드. codex exec --remote <ADDR>, /rc, /remote, /statusline, config tui_extensions_statusline. 모델: GPT-6.2 Sol(기본), GPT-6.2 Astra.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "원격 실행",
+              "value": "codex exec --remote"
+            },
+            {
+              "label": "원격 제어",
+              "value": "/rc, /remote"
+            },
+            {
+              "label": "흐름",
+              "value": "app server 중심 구조로 이동 중"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_75f13a05c7524853",
       "found_by": [
         {
@@ -777,7 +985,26 @@
         "선택적 stdio 서버와 캐시된 도구 목록 조건이 필요하다",
         "첫 도구 호출 때에는 기동 비용이 발생할 수 있다"
       ],
-      "detail": "MCP 서버 프로세스를 시작하지 않아도 캐시된 도구 목록으로 도구 탐색을 제공할 수 있는 구성에서 사용된다. 모든 MCP 서버가 지연 시작되는 것은 아니다. Codex v0.172.0; optional stdio MCP; cached tool list; lazy startup",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "적용 대상",
+              "value": "도구 목록이 캐시된 선택적 stdio MCP 서버"
+            },
+            {
+              "label": "기본 동작",
+              "value": "첫 도구 호출 때 시작"
+            },
+            {
+              "label": "버전",
+              "value": "Codex 0.172.0"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_8fa6a90aaa7d2251",
       "found_by": [
         {
@@ -855,7 +1082,33 @@
         "실제 피해(토큰 발급) 확인 여부는 기사상 불명확",
         "공격자가 게시 권한을 유지했을 가능성"
       ],
-      "detail": "StepSecurity·OX Security·Socket 분석. 두 악성 버전 모두 정상 agent-framework-core 1.26.0에 의존해 기능은 정상처럼 보인다. PyPI가 두 릴리스를 격리했지만 공격자가 계속 게시 권한을 보였다는 점이 문제다. 저장된 비밀을 회전해도 이미 발급된 아이덴티티 토큰은 취소되지 않으므로 페더레이션 설정까지 점검해야 한다. 악성: agent-framework 1.26.1, 1.26.2 (2026-11-17 게시). 클린: 1.26.0. 페이로드: .pth 파일 자동 실행. CVE/GHSA 미부여(기사 기준).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "악성 버전",
+              "value": "1.26.1, 1.26.2 (11-17 게시)"
+            },
+            {
+              "label": "정상 버전",
+              "value": "1.26.0"
+            },
+            {
+              "label": "실행 방식",
+              "value": ".pth 파일 자동 실행"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "저장된 비밀 교체",
+            "이미 발급된 아이덴티티 토큰은 취소되지 않으므로 페더레이션 설정 점검"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_e1d8e7b6bcf0d138",
       "found_by": [
         {
@@ -925,7 +1178,26 @@
       "constraints": [
         "보관 대화는 읽기 전용으로 표시된다."
       ],
-      "detail": "Markdown 링크 대상은 codex://threads/<id>다. 하위 에이전트 링크는 소속 대화를 통해 찾으며 보관된 대화는 읽기 전용으로 열 수 있다. Codex CLI 0.172.0, codex://threads/<id>, TUI.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "링크 형식",
+              "value": "codex://threads/ 뒤에 대화 id"
+            },
+            {
+              "label": "보관 대화",
+              "value": "읽기 전용"
+            },
+            {
+              "label": "하위 에이전트 링크",
+              "value": "소속 대화를 통해 찾음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_dbd409e89dd1fc24",
       "found_by": [
         {
@@ -1009,7 +1281,37 @@
         "세션이 계속 실행 중이어야 함",
         "이전 버전 저장 예약 작업은 재예약 필요(--resume은 예외)"
       ],
-      "detail": "Claude Code의 세션 내 예약·루프 기능은 기간 제한이 짧아 장기 자동화에는 외부 스케줄러가 필요했다. 30일 연장으로 주간·월간 리포트 루프 정도는 Claude Code 안에서 유지할 수 있다. 2.1.329의 Stop 훅에서 Monitor 스크립트가 monitor로 표시되는 변경도 관련된다. /loop, scheduled tasks 최대 30일(2.1.330). /tasks 뷰(2.1.329). 재로그인 시 재예약 필요(2.1.329). 백그라운드 카운트가 셸·모니터·MCP 호출·에이전트·워크플로·예약 작업을 하나의 숫자로 합친다. 'Exit and stop tasks'는 이제 세션의 예약 작업도 종료해 resume 시 다시 실행되지 않는다. v2.1.329 (2026-11-19 22:14 UTC), v2.1.330 (2026-11-20 22:32 UTC).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "지금"
+          ],
+          "rows": [
+            [
+              "반복 작업·/loop 최대 기간",
+              "7일",
+              "30일"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "목록 보기",
+              "value": "/tasks (2.1.329)"
+            },
+            {
+              "label": "기간 연장",
+              "value": "2.1.330"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_f1c7f81a7a2b035f",
       "found_by": [
         {
@@ -1120,7 +1422,30 @@
       "constraints": [
         "CVE 없는 악성코드 캠페인 보고서(보안업체 1곳 출처)"
       ],
-      "detail": "로더는 공개 Ethereum 지갑에 C2 서버 주소를 게시하는 방식으로 서버를 교체하며, 11월 25일에도 새 주소가 게시됐다. 독성 커밋은 10월 19일 force-push됐고 GitHub는 11월 25일 계정을 정지했다. CircuitVerse는 PR #1591로 포크 PR이 빌드를 게시하지 못하게 고쳤다. IOC: 계정 Eternity0207, Ethereum RPC 기반 C2 주소 조회. 대응 설정: Actions fork PR approval, branch protection 'Require approval of the most recent reviewable push'.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "침해 시점",
+              "value": "10월 19일 독성 커밋 force-push"
+            },
+            {
+              "label": "C2 방식",
+              "value": "공개 Ethereum 지갑에 서버 주소 게시"
+            },
+            {
+              "label": "계정 조치",
+              "value": "11월 25일 GitHub 정지"
+            },
+            {
+              "label": "재발 방지",
+              "value": "포크 PR의 빌드 게시 차단(PR #1591)"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_41ba434c79d4f3b3",
       "found_by": [
         {
@@ -1185,7 +1510,27 @@
         "Drupal 원문 미열람 — 2차 다이제스트 기반",
         "EOL 브랜치 수정 없음"
       ],
-      "detail": "Searchlight Cyber 연구('fail2install')가 원인 분석. 상세는 2차 보안 다이제스트(xalgorix) 기반이며 Drupal 원문은 이 실행에서 직접 열람하지 않음. SA-CORE-2026-017, SA-CORE-2026-019.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "권고 번호",
+              "value": "SA-CORE-2026-017, SA-CORE-2026-019"
+            },
+            {
+              "label": "원인 분석",
+              "value": "Searchlight Cyber 'fail2install'"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "상세 내용은 2차 보안 요약에 근거하며 Drupal 원문은 직접 열람되지 않았다.",
+          "title": "근거 수준",
+          "type": "text"
+        }
+      ],
       "event_id": "res_9dacfb44f2d7e9da",
       "found_by": [
         {
@@ -1251,7 +1596,35 @@
         "영향 버전 범위 미공개",
         "실제 악용 여부 미기재"
       ],
-      "detail": "ZDI는 패치가 없어 제품과의 상호작용 제한이 유일한 완화책이라고 밝혔다. MCP 서버 자체의 'SQL 파싱 기반 권한 검사'에 의존하지 말고 DB 롤 권한으로 강제해야 한다는 교훈. 같은 주 LM Studio MCP 도구 스키마 코드 주입(CVE-2026-133995, 0.4.16 수정)도 공개돼 MCP 서버·호스트 보안 이슈가 연달아 나왔다. ZDI-26-1067, ZDI-CAN-27635, CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N). 영향 버전 범위 미기재.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "식별자",
+              "value": "ZDI-26-1067"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 9.8"
+            },
+            {
+              "label": "영향 버전",
+              "value": "공개되지 않음"
+            },
+            {
+              "label": "패치",
+              "value": "없음"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "SQL 파싱 기반 권한 검사에 의존하지 말고 DB 역할 권한으로 강제해야 한다.",
+          "title": "교훈",
+          "type": "text"
+        }
+      ],
       "event_id": "res_46af428d4146506c",
       "found_by": [
         {
@@ -1348,7 +1721,46 @@
         "호출 횟수는 실행 시간이나 비용의 직접 한도가 아니다.",
         "양의 정수를 명시하면 하드 상한으로 적용된다."
       ],
-      "detail": "개발팀은 반복 도구 사용에 대한 적응형 판단과 1000회 상한을 삭제했다. 공급자가 이미 응답한 호출 ID를 반복할 때의 중단은 별도로 유지된다. Qwen Code 0.28.7, model.maxToolCallsPerTurn. 기본값 미설정. 이전 model.loopProtection 및 model.skipLoopDetection 설정은 무시된다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "0.28.7"
+          ],
+          "rows": [
+            [
+              "반복 호출 상한",
+              "1000회",
+              "기본 없음"
+            ],
+            [
+              "적응형 루프 판단",
+              "있음",
+              "삭제"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "새 설정",
+              "value": "model.maxToolCallsPerTurn"
+            },
+            {
+              "label": "무시되는 설정",
+              "value": "model.loopProtection, model.skipLoopDetection"
+            },
+            {
+              "label": "유지",
+              "value": "같은 호출 ID 반복 시 중단"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_751fef2819b86137",
       "found_by": [
         {
@@ -1451,7 +1863,22 @@
       "constraints": [
         "이전 버전에 저장된 승인은 그대로 적용된다."
       ],
-      "detail": "릴리스는 새 동작을 웹 가져오기 도구에 대해 설명한다. 이전 버전에서 저장한 승인은 새 범위로 자동 변환하지 않는다. OpenCode 2.4.2, 웹 가져오기 권한 프롬프트.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "웹 가져오기 도구의 권한 승인"
+            },
+            {
+              "label": "버전",
+              "value": "OpenCode 2.4.2"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_7bede2811c72a0d2",
       "found_by": [
         {
@@ -1528,7 +1955,30 @@
       "constraints": [
         "Host와 Origin 검증이 루프백 기준이다."
       ],
-      "detail": "A2A 서버가 시작할 때 토큰을 읽는다. 패치 릴리스가 원본 변경을 백포트했다. Gemini CLI 0.71.1, experimental A2A, GEMINI_IPC_SECRET, CODER_AGENT_AUTH_TOKEN.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Gemini CLI 0.71.1"
+            },
+            {
+              "label": "대상",
+              "value": "실험적 A2A 서버"
+            },
+            {
+              "label": "환경 변수",
+              "value": "GEMINI_IPC_SECRET, CODER_AGENT_AUTH_TOKEN"
+            },
+            {
+              "label": "토큰 읽는 시점",
+              "value": "서버 시작 시"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_7f5188604892411f",
       "found_by": [
         {
@@ -1605,7 +2055,26 @@
       "constraints": [
         "해당 서버 도구의 정상적인 승인은 세션 재개 후에도 유지된다."
       ],
-      "detail": "같은 이름 공간 때문에 승인 범위가 겹치던 동작을 고쳤다. 해당 서버 도구의 승인은 같은 세션을 다시 열어도 유지된다. 1.0.117. 세션 또는 위치 단위 승인에 해당.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "1.0.117"
+            },
+            {
+              "label": "적용 단위",
+              "value": "세션 또는 위치 승인"
+            },
+            {
+              "label": "유지되는 것",
+              "value": "서버 도구 승인은 세션 재개 후에도 유지"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_adfe20095009974c",
       "found_by": [
         {
@@ -1688,7 +2157,26 @@
       "constraints": [
         "MCP 이벤트 트리거에는 이벤트를 보내는 연결 서버가 필요하다."
       ],
-      "detail": "시간 기반과 이벤트 기반 트리거가 같은 관리 인터페이스에 있다. MCP 트리거에는 대응 이벤트를 보내는 서버가 필요하다. /automation, automations: false, timer 또는 cron, MCP event.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "트리거",
+              "value": "timer·cron, MCP 이벤트"
+            },
+            {
+              "label": "관리",
+              "value": "/automation"
+            },
+            {
+              "label": "끄기",
+              "value": "automations: false"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_b7fcff587d4ca6ec",
       "found_by": [
         {
@@ -1781,7 +2269,30 @@
         "2027-04-01부터 Gmail/Calendar/Drive MCP 사용 과금",
         "일부 MCP 도구는 롤아웃 중이라 일시적으로 사용 불가할 수 있다는 배너"
       ],
-      "detail": "AI Tools Addendum 1조는 AI 에이전트(또는 에이전트가 구동하는 도구)가 Workspace에 접근할 때 Google MCP를 쓰도록 요구하고, 분류를 숨겨 이를 회피하는 것도 금지한다. 2조는 사용자 데이터·Google Technical Information으로 모델 학습·파인튜닝·평가셋 구축 금지, Technical Information 30일 초과 보관 금지, 연결 해제 후 데이터 보관 금지를 규정한다. 쿼터 문서의 일정표: 2026-11-24 티어 출시, 2027-02-01 Addendum 및 MCP 요구 적용, 2027-04-01 과금·쿼터 집행(Gmail/Calendar/Drive MCP는 첫 요청부터 과금). TechStackups 기사(2차, AI 작성·사람 편집)는 Gmail MCP가 검색·스레드 읽기·초안 생성/목록·라벨·휴지통만 지원하고 발송·답장·전달·첨부 다운로드는 없다고 전한다(미검증). HN에서 297점·254댓글로 크게 논의됨. 대상 MCP 서버: Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks. Standard 티어: 프로젝트·제품당 일 5,000 요청, Cloud Billing 계정 불필요. MCP 쿼터는 증설 예외 대상 아님. 2차 보도: gwscli라는 Google CLI 존재, Gmail search_threads/list_drafts 호출 비용 10.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 서비스",
+              "value": "Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks"
+            },
+            {
+              "label": "한도",
+              "value": "Standard 티어 프로젝트·제품당 일 5,000 요청"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "사용자 데이터로 모델 학습·평가셋을 만들지 않는다",
+            "Technical Information은 30일을 넘겨 보관하지 않는다",
+            "연결 해제 후 데이터를 보관하지 않는다"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_723ea261c5c69e23",
       "found_by": [
         {
@@ -1894,7 +2405,43 @@
         "초기 프로젝트 — 재생성 불가능한 데이터는 맡기지 말 것(저자)",
         "h9 네이티브에서 약 2배 느림"
       ],
-      "detail": "search 등 일부 기능과 로컬에서 실패한 스크레이프는 Firecrawl Cloud로 넘어간다. FIRECRAWL_CLOUD=off로 끌 수 있다. 2차 출처(munderdiffl.in)는 README 변경을 2026-11-19로 기록. Rust + C 컴파일러 필요(설치), MCP 서버는 Node.js 22+. FIRECRAWL_CLOUD=off 환경변수. Linux x86_64(KVM 또는 Linux 5.11+ h9 네이티브), Linux arm64(KVM), macOS Apple Silicon(Hypervisor.framework), 브라우저(v86 데모)를 지원한다. HN 291점. 저자가 초기 단계라고 밝혔고 h9 네이티브 백엔드는 단일 클라이언트에서 네이티브 대비 약 2배 느리다. 비슷한 시도로 PGlite(WASM Postgres), embedded-postgres 등이 있음. MIT. postgres:18-alpine 내장. 명령: init/url/serve/run/dump/restore.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "도구",
+            "무엇인가"
+          ],
+          "rows": [
+            [
+              "Firecrawl Local",
+              "웹사이트를 마크다운으로 바꾸는 단일 바이너리"
+            ],
+            [
+              "minipg",
+              "서버 설정 없는 단일 파일 PostgreSQL"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "설치 요구",
+              "value": "Rust와 C 컴파일러, MCP 서버는 Node.js 22 이상"
+            },
+            {
+              "label": "클라우드 전환",
+              "value": "search와 실패한 스크레이프는 Firecrawl Cloud로 넘어감"
+            },
+            {
+              "label": "끄기",
+              "value": "FIRECRAWL_CLOUD=off"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_dda068a7fb725689",
       "found_by": [
         {
@@ -1980,7 +2527,17 @@
         "릴리스 날짜는 Releasebot 표기 기준",
         "GitHub 릴리스 원문은 이번 실행에서 직접 확인하지 못함"
       ],
-      "detail": "${VAR:-default}가 빈 값일 때 기본값 적용, models 목록의 출력 토큰 한도 정확화도 포함. v0.71.0(11/23)은 PowerShell 명령 비동기 파싱으로 UI 멈춤을 고쳤다. #30283, #30355, #30338, #30340, #30250, #30253.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            "${VAR:-default}가 빈 값이면 기본값 적용",
+            "models 목록의 출력 토큰 한도 표시 정확화",
+            "0.71.0은 PowerShell 비동기 파싱으로 UI 멈춤 수정"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_013e950d6d5196a7",
       "found_by": [
         {
@@ -2069,7 +2626,22 @@
         "실패한 회차 자체가 재실행된다는 근거는 없다.",
         "필요한 세션·디렉터리나 유효한 설정이 없으면 일시 중지된다."
       ],
-      "detail": "생성 세션이나 작업 디렉터리가 사라지거나 설정이 무효하면 일시 중지한다. 자동화의 셸 명령이 시간 제한을 넘기면 중지되고 그 호출이 실패한다. OpenCode 2.4.2 자동화 실행 정책.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "일시 중지 조건",
+              "value": "생성 세션·작업 디렉터리가 사라지거나 설정이 무효"
+            },
+            {
+              "label": "시간 초과",
+              "value": "셸 명령을 중지하고 그 호출은 실패"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_85868af561195420",
       "found_by": [
         {
@@ -2139,7 +2711,26 @@
         "실행별 스팬 수집·관측 도구가 필요",
         "비용 자동 대시보드 구성은 별도 작업"
       ],
-      "detail": "분산 추적의 하위 실행이 다른 스팬에 기록되더라도 루트 대화 식별자를 기준으로 관측 데이터를 묶을 수 있다. 특정 관측 백엔드의 쿼리 방법은 별도 확인 필요. pydantic_ai.root_conversation_id; nested agent run spans; PR #14664",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "속성",
+              "value": "pydantic_ai.root_conversation_id"
+            },
+            {
+              "label": "대상",
+              "value": "중첩 에이전트 실행 스팬"
+            },
+            {
+              "label": "관련 PR",
+              "value": "#14664"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_7fe1bf85d8fa1f85",
       "found_by": [
         {
@@ -2210,7 +2801,26 @@
         "모델 프로필에서 지원을 선언해야 함",
         "RealtimeInput 완전 분기 타입 검사 코드 조정 필요"
       ],
-      "detail": "기본 프로필 지원 값은 false이고 해당 기능을 지원하는 모델 연결에만 UpdateTools를 보낸다. 특정 모델에서의 성공은 직접 테스트하지 않았다. RealtimeModelProfile.supports_tool_updates; UpdateTools; RealtimeInput; DEFAULT_REALTIME_PROFILE=False; PR #12440",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "추가",
+              "value": "UpdateTools, supports_tool_updates"
+            },
+            {
+              "label": "기본값",
+              "value": "false (지원 모델 연결에만 전송)"
+            },
+            {
+              "label": "관련 PR",
+              "value": "#12440"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_e363023e52344de2",
       "found_by": [
         {
@@ -2296,7 +2906,35 @@
         "세부 내용 일부는 releases.sh의 AI 요약 기반",
         "files 확장은 초안"
       ],
-      "detail": "Tasks는 MCP 확장으로, Elicitation은 2026-07-28 스펙의 client 기능으로 정의돼 있다. 공식 글은 ZoomInfo(Tasks), Supabase·Railway·GitHub(Elicitation)를 사례로 든다. 기존에는 장기 작업을 폴링 도구로 쪼개거나 동기 호출로 버텨야 했다. Elicitation 스펙: modelcontextprotocol.io/specification/2026-07-28/client/elicitation. Tasks 확장: modelcontextprotocol.io/extensions/tasks/overview. File Uploads: github.com/modelcontextprotocol/experimental-ext-file-uploads (실험적). files 확장 초안은 도구가 파일 인자를 x-mcp-file로 표시하면 서버가 upload_required 대상과 requestState를 돌려주고, 다운로드 대상은 도구 결과 _meta로 전달하는 구조다. 아직 피드백 단계다. 10/30 Ruby SDK Tier 1 시점에 Roots·Sampling·Logging이 SEP-2577로 폐기됐다는 요약도 있다. Claude Code 2.1.332의 MCP 스킬 베타와 Wakeshift 같은 MCP Events 구현이 이 흐름의 클라이언트·서버 측 사례다. 릴리스 주기: soft freeze 약 2.5개월 전, Tier 1 SDK 베타 1.5개월 전, hard freeze 1개월 전. 확장 ID io.modelcontextprotocol/files, 스키마 표시 x-mcp-file.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "확장",
+            "현재 상태"
+          ],
+          "rows": [
+            [
+              "Tasks",
+              "MCP 확장"
+            ],
+            [
+              "Elicitation",
+              "2026-07-28 스펙의 client 기능"
+            ],
+            [
+              "File Uploads",
+              "실험 단계"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "body": "지금까지는 장기 작업을 폴링 도구로 쪼개거나 동기 호출로 버텨야 했다.",
+          "title": "달라지는 점",
+          "type": "text"
+        }
+      ],
       "event_id": "res_52908dbef345e72f",
       "found_by": [
         {
@@ -2391,7 +3029,26 @@
         "curl|bash 설치 스크립트는 내용 확인 후 실행 권장",
         "후속 버전(Codex 확장)은 원문 미확인"
       ],
-      "detail": "같은 릴리스에 '인박스 하나가 세션 하나만 깨우고 어느 세션인지 알려줌' 수정, 워크스페이스 리더 메시지를 네이티브 입력으로 전달(phase 2)이 포함. 발표 시각 15:32 UTC는 다이제스트 기준. PR #2214(question escalation), #2216, #2213. npm 패키지 agent-relay, @agent-relay/sdk.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "패키지",
+              "value": "agent-relay, @agent-relay/sdk"
+            },
+            {
+              "label": "관련 PR",
+              "value": "#2214, #2216, #2213"
+            },
+            {
+              "label": "함께 수정",
+              "value": "인박스가 한 세션만 깨우고 어느 세션인지 알림"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_2f84414d06cdf659",
       "found_by": [
         {
@@ -2455,7 +3112,30 @@
         "초기 단계(커밋 4개), 릴리스 없음",
         "SEP-3415는 베타 스펙"
       ],
-      "detail": "Go + Postgres 17 + Docker Compose 구성, Apache-2.0. 기본적으로 127.0.0.1에서만 리슨. 커밋 4개·스타 2개의 매우 초기 프로젝트로, MCP 2주년 글에서 Events가 베타로 언급된 흐름의 실험적 사례 하나다. 직접 실행해 보지는 않았다. SEP-3415 MCP Events, @wakeshift/sdk, 웹훅 데모: sh deploy/webhooks-env.sh && docker compose --profile webhooks up --build",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "구성",
+              "value": "Go, Postgres 17, Docker Compose"
+            },
+            {
+              "label": "라이선스",
+              "value": "Apache-2.0"
+            },
+            {
+              "label": "수신",
+              "value": "127.0.0.1"
+            },
+            {
+              "label": "성숙도",
+              "value": "커밋 4개·스타 2개의 초기 프로젝트"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_4d9c4f06ce7fed7f",
       "found_by": [
         {
@@ -2542,7 +3222,46 @@
         "curl | bash 설치 + 6시간 자동 업데이트",
         "실험적 프로젝트, 커밋 4개 수준(조회 시점), 본인 Claude·Codex 계정 필요(사용량 소모)"
       ],
-      "detail": "코어(bin/hubd)가 이벤트 저널의 유일한 작성자이고 상태는 저널의 순수 함수(core/reducer.py), 전이는 상태 머신(core/machines.py)으로 관리한다. 호스트 계층은 Claude Code에서는 세션마다 'claude -p'를 stream-json 모드로 띄우고, Codex에서는 'codex app-server'와 통신한다. 페이지·텔레그램·스케줄러·파일·워치독·업데이트가 모듈로 분리돼 있고 훅은 이벤트 기록만 한다. 세션은 권한 프롬프트 없이(bypassPermissions, Codex는 never ask·no sandbox) 실행되므로 샌드박스가 아니라 '순서를 부여하는 도구'라고 스스로 밝힌다. 비슷한 계열로 이전에 기록한 Grimm(Patrick McKenzie), Agent Relay, Codex 자체 원격 제어(/rc)와 비교해 볼 만하다. Python 3.12+ 표준 라이브러리만 사용, 설치기가 자체 Python·Node·gh·ffmpeg·서비스를 설치, 6시간마다 자동 업데이트. 로컬 포트 8787/8788. 저장소: bin, core, hooks, hosts(streamjson.py, codex.py), modules, plugins, relay, tests. 약 12,000개 테스트 주장. Apache-2.0, 외부 PR은 현재 받지 않음.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "body": "bin/hubd만 이벤트 저널에 쓴다.",
+              "code": null,
+              "title": "저널 작성"
+            },
+            {
+              "body": "상태는 저널의 순수 함수이고 전이는 상태 머신이 관리한다.",
+              "code": null,
+              "title": "상태 계산"
+            },
+            {
+              "body": "Claude Code는 세션마다 claude -p, Codex는 codex app-server를 쓴다.",
+              "code": null,
+              "title": "호스트 연결"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            {
+              "label": "요구",
+              "value": "Python 3.12 이상"
+            },
+            {
+              "label": "포트",
+              "value": "8787, 8788"
+            },
+            {
+              "label": "업데이트",
+              "value": "6시간마다 자동"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_59035549364468ce",
       "found_by": [
         {
@@ -2631,7 +3350,26 @@
         "성능 수치는 저자 자체 보고",
         "정확한 게시일 미확인('1 day ago')"
       ],
-      "detail": "페이지는 VieCut 8.9배, KaHIP kaffpa 3.9배, FREIGHT 1.82배 개선을 보고하지만 독립 검증되지 않은 저자 수치다. Show HN에서 128점을 받았다. GitHub: CHSZLab/AgenticAlgorithmEngineering, MIT. Claude Code 플러그인 마켓플레이스 형식.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "형태",
+              "value": "Claude Code 플러그인 마켓플레이스"
+            },
+            {
+              "label": "라이선스",
+              "value": "MIT"
+            },
+            {
+              "label": "저자 보고 수치",
+              "value": "VieCut 8.9배, kaffpa 3.9배, FREIGHT 1.82배(독립 검증 없음)"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_d37bf3398b34c491",
       "found_by": [
         {
@@ -2718,7 +3456,26 @@
         "macOS Full Disk Access 필요",
         "대화 상대방 프라이버시 및 클라우드 동기화 검토"
       ],
-      "detail": "My Work 로컬 뷰 또는 인증된 Cloud Sync Work View에서 Browse와 Work 모드로 검토한다. 개인 AI 조사 파이프라인에 적용하는 것은 별도 통합 구현이 필요한 제안이다. v17.0.0; Review Stack; My Work; Cloud Sync Work View; Seen; Focus Area 과거 메시지 전체가 아닌 관찰 시작 이후 새 메시지를 처리한다. Full Disk Access가 필요하며 외부 동기화 여부를 별도로 검토해야 한다. Claude-Mem v16.2.0; npx claude-mem imessage mac; Full Disk Access; docs/imessage-mac-app.md",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "v17.0.0"
+            },
+            {
+              "label": "검토 화면",
+              "value": "My Work 로컬 뷰, Cloud Sync Work View"
+            },
+            {
+              "label": "모드",
+              "value": "Browse, Work"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_88878f0daad1c05c",
       "found_by": [
         {
@@ -2816,7 +3573,37 @@
         "2.1.327·2.1.328 문구는 페이지 요약 기반이라 원문 대조 필요",
         "3rd-party 제공자에서만 auto mode 기본화 해당"
       ],
-      "detail": "기존에는 add-json 인자로 JSON 문자열을 넘겨 토큰이 히스토리에 남기 쉬웠다. stdin('-') 지원으로 1Password CLI 등과 파이프 조합이 자연스러워진다. 2.1.329에는 /mcp에 Server message 행이 추가됐다. 명령: claude mcp add-json <name> - (stdin). 수정: project scope add/remove의 .mcp.json 최상위 키 삭제 버그. 2.1.327은 claude mcp add/remove가 .mcp.json의 다른 최상위 키를 지우던 버그도 고쳤다. 2.1.329~2.1.330은 ~/.claude.json 초기화, 여러 프로세스 동시 저장 시 사용자 설정 유실 수정과 차트를 그리는 easel 내장 mod 추가를 포함한다(서드파티 주간 정리 기준). claude mcp add-json <name> - (세션 내부에서는 사용 불가). hooks: mcp_tool onFailure: block. permissions.defaultMode. 버전 2.1.326~2.1.330.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "지금"
+          ],
+          "rows": [
+            [
+              "add-json 입력",
+              "인자로 JSON 문자열(히스토리에 남기 쉬움)",
+              "stdin으로 읽기"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "함께 수정",
+              "value": "project 범위 add·remove가 .mcp.json 키를 지우던 버그"
+            },
+            {
+              "label": "2.1.329 추가",
+              "value": "/mcp의 Server message 행"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_35a06401170d2235",
       "found_by": [
         {
@@ -2910,7 +3697,26 @@
       "constraints": [
         "최초 영향 버전은 공급사 릴리스 노트에서 확인되지 않는다."
       ],
-      "detail": "권한 검사 전에 파일 URI를 실제 파일 경로로 해석하도록 수정했다. 최초 영향 버전과 실제 악용 여부는 확인되지 않았다. Antigravity CLI 1.5.18. 파일 읽기·편집 접근 경로.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Antigravity CLI 1.5.18"
+            },
+            {
+              "label": "수정",
+              "value": "파일 URI를 실제 경로로 해석한 뒤 권한 검사"
+            },
+            {
+              "label": "최초 영향 버전",
+              "value": "확인되지 않음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_22070acbf02586b3",
       "found_by": [
         {
@@ -2980,7 +3786,35 @@
         "영향 버전 범위 미기재",
         "실제 악용 여부 미기재"
       ],
-      "detail": "MCP 호스트가 서버가 보내는 도구 스키마를 코드 생성에 사용하면서 주입이 가능했던 사례. MCP 서버 측이 아니라 호스트(클라이언트) 측 취약점이라는 점이 특징. ZDI-26-1121, ZDI-CAN-31292, CVSS 9.8. 2026-06-02 제보.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "식별자",
+              "value": "ZDI-26-1121"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 9.8"
+            },
+            {
+              "label": "제보일",
+              "value": "2026-06-02"
+            },
+            {
+              "label": "취약 위치",
+              "value": "MCP 서버가 아니라 호스트(클라이언트) 쪽"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "서버가 보낸 도구 스키마를 코드 생성에 사용하면서 주입이 가능했다.",
+          "title": "원인",
+          "type": "text"
+        }
+      ],
       "event_id": "res_7b0a8beae66daa53",
       "found_by": [
         {
@@ -3059,7 +3893,30 @@
         "공식 원문 미확인(releasebot 요약 기반)",
         "Gemini 4 Neon은 AI Ultra·Pro·Gemini Enterprise 등 유료 플랜 대상"
       ],
-      "detail": "MCP Apps는 MCP 서버가 도구 결과와 함께 인터랙티브 UI를 반환하는 확장으로 Claude·ChatGPT 등에서 먼저 지원됐다. Antigravity는 11월 중 SSH 연결(v2.33), Python 기반 Dynamic Workflows 병렬 서브에이전트(v2.32)를 추가하며 Claude Code·Codex 앱과 유사한 멀티 에이전트 작업 환경으로 가고 있다. 세부 항목은 집계 사이트 요약에 근거하며 공식 changelog 원문은 직접 확인하지 못했다. v2.34.0(2026-11-20): MCP App 지원, Gemini 4 Neon; v2.35.0(11-23): unlimited local history 기본, conversation management API; v2.35.1(11-24): 재시작 후 대화 재개; v2.35.2(11-25): 턴 중 모델 전환.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "date": "11-20",
+              "label": "v2.34.0 MCP App 지원"
+            },
+            {
+              "date": "11-23",
+              "label": "v2.35.0 무제한 로컬 기록, 대화 관리 API"
+            },
+            {
+              "date": "11-24",
+              "label": "v2.35.1 재시작 후 대화 재개"
+            },
+            {
+              "date": "11-25",
+              "label": "v2.35.2 턴 중 모델 전환"
+            }
+          ],
+          "type": "timeline"
+        }
+      ],
       "event_id": "res_5dd5550eb6b35ed7",
       "found_by": [
         {
@@ -3160,7 +4017,26 @@
         "근거가 서드파티 집계(havoptic.com) 요약이며 공식 원문 미확인",
         "Gemini CLI가 아니라 Antigravity CLI 계열 기능"
       ],
-      "detail": "Gemini CLI는 2026년 6월 무료·Google One 사용자 대상으로 Antigravity CLI로 대체되었고, 신규 기능은 Antigravity 쪽에서 빠르게 나오고 있다. 11월 초에는 /swarm(코디네이터+병렬 워커, Preview·Quota Heavy), 파이썬 없이 병렬 서브에이전트, Stop 훅 개선이 있었고, 이번 주에는 컨텍스트·세션 관리 편의 기능이 집중됐다. 이 정보는 서드파티 집계 사이트 요약에 근거하며 Google 공식 changelog 원문은 직접 확인하지 못했다. v1.5.14(11/21) /thinking 토글, 원격 에이전트 plan/accept-edits 모드(Shift+Tab); v1.5.15(11/23) 자동 컴팩션 800K·0.5M·80% 및 /context 표시; v1.5.16(11/24) -r/--resume, ~/.agents/skills 교차 도구 스킬; v1.5.17(11/25) 프롬프트 박스 텍스트 선택, 긴 명령 완료 알림; v1.5.18(11/26) file:// 파일 권한 적용 수정.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "date": "11-21",
+              "label": "v1.5.14 /thinking 토글, 원격 에이전트 모드"
+            },
+            {
+              "date": "11-23",
+              "label": "v1.5.15 자동 컴팩션 임계값"
+            },
+            {
+              "date": "11-24",
+              "label": "v1.5.16 -r 재개, 교차 도구 스킬"
+            }
+          ],
+          "type": "timeline"
+        }
+      ],
       "event_id": "res_a579e2b7f7e9f6c3",
       "found_by": [
         {
@@ -3249,7 +4125,26 @@
         "Grimm 비공개",
         "수치·비용은 저자 보고, 대규모 추론 비용 전제"
       ],
-      "detail": "Grimm은 비공개이며 코드·설정·프롬프트가 공개되지 않았다. 따라서 재현 가능한 구현이 아니라 운영 패턴 참고 자료다. 이전에는 Claude Code 2~3개를 병렬로 썼다고 한다. 수치는 저자 보고다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "공개 여부",
+              "value": "비공개(코드·설정·프롬프트 없음)"
+            },
+            {
+              "label": "용도",
+              "value": "재현 가능한 구현이 아니라 운영 패턴 참고"
+            },
+            {
+              "label": "수치",
+              "value": "저자 보고"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_c8c1a333bfb8673b",
       "found_by": [
         {
@@ -3320,7 +4215,26 @@
         "Windows 단일 관찰이며 작성자는 정식 벤치마크가 없다고 밝혔다.",
         "macOS에서 사용할 수 있는 지표는 플랫폼 지원 범위에 따라 달라진다."
       ],
-      "detail": "스냅샷은 로컬 JSON에 기록한다. 가벼운 상태 조회부터 적용하면 대기 로직을 도입하기 전에 자신의 환경에서 관측이 가능한 지표를 확인할 수 있다. Python 3.8 이상 표준 라이브러리 구현과 선택적 Go 바이너리를 제공한다. Windows, Linux, WSL, macOS 지원을 명시하고 측정이 불가능한 경우 해당 값을 null로 보고한다.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "요구",
+              "value": "Python 3.8 이상 표준 라이브러리, 선택적 Go 바이너리"
+            },
+            {
+              "label": "지원 환경",
+              "value": "Windows, Linux, WSL, macOS"
+            },
+            {
+              "label": "기록",
+              "value": "로컬 JSON"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_cfc8f438b17ed15c",
       "found_by": [
         {
@@ -3383,7 +4297,22 @@
       "constraints": [
         "/stats heatmap 관련 내용만 확인된다."
       ],
-      "detail": "/model 명령이 모델 이름 검증과 직접 인자를 지원하게 됐다. #30135, #30119, #30183, #30137.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "명령",
+              "value": "/stats heatmap"
+            },
+            {
+              "label": "함께 변경",
+              "value": "/model이 모델 이름 검증과 직접 인자 지원"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_4a0c600ba13dc453",
       "found_by": [
         {
@@ -3453,7 +4382,26 @@
         "Channels는 실험적",
         "설치 명령은 릴리스 노트에 없음"
       ],
-      "detail": "Channels는 실험적 기능이다. 이번 릴리스는 nerd font 지원, kitt 테마, 서버 모드 수정도 포함한다. 발표 시각은 다이제스트 기준. --channels, --prompt name=path, crushrc option prompt, mcp add ... --channel true.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "설정",
+              "value": "--channels, --prompt name=path"
+            },
+            {
+              "label": "상태",
+              "value": "Channels는 실험 기능"
+            },
+            {
+              "label": "함께 포함",
+              "value": "nerd font, kitt 테마, 서버 모드 수정"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_c90fedd56e8224db",
       "found_by": [
         {
@@ -3540,7 +4488,35 @@
         "실제 악용 보고 없음",
         "기본 라우터 설정만으로도 영향(express 건)"
       ],
-      "detail": "1차(11/20) CVE-2026-124626·133120·133250, 2차(11/26) CVE-2026-135279·135230(U+2028/2029 RegExp 마운트)·135205. middie 버그는 이전 prefix 결합 수정(CVE-2026-112712)이 새로 만든 회귀. 권장 근본책은 request.routeOptions.url 기준 preHandler 인가. GHSA-f9qf-hfc5-7xpj(@fastify/express <4.0.14), GHSA-4c7f-6888-3vrh(@fastify/middie >=9.3.6 <9.3.10).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "date": "11-20",
+              "label": "1차 CVE-2026-124626, 133120, 133250"
+            },
+            {
+              "date": "11-26",
+              "label": "2차 CVE-2026-135279, 135230, 135205"
+            }
+          ],
+          "type": "timeline"
+        },
+        {
+          "items": [
+            {
+              "label": "영향 범위",
+              "value": "@fastify/express 4.0.14 미만, @fastify/middie 9.3.6 이상 9.3.10 미만"
+            },
+            {
+              "label": "근본 대책",
+              "value": "request.routeOptions.url 기준 preHandler 인가"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_ceec853e70dc6db4",
       "found_by": [
         {
@@ -3645,7 +4621,33 @@
         "배포판 패키지 지연 가능",
         "NGINX Plus 구버전 수정 없음"
       ],
-      "detail": "123007은 HTTP/2만 켜져 있으면 정적 서빙에도 영향을 주고, 123633은 백엔드 프록시 구성에서 worker_connections가 부족할 때 악용 가능성이 높다(Wiz). 코드 실행은 워커 권한이며 root 획득에는 별도 커널 SCTP 버그가 필요하다는 분석이 있다. NGINX Plus R34~R36은 수정 버전 미기재. Ubuntu·Debian 패키지는 11-18 기준 미배포, 공식 Docker 이미지는 1.31.9/1.30.7 태그 제공. 영향: OSS 1.9.5~1.31.8. 수정: 1.31.9 mainline, 1.30.7 stable, Plus 37.3.0.1 / 37.0.8.1. 완화: http2 off; / sctp 모듈 차단(install sctp /bin/false).",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "수정 버전",
+              "value": "1.31.9 mainline, 1.30.7 stable, Plus 37.3.0.1·37.0.8.1"
+            },
+            {
+              "label": "권한",
+              "value": "코드 실행은 워커 권한"
+            },
+            {
+              "label": "배포판",
+              "value": "11-18 기준 Ubuntu·Debian 패키지 미배포"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "http2를 끄거나 업데이트한다",
+            "sctp 모듈 차단 검토"
+          ],
+          "type": "checklist"
+        }
+      ],
       "event_id": "res_d47625c3e1cbe332",
       "found_by": [
         {
@@ -3728,7 +4730,30 @@
         "실제 악용 여부 미기재",
         "수정 버전 명시 없음(추론)"
       ],
-      "detail": "VulnCheck 공지는 수정 버전을 명시하지 않고 '4.1.0 이전'으로만 표기(수정 버전은 추론). 공격 복잡도 High. CVE-2026-134815, CWE-88, CVSS 4.0 9.2. 영향 simple-git <4.1.0, @simple-git/argv-parser <3.0.0.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "식별자",
+              "value": "CVE-2026-134815"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 4.0 9.2"
+            },
+            {
+              "label": "영향",
+              "value": "simple-git 4.1.0 미만, argv-parser 3.0.0 미만"
+            },
+            {
+              "label": "공격 복잡도",
+              "value": "높음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_020d6da22aa92010",
       "found_by": [
         {
@@ -3799,7 +4824,26 @@
       "constraints": [
         "기저 모델 스냅샷은 주기적으로 갱신될 수 있다."
       ],
-      "detail": "OpenAI는 대화 개선 테스트에 별칭을 쓰고 운영에는 GPT-6.2 계열을 쓰도록 권고한다. 이 항목에는 새 스냅샷의 구체적인 ID가 표시되지 않는다. chat-latest, OpenAI API, November 24 업데이트.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "별칭",
+              "value": "chat-latest"
+            },
+            {
+              "label": "업데이트일",
+              "value": "11-24"
+            },
+            {
+              "label": "새 스냅샷 ID",
+              "value": "표시되지 않음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_60441aa5c924ce99",
       "found_by": [
         {
@@ -3862,7 +4906,35 @@
       "constraints": [
         "실제 악용 보고 없음"
       ],
-      "detail": "예: {fn right()}에 음수 인자를 주면 '--'가 생성되는 등 이스케이프 처리 파서 4가지 문제. E'' + 파라미터 케이스는 preferQueryMode=simple일 때만 해당(동반 CVE-2026-134842). GHSA-4743-5rfh-f7mp, CVSS 3.1 8.1, CWE-89. 영향 <=42.7.14, 수정 42.7.15.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "식별자",
+              "value": "GHSA-4743-5rfh-f7mp"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 8.1"
+            },
+            {
+              "label": "영향",
+              "value": "42.7.14 이하"
+            },
+            {
+              "label": "수정",
+              "value": "42.7.15"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "이스케이프 처리 파서의 문제 4가지. 예를 들어 음수 인자가 SQL 주석 기호를 만들 수 있었다.",
+          "title": "원인",
+          "type": "text"
+        }
+      ],
       "event_id": "res_67a2764ff541412f",
       "found_by": [
         {
@@ -3941,7 +5013,35 @@
         "KEV 등재일은 2차 디제스트(cvebrief.com) 기준이며 CISA 원문 미확인",
         "NVD 페이지 로드 실패"
       ],
-      "detail": "악용에는 기본 설정에서 proxy-admin 자격증명이 필요하다(CVSS 3.1 8.8). 다만 KEV 디제스트는 CVSS 9.5·인증된 RCE로 표기했다. 관리자 키 유출이나 약한 키와 결합되면 전체 프록시 장악이 가능하다. 영향: 1.81.8 이상 1.83.10 미만. 수정: 1.83.10 (v1.83.10-stable). CWE-420, CWE-913. GHSA-wxxx-gvqv-xp7p.",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "영향",
+              "value": "1.81.8 이상 1.83.10 미만"
+            },
+            {
+              "label": "수정",
+              "value": "1.83.10-stable"
+            },
+            {
+              "label": "식별자",
+              "value": "GHSA-wxxx-gvqv-xp7p"
+            },
+            {
+              "label": "심각도",
+              "value": "CVSS 8.8 (KEV 요약은 9.5)"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "관리자 키 유출이나 약한 키와 결합되면 프록시 전체를 장악할 수 있다.",
+          "title": "위험",
+          "type": "text"
+        }
+      ],
       "event_id": "res_fc90447c9b1ee0e4",
       "found_by": [
         {
@@ -4023,7 +5123,26 @@
         "일반 API 미제공",
         "가중치 미공개"
       ],
-      "detail": "Simon의 펠리컨 SVG 테스트에서 품질은 5.3과 비슷하고 '좋지 않음' 평가. 가중치는 안전성 보강 후 공개 예정. 벤치마크 외 실사용 근거는 아직 적다. Responses API 호환 엔드포인트 https://api.z.ai/api/v1, Coding Plan(docs.z.ai/devpack) 필요, 가중치 미공개",
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "API",
+              "value": "Responses API 호환"
+            },
+            {
+              "label": "가중치",
+              "value": "아직 미공개"
+            },
+            {
+              "label": "초기 평가",
+              "value": "품질은 5.3과 비슷하다는 테스트, 실사용 근거는 적음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_0801f6f32227c95b",
       "found_by": [
         {

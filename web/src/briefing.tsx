@@ -168,12 +168,13 @@ function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { ca
           {card.what.length > 1 && sentences(card.what.slice(1))}
           {!!card.why.length && <div className="item-why-full"><b>{labels.why}</b>{sentences(card.why)}</div>}
           {!!card.how.length && <div className="item-why-full"><b>{labels.how}</b>{sentences(card.how)}</div>}
-          {(card.detail || !!card.blocks?.length || !!card.constraints?.length) && (
+          <Blocks blocks={card.blocks ?? []} />
+          {(card.detail || !!card.detail_blocks?.length || !!card.constraints?.length) && (
             <section className="unverified" aria-label="AI 정리, 원문 확인 안 됨">
               <p className="unverified-label">AI 정리 · 원문 확인 안 됨</p>
-              {card.detail && <p><Text sentence={card.detail} /></p>}
-              <Blocks blocks={card.blocks ?? []} />
+              <Blocks blocks={card.detail_blocks ?? []} />
               {!!card.constraints?.length && <><b>주의할 조건</b><ul>{card.constraints.map((text, i) => <li key={i}><Text sentence={text} /></li>)}</ul></>}
+              {card.detail && <details className="background"><summary>배경 더 읽기</summary><p><Text sentence={card.detail} /></p></details>}
             </section>
           )}
           <p className="sources">
