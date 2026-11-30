@@ -4,12 +4,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "Share 메뉴에서 Install as app을 선택한다.",
-            "설치 후 별도 창으로 아티팩트를 연다.",
-            "원본 아티팩트 편집이 앱에 자동 반영된다."
-          ],
-          "type": "checklist"
+          "text": "앱 안의 Claude 호출은 사용량에 포함된다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_2925fa6aa2656df2",
@@ -48,7 +45,7 @@
         "Claude 호출은 플랜 사용량에 포함된다.",
         "베타 배포 중이며 조직 설정과 아티팩트 종류의 제약이 있다."
       ],
-      "detail": "설치 앱은 커넥터에 접근할 수 있고 원본 아티팩트 편집이 반영된다. 로컬 컴퓨터 접근은 요청한 권한에 따라 달라진다. Claude Desktop 6.28899.0+, Mac 또는 Windows, Install as app, beta. 활용 예: 제안: 샘플 데이터로 만든 CS 스터디 체크리스트를 독립 창으로 열기",
+      "detail": "설치 앱은 커넥터에 접근할 수 있고 원본 아티팩트 편집이 반영된다. 로컬 컴퓨터 접근은 요청한 권한에 따라 달라진다. Claude Desktop 6.28899.0+, Mac 또는 Windows, Install as app, beta.",
       "event_id": "res_c0541e1caf06e470",
       "found_by": [
         {
@@ -109,28 +106,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
-              "body": "새 채팅을 만들고 첫 메시지 전에 `/mcp`를 연다.",
-              "code": null,
-              "title": "첫 채팅에서 확인"
-            },
-            {
-              "body": "Bot 설정에서 자동화 목록과 Integrations를 열어 해당 Bot에 연결된 항목을 본다.",
-              "code": null,
-              "title": "Bot 범위 확인"
-            }
-          ],
-          "type": "steps"
-        },
-        {
-          "text": "표시는 연결 대상의 개별 권한이나 실행 성공을 입증하지 않는다.",
-          "tone": "warn",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_bcb8f409a7e1656b",
       "category": "MCP·도구 연결",
       "claims": [
@@ -166,7 +142,7 @@
       "constraints": [
         "표시 기능은 연결 대상의 개별 권한이나 도구 실행 성공을 입증하지 않는다."
       ],
-      "detail": "`/mcp` 목록은 채팅에 적용될 구성을 보여준다. 릴리스에는 키로 인증한 MCP 서버를 Bot의 Integrations에 표시하는 변경도 있다. Orca 데스크톱은 macOS·Windows·Linux로 안내된다. 미리보기와 Bot별 목록은 UI 범위의 개선이다. 활용 예: 제안: DevWiki Bot과 일반 개발 채팅을 각각 열고 기대한 MCP 연결이 표시되는지 비교한다.",
+      "detail": "`/mcp` 목록은 채팅에 적용될 구성을 보여준다. 릴리스에는 키로 인증한 MCP 서버를 Bot의 Integrations에 표시하는 변경도 있다. Orca 데스크톱은 macOS·Windows·Linux로 안내된다. 미리보기와 Bot별 목록은 UI 범위의 개선이다.",
       "event_id": "res_f1b60595ef690ece",
       "found_by": [
         {
@@ -244,6 +220,13 @@
           "code": "npx @deepwissen/preflight check ./downloaded-skill",
           "lang": "bash",
           "type": "code"
+        },
+        {
+          "items": [
+            "Node 18 이상 필요",
+            "패턴 검사 결과는 안전 보증이 아니다"
+          ],
+          "type": "checklist"
         }
       ],
       "card_id": "card_62402c6282f49d5c",
@@ -275,7 +258,7 @@
         "정적 패턴 검사에 오탐과 미탐이 있을 수 있다.",
         "원격 팩 경로는 Git을 사용한다."
       ],
-      "detail": "검사와 선별 설치가 별도 동작이다. 작성자는 실제 오탐 사례를 공개했고, 탐지 결과를 확인한 뒤 필요하면 CI에 경고를 반영할 수 있다. Node 18 이상, macOS·Linux·Windows를 지원한다. 경고 기준 실패 코드와 SARIF 출력을 제공한다. 원격 팩을 추가할 때 Git이 필요하다. 활용 예: 제안: DevWiki에 추가하려는 스킬 하나를 다운로드 폴더에서 검사하고 경고 파일과 훅 구성을 읽어본다.",
+      "detail": "검사와 선별 설치가 별도 동작이다. 작성자는 실제 오탐 사례를 공개했고, 탐지 결과를 확인한 뒤 필요하면 CI에 경고를 반영할 수 있다. Node 18 이상, macOS·Linux·Windows를 지원한다. 경고 기준 실패 코드와 SARIF 출력을 제공한다. 원격 팩을 추가할 때 Git이 필요하다.",
       "event_id": "res_761ffdd210d4bb7e",
       "found_by": [
         {
@@ -337,23 +320,14 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "조건별로 스킬 사용 여부를 비교한다.",
-            "결과 파일을 코드 검사로 확인한다.",
-            "실행 결과 뷰어를 연다."
-          ],
-          "type": "checklist"
+          "code": "npx hurdle run --view",
+          "lang": "bash",
+          "type": "code"
         },
         {
-          "action": "격리 없이 실행되며 사용료가 발생할 수 있다.",
-          "affected": "로컬 실행과 에이전트 사용",
-          "exploited": null,
-          "fixed": null,
-          "ids": [
-            "f:04f89641443dab2e10d020bf7400a2b3#3",
-            "f:04f89641443dab2e10d020bf7400a2b3#4"
-          ],
-          "type": "advisory"
+          "text": "로컬 실행에는 격리가 없고 에이전트 사용료가 발생할 수 있다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_e4890be3c263fa35",
@@ -385,7 +359,7 @@
         "로컬은 격리 환경이 아니며 신뢰된 작업과 테스트 파일을 사용한다.",
         "에이전트 제공사 또는 샌드박스 사용료가 발생할 수 있다."
       ],
-      "detail": "조건과 반복 횟수를 지정하며 결과물 코드 검사와 선택적 판단 모델을 지원한다. 로컬 모드는 사용자 권한으로 실행되고 API 요청을 감시하거나 차단하는 가드를 지원하지 않는다. npm Hurdle, Claude Code·Codex CLI, `.hurdle/` 결과 저장, Together Sandbox 옵션과 API 가드. 활용 예: 제안: 같은 리서치 입력에서 스킬 사용 여부별 결과 JSON 필수 키와 출처 URL 누락률을 비교한다.",
+      "detail": "조건과 반복 횟수를 지정하며 결과물 코드 검사와 선택적 판단 모델을 지원한다. 로컬 모드는 사용자 권한으로 실행되고 API 요청을 감시하거나 차단하는 가드를 지원하지 않는다. npm Hurdle, Claude Code·Codex CLI, `.hurdle/` 결과 저장, Together Sandbox 옵션과 API 가드.",
       "event_id": "res_f1a0238483994689",
       "found_by": [
         {
@@ -445,13 +419,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "스캐폴딩 입력 전송과 설치 스크립트 실행 요청이 함께 걸린다.",
-          "tone": "warn",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_15b77e6fd3bf77cc",
       "category": "에이전트 확장",
       "claims": [
@@ -481,7 +449,7 @@
         "설치본의 배포 채널별 적용 버전과 실제 악용 여부는 확인되지 않았다.",
         "24시간 보관 안내는 공급사 진술이다."
       ],
-      "detail": "공개 커밋에 변경 사항이 있으며, README는 일반 사용량 텔레메트리 설정과 스캐폴딩 입력 전송을 별도 정책으로 설명한다. 설명 데이터의 24시간 후 삭제는 공급사 정책 진술이다. 관련 공개 커밋 `51b4e65`. 스캐폴딩의 프로젝트 설명 전송과 서버 제공 스크립트는 README에 현재도 명시돼 있다. 활용 예: 제안: 개인 스킬을 추가할 때 스킬 본문과 원격 요청 및 설치 스크립트 유무를 함께 확인한다.",
+      "detail": "공개 커밋에 변경 사항이 있으며, README는 일반 사용량 텔레메트리 설정과 스캐폴딩 입력 전송을 별도 정책으로 설명한다. 설명 데이터의 24시간 후 삭제는 공급사 정책 진술이다. 관련 공개 커밋 `51b4e65`. 스캐폴딩의 프로젝트 설명 전송과 서버 제공 스크립트는 README에 현재도 명시돼 있다.",
       "event_id": "res_2d7eed2effca53f1",
       "found_by": [
         {
@@ -543,16 +511,9 @@
       "actively_exploited": true,
       "blocks": [
         {
-          "action": "repo.hex.pm만 사용하고, `mix local.hex --force`로 클라이언트를 갱신한다.",
-          "affected": "Hex.pm 사용자와 Elixir/Erlang 패키지 배포 경로",
-          "exploited": true,
-          "fixed": null,
-          "ids": [
-            "f:3cc7f3d25b5ae9064ab7e832b4e0e7d8#0",
-            "f:3cc7f3d25b5ae9064ab7e832b4e0e7d8#1",
-            "f:3cc7f3d25b5ae9064ab7e832b4e0e7d8#2"
-          ],
-          "type": "advisory"
+          "code": "mix local.hex --force",
+          "lang": "bash",
+          "type": "code"
         }
       ],
       "card_id": "card_0613a0a4fbd35ac7",
@@ -645,29 +606,16 @@
       "actively_exploited": false,
       "blocks": [
         {
+          "code": "/plugin install jog@joggernaut",
+          "lang": "text",
+          "type": "code"
+        },
+        {
           "items": [
-            {
-              "body": "Python 3.9 이상과 인증된 gh CLI를 준비한다.",
-              "code": null,
-              "title": "준비"
-            },
-            {
-              "body": "Claude Code에서 플러그인을 설치하고 재लोड한다.",
-              "code": "/plugin marketplace add usejog/joggernaut\n/plugin install jog@joggernaut\n/reload-plugins",
-              "title": "설치"
-            },
-            {
-              "body": "`/jog:ci-diagnose`로 워크플로 하나를 본다.",
-              "code": "/jog:ci-diagnose",
-              "title": "진단"
-            },
-            {
-              "body": "변경 후 `ci-measure`로 비교한다.",
-              "code": "ci-measure",
-              "title": "비교"
-            }
+            "GitHub CLI 인증과 Python 3.9 이상 필요",
+            "기본값은 워크플로당 실행 150건"
           ],
-          "type": "steps"
+          "type": "checklist"
         }
       ],
       "card_id": "card_78c41e997900543b",
@@ -699,7 +647,7 @@
         "GitHub Actions 이력과 인증된 gh CLI가 필요하다.",
         "사례에 표시된 타 팀 수치와 해당 저장소의 결과는 별개다. 기본 조회 수는 API 요청량에 영향을 준다."
       ],
-      "detail": "기본 조회량은 워크플로당 실행 150건이다. 관측된 차이와 절감 상한을 구분한다. 문서는 수정 전후 각 5건 이상의 비교 가능한 실행을 제안한다. 진단 단계는 GitHub API GET으로 동작한다. 수정 단계는 사용자가 고른 변경을 PR로 만들 수 있다. `measure.py`가 실행 환경과 테스트 개수를 함께 비교한다. 활용 예: 제안: AI Radar의 테스트 워크플로에서 최근 실행의 설정 시간과 테스트 시간을 비교한다.",
+      "detail": "기본 조회량은 워크플로당 실행 150건이다. 관측된 차이와 절감 상한을 구분한다. 문서는 수정 전후 각 5건 이상의 비교 가능한 실행을 제안한다. 진단 단계는 GitHub API GET으로 동작한다. 수정 단계는 사용자가 고른 변경을 PR로 만들 수 있다. `measure.py`가 실행 환경과 테스트 개수를 함께 비교한다.",
       "event_id": "res_70e9365c08dd9fe7",
       "found_by": [
         {
@@ -758,19 +706,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "action": "실제 값 기준으로 승인 상태를 다시 확인",
-          "affected": "변수 참조가 있는 MCP 서버",
-          "exploited": false,
-          "fixed": "업그레이드 후 1회 승인, 이후 실제 값 변경 시 재승인",
-          "ids": [
-            "f:cd9332446760880ca2ff599c3b8700dc#2",
-            "f:cd9332446760880ca2ff599c3b8700dc#3"
-          ],
-          "type": "advisory"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_a96c822c5472d35b",
       "category": "AI 코딩 도구",
       "claims": [
@@ -800,7 +736,7 @@
         "변수 참조가 있는 서버는 업그레이드 직후 한 번, 실제 값이 바뀌면 다시 승인이 필요하다.",
         "릴리스에서 차단한다고 명시한 범위는 프로젝트 .env의 엔드포인트 변수다."
       ],
-      "detail": "명령, 인자, 환경, URL의 실제 값이 승인 범위에 들어간다. 변수 참조가 없는 서버의 기존 승인은 유지된다. deepagents-code 0.2.16, command, args, env, url. 공급자 기본 주소, LangSmith 주소, 사용자 지정 제공자의 주소 변수도 수정 범위에 포함된다. deepagents-code 0.2.16, 프로젝트 .env, 모델 제공자 및 LangSmith 주소. 활용 예: 제안: 개발용 MCP 연결의 승인 프롬프트에서 실제 접속 값 확인",
+      "detail": "명령, 인자, 환경, URL의 실제 값이 승인 범위에 들어간다. 변수 참조가 없는 서버의 기존 승인은 유지된다. deepagents-code 0.2.16, command, args, env, url. 공급자 기본 주소, LangSmith 주소, 사용자 지정 제공자의 주소 변수도 수정 범위에 포함된다. deepagents-code 0.2.16, 프로젝트 .env, 모델 제공자 및 LangSmith 주소.",
       "event_id": "res_7bede2811c72a0d2",
       "found_by": [
         {
@@ -860,20 +796,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "커스텀 에이전트는 기본 에이전트보다 쿼터를 더 빨리 소모할 수 있다.",
-          "tone": "warn",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "표준 차감률이 필요하면 `--agent` 없이 실행한다.",
-            "지시문은 `AGENTS.md`, `GEMINI.md` 또는 스킬로 제공한다."
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_8b2377a2d3ad0f98",
       "category": "에이전트 확장",
       "claims": [
@@ -902,7 +825,7 @@
       "constraints": [
         "약 4배는 커뮤니티의 특정 환경 관측이다."
       ],
-      "detail": "이슈 신고의 약 4배는 특정 구성의 측정치다. 협업자의 답변은 가중치가 더 높다고 확인했으며 고정 배율은 명시하지 않았다. GitHub #1890, 사용자 관측 1.5.17, 커스텀 에이전트 및 플러그인 에이전트. 활용 예: 제안: AI 문서 정리 작업이 커스텀 에이전트 정의를 꼭 필요로 하는지 확인",
+      "detail": "이슈 신고의 약 4배는 특정 구성의 측정치다. 협업자의 답변은 가중치가 더 높다고 확인했으며 고정 배율은 명시하지 않았다. GitHub #1890, 사용자 관측 1.5.17, 커스텀 에이전트 및 플러그인 에이전트.",
       "event_id": "res_a5026655fc9552b3",
       "found_by": [
         {
@@ -957,21 +880,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "커뮤니티 기반 정보이며, 일부 세부는 제작자 게시물 기준이다.",
-          "tone": "info",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "`cargo install --git https://github.com/elyesghazel/amux`",
-            "`amux claude`로 실행",
-            "리뷰를 하위 세션으로 분할해 관찰"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_8ca3f5b7bf77b03a",
       "category": "에이전트 작업 환경",
       "claims": [
@@ -993,7 +902,7 @@
       "constraints": [
         "제작자 게시물 기준 초기 Linux 프로젝트이며 당시 분리 후 재접속은 지원하지 않았다."
       ],
-      "detail": "부모 세션의 MCP 서버는 하위 창 생성·대기·읽기·메시지 전달 등을 지원한다. 로컬 Mac 사용자라면 Linux 호스트의 SSH 세션에서 데모를 따라갈 수 있다. `amux mcp`는 stdio 서버로 제공된다. 제작자 글은 하위 창마다 프로세스별 Claude 설정 파일을 전달하는 방식을 설명한다. 활용 예: 제안: 병렬 리뷰에서 한 세션은 API 데이터 흐름을, 다른 세션은 테스트 누락을 검토한다.",
+      "detail": "부모 세션의 MCP 서버는 하위 창 생성·대기·읽기·메시지 전달 등을 지원한다. 로컬 Mac 사용자라면 Linux 호스트의 SSH 세션에서 데모를 따라갈 수 있다. `amux mcp`는 stdio 서버로 제공된다. 제작자 글은 하위 창마다 프로세스별 Claude 설정 파일을 전달하는 방식을 설명한다.",
       "event_id": "res_095b362d1a6eff36",
       "found_by": [
         {
@@ -1044,16 +953,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "`DEEPRESEARCH_PASSWORD`를 설정하고, 원격 배치에는 HTTPS를 적용하며 운영자별로 인스턴스를 분리한다.",
-          "affected": "네트워크에 공개된 번들 DeepResearch 앱의 HTTP와 WebSocket",
-          "exploited": null,
-          "fixed": "0.4.0 이상",
-          "ids": [
-            "f:d75e5050213413bc78fd04e713558023#0",
-            "f:d75e5050213413bc78fd04e713558023#1",
-            "f:d75e5050213413bc78fd04e713558023#2"
-          ],
-          "type": "advisory"
+          "text": "기본 바인딩은 loopback이다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_c46574bd13aca960",
@@ -1149,24 +1051,17 @@
       "actively_exploited": false,
       "blocks": [
         {
+          "code": "plannotator inbox --review",
+          "lang": "bash",
+          "type": "code"
+        },
+        {
           "items": [
-            {
-              "body": "업데이트된 CLI에서 리뷰 전용 모드를 실행한다.",
-              "code": "plannotator inbox --review",
-              "title": "리뷰 전용 Inbox 열기"
-            },
-            {
-              "body": "예제 diff를 열고 코드 리뷰 코멘트를 남긴다.",
-              "code": null,
-              "title": "코멘트 작성"
-            },
-            {
-              "body": "로컬 리뷰 세션이 끝났다면 Copy feedback으로 가져온다.",
-              "code": "Copy feedback",
-              "title": "종료된 세션의 피드백 보존"
-            }
+            "에이전트가 종료돼도 코멘트와 초안이 남는다",
+            "기존 전체 Inbox는 그대로 켜져 있다",
+            "Git 호스팅 PR 리뷰는 별도 게시 경로를 쓴다"
           ],
-          "type": "steps"
+          "type": "checklist"
         }
       ],
       "card_id": "card_0c4bc40d4e96c55b",
@@ -1198,7 +1093,7 @@
         "전체 Inbox가 이미 켜진 컴퓨터에서는 명령이 전체 기능을 해제하지 않는다.",
         "코멘트 보존 개선은 로컬 리뷰에 관한 것이며 GitHub·GitLab PR 리뷰 전송 동작과 구별된다."
       ],
-      "detail": "전용 모드는 처음 Inbox를 켜는 컴퓨터에서 기능을 제한해 열고, 이미 전체 모드를 쓰는 경우 코드 리뷰 기능을 켠다. 로컬 리뷰 피드백은 대상 에이전트를 사용할 수 있을 때 전송된다. Inbox는 기본적으로 127.0.0.1에 바인딩된다. 원격 연결을 위해 별도의 tailnet 공개를 설정할 수 있다. 활용 예: 제안: CS 스터디의 예제 코드 PR에서 로컬 코드 리뷰를 열고 작성한 코멘트의 보존 흐름을 확인한다.",
+      "detail": "전용 모드는 처음 Inbox를 켜는 컴퓨터에서 기능을 제한해 열고, 이미 전체 모드를 쓰는 경우 코드 리뷰 기능을 켠다. 로컬 리뷰 피드백은 대상 에이전트를 사용할 수 있을 때 전송된다. Inbox는 기본적으로 127.0.0.1에 바인딩된다. 원격 연결을 위해 별도의 tailnet 공개를 설정할 수 있다.",
       "event_id": "res_5e2cfbb17e7f2f1a",
       "found_by": [
         {
@@ -1256,13 +1151,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "재시작 후에도 기존 세션 상태를 이어서 복원하는 기능이다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_6067dfae4cfaa13d",
       "category": "에이전트 작업 환경",
       "claims": [
@@ -1284,7 +1173,7 @@
       "constraints": [
         "OSC 7577을 지원하는 터미널 기능이다."
       ],
-      "detail": "대화형 모드가 OSC 7577로 세션 재개 명령을 보고한다. 명령은 설정 경로와 기존 실행 제한 플래그를 포함할 수 있다. pi 1.7.0, OSC 7577, OSC7577_TOKEN, --agent-dir. 활용 예: 제안: 테스트 레포의 읽기 전용 세션을 호환 터미널에서 재개",
+      "detail": "대화형 모드가 OSC 7577로 세션 재개 명령을 보고한다. 명령은 설정 경로와 기존 실행 제한 플래그를 포함할 수 있다. pi 1.7.0, OSC 7577, OSC7577_TOKEN, --agent-dir.",
       "event_id": "res_d4f7eb62e37350d7",
       "found_by": [
         {
@@ -1334,17 +1223,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "1.100.0에서 새 컴파일 오류가 났다면 1.100.1 적용을 우선 검토한다.",
-          "tone": "warn",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "CI의 Rust 버전 고정 여부를 확인한다.",
-            "stable 채널 갱신 후 다시 빌드한다.",
-            "1.100.0 전용 회귀인지 재현해본다."
-          ],
-          "type": "checklist"
+          "code": "rustup update stable",
+          "lang": "bash",
+          "type": "code"
         }
       ],
       "card_id": "card_35765eb068418cff",
@@ -1436,7 +1317,12 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "여러 슬롯이 있을 때만 해당하며, 공유를 원치 않으면 설정으로 끌 수 있다.",
+          "code": "slot_attach:false",
+          "lang": "yaml",
+          "type": "code"
+        },
+        {
+          "text": "여러 슬롯일 때 해당하며, 공급사 측정은 특정 장비 기준이다.",
           "tone": "info",
           "type": "callout"
         }
@@ -1470,7 +1356,7 @@
         "다중 슬롯 설정이 필요하다.",
         "공급사의 수치는 특정 하드웨어와 부하 조건에 한정된다."
       ],
-      "detail": "공급사 수치는 DGX Spark의 특정 워크로드 측정이며 macOS나 다른 모델의 성능을 예측하지 않는다. 공간이 부족한 요청은 대기한다. LocalAI 5.1.0, llama.cpp, shared KV, slot_attach, 256개 이상 일치하는 선행 토큰. 활용 예: 제안: 같은 시스템 프롬프트를 사용하는 동시 요약 요청에서 첫 토큰 시간 비교",
+      "detail": "공급사 수치는 DGX Spark의 특정 워크로드 측정이며 macOS나 다른 모델의 성능을 예측하지 않는다. 공간이 부족한 요청은 대기한다. LocalAI 5.1.0, llama.cpp, shared KV, slot_attach, 256개 이상 일치하는 선행 토큰.",
       "event_id": "res_6d2eab45e31a48b7",
       "found_by": [
         {
@@ -1527,15 +1413,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "공식 이미지나 설치 패키지로 갱신하고 배포를 재시작한다.",
-          "affected": "JDK 17 이상 x64에서 AVX-512 VBMI를 지원하는 CPU",
-          "exploited": null,
-          "fixed": "Temurin 보안 업데이트의 최종 빌드",
-          "ids": [
-            "f:abeb0a8070c7e9d7995230a7d459fa84#1",
-            "f:abeb0a8070c7e9d7995230a7d459fa84#3"
-          ],
-          "type": "advisory"
+          "text": "CPU의 AVX-512 VBMI 지원이 필요하다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_ff12cda283ccfaa6",
@@ -1567,7 +1447,7 @@
         "해당 CVE는 AVX-512 VBMI를 갖춘 x64에 해당한다.",
         "실제 악용은 공개 근거에서 확인되지 않았다."
       ],
-      "detail": "OpenJDK Base64 intrinsic 결함의 Temurin 배포판 후속 공지다. JDK 8·11도 이번 보안 릴리스에 포함됐지만 이 CVE의 영향은 JDK 17 이상 중 해당 x64 CPU 환경이다. 수정 빌드 17.0.21.1+2, 21.0.13.1+2, 25.0.5.1+2, 27.0.1.1+4. CPU는 AVX-512 VBMI 지원 필요. 활용 예: 제안: Spring 애플리케이션의 컨테이너 런타임과 외부 TLS 연결을 스테이징에서 확인한다.",
+      "detail": "OpenJDK Base64 intrinsic 결함의 Temurin 배포판 후속 공지다. JDK 8·11도 이번 보안 릴리스에 포함됐지만 이 CVE의 영향은 JDK 17 이상 중 해당 x64 CPU 환경이다. 수정 빌드 17.0.21.1+2, 21.0.13.1+2, 25.0.5.1+2, 27.0.1.1+4. CPU는 AVX-512 VBMI 지원 필요.",
       "event_id": "res_46746e21b67b59b4",
       "found_by": [
         {
@@ -1633,13 +1513,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "code": "uvx cookiecutter gh:simonw/datasette-plugin",
-          "lang": "text",
-          "type": "code"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_98c0df482400f8cf",
       "category": "AI 코딩 도구",
       "claims": [
@@ -1669,7 +1543,7 @@
         "0.4a0은 알파 버전이다.",
         "차트 제안 로직의 `propose()`는 프로필을 사용하며 데이터베이스를 직접 조회하지 않는다."
       ],
-      "detail": "Python 차트 유형이 SQL과 차트 제안을 만들고 JS 렌더러가 화면을 그린다. 이전의 차트 주석 지원과 별개인 확장 편의 개선이다. `ctx.helpers` 유틸리티 22개, 커스텀 차트 유형 훅, Python 및 JS 렌더러. 활용 예: 제안: 주간 AI Radar 발견 수를 분류별 롤리팝 차트로 표시한다.",
+      "detail": "Python 차트 유형이 SQL과 차트 제안을 만들고 JS 렌더러가 화면을 그린다. 이전의 차트 주석 지원과 별개인 확장 편의 개선이다. `ctx.helpers` 유틸리티 22개, 커스텀 차트 유형 훅, Python 및 JS 렌더러.",
       "event_id": "res_30d10613c4e6fee7",
       "found_by": [
         {

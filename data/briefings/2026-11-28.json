@@ -4,14 +4,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "code_mode_host_grpc 설정을 제거한다.",
-          "affected": "Code Mode 호스트 연결 설정",
-          "exploited": null,
-          "fixed": null,
-          "ids": [
-            "f:0399641688abea1403cc0a6f0cdb663e#2"
-          ],
-          "type": "advisory"
+          "text": "code_mode_host_grpc 설정은 폐기됐다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_606749d3de35ec3a",
@@ -45,7 +40,7 @@
         "승인 리뷰어 설정 키와 예시가 릴리스 노트에 없음",
         "code_mode_host_grpc는 Chores에 폐기 표기(사실상 breaking)"
       ],
-      "detail": "이 기능은 모든 연결 앱 도구에 하나의 승인 정책을 묶는 것보다 세밀한 구성이 가능하게 한다. 릴리스 노트에는 구체 TOML 키 구문이 없어 임의의 설정 예제를 작성하지 않았다. Codex 0.172.0; config.toml; per connected-app tool approval reviewer; PR #62360 같은 릴리스에 슬래시 커맨드 인자 Tab 완성(/mcp lo → /mcp login), 에이전트 커맨드 센터 작업 그룹 간 Shift+Up/Down 이동, 검색 결과·트랜스크립트의 스레드 링크 따라가기, app-server 클라이언트의 Amazon Bedrock Runtime 선택이 포함됐다. rust-v0.172.0 (2026-11-24 00:03 UTC). PR #62366(지연 시작), #62360(승인 리뷰어), #62476(gRPC). 활용 예: 제안: GitHub 읽기와 PR 변경 도구에 차등 승인 정책 적용 / 제안: Neon Research DB 쓰기 도구를 사람 검토 대상으로 지정",
+      "detail": "이 기능은 모든 연결 앱 도구에 하나의 승인 정책을 묶는 것보다 세밀한 구성이 가능하게 한다. 릴리스 노트에는 구체 TOML 키 구문이 없어 임의의 설정 예제를 작성하지 않았다. Codex 0.172.0; config.toml; per connected-app tool approval reviewer; PR #62360 같은 릴리스에 슬래시 커맨드 인자 Tab 완성(/mcp lo → /mcp login), 에이전트 커맨드 센터 작업 그룹 간 Shift+Up/Down 이동, 검색 결과·트랜스크립트의 스레드 링크 따라가기, app-server 클라이언트의 Amazon Bedrock Runtime 선택이 포함됐다. rust-v0.172.0 (2026-11-24 00:03 UTC). PR #62366(지연 시작), #62360(승인 리뷰어), #62476(gRPC).",
       "event_id": "res_12b30e0b7c1e0085",
       "found_by": [
         {
@@ -121,14 +116,14 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "서버 패키지 버전을 확인하고 수정 버전으로 고정 설치한다.",
-          "affected": "MCP 참조 서버 3종",
-          "exploited": null,
-          "fixed": "v2.6.0",
-          "ids": [
-            "f:4a06a557fc832d4fff3113d885ae8a72#0"
-          ],
-          "type": "advisory"
+          "code": "npm install @modelcontextprotocol/server-memory@2.2.2",
+          "lang": "bash",
+          "type": "code"
+        },
+        {
+          "text": "패키지 관리자는 숫자가 더 낮은 버전을 자동 업그레이드 후보로 제시하지 않으므로, 일부 npm 패키지는 수정 버전을 지정해 설치한다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_40ec75f31644c79e",
@@ -160,7 +155,7 @@
         "npm은 날짜 버전을 숫자가 낮은 새 SemVer로 자동 갱신하지 않는다.",
         "Windows filesystem의 공식 문서에 남은 한계가 있다."
       ],
-      "detail": "Git의 작업 디렉터리와 자격 증명 격리를 보강하고 memory 저장의 파일 경계를 손봤다. Fetch는 robots.txt 처리 범위를 넓혔으며 filesystem 보완은 Windows에만 해당한다. git/fetch 2026.11.27, memory 2.2.2, Windows filesystem 2.4.1. 활용 예: 제안: Claude Code와 Codex 설정에서 해당 참조 서버 버전 점검",
+      "detail": "Git의 작업 디렉터리와 자격 증명 격리를 보강하고 memory 저장의 파일 경계를 손봤다. Fetch는 robots.txt 처리 범위를 넓혔으며 filesystem 보완은 Windows에만 해당한다. git/fetch 2026.11.27, memory 2.2.2, Windows filesystem 2.4.1.",
       "event_id": "res_a4ec0f71dd7d4ce8",
       "found_by": [
         {
@@ -220,15 +215,24 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "사용량 기반 과금과 대상 범위를 확인한다.",
-          "affected": "GitHub를 쓰는 Team·Enterprise 고객",
-          "exploited": null,
-          "fixed": null,
-          "ids": [
-            "f:b094d8642ac3e60c412fa286e15aa950#4",
-            "f:b094d8642ac3e60c412fa286e15aa950#5"
+          "items": [
+            {
+              "body": "관찰 모드에서는 정책 판정만 볼 수 있다.",
+              "code": null,
+              "title": "관찰 모드로 확인"
+            },
+            {
+              "body": "준비된 변경에서 실행하면 리모트 푸시와 PR 생성이 포함된다.",
+              "code": "/ship",
+              "title": "PR 올리기"
+            }
           ],
-          "type": "advisory"
+          "type": "steps"
+        },
+        {
+          "text": "조직 기능은 Team·Enterprise GitHub 고객 대상이며 사용량 기준으로 청구된다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_143f8ca301ef147d",
@@ -267,7 +271,7 @@
         "조직 단위 기능은 GitHub를 쓰는 Team·Enterprise 대상이며 사용량 비용이 발생할 수 있다.",
         "/ship은 푸시와 PR 생성을 수반한다."
       ],
-      "detail": "팀 단위 PR 설정과 개발자 명령 경로가 있다. 최종 병합 가능 여부에는 기존 GitHub 권한과 브랜치 규칙이 적용된다. Claude Code /ship, GitHub, Claude Team·Enterprise 조직 기능. 활용 예: 제안: DevWiki 변경만 있는 테스트 PR에서 승인 정책의 판단을 관찰",
+      "detail": "팀 단위 PR 설정과 개발자 명령 경로가 있다. 최종 병합 가능 여부에는 기존 GitHub 권한과 브랜치 규칙이 적용된다. Claude Code /ship, GitHub, Claude Team·Enterprise 조직 기능.",
       "event_id": "res_592dec9f2af80bc4",
       "found_by": [
         {
@@ -327,16 +331,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            "GitHub 저장소에서 사용 가능",
-            "Team·Enterprise 플랜 대상",
-            "승인 기능은 observe-only 모드 우선"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_0db91b6e88a18ba4",
       "category": "새 AI 서비스",
       "claims": [
@@ -360,7 +355,7 @@
         "GitHub 저장소만 지원",
         "자동 승인은 거버넌스·감사 정책 검토 필요"
       ],
-      "detail": "PR Steward는 푸시할 때마다 무엇을 바꿨고 어떻게 되돌릴지 댓글을 남긴다. Claude Approvals는 Code Review 결과나 회사 자체 분류기를 정책 입력으로 쓸 수 있다. 개인 플랜(Pro/Max)에는 해당하지 않는다. 대상: GitHub 저장소. 리뷰 깊이 Quick/Standard/Deep. 승인 정책은 레포 내 파일(자연어). Code Review GA, PR Steward·Claude Approvals 베타. 활용 예: 제안: 의존성 업데이트·문서 수정 같은 저위험 PR을 정책 파일로 자동 승인 / 제안: observe-only로 먼저 돌려 사람 판단과의 일치율 측정",
+      "detail": "PR Steward는 푸시할 때마다 무엇을 바꿨고 어떻게 되돌릴지 댓글을 남긴다. Claude Approvals는 Code Review 결과나 회사 자체 분류기를 정책 입력으로 쓸 수 있다. 개인 플랜(Pro/Max)에는 해당하지 않는다. 대상: GitHub 저장소. 리뷰 깊이 Quick/Standard/Deep. 승인 정책은 레포 내 파일(자연어). Code Review GA, PR Steward·Claude Approvals 베타.",
       "event_id": "res_b70705ca31d69c37",
       "found_by": [
         {
@@ -411,12 +406,21 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "연결 앱 파일 전송: Pro·Max·Ultra 베타",
-            "아티팩트 앱 설치: Mac·Windows",
-            "컴퓨터 사용: Team·Enterprise 베타"
+          "columns": [
+            "기능",
+            "대상 플랜"
           ],
-          "type": "checklist"
+          "rows": [
+            [
+              "커넥터 파일 전송(베타, 점진 배포)",
+              "Pro·Max·Ultra"
+            ],
+            [
+              "컴퓨터 사용(베타, 점진 배포)",
+              "Team·Enterprise"
+            ]
+          ],
+          "type": "comparison"
         }
       ],
       "card_id": "card_a4f054da888d33c2",
@@ -457,7 +461,7 @@
         "베타",
         "오프라인 동작·데이터 저장 방식 미확인"
       ],
-      "detail": "MCP 블로그(11/10)는 도구 인자에 x-mcp-file을 표시하고 upload_required 결과로 업로드 대상을 받는 파일 업로드·다운로드 확장 초안을 공개했고 연말 안정화를 목표로 했다. 이번 Claude 기능이 이 확장을 쓰는지는 확인하지 못했다. 플랜: Pro/Max/Ultra 점진 배포, Team/Enterprise 소유자 활성화. 관련 초안: MCP extension io.modelcontextprotocol/files(2026-07-28 이후 리비전). 아티팩트는 원래 claude.ai에서 호스팅되는 페이지다. 앱 설치는 데스크톱 진입점을 제공하는 것으로 보이며, 오프라인 동작·권한 범위는 확인하지 못했다. 지원 OS: Mac, Windows. 상태: 베타. 활용 예: 제안: 생성한 보고서 파일을 Drive 폴더로 바로 저장 / 제안: 연결 앱의 첨부 파일을 가져와 요약·변환",
+      "detail": "MCP 블로그(11/10)는 도구 인자에 x-mcp-file을 표시하고 upload_required 결과로 업로드 대상을 받는 파일 업로드·다운로드 확장 초안을 공개했고 연말 안정화를 목표로 했다. 이번 Claude 기능이 이 확장을 쓰는지는 확인하지 못했다. 플랜: Pro/Max/Ultra 점진 배포, Team/Enterprise 소유자 활성화. 관련 초안: MCP extension io.modelcontextprotocol/files(2026-07-28 이후 리비전). 아티팩트는 원래 claude.ai에서 호스팅되는 페이지다. 앱 설치는 데스크톱 진입점을 제공하는 것으로 보이며, 오프라인 동작·권한 범위는 확인하지 못했다. 지원 OS: Mac, Windows. 상태: 베타.",
       "event_id": "res_c0541e1caf06e470",
       "found_by": [
         {
@@ -548,15 +552,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            "명시적 재정의가 있으면 복원보다 우선",
-            "재개 작업의 실제 샌드박스 경계를 별도 확인"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_e681fb45d3accb4b",
       "category": "AI 코딩 도구",
       "claims": [
@@ -586,7 +582,7 @@
         "명시적으로 재정의한 설정은 복원보다 우선한다",
         "재개 작업의 실제 샌드박스 경계를 별도 확인해야 한다"
       ],
-      "detail": "기존 작업을 재개할 때 초기 실행 설정과 달라지는 문제를 완화한다. 복원되는 정책이 기대에 맞는지 확인해야 하며 권한을 더 넓게 요청하는 설정을 무검증으로 재사용해선 안 된다. Codex 0.172.0; codex exec resume; saved sandbox permissions; workspace roots 활용 예: 제안: CI 실패 후 복구 에이전트 재개 시 작업 환경 검증",
+      "detail": "기존 작업을 재개할 때 초기 실행 설정과 달라지는 문제를 완화한다. 복원되는 정책이 기대에 맞는지 확인해야 하며 권한을 더 넓게 요청하는 설정을 무검증으로 재사용해선 안 된다. Codex 0.172.0; codex exec resume; saved sandbox permissions; workspace roots",
       "event_id": "res_47462a356faf7f2f",
       "found_by": [
         {
@@ -656,8 +652,25 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "원격 app server 노출 시 네트워크·인증 보안을 별도 고려해야 한다.",
-          "tone": "warn",
+          "columns": [
+            "명령",
+            "하는 일"
+          ],
+          "rows": [
+            [
+              "codex exec --remote",
+              "기존 app server에서 비대화형 세션 시작·재개"
+            ],
+            [
+              "/rc, /remote",
+              "원격 제어와 기기 페어링 코드 관리"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "text": "0.170.0은 권한 업데이트·자식 스레드에서 샌드박스 제한이 사라지던 문제를 고쳤다.",
+          "tone": "security",
           "type": "callout"
         }
       ],
@@ -685,7 +698,7 @@
         "원격 app server 노출 시 인증·네트워크 보안 별도 고려 필요",
         "상태줄 기능은 실험 플래그 필요"
       ],
-      "detail": "Codex는 app server 중심 구조로 이동 중이며, ChatGPT iOS 1.2026.314(11/18)는 페어링된 컴퓨터를 프로젝트 피커에서 고르고 사이드 챗을 그 컴퓨터에 저장한다. 0.172.0은 codex exec resume이 저장된 샌드박스 권한·cwd·워크스페이스 루트를 복원하도록 고쳤다. 플래그: codex exec --remote <ADDR> (#61707). 슬래시 커맨드: /rc, /remote (#62121). 관련: codex exec resume 복원 수정(0.172.0 #62194). 0.170.0(11/18)은 권한 업데이트와 자식 스레드가 기존 샌드박스 제한을 잃던 회귀를 수정했다는 서드파티 정리가 있어 0.170 이상 업그레이드가 권장된다. 0.171은 Rust 1.99.1 툴체인으로 빌드. codex exec --remote <ADDR>, /rc, /remote, /statusline, config tui_extensions_statusline. 모델: GPT-6.2 Sol(기본), GPT-6.2 Astra. 활용 예: 제안: 홈서버의 Codex app server에 cron으로 야간 리팩터링 작업 위임 / 제안: 데스크톱에서 시작한 작업을 휴대폰에서 이어서 확인",
+      "detail": "Codex는 app server 중심 구조로 이동 중이며, ChatGPT iOS 1.2026.314(11/18)는 페어링된 컴퓨터를 프로젝트 피커에서 고르고 사이드 챗을 그 컴퓨터에 저장한다. 0.172.0은 codex exec resume이 저장된 샌드박스 권한·cwd·워크스페이스 루트를 복원하도록 고쳤다. 플래그: codex exec --remote <ADDR> (#61707). 슬래시 커맨드: /rc, /remote (#62121). 관련: codex exec resume 복원 수정(0.172.0 #62194). 0.170.0(11/18)은 권한 업데이트와 자식 스레드가 기존 샌드박스 제한을 잃던 회귀를 수정했다는 서드파티 정리가 있어 0.170 이상 업그레이드가 권장된다. 0.171은 Rust 1.99.1 툴체인으로 빌드. codex exec --remote <ADDR>, /rc, /remote, /statusline, config tui_extensions_statusline. 모델: GPT-6.2 Sol(기본), GPT-6.2 Astra.",
       "event_id": "res_75f13a05c7524853",
       "found_by": [
         {
@@ -741,13 +754,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "모든 MCP 서버가 지연 시작되는 것은 아니다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_20747bcc410214ad",
       "category": "MCP·도구 연결",
       "claims": [
@@ -770,7 +777,7 @@
         "선택적 stdio 서버와 캐시된 도구 목록 조건이 필요하다",
         "첫 도구 호출 때에는 기동 비용이 발생할 수 있다"
       ],
-      "detail": "MCP 서버 프로세스를 시작하지 않아도 캐시된 도구 목록으로 도구 탐색을 제공할 수 있는 구성에서 사용된다. 모든 MCP 서버가 지연 시작되는 것은 아니다. Codex v0.172.0; optional stdio MCP; cached tool list; lazy startup 활용 예: 제안: GitHub/Notion 등 복수 MCP를 설정한 CLI 시작 지연 비교",
+      "detail": "MCP 서버 프로세스를 시작하지 않아도 캐시된 도구 목록으로 도구 탐색을 제공할 수 있는 구성에서 사용된다. 모든 MCP 서버가 지연 시작되는 것은 아니다. Codex v0.172.0; optional stdio MCP; cached tool list; lazy startup",
       "event_id": "res_8fa6a90aaa7d2251",
       "found_by": [
         {
@@ -821,15 +828,9 @@
       "actively_exploited": true,
       "blocks": [
         {
-          "action": "해당 버전 사용을 중단하고 1.26.0으로 고정한다.",
-          "affected": "agent-framework 1.26.1·1.26.2",
-          "exploited": null,
-          "fixed": "1.26.0",
-          "ids": [
-            "f:511d6cc186cddcac5511d0eb4f63fe51#0",
-            "f:511d6cc186cddcac5511d0eb4f63fe51#1"
-          ],
-          "type": "advisory"
+          "text": "PyPI가 두 릴리스를 격리했지만 공격자는 계속 게시 권한을 보였다.",
+          "tone": "security",
+          "type": "callout"
         }
       ],
       "card_id": "card_313881d7b5a435e4",
@@ -854,7 +855,7 @@
         "실제 피해(토큰 발급) 확인 여부는 기사상 불명확",
         "공격자가 게시 권한을 유지했을 가능성"
       ],
-      "detail": "StepSecurity·OX Security·Socket 분석. 두 악성 버전 모두 정상 agent-framework-core 1.26.0에 의존해 기능은 정상처럼 보인다. PyPI가 두 릴리스를 격리했지만 공격자가 계속 게시 권한을 보였다는 점이 문제다. 저장된 비밀을 회전해도 이미 발급된 아이덴티티 토큰은 취소되지 않으므로 페더레이션 설정까지 점검해야 한다. 악성: agent-framework 1.26.1, 1.26.2 (2026-11-17 게시). 클린: 1.26.0. 페이로드: .pth 파일 자동 실행. CVE/GHSA 미부여(기사 기준). 활용 예: 제안: 사내 미러/잠금 파일로 승인된 버전만 설치하도록 의존성 정책 점검",
+      "detail": "StepSecurity·OX Security·Socket 분석. 두 악성 버전 모두 정상 agent-framework-core 1.26.0에 의존해 기능은 정상처럼 보인다. PyPI가 두 릴리스를 격리했지만 공격자가 계속 게시 권한을 보였다는 점이 문제다. 저장된 비밀을 회전해도 이미 발급된 아이덴티티 토큰은 취소되지 않으므로 페더레이션 설정까지 점검해야 한다. 악성: agent-framework 1.26.1, 1.26.2 (2026-11-17 게시). 클린: 1.26.0. 페이로드: .pth 파일 자동 실행. CVE/GHSA 미부여(기사 기준).",
       "event_id": "res_e1d8e7b6bcf0d138",
       "found_by": [
         {
@@ -902,13 +903,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "보관 대화는 읽기 전용으로 표시된다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_4db6ffd720e34c57",
       "category": "AI 코딩 도구",
       "claims": [
@@ -930,7 +925,7 @@
       "constraints": [
         "보관 대화는 읽기 전용으로 표시된다."
       ],
-      "detail": "Markdown 링크 대상은 codex://threads/<id>다. 하위 에이전트 링크는 소속 대화를 통해 찾으며 보관된 대화는 읽기 전용으로 열 수 있다. Codex CLI 0.172.0, codex://threads/<id>, TUI. 활용 예: 제안: AI Radar의 조사 요약에 이전 Codex 대화 링크를 기록",
+      "detail": "Markdown 링크 대상은 codex://threads/<id>다. 하위 에이전트 링크는 소속 대화를 통해 찾으며 보관된 대화는 읽기 전용으로 열 수 있다. Codex CLI 0.172.0, codex://threads/<id>, TUI.",
       "event_id": "res_dbd409e89dd1fc24",
       "found_by": [
         {
@@ -982,16 +977,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            "/tasks에서 예약 작업과 /loop 확인",
-            "중지할 항목은 x로 중지",
-            "이전 예약 작업은 새 세션에서 재등록"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_4ba46583f2eb199f",
       "category": "AI 코딩 도구",
       "claims": [
@@ -1023,7 +1009,7 @@
         "세션이 계속 실행 중이어야 함",
         "이전 버전 저장 예약 작업은 재예약 필요(--resume은 예외)"
       ],
-      "detail": "Claude Code의 세션 내 예약·루프 기능은 기간 제한이 짧아 장기 자동화에는 외부 스케줄러가 필요했다. 30일 연장으로 주간·월간 리포트 루프 정도는 Claude Code 안에서 유지할 수 있다. 2.1.329의 Stop 훅에서 Monitor 스크립트가 monitor로 표시되는 변경도 관련된다. /loop, scheduled tasks 최대 30일(2.1.330). /tasks 뷰(2.1.329). 재로그인 시 재예약 필요(2.1.329). 백그라운드 카운트가 셸·모니터·MCP 호출·에이전트·워크플로·예약 작업을 하나의 숫자로 합친다. 'Exit and stop tasks'는 이제 세션의 예약 작업도 종료해 resume 시 다시 실행되지 않는다. v2.1.329 (2026-11-19 22:14 UTC), v2.1.330 (2026-11-20 22:32 UTC). 활용 예: 제안: 30일짜리 /loop로 의존성 보안 공지나 CI 실패를 매일 점검 / 제안: /tasks로 여러 예약 작업을 한 화면에서 관리",
+      "detail": "Claude Code의 세션 내 예약·루프 기능은 기간 제한이 짧아 장기 자동화에는 외부 스케줄러가 필요했다. 30일 연장으로 주간·월간 리포트 루프 정도는 Claude Code 안에서 유지할 수 있다. 2.1.329의 Stop 훅에서 Monitor 스크립트가 monitor로 표시되는 변경도 관련된다. /loop, scheduled tasks 최대 30일(2.1.330). /tasks 뷰(2.1.329). 재로그인 시 재예약 필요(2.1.329). 백그라운드 카운트가 셸·모니터·MCP 호출·에이전트·워크플로·예약 작업을 하나의 숫자로 합친다. 'Exit and stop tasks'는 이제 세션의 예약 작업도 종료해 resume 시 다시 실행되지 않는다. v2.1.329 (2026-11-19 22:14 UTC), v2.1.330 (2026-11-20 22:32 UTC).",
       "event_id": "res_f1c7f81a7a2b035f",
       "found_by": [
         {
@@ -1112,13 +1098,7 @@
     },
     {
       "actively_exploited": true,
-      "blocks": [
-        {
-          "text": "릴리스 CI가 악성 설치 파일을 배포한 공급망 사건이다.",
-          "tone": "security",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_d422434bf1f296ff",
       "category": "보안·운영",
       "claims": [
@@ -1140,7 +1120,7 @@
       "constraints": [
         "CVE 없는 악성코드 캠페인 보고서(보안업체 1곳 출처)"
       ],
-      "detail": "로더는 공개 Ethereum 지갑에 C2 서버 주소를 게시하는 방식으로 서버를 교체하며, 11월 25일에도 새 주소가 게시됐다. 독성 커밋은 10월 19일 force-push됐고 GitHub는 11월 25일 계정을 정지했다. CircuitVerse는 PR #1591로 포크 PR이 빌드를 게시하지 못하게 고쳤다. IOC: 계정 Eternity0207, Ethereum RPC 기반 C2 주소 조회. 대응 설정: Actions fork PR approval, branch protection 'Require approval of the most recent reviewable push'. 활용 예: 제안: 내 GitHub 저장소의 pull_request_target·포크 PR 워크플로 권한과 릴리스 경로 점검",
+      "detail": "로더는 공개 Ethereum 지갑에 C2 서버 주소를 게시하는 방식으로 서버를 교체하며, 11월 25일에도 새 주소가 게시됐다. 독성 커밋은 10월 19일 force-push됐고 GitHub는 11월 25일 계정을 정지했다. CircuitVerse는 PR #1591로 포크 PR이 빌드를 게시하지 못하게 고쳤다. IOC: 계정 Eternity0207, Ethereum RPC 기반 C2 주소 조회. 대응 설정: Actions fork PR approval, branch protection 'Require approval of the most recent reviewable push'.",
       "event_id": "res_41ba434c79d4f3b3",
       "found_by": [
         {
@@ -1189,21 +1169,7 @@
     },
     {
       "actively_exploited": true,
-      "blocks": [
-        {
-          "text": "실제 악용이 언급된 보안 사건으로, 즉시 점검이 필요하다.",
-          "tone": "security",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "실제 악용 여부를 점검한다.",
-            "패치 적용 가능 브랜치를 확인한다.",
-            "EOL 브랜치는 수정 부재를 고려해 대안을 찾는다."
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_164753dde8fb7c38",
       "category": "보안·운영",
       "claims": [
@@ -1261,18 +1227,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "action": "제품과의 상호작용을 제한한다.",
-          "affected": "DB 연결용 MCP 서버 Bytebase DBHub",
-          "exploited": null,
-          "fixed": null,
-          "ids": [
-            "f:ffef390075bf1679e321666552678912#1"
-          ],
-          "type": "advisory"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_d22a2905d2c50bca",
       "category": "MCP·도구 연결",
       "claims": [
@@ -1296,7 +1251,7 @@
         "영향 버전 범위 미공개",
         "실제 악용 여부 미기재"
       ],
-      "detail": "ZDI는 패치가 없어 제품과의 상호작용 제한이 유일한 완화책이라고 밝혔다. MCP 서버 자체의 'SQL 파싱 기반 권한 검사'에 의존하지 말고 DB 롤 권한으로 강제해야 한다는 교훈. 같은 주 LM Studio MCP 도구 스키마 코드 주입(CVE-2026-133995, 0.4.16 수정)도 공개돼 MCP 서버·호스트 보안 이슈가 연달아 나왔다. ZDI-26-1067, ZDI-CAN-27635, CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N). 영향 버전 범위 미기재. 활용 예: 제안: 에이전트용 DB MCP는 DB 레벨 read-only 롤 + 브랜치/복제본에만 연결",
+      "detail": "ZDI는 패치가 없어 제품과의 상호작용 제한이 유일한 완화책이라고 밝혔다. MCP 서버 자체의 'SQL 파싱 기반 권한 검사'에 의존하지 말고 DB 롤 권한으로 강제해야 한다는 교훈. 같은 주 LM Studio MCP 도구 스키마 코드 주입(CVE-2026-133995, 0.4.16 수정)도 공개돼 MCP 서버·호스트 보안 이슈가 연달아 나왔다. ZDI-26-1067, ZDI-CAN-27635, CVSS 3.1 9.8 (AV:N/AC:L/PR:N/UI:N). 영향 버전 범위 미기재.",
       "event_id": "res_46af428d4146506c",
       "found_by": [
         {
@@ -1347,17 +1302,21 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "기본 상한이 없으므로 무인 실행에서는 별도 예산 정책이 필요하다.",
-          "tone": "warn",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "루프 감지 제거 여부를 확인한다.",
-            "무인 실행용 호출 예산을 설정한다.",
-            "model.maxToolCallsPerTurn 값을 검토한다."
+          "columns": [
+            "설정 값",
+            "동작"
           ],
-          "type": "checklist"
+          "rows": [
+            [
+              "양의 정수",
+              "턴당 하드 상한"
+            ],
+            [
+              "비워 둠",
+              "기본 호출 상한 없음"
+            ]
+          ],
+          "type": "comparison"
         }
       ],
       "card_id": "card_dc52c69946d86f86",
@@ -1389,7 +1348,7 @@
         "호출 횟수는 실행 시간이나 비용의 직접 한도가 아니다.",
         "양의 정수를 명시하면 하드 상한으로 적용된다."
       ],
-      "detail": "개발팀은 반복 도구 사용에 대한 적응형 판단과 1000회 상한을 삭제했다. 공급자가 이미 응답한 호출 ID를 반복할 때의 중단은 별도로 유지된다. Qwen Code 0.28.7, model.maxToolCallsPerTurn. 기본값 미설정. 이전 model.loopProtection 및 model.skipLoopDetection 설정은 무시된다. 활용 예: 제안: 헤드리스 레포 문서 점검의 턴당 호출 상한 명시",
+      "detail": "개발팀은 반복 도구 사용에 대한 적응형 판단과 1000회 상한을 삭제했다. 공급자가 이미 응답한 호출 ID를 반복할 때의 중단은 별도로 유지된다. Qwen Code 0.28.7, model.maxToolCallsPerTurn. 기본값 미설정. 이전 model.loopProtection 및 model.skipLoopDetection 설정은 무시된다.",
       "event_id": "res_751fef2819b86137",
       "found_by": [
         {
@@ -1450,9 +1409,25 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "새로 저장한 Always allow만 사이트 단위로 제한된다.",
-          "tone": "info",
-          "type": "callout"
+          "columns": [
+            "구분",
+            "승인 범위"
+          ],
+          "rows": [
+            [
+              "이전 동작",
+              "모든 URL 허용"
+            ],
+            [
+              "새 영구 승인",
+              "현재 사이트만"
+            ],
+            [
+              "이미 저장된 승인",
+              "이전 범위 유지"
+            ]
+          ],
+          "type": "comparison"
         }
       ],
       "card_id": "card_9bcbdfd9d98ab22b",
@@ -1476,7 +1451,7 @@
       "constraints": [
         "이전 버전에 저장된 승인은 그대로 적용된다."
       ],
-      "detail": "릴리스는 새 동작을 웹 가져오기 도구에 대해 설명한다. 이전 버전에서 저장한 승인은 새 범위로 자동 변환하지 않는다. OpenCode 2.4.2, 웹 가져오기 권한 프롬프트. 활용 예: 제안: 문서 조사 전용 세션에서 사이트별 승인 경계 확인",
+      "detail": "릴리스는 새 동작을 웹 가져오기 도구에 대해 설명한다. 이전 버전에서 저장한 승인은 새 범위로 자동 변환하지 않는다. OpenCode 2.4.2, 웹 가져오기 권한 프롬프트.",
       "event_id": "res_7bede2811c72a0d2",
       "found_by": [
         {
@@ -1524,13 +1499,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "로컬 요청도 bearer 인증과 루프백 검증 대상이다.",
-          "tone": "security",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_ae4f21049a477a58",
       "category": "AI 코딩 도구",
       "claims": [
@@ -1559,7 +1528,7 @@
       "constraints": [
         "Host와 Origin 검증이 루프백 기준이다."
       ],
-      "detail": "A2A 서버가 시작할 때 토큰을 읽는다. 패치 릴리스가 원본 변경을 백포트했다. Gemini CLI 0.71.1, experimental A2A, GEMINI_IPC_SECRET, CODER_AGENT_AUTH_TOKEN. 활용 예: 제안: A2A를 사용하는 개발 환경의 서버·클라이언트 설정을 함께 검토",
+      "detail": "A2A 서버가 시작할 때 토큰을 읽는다. 패치 릴리스가 원본 변경을 백포트했다. Gemini CLI 0.71.1, experimental A2A, GEMINI_IPC_SECRET, CODER_AGENT_AUTH_TOKEN.",
       "event_id": "res_7f5188604892411f",
       "found_by": [
         {
@@ -1614,20 +1583,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "MCP 서버 승인과 내장 도구 승인이 분리되도록 수정됐다.",
-          "tone": "security",
-          "type": "callout"
-        },
-        {
-          "items": [
-            "MCP 서버 승인이 내장 요청까지 번지지 않음",
-            "세션 재개 후에도 서버 도구 승인은 유지됨"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_51e21b1183181d85",
       "category": "MCP·도구 연결",
       "claims": [
@@ -1649,7 +1605,7 @@
       "constraints": [
         "해당 서버 도구의 정상적인 승인은 세션 재개 후에도 유지된다."
       ],
-      "detail": "같은 이름 공간 때문에 승인 범위가 겹치던 동작을 고쳤다. 해당 서버 도구의 승인은 같은 세션을 다시 열어도 유지된다. 1.0.117. 세션 또는 위치 단위 승인에 해당. 활용 예: 제안: MCP를 사용하는 개발 세션의 CLI 버전 점검",
+      "detail": "같은 이름 공간 때문에 승인 범위가 겹치던 동작을 고쳤다. 해당 서버 도구의 승인은 같은 세션을 다시 열어도 유지된다. 1.0.117. 세션 또는 위치 단위 승인에 해당.",
       "event_id": "res_adfe20095009974c",
       "found_by": [
         {
@@ -1699,12 +1655,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "2.4.0 이상에서 사용한다",
-            "/automation으로 생성·관리한다",
-            "MCP 트리거는 이벤트 송신 서버가 필요하다"
-          ],
-          "type": "checklist"
+          "text": "MCP 트리거를 쓰려면 해당 이벤트를 보내는 서버가 필요하다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_bcb55ba4c3a37792",
@@ -1735,7 +1688,7 @@
       "constraints": [
         "MCP 이벤트 트리거에는 이벤트를 보내는 연결 서버가 필요하다."
       ],
-      "detail": "시간 기반과 이벤트 기반 트리거가 같은 관리 인터페이스에 있다. MCP 트리거에는 대응 이벤트를 보내는 서버가 필요하다. /automation, automations: false, timer 또는 cron, MCP event. 활용 예: 제안: README 갱신 후보만 모으는 읽기 전용 업무",
+      "detail": "시간 기반과 이벤트 기반 트리거가 같은 관리 인터페이스에 있다. MCP 트리거에는 대응 이벤트를 보내는 서버가 필요하다. /automation, automations: false, timer 또는 cron, MCP event.",
       "event_id": "res_b7fcff587d4ca6ec",
       "found_by": [
         {
@@ -1792,17 +1745,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "AI 에이전트가 Workspace 데이터에 접근하는 방식이 MCP 중심으로 바뀐다.",
-          "tone": "warn",
+          "text": "Standard 티어는 프로젝트·제품당 하루 5,000 요청이다.",
+          "tone": "info",
           "type": "callout"
-        },
-        {
-          "items": [
-            "에이전트 구동 도구인지 확인",
-            "Workspace MCP 서버 또는 CLI 사용 여부 확인",
-            "Standard 티어 쿼터를 점검"
-          ],
-          "type": "checklist"
         }
       ],
       "card_id": "card_d8a6ad468f2e0b59",
@@ -1836,7 +1781,7 @@
         "2027-04-01부터 Gmail/Calendar/Drive MCP 사용 과금",
         "일부 MCP 도구는 롤아웃 중이라 일시적으로 사용 불가할 수 있다는 배너"
       ],
-      "detail": "AI Tools Addendum 1조는 AI 에이전트(또는 에이전트가 구동하는 도구)가 Workspace에 접근할 때 Google MCP를 쓰도록 요구하고, 분류를 숨겨 이를 회피하는 것도 금지한다. 2조는 사용자 데이터·Google Technical Information으로 모델 학습·파인튜닝·평가셋 구축 금지, Technical Information 30일 초과 보관 금지, 연결 해제 후 데이터 보관 금지를 규정한다. 쿼터 문서의 일정표: 2026-11-24 티어 출시, 2027-02-01 Addendum 및 MCP 요구 적용, 2027-04-01 과금·쿼터 집행(Gmail/Calendar/Drive MCP는 첫 요청부터 과금). TechStackups 기사(2차, AI 작성·사람 편집)는 Gmail MCP가 검색·스레드 읽기·초안 생성/목록·라벨·휴지통만 지원하고 발송·답장·전달·첨부 다운로드는 없다고 전한다(미검증). HN에서 297점·254댓글로 크게 논의됨. 대상 MCP 서버: Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks. Standard 티어: 프로젝트·제품당 일 5,000 요청, Cloud Billing 계정 불필요. MCP 쿼터는 증설 예외 대상 아님. 2차 보도: gwscli라는 Google CLI 존재, Gmail search_threads/list_drafts 호출 비용 10. 활용 예: 제안: Gmail·Calendar를 읽는 개인 자동화(일일 브리핑 등)를 Google 공식 Workspace MCP로 옮겨 2027년 쿼터 제한에 대비 / 제안: 메일 발송이 필요한 워크플로는 대안 경로(사람 승인 후 발송 등)를 미리 설계",
+      "detail": "AI Tools Addendum 1조는 AI 에이전트(또는 에이전트가 구동하는 도구)가 Workspace에 접근할 때 Google MCP를 쓰도록 요구하고, 분류를 숨겨 이를 회피하는 것도 금지한다. 2조는 사용자 데이터·Google Technical Information으로 모델 학습·파인튜닝·평가셋 구축 금지, Technical Information 30일 초과 보관 금지, 연결 해제 후 데이터 보관 금지를 규정한다. 쿼터 문서의 일정표: 2026-11-24 티어 출시, 2027-02-01 Addendum 및 MCP 요구 적용, 2027-04-01 과금·쿼터 집행(Gmail/Calendar/Drive MCP는 첫 요청부터 과금). TechStackups 기사(2차, AI 작성·사람 편집)는 Gmail MCP가 검색·스레드 읽기·초안 생성/목록·라벨·휴지통만 지원하고 발송·답장·전달·첨부 다운로드는 없다고 전한다(미검증). HN에서 297점·254댓글로 크게 논의됨. 대상 MCP 서버: Gmail, Calendar, Drive, Docs, Sheets, Slides, Chat, Tasks. Standard 티어: 프로젝트·제품당 일 5,000 요청, Cloud Billing 계정 불필요. MCP 쿼터는 증설 예외 대상 아님. 2차 보도: gwscli라는 Google CLI 존재, Gmail search_threads/list_drafts 호출 비용 10.",
       "event_id": "res_723ea261c5c69e23",
       "found_by": [
         {
@@ -1908,12 +1853,14 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "Firecrawl Local: 로컬에서 웹을 마크다운으로 변환",
-            "minipg: 단일 실행 파일 PostgreSQL",
-            "minipg는 아직 초기 단계"
-          ],
-          "type": "checklist"
+          "code": "cargo install firecrawl-local",
+          "lang": "bash",
+          "type": "code"
+        },
+        {
+          "text": "저자는 minipg에 아직 재생성할 수 없는 데이터를 맡기지 말라고 경고한다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_2c18ff4321913558",
@@ -1947,7 +1894,7 @@
         "초기 프로젝트 — 재생성 불가능한 데이터는 맡기지 말 것(저자)",
         "h9 네이티브에서 약 2배 느림"
       ],
-      "detail": "search 등 일부 기능과 로컬에서 실패한 스크레이프는 Firecrawl Cloud로 넘어간다. FIRECRAWL_CLOUD=off로 끌 수 있다. 2차 출처(munderdiffl.in)는 README 변경을 2026-11-19로 기록. Rust + C 컴파일러 필요(설치), MCP 서버는 Node.js 22+. FIRECRAWL_CLOUD=off 환경변수. Linux x86_64(KVM 또는 Linux 5.11+ h9 네이티브), Linux arm64(KVM), macOS Apple Silicon(Hypervisor.framework), 브라우저(v86 데모)를 지원한다. HN 291점. 저자가 초기 단계라고 밝혔고 h9 네이티브 백엔드는 단일 클라이언트에서 네이티브 대비 약 2배 느리다. 비슷한 시도로 PGlite(WASM Postgres), embedded-postgres 등이 있음. MIT. postgres:18-alpine 내장. 명령: init/url/serve/run/dump/restore. 활용 예: 제안: 문서 사이트를 crawl → ./pages 마크다운 → Obsidian vault에 적재 / 제안: Claude Code 리서치 중 로컬 MCP로 페이지 수집",
+      "detail": "search 등 일부 기능과 로컬에서 실패한 스크레이프는 Firecrawl Cloud로 넘어간다. FIRECRAWL_CLOUD=off로 끌 수 있다. 2차 출처(munderdiffl.in)는 README 변경을 2026-11-19로 기록. Rust + C 컴파일러 필요(설치), MCP 서버는 Node.js 22+. FIRECRAWL_CLOUD=off 환경변수. Linux x86_64(KVM 또는 Linux 5.11+ h9 네이티브), Linux arm64(KVM), macOS Apple Silicon(Hypervisor.framework), 브라우저(v86 데모)를 지원한다. HN 291점. 저자가 초기 단계라고 밝혔고 h9 네이티브 백엔드는 단일 클라이언트에서 네이티브 대비 약 2배 느리다. 비슷한 시도로 PGlite(WASM Postgres), embedded-postgres 등이 있음. MIT. postgres:18-alpine 내장. 명령: init/url/serve/run/dump/restore.",
       "event_id": "res_dda068a7fb725689",
       "found_by": [
         {
@@ -2010,13 +1957,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "공유 머신에서 시스템 MCP 설정 변조 위험을 줄이는 방향의 수정이다.",
-          "tone": "security",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_7d45d462d2054e5b",
       "category": "AI 코딩 도구",
       "claims": [
@@ -2039,7 +1980,7 @@
         "릴리스 날짜는 Releasebot 표기 기준",
         "GitHub 릴리스 원문은 이번 실행에서 직접 확인하지 못함"
       ],
-      "detail": "${VAR:-default}가 빈 값일 때 기본값 적용, models 목록의 출력 토큰 한도 정확화도 포함. v0.71.0(11/23)은 PowerShell 명령 비동기 파싱으로 UI 멈춤을 고쳤다. #30283, #30355, #30338, #30340, #30250, #30253. 활용 예: 제안: commandRegex 기반 자동 승인 규칙을 쓰는 경우 업데이트 후 규칙 재검증",
+      "detail": "${VAR:-default}가 빈 값일 때 기본값 적용, models 목록의 출력 토큰 한도 정확화도 포함. v0.71.0(11/23)은 PowerShell 명령 비동기 파싱으로 UI 멈춤을 고쳤다. #30283, #30355, #30338, #30340, #30250, #30253.",
       "event_id": "res_013e950d6d5196a7",
       "found_by": [
         {
@@ -2089,9 +2030,21 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "실패한 회차를 완전히 재실행한다는 근거는 없다.",
-          "tone": "info",
-          "type": "callout"
+          "columns": [
+            "상황",
+            "동작"
+          ],
+          "rows": [
+            [
+              "한 회차 실패",
+              "실패를 기록하고 다음 회차를 예정대로 실행"
+            ],
+            [
+              "설정이 무효",
+              "일시 중지"
+            ]
+          ],
+          "type": "comparison"
         }
       ],
       "card_id": "card_bc4090c83645932c",
@@ -2116,7 +2069,7 @@
         "실패한 회차 자체가 재실행된다는 근거는 없다.",
         "필요한 세션·디렉터리나 유효한 설정이 없으면 일시 중지된다."
       ],
-      "detail": "생성 세션이나 작업 디렉터리가 사라지거나 설정이 무효하면 일시 중지한다. 자동화의 셸 명령이 시간 제한을 넘기면 중지되고 그 호출이 실패한다. OpenCode 2.4.2 자동화 실행 정책. 활용 예: 제안: 비공개 작업 디렉터리에서 읽기 전용 반복 요약의 실패 이력 확인",
+      "detail": "생성 세션이나 작업 디렉터리가 사라지거나 설정이 무효하면 일시 중지한다. 자동화의 셸 명령이 시간 제한을 넘기면 중지되고 그 호출이 실패한다. OpenCode 2.4.2 자동화 실행 정책.",
       "event_id": "res_85868af561195420",
       "found_by": [
         {
@@ -2163,13 +2116,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "하위 에이전트 비용을 부모 대화로 롤업하는 관측 패턴이다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_230cac7b6fa1cb5c",
       "category": "에이전트 설계·스택",
       "claims": [
@@ -2192,7 +2139,7 @@
         "실행별 스팬 수집·관측 도구가 필요",
         "비용 자동 대시보드 구성은 별도 작업"
       ],
-      "detail": "분산 추적의 하위 실행이 다른 스팬에 기록되더라도 루트 대화 식별자를 기준으로 관측 데이터를 묶을 수 있다. 특정 관측 백엔드의 쿼리 방법은 별도 확인 필요. pydantic_ai.root_conversation_id; nested agent run spans; PR #14664 활용 예: 제안: AI Radar 병렬 에이전트별 비용 합산",
+      "detail": "분산 추적의 하위 실행이 다른 스팬에 기록되더라도 루트 대화 식별자를 기준으로 관측 데이터를 묶을 수 있다. 특정 관측 백엔드의 쿼리 방법은 별도 확인 필요. pydantic_ai.root_conversation_id; nested agent run spans; PR #14664",
       "event_id": "res_7fe1bf85d8fa1f85",
       "found_by": [
         {
@@ -2240,15 +2187,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            "supports_tool_updates 지원 여부 확인",
-            "지원 모델 연결에만 UpdateTools 전송"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_cc26b6a905c8e9f2",
       "category": "에이전트 설계·스택",
       "claims": [
@@ -2271,7 +2210,7 @@
         "모델 프로필에서 지원을 선언해야 함",
         "RealtimeInput 완전 분기 타입 검사 코드 조정 필요"
       ],
-      "detail": "기본 프로필 지원 값은 false이고 해당 기능을 지원하는 모델 연결에만 UpdateTools를 보낸다. 특정 모델에서의 성공은 직접 테스트하지 않았다. RealtimeModelProfile.supports_tool_updates; UpdateTools; RealtimeInput; DEFAULT_REALTIME_PROFILE=False; PR #12440 활용 예: 제안: 조사 단계별 필요 MCP 도구 노출",
+      "detail": "기본 프로필 지원 값은 false이고 해당 기능을 지원하는 모델 연결에만 UpdateTools를 보낸다. 특정 모델에서의 성공은 직접 테스트하지 않았다. RealtimeModelProfile.supports_tool_updates; UpdateTools; RealtimeInput; DEFAULT_REALTIME_PROFILE=False; PR #12440",
       "event_id": "res_e363023e52344de2",
       "found_by": [
         {
@@ -2325,21 +2264,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
-              "date": "2027-03-30",
-              "label": "다음 스펙 목표일"
-            },
-            {
-              "date": "매년 3월·9월 마지막 화요일",
-              "label": "새 릴리스 주기"
-            }
-          ],
-          "type": "timeline"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_da3119a2553d2dea",
       "category": "MCP·도구 연결",
       "claims": [
@@ -2371,7 +2296,7 @@
         "세부 내용 일부는 releases.sh의 AI 요약 기반",
         "files 확장은 초안"
       ],
-      "detail": "Tasks는 MCP 확장으로, Elicitation은 2026-07-28 스펙의 client 기능으로 정의돼 있다. 공식 글은 ZoomInfo(Tasks), Supabase·Railway·GitHub(Elicitation)를 사례로 든다. 기존에는 장기 작업을 폴링 도구로 쪼개거나 동기 호출로 버텨야 했다. Elicitation 스펙: modelcontextprotocol.io/specification/2026-07-28/client/elicitation. Tasks 확장: modelcontextprotocol.io/extensions/tasks/overview. File Uploads: github.com/modelcontextprotocol/experimental-ext-file-uploads (실험적). files 확장 초안은 도구가 파일 인자를 x-mcp-file로 표시하면 서버가 upload_required 대상과 requestState를 돌려주고, 다운로드 대상은 도구 결과 _meta로 전달하는 구조다. 아직 피드백 단계다. 10/30 Ruby SDK Tier 1 시점에 Roots·Sampling·Logging이 SEP-2577로 폐기됐다는 요약도 있다. Claude Code 2.1.332의 MCP 스킬 베타와 Wakeshift 같은 MCP Events 구현이 이 흐름의 클라이언트·서버 측 사례다. 릴리스 주기: soft freeze 약 2.5개월 전, Tier 1 SDK 베타 1.5개월 전, hard freeze 1개월 전. 확장 ID io.modelcontextprotocol/files, 스키마 표시 x-mcp-file. 활용 예: 제안: GitHub Actions 트리거→완료 대기 MCP 도구를 Task로 구현 / 제안: 배포·삭제 전 Elicitation으로 사용자 확인 받기",
+      "detail": "Tasks는 MCP 확장으로, Elicitation은 2026-07-28 스펙의 client 기능으로 정의돼 있다. 공식 글은 ZoomInfo(Tasks), Supabase·Railway·GitHub(Elicitation)를 사례로 든다. 기존에는 장기 작업을 폴링 도구로 쪼개거나 동기 호출로 버텨야 했다. Elicitation 스펙: modelcontextprotocol.io/specification/2026-07-28/client/elicitation. Tasks 확장: modelcontextprotocol.io/extensions/tasks/overview. File Uploads: github.com/modelcontextprotocol/experimental-ext-file-uploads (실험적). files 확장 초안은 도구가 파일 인자를 x-mcp-file로 표시하면 서버가 upload_required 대상과 requestState를 돌려주고, 다운로드 대상은 도구 결과 _meta로 전달하는 구조다. 아직 피드백 단계다. 10/30 Ruby SDK Tier 1 시점에 Roots·Sampling·Logging이 SEP-2577로 폐기됐다는 요약도 있다. Claude Code 2.1.332의 MCP 스킬 베타와 Wakeshift 같은 MCP Events 구현이 이 흐름의 클라이언트·서버 측 사례다. 릴리스 주기: soft freeze 약 2.5개월 전, Tier 1 SDK 베타 1.5개월 전, hard freeze 1개월 전. 확장 ID io.modelcontextprotocol/files, 스키마 표시 x-mcp-file.",
       "event_id": "res_52908dbef345e72f",
       "found_by": [
         {
@@ -2437,7 +2362,13 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [],
+      "blocks": [
+        {
+          "code": "npm install -g agent-relay@18.11.0",
+          "lang": "bash",
+          "type": "code"
+        }
+      ],
       "card_id": "card_22d917feaac4ca85",
       "category": "에이전트 작업 환경",
       "claims": [
@@ -2460,7 +2391,7 @@
         "curl|bash 설치 스크립트는 내용 확인 후 실행 권장",
         "후속 버전(Codex 확장)은 원문 미확인"
       ],
-      "detail": "같은 릴리스에 '인박스 하나가 세션 하나만 깨우고 어느 세션인지 알려줌' 수정, 워크스페이스 리더 메시지를 네이티브 입력으로 전달(phase 2)이 포함. 발표 시각 15:32 UTC는 다이제스트 기준. PR #2214(question escalation), #2216, #2213. npm 패키지 agent-relay, @agent-relay/sdk. 활용 예: 제안: 밤새 돌리는 여러 Claude Code 세션의 질문을 한 인박스로 모아 아침에 일괄 응답",
+      "detail": "같은 릴리스에 '인박스 하나가 세션 하나만 깨우고 어느 세션인지 알려줌' 수정, 워크스페이스 리더 메시지를 네이티브 입력으로 전달(phase 2)이 포함. 발표 시각 15:32 UTC는 다이제스트 기준. PR #2214(question escalation), #2216, #2213. npm 패키지 agent-relay, @agent-relay/sdk.",
       "event_id": "res_2f84414d06cdf659",
       "found_by": [
         {
@@ -2508,13 +2439,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "초기 단계 프로젝트이며, 릴리스 정보는 보이지 않는다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_b83e2c9507481dfe",
       "category": "MCP·도구 연결",
       "claims": [
@@ -2530,7 +2455,7 @@
         "초기 단계(커밋 4개), 릴리스 없음",
         "SEP-3415는 베타 스펙"
       ],
-      "detail": "Go + Postgres 17 + Docker Compose 구성, Apache-2.0. 기본적으로 127.0.0.1에서만 리슨. 커밋 4개·스타 2개의 매우 초기 프로젝트로, MCP 2주년 글에서 Events가 베타로 언급된 흐름의 실험적 사례 하나다. 직접 실행해 보지는 않았다. SEP-3415 MCP Events, @wakeshift/sdk, 웹훅 데모: sh deploy/webhooks-env.sh && docker compose --profile webhooks up --build 활용 예: 제안: GitHub Actions 완료 웹훅을 이벤트로 바꿔 Claude Code 세션이 결과를 이어서 처리",
+      "detail": "Go + Postgres 17 + Docker Compose 구성, Apache-2.0. 기본적으로 127.0.0.1에서만 리슨. 커밋 4개·스타 2개의 매우 초기 프로젝트로, MCP 2주년 글에서 Events가 베타로 언급된 흐름의 실험적 사례 하나다. 직접 실행해 보지는 않았다. SEP-3415 MCP Events, @wakeshift/sdk, 웹훅 데모: sh deploy/webhooks-env.sh && docker compose --profile webhooks up --build",
       "event_id": "res_4d9c4f06ce7fed7f",
       "found_by": [
         {
@@ -2581,17 +2506,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "세션이 액션별 승인 없이 실행되므로 로컬 셸처럼 다뤄야 한다.",
-          "tone": "warn",
+          "text": "세션이 액션별 승인 없이 실행되므로 로컬 셸처럼 취급해야 한다.",
+          "tone": "security",
           "type": "callout"
-        },
-        {
-          "items": [
-            "여러 Claude Code 또는 Codex 세션을 동시에 운영한다.",
-            "사전 설치나 관리자 권한 없이 원라인으로 설치한다.",
-            "액션별 승인 없이 실행되는 점을 유의한다."
-          ],
-          "type": "checklist"
         }
       ],
       "card_id": "card_192841533e16aa40",
@@ -2625,7 +2542,7 @@
         "curl | bash 설치 + 6시간 자동 업데이트",
         "실험적 프로젝트, 커밋 4개 수준(조회 시점), 본인 Claude·Codex 계정 필요(사용량 소모)"
       ],
-      "detail": "코어(bin/hubd)가 이벤트 저널의 유일한 작성자이고 상태는 저널의 순수 함수(core/reducer.py), 전이는 상태 머신(core/machines.py)으로 관리한다. 호스트 계층은 Claude Code에서는 세션마다 'claude -p'를 stream-json 모드로 띄우고, Codex에서는 'codex app-server'와 통신한다. 페이지·텔레그램·스케줄러·파일·워치독·업데이트가 모듈로 분리돼 있고 훅은 이벤트 기록만 한다. 세션은 권한 프롬프트 없이(bypassPermissions, Codex는 never ask·no sandbox) 실행되므로 샌드박스가 아니라 '순서를 부여하는 도구'라고 스스로 밝힌다. 비슷한 계열로 이전에 기록한 Grimm(Patrick McKenzie), Agent Relay, Codex 자체 원격 제어(/rc)와 비교해 볼 만하다. Python 3.12+ 표준 라이브러리만 사용, 설치기가 자체 Python·Node·gh·ffmpeg·서비스를 설치, 6시간마다 자동 업데이트. 로컬 포트 8787/8788. 저장소: bin, core, hooks, hosts(streamjson.py, codex.py), modules, plugins, relay, tests. 약 12,000개 테스트 주장. Apache-2.0, 외부 PR은 현재 받지 않음. 활용 예: 상시 코디네이터 세션에 자연어로 일을 맡기고 실행 세션들이 각자 worktree에서 병렬 작업 / 제안: 출퇴근 중 텔레그램으로 에이전트의 결정 요청만 승인하는 원격 운영 / 제안: VM에 서버 모드로 설치해 SSH 터널로 개인 에이전트 팜 운영",
+      "detail": "코어(bin/hubd)가 이벤트 저널의 유일한 작성자이고 상태는 저널의 순수 함수(core/reducer.py), 전이는 상태 머신(core/machines.py)으로 관리한다. 호스트 계층은 Claude Code에서는 세션마다 'claude -p'를 stream-json 모드로 띄우고, Codex에서는 'codex app-server'와 통신한다. 페이지·텔레그램·스케줄러·파일·워치독·업데이트가 모듈로 분리돼 있고 훅은 이벤트 기록만 한다. 세션은 권한 프롬프트 없이(bypassPermissions, Codex는 never ask·no sandbox) 실행되므로 샌드박스가 아니라 '순서를 부여하는 도구'라고 스스로 밝힌다. 비슷한 계열로 이전에 기록한 Grimm(Patrick McKenzie), Agent Relay, Codex 자체 원격 제어(/rc)와 비교해 볼 만하다. Python 3.12+ 표준 라이브러리만 사용, 설치기가 자체 Python·Node·gh·ffmpeg·서비스를 설치, 6시간마다 자동 업데이트. 로컬 포트 8787/8788. 저장소: bin, core, hooks, hosts(streamjson.py, codex.py), modules, plugins, relay, tests. 약 12,000개 테스트 주장. Apache-2.0, 외부 PR은 현재 받지 않음.",
       "event_id": "res_59035549364468ce",
       "found_by": [
         {
@@ -2687,14 +2604,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            {
-              "body": "플러그인으로 AAE를 설치한다.",
-              "code": "/plugin install aae --marketplace CHSZLab/AgenticAlgorithmEngineering",
-              "title": "Claude Code 설치"
-            }
-          ],
-          "type": "steps"
+          "code": "/plugin install aae --marketplace CHSZLab/AgenticAlgorithmEngineering",
+          "lang": "text",
+          "type": "code"
         }
       ],
       "card_id": "card_6c969a16b83c759e",
@@ -2719,7 +2631,7 @@
         "성능 수치는 저자 자체 보고",
         "정확한 게시일 미확인('1 day ago')"
       ],
-      "detail": "페이지는 VieCut 8.9배, KaHIP kaffpa 3.9배, FREIGHT 1.82배 개선을 보고하지만 독립 검증되지 않은 저자 수치다. Show HN에서 128점을 받았다. GitHub: CHSZLab/AgenticAlgorithmEngineering, MIT. Claude Code 플러그인 마켓플레이스 형식. 활용 예: 저자 보고: 그래프 알고리즘 라이브러리 최적화 / 제안: API 핫패스 최적화에 가설·벤치마크 루프 적용",
+      "detail": "페이지는 VieCut 8.9배, KaHIP kaffpa 3.9배, FREIGHT 1.82배 개선을 보고하지만 독립 검증되지 않은 저자 수치다. Show HN에서 128점을 받았다. GitHub: CHSZLab/AgenticAlgorithmEngineering, MIT. Claude Code 플러그인 마켓플레이스 형식.",
       "event_id": "res_d37bf3398b34c491",
       "found_by": [
         {
@@ -2777,9 +2689,8 @@
       "blocks": [
         {
           "items": [
-            "macOS Full Disk Access가 필요하다.",
-            "Cloud Sync Work View는 로그인·동기화 설정이 필요하다.",
-            "새 메시지만 처리한다."
+            "macOS Full Disk Access 필요",
+            "Cloud Sync Work View는 로그인·동기화 설정 필요"
           ],
           "type": "checklist"
         }
@@ -2804,11 +2715,10 @@
       ],
       "constraints": [
         "Cloud Sync Work View에는 로그인·동기화 설정 필요",
-        "AI Radar 자동 연동은 확인되지 않음",
         "macOS Full Disk Access 필요",
         "대화 상대방 프라이버시 및 클라우드 동기화 검토"
       ],
-      "detail": "My Work 로컬 뷰 또는 인증된 Cloud Sync Work View에서 Browse와 Work 모드로 검토한다. 개인 AI 조사 파이프라인에 적용하는 것은 별도 통합 구현이 필요한 제안이다. v17.0.0; Review Stack; My Work; Cloud Sync Work View; Seen; Focus Area 과거 메시지 전체가 아닌 관찰 시작 이후 새 메시지를 처리한다. Full Disk Access가 필요하며 외부 동기화 여부를 별도로 검토해야 한다. Claude-Mem v16.2.0; npx claude-mem imessage mac; Full Disk Access; docs/imessage-mac-app.md 활용 예: 확인: 에이전트가 제출한 작업물 검토 / 제안: AI Radar 조사 결과의 사람 승인 큐",
+      "detail": "My Work 로컬 뷰 또는 인증된 Cloud Sync Work View에서 Browse와 Work 모드로 검토한다. 개인 AI 조사 파이프라인에 적용하는 것은 별도 통합 구현이 필요한 제안이다. v17.0.0; Review Stack; My Work; Cloud Sync Work View; Seen; Focus Area 과거 메시지 전체가 아닌 관찰 시작 이후 새 메시지를 처리한다. Full Disk Access가 필요하며 외부 동기화 여부를 별도로 검토해야 한다. Claude-Mem v16.2.0; npx claude-mem imessage mac; Full Disk Access; docs/imessage-mac-app.md",
       "event_id": "res_88878f0daad1c05c",
       "found_by": [
         {
@@ -2882,13 +2792,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "stdin 입력은 커맨드라인 노출을 줄이지만, 설정 파일 저장 위치는 확인해야 한다.",
-          "tone": "security",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_79b68f98754c40b9",
       "category": "MCP·도구 연결",
       "claims": [
@@ -2912,7 +2816,7 @@
         "2.1.327·2.1.328 문구는 페이지 요약 기반이라 원문 대조 필요",
         "3rd-party 제공자에서만 auto mode 기본화 해당"
       ],
-      "detail": "기존에는 add-json 인자로 JSON 문자열을 넘겨 토큰이 히스토리에 남기 쉬웠다. stdin('-') 지원으로 1Password CLI 등과 파이프 조합이 자연스러워진다. 2.1.329에는 /mcp에 Server message 행이 추가됐다. 명령: claude mcp add-json <name> - (stdin). 수정: project scope add/remove의 .mcp.json 최상위 키 삭제 버그. 2.1.327은 claude mcp add/remove가 .mcp.json의 다른 최상위 키를 지우던 버그도 고쳤다. 2.1.329~2.1.330은 ~/.claude.json 초기화, 여러 프로세스 동시 저장 시 사용자 설정 유실 수정과 차트를 그리는 easel 내장 mod 추가를 포함한다(서드파티 주간 정리 기준). claude mcp add-json <name> - (세션 내부에서는 사용 불가). hooks: mcp_tool onFailure: block. permissions.defaultMode. 버전 2.1.326~2.1.330. 활용 예: 제안: 비밀 관리 CLI 출력을 파이프로 넘겨 토큰 없는 MCP 등록 스크립트 작성",
+      "detail": "기존에는 add-json 인자로 JSON 문자열을 넘겨 토큰이 히스토리에 남기 쉬웠다. stdin('-') 지원으로 1Password CLI 등과 파이프 조합이 자연스러워진다. 2.1.329에는 /mcp에 Server message 행이 추가됐다. 명령: claude mcp add-json <name> - (stdin). 수정: project scope add/remove의 .mcp.json 최상위 키 삭제 버그. 2.1.327은 claude mcp add/remove가 .mcp.json의 다른 최상위 키를 지우던 버그도 고쳤다. 2.1.329~2.1.330은 ~/.claude.json 초기화, 여러 프로세스 동시 저장 시 사용자 설정 유실 수정과 차트를 그리는 easel 내장 mod 추가를 포함한다(서드파티 주간 정리 기준). claude mcp add-json <name> - (세션 내부에서는 사용 불가). hooks: mcp_tool onFailure: block. permissions.defaultMode. 버전 2.1.326~2.1.330.",
       "event_id": "res_35a06401170d2235",
       "found_by": [
         {
@@ -2980,14 +2884,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "업데이트 후에도 파일 URI 접근과 승인 흐름을 확인",
-          "affected": "파일 URI 권한 검사 관련 동작",
-          "exploited": null,
-          "fixed": "1.5.18",
-          "ids": [
-            "f:011361f8aeb2486265b9f138d4a430c0#2"
-          ],
-          "type": "advisory"
+          "text": "공지에는 실제 악용 여부가 명시되지 않았다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "card_id": "card_015c0fa051f607ab",
@@ -3011,7 +2910,7 @@
       "constraints": [
         "최초 영향 버전은 공급사 릴리스 노트에서 확인되지 않는다."
       ],
-      "detail": "권한 검사 전에 파일 URI를 실제 파일 경로로 해석하도록 수정했다. 최초 영향 버전과 실제 악용 여부는 확인되지 않았다. Antigravity CLI 1.5.18. 파일 읽기·편집 접근 경로. 활용 예: 제안: 로컬 개발 환경의 CLI를 1.5.18 이상으로 갱신한 뒤 버전을 확인",
+      "detail": "권한 검사 전에 파일 URI를 실제 파일 경로로 해석하도록 수정했다. 최초 영향 버전과 실제 악용 여부는 확인되지 않았다. Antigravity CLI 1.5.18. 파일 읽기·편집 접근 경로.",
       "event_id": "res_22070acbf02586b3",
       "found_by": [
         {
@@ -3058,19 +2957,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "action": "LM Studio를 0.4.16 이상으로 업데이트하고 신뢰할 수 없는 MCP 서버 연결을 끊는다.",
-          "affected": "LM Studio MCP 도구 스키마 처리",
-          "exploited": null,
-          "fixed": "LM Studio 0.4.16",
-          "ids": [
-            "f:c3de4ca74cf94ff3492521b9502db86b#0",
-            "f:c3de4ca74cf94ff3492521b9502db86b#1"
-          ],
-          "type": "advisory"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_6055ef0441ee0f14",
       "category": "보안·운영",
       "claims": [
@@ -3142,16 +3029,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            "무제한 로컬 대화 기록",
-            "대화 관리 API",
-            "MCP App 지원"
-          ],
-          "type": "checklist"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_25e205f05eb18358",
       "category": "에이전트 작업 환경",
       "claims": [
@@ -3181,7 +3059,7 @@
         "공식 원문 미확인(releasebot 요약 기반)",
         "Gemini 4 Neon은 AI Ultra·Pro·Gemini Enterprise 등 유료 플랜 대상"
       ],
-      "detail": "MCP Apps는 MCP 서버가 도구 결과와 함께 인터랙티브 UI를 반환하는 확장으로 Claude·ChatGPT 등에서 먼저 지원됐다. Antigravity는 11월 중 SSH 연결(v2.33), Python 기반 Dynamic Workflows 병렬 서브에이전트(v2.32)를 추가하며 Claude Code·Codex 앱과 유사한 멀티 에이전트 작업 환경으로 가고 있다. 세부 항목은 집계 사이트 요약에 근거하며 공식 changelog 원문은 직접 확인하지 못했다. v2.34.0(2026-11-20): MCP App 지원, Gemini 4 Neon; v2.35.0(11-23): unlimited local history 기본, conversation management API; v2.35.1(11-24): 재시작 후 대화 재개; v2.35.2(11-25): 턴 중 모델 전환. 활용 예: 제안: 에이전트가 대화 관리 API로 하위 작업별 새 대화를 생성해 병렬 위임 / 제안: 사내 MCP 서버의 MCP Apps UI를 Antigravity에서도 재사용",
+      "detail": "MCP Apps는 MCP 서버가 도구 결과와 함께 인터랙티브 UI를 반환하는 확장으로 Claude·ChatGPT 등에서 먼저 지원됐다. Antigravity는 11월 중 SSH 연결(v2.33), Python 기반 Dynamic Workflows 병렬 서브에이전트(v2.32)를 추가하며 Claude Code·Codex 앱과 유사한 멀티 에이전트 작업 환경으로 가고 있다. 세부 항목은 집계 사이트 요약에 근거하며 공식 changelog 원문은 직접 확인하지 못했다. v2.34.0(2026-11-20): MCP App 지원, Gemini 4 Neon; v2.35.0(11-23): unlimited local history 기본, conversation management API; v2.35.1(11-24): 재시작 후 대화 재개; v2.35.2(11-25): 턴 중 모델 전환.",
       "event_id": "res_5dd5550eb6b35ed7",
       "found_by": [
         {
@@ -3240,12 +3118,12 @@
         {
           "columns": [
             "버전",
-            "추가 내용"
+            "추가된 것"
           ],
           "rows": [
             [
               "v1.5.15",
-              "자동 컴팩션 임계값 지정, /context 확인"
+              "자동 컴팩션 임계값 지정, /context에서 확인"
             ],
             [
               "v1.5.16",
@@ -3253,6 +3131,11 @@
             ]
           ],
           "type": "comparison"
+        },
+        {
+          "text": "/swarm은 프리뷰이며 쿼터 소모가 크다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_a7486cffeacf8cdc",
@@ -3277,7 +3160,7 @@
         "근거가 서드파티 집계(havoptic.com) 요약이며 공식 원문 미확인",
         "Gemini CLI가 아니라 Antigravity CLI 계열 기능"
       ],
-      "detail": "Gemini CLI는 2026년 6월 무료·Google One 사용자 대상으로 Antigravity CLI로 대체되었고, 신규 기능은 Antigravity 쪽에서 빠르게 나오고 있다. 11월 초에는 /swarm(코디네이터+병렬 워커, Preview·Quota Heavy), 파이썬 없이 병렬 서브에이전트, Stop 훅 개선이 있었고, 이번 주에는 컨텍스트·세션 관리 편의 기능이 집중됐다. 이 정보는 서드파티 집계 사이트 요약에 근거하며 Google 공식 changelog 원문은 직접 확인하지 못했다. v1.5.14(11/21) /thinking 토글, 원격 에이전트 plan/accept-edits 모드(Shift+Tab); v1.5.15(11/23) 자동 컴팩션 800K·0.5M·80% 및 /context 표시; v1.5.16(11/24) -r/--resume, ~/.agents/skills 교차 도구 스킬; v1.5.17(11/25) 프롬프트 박스 텍스트 선택, 긴 명령 완료 알림; v1.5.18(11/26) file:// 파일 권한 적용 수정. 활용 예: 제안: Claude Code와 Antigravity CLI에서 같은 ~/.agents/skills 스킬 세트를 공유 / 제안: 대형 리포 작업 시 컴팩션을 80%로 지정해 컨텍스트 폭주 방지",
+      "detail": "Gemini CLI는 2026년 6월 무료·Google One 사용자 대상으로 Antigravity CLI로 대체되었고, 신규 기능은 Antigravity 쪽에서 빠르게 나오고 있다. 11월 초에는 /swarm(코디네이터+병렬 워커, Preview·Quota Heavy), 파이썬 없이 병렬 서브에이전트, Stop 훅 개선이 있었고, 이번 주에는 컨텍스트·세션 관리 편의 기능이 집중됐다. 이 정보는 서드파티 집계 사이트 요약에 근거하며 Google 공식 changelog 원문은 직접 확인하지 못했다. v1.5.14(11/21) /thinking 토글, 원격 에이전트 plan/accept-edits 모드(Shift+Tab); v1.5.15(11/23) 자동 컴팩션 800K·0.5M·80% 및 /context 표시; v1.5.16(11/24) -r/--resume, ~/.agents/skills 교차 도구 스킬; v1.5.17(11/25) 프롬프트 박스 텍스트 선택, 긴 명령 완료 알림; v1.5.18(11/26) file:// 파일 권한 적용 수정.",
       "event_id": "res_a579e2b7f7e9f6c3",
       "found_by": [
         {
@@ -3350,13 +3233,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "Grimm은 tmux 위 웹 UI로 여러 Claude와 상호작용한다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_17b741ee45ddc7e1",
       "category": "에이전트 작업 환경",
       "claims": [
@@ -3372,7 +3249,7 @@
         "Grimm 비공개",
         "수치·비용은 저자 보고, 대규모 추론 비용 전제"
       ],
-      "detail": "Grimm은 비공개이며 코드·설정·프롬프트가 공개되지 않았다. 따라서 재현 가능한 구현이 아니라 운영 패턴 참고 자료다. 이전에는 Claude Code 2~3개를 병렬로 썼다고 한다. 수치는 저자 보고다. 활용 예: 저자 사례: 에이전트가 프로파일·플레임그래프·후보 최적화 순위를 만들고 사람이 선택 / 제안: 작은 PR을 몇 시간 단위로 묶도록 에이전트에 지시",
+      "detail": "Grimm은 비공개이며 코드·설정·프롬프트가 공개되지 않았다. 따라서 재현 가능한 구현이 아니라 운영 패턴 참고 자료다. 이전에는 Claude Code 2~3개를 병렬로 썼다고 한다. 수치는 저자 보고다.",
       "event_id": "res_c8c1a333bfb8673b",
       "found_by": [
         {
@@ -3416,11 +3293,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            "병렬 에이전트의 호스트 자원을 먼저 확인한다.",
-            "무거운 명령은 호스트가 감당할 때만 실행한다."
-          ],
-          "type": "checklist"
+          "code": "python scripts/host_status.py",
+          "lang": "bash",
+          "type": "code"
         }
       ],
       "card_id": "card_2a56e09678418f2e",
@@ -3445,7 +3320,7 @@
         "Windows 단일 관찰이며 작성자는 정식 벤치마크가 없다고 밝혔다.",
         "macOS에서 사용할 수 있는 지표는 플랫폼 지원 범위에 따라 달라진다."
       ],
-      "detail": "스냅샷은 로컬 JSON에 기록한다. 가벼운 상태 조회부터 적용하면 대기 로직을 도입하기 전에 자신의 환경에서 관측이 가능한 지표를 확인할 수 있다. Python 3.8 이상 표준 라이브러리 구현과 선택적 Go 바이너리를 제공한다. Windows, Linux, WSL, macOS 지원을 명시하고 측정이 불가능한 경우 해당 값을 null로 보고한다. 활용 예: 작성자 보고: Windows에서 여러 에이전트의 빌드와 테스트가 겹칠 때 I/O 압력을 관찰했다. / 제안: Mac에서 worktree 두 개가 Gradle 빌드를 겹쳐 수행할 때 상태 조회를 비교한다.",
+      "detail": "스냅샷은 로컬 JSON에 기록한다. 가벼운 상태 조회부터 적용하면 대기 로직을 도입하기 전에 자신의 환경에서 관측이 가능한 지표를 확인할 수 있다. Python 3.8 이상 표준 라이브러리 구현과 선택적 Go 바이너리를 제공한다. Windows, Linux, WSL, macOS 지원을 명시하고 측정이 불가능한 경우 해당 값을 null로 보고한다.",
       "event_id": "res_cfc8f438b17ed15c",
       "found_by": [
         {
@@ -3493,13 +3368,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "text": "토큰 사용 패턴을 CLI 안에서 바로 확인하려는 경우에 유용하다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_06f59567b20938af",
       "category": "컨텍스트·메모리",
       "claims": [
@@ -3514,7 +3383,7 @@
       "constraints": [
         "/stats heatmap 관련 내용만 확인된다."
       ],
-      "detail": "/model 명령이 모델 이름 검증과 직접 인자를 지원하게 됐다. #30135, #30119, #30183, #30137. 활용 예: 제안: 주간 토큰 사용량을 heatmap으로 점검",
+      "detail": "/model 명령이 모델 이름 검증과 직접 인자를 지원하게 됐다. #30135, #30119, #30183, #30137.",
       "event_id": "res_4a0c600ba13dc453",
       "found_by": [
         {
@@ -3557,11 +3426,6 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "Channels는 실험적 기능이다.",
-          "tone": "warn",
-          "type": "callout"
-        },
-        {
           "code": "crush --channels server:webhook --channels server:signal",
           "lang": "bash",
           "type": "code"
@@ -3589,7 +3453,7 @@
         "Channels는 실험적",
         "설치 명령은 릴리스 노트에 없음"
       ],
-      "detail": "Channels는 실험적 기능이다. 이번 릴리스는 nerd font 지원, kitt 테마, 서버 모드 수정도 포함한다. 발표 시각은 다이제스트 기준. --channels, --prompt name=path, crushrc option prompt, mcp add ... --channel true. 활용 예: 제안: GitHub 웹훅을 Channels로 받아 Crush 세션이 PR 이벤트에 반응",
+      "detail": "Channels는 실험적 기능이다. 이번 릴리스는 nerd font 지원, kitt 테마, 서버 모드 수정도 포함한다. 발표 시각은 다이제스트 기준. --channels, --prompt name=path, crushrc option prompt, mcp add ... --channel true.",
       "event_id": "res_c90fedd56e8224db",
       "found_by": [
         {
@@ -3646,14 +3510,12 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "업그레이드",
-          "affected": "@fastify/express 4.0.14 미만",
-          "exploited": null,
-          "fixed": "4.0.14 이상",
-          "ids": [
-            "f:05a372f6ade98e983e55dc5a221cb841#0"
+          "items": [
+            "@fastify/express는 4.0.14 이상으로 올린다",
+            "기본 라우터 설정만으로도 영향받는다",
+            "middie는 prefix 플러그인 안의 선행 슬래시 없는 경로만 영향받는다"
           ],
-          "type": "advisory"
+          "type": "checklist"
         }
       ],
       "card_id": "card_0ece6f842ba68af1",
@@ -3678,7 +3540,7 @@
         "실제 악용 보고 없음",
         "기본 라우터 설정만으로도 영향(express 건)"
       ],
-      "detail": "1차(11/20) CVE-2026-124626·133120·133250, 2차(11/26) CVE-2026-135279·135230(U+2028/2029 RegExp 마운트)·135205. middie 버그는 이전 prefix 결합 수정(CVE-2026-112712)이 새로 만든 회귀. 권장 근본책은 request.routeOptions.url 기준 preHandler 인가. GHSA-f9qf-hfc5-7xpj(@fastify/express <4.0.14), GHSA-4c7f-6888-3vrh(@fastify/middie >=9.3.6 <9.3.10). 활용 예: 제안: Fastify 서버에서 미들웨어 기반 인증을 preHandler 훅으로 이전",
+      "detail": "1차(11/20) CVE-2026-124626·133120·133250, 2차(11/26) CVE-2026-135279·135230(U+2028/2029 RegExp 마운트)·135205. middie 버그는 이전 prefix 결합 수정(CVE-2026-112712)이 새로 만든 회귀. 권장 근본책은 request.routeOptions.url 기준 preHandler 인가. GHSA-f9qf-hfc5-7xpj(@fastify/express <4.0.14), GHSA-4c7f-6888-3vrh(@fastify/middie >=9.3.6 <9.3.10).",
       "event_id": "res_ceec853e70dc6db4",
       "found_by": [
         {
@@ -3733,22 +3595,25 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "즉시 업그레이드하고 HTTP/2 사용 여부를 점검한다.",
-          "affected": "1.9.5~1.31.8 오픈소스 NGINX",
-          "exploited": false,
-          "fixed": "1.31.9, 1.30.7",
-          "ids": [
-            "f:576b0c227a4c3971cc35b227b9b83226#0"
+          "columns": [
+            "구분",
+            "버전"
           ],
-          "type": "advisory"
-        },
-        {
-          "items": [
-            "nginx -v로 버전을 확인한다.",
-            "가능하면 1.31.9 또는 1.30.7로 업그레이드한다.",
-            "즉시 패치가 어려우면 HTTP/2를 끈다."
+          "rows": [
+            [
+              "취약",
+              "1.9.5 ~ 1.31.8"
+            ],
+            [
+              "수정(stable)",
+              "1.30.7"
+            ],
+            [
+              "수정(mainline)",
+              "1.31.9"
+            ]
           ],
-          "type": "checklist"
+          "type": "comparison"
         }
       ],
       "card_id": "card_a051fa169ee75b31",
@@ -3780,7 +3645,7 @@
         "배포판 패키지 지연 가능",
         "NGINX Plus 구버전 수정 없음"
       ],
-      "detail": "123007은 HTTP/2만 켜져 있으면 정적 서빙에도 영향을 주고, 123633은 백엔드 프록시 구성에서 worker_connections가 부족할 때 악용 가능성이 높다(Wiz). 코드 실행은 워커 권한이며 root 획득에는 별도 커널 SCTP 버그가 필요하다는 분석이 있다. NGINX Plus R34~R36은 수정 버전 미기재. Ubuntu·Debian 패키지는 11-18 기준 미배포, 공식 Docker 이미지는 1.31.9/1.30.7 태그 제공. 영향: OSS 1.9.5~1.31.8. 수정: 1.31.9 mainline, 1.30.7 stable, Plus 37.3.0.1 / 37.0.8.1. 완화: http2 off; / sctp 모듈 차단(install sctp /bin/false). 활용 예: 제안: 개인 서버·사이드프로젝트의 nginx Docker 이미지 태그를 1.31.9/1.30.7로 갱신",
+      "detail": "123007은 HTTP/2만 켜져 있으면 정적 서빙에도 영향을 주고, 123633은 백엔드 프록시 구성에서 worker_connections가 부족할 때 악용 가능성이 높다(Wiz). 코드 실행은 워커 권한이며 root 획득에는 별도 커널 SCTP 버그가 필요하다는 분석이 있다. NGINX Plus R34~R36은 수정 버전 미기재. Ubuntu·Debian 패키지는 11-18 기준 미배포, 공식 Docker 이미지는 1.31.9/1.30.7 태그 제공. 영향: OSS 1.9.5~1.31.8. 수정: 1.31.9 mainline, 1.30.7 stable, Plus 37.3.0.1 / 37.0.8.1. 완화: http2 off; / sctp 모듈 차단(install sctp /bin/false).",
       "event_id": "res_d47625c3e1cbe332",
       "found_by": [
         {
@@ -3840,18 +3705,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "action": "의존 여부를 확인하고 업데이트를 검토한다.",
-          "affected": "simple-git 4.1.0 이전",
-          "exploited": null,
-          "fixed": null,
-          "ids": [
-            "f:dca52f0db86f4fe48e5260ca19039858#0"
-          ],
-          "type": "advisory"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_ed79b959681d7e4f",
       "category": "보안·운영",
       "claims": [
@@ -3874,7 +3728,7 @@
         "실제 악용 여부 미기재",
         "수정 버전 명시 없음(추론)"
       ],
-      "detail": "VulnCheck 공지는 수정 버전을 명시하지 않고 '4.1.0 이전'으로만 표기(수정 버전은 추론). 공격 복잡도 High. CVE-2026-134815, CWE-88, CVSS 4.0 9.2. 영향 simple-git <4.1.0, @simple-git/argv-parser <3.0.0. 활용 예: 제안: Git MCP 서버·자체 자동화 스크립트의 의존성 점검",
+      "detail": "VulnCheck 공지는 수정 버전을 명시하지 않고 '4.1.0 이전'으로만 표기(수정 버전은 추론). 공격 복잡도 High. CVE-2026-134815, CWE-88, CVSS 4.0 9.2. 영향 simple-git <4.1.0, @simple-git/argv-parser <3.0.0.",
       "event_id": "res_020d6da22aa92010",
       "found_by": [
         {
@@ -3945,7 +3799,7 @@
       "constraints": [
         "기저 모델 스냅샷은 주기적으로 갱신될 수 있다."
       ],
-      "detail": "OpenAI는 대화 개선 테스트에 별칭을 쓰고 운영에는 GPT-6.2 계열을 쓰도록 권고한다. 이 항목에는 새 스냅샷의 구체적인 ID가 표시되지 않는다. chat-latest, OpenAI API, November 24 업데이트. 활용 예: 제안: AI Radar 요약 프롬프트의 동일 입력으로 모델 회귀 평가",
+      "detail": "OpenAI는 대화 개선 테스트에 별칭을 쓰고 운영에는 GPT-6.2 계열을 쓰도록 권고한다. 이 항목에는 새 스냅샷의 구체적인 ID가 표시되지 않는다. chat-latest, OpenAI API, November 24 업데이트.",
       "event_id": "res_60441aa5c924ce99",
       "found_by": [
         {
@@ -3993,18 +3847,7 @@
     },
     {
       "actively_exploited": false,
-      "blocks": [
-        {
-          "action": "org.postgresql:postgresql을 42.7.15로 올리고 셰이딩된 사본도 점검한다.",
-          "affected": "42.7.14 이하",
-          "exploited": false,
-          "fixed": "42.7.15",
-          "ids": [
-            "f:929291ea35da95b4680c506dac295c3b#0"
-          ],
-          "type": "advisory"
-        }
-      ],
+      "blocks": [],
       "card_id": "card_ca52de01c8e525df",
       "category": "보안·운영",
       "claims": [
@@ -4062,14 +3905,11 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "action": "업그레이드, 관리자 키 회전, 관리 엔드포인트 외부 노출 차단",
-          "affected": "LiteLLM 프록시 1.81.8 이상 1.83.10 미만",
-          "exploited": true,
-          "fixed": "1.83.10 이상",
-          "ids": [
-            "f:f2d56370ddb425b49f05b02fda6ac2fc#1"
+          "items": [
+            "1.83.10 이상으로 업그레이드",
+            "기본 설정에서는 proxy-admin 자격증명이 있어야 해당 엔드포인트에 접근 가능"
           ],
-          "type": "advisory"
+          "type": "checklist"
         }
       ],
       "card_id": "card_33683a509e84f9f9",
@@ -4101,7 +3941,7 @@
         "KEV 등재일은 2차 디제스트(cvebrief.com) 기준이며 CISA 원문 미확인",
         "NVD 페이지 로드 실패"
       ],
-      "detail": "악용에는 기본 설정에서 proxy-admin 자격증명이 필요하다(CVSS 3.1 8.8). 다만 KEV 디제스트는 CVSS 9.5·인증된 RCE로 표기했다. 관리자 키 유출이나 약한 키와 결합되면 전체 프록시 장악이 가능하다. 영향: 1.81.8 이상 1.83.10 미만. 수정: 1.83.10 (v1.83.10-stable). CWE-420, CWE-913. GHSA-wxxx-gvqv-xp7p. 활용 예: 제안: 로컬/팀 LLM 게이트웨이로 LiteLLM을 쓰는 경우 즉시 버전 점검",
+      "detail": "악용에는 기본 설정에서 proxy-admin 자격증명이 필요하다(CVSS 3.1 8.8). 다만 KEV 디제스트는 CVSS 9.5·인증된 RCE로 표기했다. 관리자 키 유출이나 약한 키와 결합되면 전체 프록시 장악이 가능하다. 영향: 1.81.8 이상 1.83.10 미만. 수정: 1.83.10 (v1.83.10-stable). CWE-420, CWE-913. GHSA-wxxx-gvqv-xp7p.",
       "event_id": "res_fc90447c9b1ee0e4",
       "found_by": [
         {
@@ -4163,7 +4003,7 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "일반 API 제공 여부와 구독 조건은 근거 자료에서 확정할 수 없다.",
+          "text": "가중치는 안전성 보강 후 공개할 계획이다.",
           "tone": "info",
           "type": "callout"
         }
@@ -4183,7 +4023,7 @@
         "일반 API 미제공",
         "가중치 미공개"
       ],
-      "detail": "Simon의 펠리컨 SVG 테스트에서 품질은 5.3과 비슷하고 '좋지 않음' 평가. 가중치는 안전성 보강 후 공개 예정. 벤치마크 외 실사용 근거는 아직 적다. Responses API 호환 엔드포인트 https://api.z.ai/api/v1, Coding Plan(docs.z.ai/devpack) 필요, 가중치 미공개 활용 예: 제안: Claude Code/Codex 보조 모델로 저비용 코딩 플랜 비교 테스트",
+      "detail": "Simon의 펠리컨 SVG 테스트에서 품질은 5.3과 비슷하고 '좋지 않음' 평가. 가중치는 안전성 보강 후 공개 예정. 벤치마크 외 실사용 근거는 아직 적다. Responses API 호환 엔드포인트 https://api.z.ai/api/v1, Coding Plan(docs.z.ai/devpack) 필요, 가중치 미공개",
       "event_id": "res_0801f6f32227c95b",
       "found_by": [
         {
