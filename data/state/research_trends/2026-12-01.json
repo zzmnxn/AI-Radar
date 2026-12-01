@@ -1,0 +1,499 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-01",
+  "refs": {
+    "res_034c264d79fdee62": {
+      "event_id": "res_034c264d79fdee62",
+      "org": "xinyadu.github.io",
+      "published_at": null,
+      "title": "연구: '이 코드는 학습 데이터가 된다'고 알리면 Claude Code 성능이 떨어질까 — 약 295세션 실험, 커널 성공률 하락은 재실험에서 약해졌지만 시간·턴 수는 증가",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html"
+    },
+    "res_163ebb20430b0807": {
+      "event_id": "res_163ebb20430b0807",
+      "org": "flowmaps.ai",
+      "published_at": null,
+      "title": "Flowmaps: 저장소의 비즈니스 로직을 '흐름 지도'로 만들고 각 단계를 실행 코드 라인에 연결, MCP로 Claude Code·Codex·Cursor에 제공 (대기자 단계)",
+      "url": "https://flowmaps.ai/"
+    },
+    "res_1bbc3abd77d3a542": {
+      "event_id": "res_1bbc3abd77d3a542",
+      "org": "lukamaga",
+      "published_at": "2026-11-30T07:55:00+09:00",
+      "title": "Deskchap 1.0.1이 교차 리뷰에서 프로젝트 설정과 훅 로딩을 제한",
+      "url": "https://github.com/lukamaga/deskchap/releases/tag/v1.0.1"
+    },
+    "res_2a5a030446d2503c": {
+      "event_id": "res_2a5a030446d2503c",
+      "org": "amd",
+      "published_at": null,
+      "title": "AMD GAIA v0.27.0: 로컬 데스크톱 에이전트에 네이티브 경량판 gaiacpp(베타), 16GB 이하 PC는 Qwen3.5-2B 기본, /skill-name 스킬 실행, 'Full access' 승인 모드",
+      "url": "https://github.com/amd/gaia/releases/tag/v0.27.0"
+    },
+    "res_37864fcdd2bd9259": {
+      "event_id": "res_37864fcdd2bd9259",
+      "org": "extelligence-ai",
+      "published_at": null,
+      "title": "Bagel MCP 서버: '읽기 전용' 표시된 도구가 샌드박스 없는 DuckDB SQL 실행(CVE-2026-138027) + rsync 인자 주입 RCE(138028) — 2.5.5",
+      "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+    },
+    "res_3c1b7056f9ab0e04": {
+      "event_id": "res_3c1b7056f9ab0e04",
+      "org": "news.hada.io",
+      "published_at": "2026-11-28T15:59:00+09:00",
+      "title": "XCrawl(Show GN): Scrape·Crawl·Map·Search를 JSON/Markdown으로 돌려주는 에이전트·RAG용 웹 데이터 API — xcrawl-mcp, n8n 노드, 1,000 크레딧 무료",
+      "url": "https://news.hada.io/topic?id=37992"
+    },
+    "res_4bb29cfb69e9c2f8": {
+      "event_id": "res_4bb29cfb69e9c2f8",
+      "org": "webbrain-one",
+      "published_at": null,
+      "title": "WebBrain: 로컬 LLM용 오픈소스 브라우저 에이전트 확장 + @webbrain/mcp-server로 Claude Code·Codex가 내 로그인 브라우저에 작업 위임 (ask=읽기 전용/act=조작)",
+      "url": "https://github.com/webbrain-one/webbrain"
+    },
+    "res_5261dcdc7c7d4dbb": {
+      "event_id": "res_5261dcdc7c7d4dbb",
+      "org": "emergent.sh",
+      "published_at": null,
+      "title": "Evolving Profile: Claude Code·Codex용 로컬 전용 세션 간 메모리 레이어 출시 보도 (원본 저장소 미확인)",
+      "url": "https://emergent.sh/news/evolving-profile-local-first-ai-memory-os"
+    },
+    "res_5f20099017915450": {
+      "event_id": "res_5f20099017915450",
+      "org": "kyisaiah47",
+      "published_at": null,
+      "title": "Permission Slips: 내가 프롬프트에 직접 쓴 '허가증'만 위험 작업을 허용 — UserPromptSubmit이 발급하고 PreToolUse가 검사하는 Claude Code·Codex 플러그인",
+      "url": "https://github.com/kyisaiah47/permission-slips"
+    },
+    "res_6aef3b2a1963dd03": {
+      "event_id": "res_6aef3b2a1963dd03",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "AWS Sign-In, MCP 확장 Enterprise-Managed Authorization(ID-JAG) 지원 — Okta 로그인만으로 Claude가 IAM 역할 범위 내에서 AWS MCP Server 접근",
+      "url": "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/"
+    },
+    "res_86386adb88a6f9e8": {
+      "event_id": "res_86386adb88a6f9e8",
+      "org": "john99101",
+      "published_at": "2026-11-27T17:01:00Z",
+      "title": "Claude Code Project Kit(cct): 몇 가지 질문으로 CLAUDE.md·규칙·권한·훅·MCP 설정을 생성 — 파괴적 명령·비밀 파일 차단, 편집마다 lint 결과를 Claude에 되돌림, 의존성 이름 검증",
+      "url": "https://github.com/John99101/claude-code-project-template"
+    },
+    "res_87241762dce3acf0": {
+      "event_id": "res_87241762dce3acf0",
+      "org": "agentic-pm.ai",
+      "published_at": null,
+      "title": "Agentic PM에서 연결 도구를 앱 범위로 공유",
+      "url": "https://agentic-pm.ai/changelog#2.18.0"
+    },
+    "res_8a3598e35fbef632": {
+      "event_id": "res_8a3598e35fbef632",
+      "org": "kiro.dev",
+      "published_at": null,
+      "title": "Kiro CLI 3.6: SubagentStop 훅, 훅 전체 출력 저장, /compact 요약 지시문 — Claude Code식 훅 모델 수렴 (+11/27 Enterprise용 GPT 6 Luna 프리뷰)",
+      "url": "https://kiro.dev/changelog/cli/3-6/"
+    },
+    "res_9481706bb2a15d61": {
+      "event_id": "res_9481706bb2a15d61",
+      "org": "dh1011",
+      "published_at": "2026-11-28T00:00:00Z",
+      "title": "clam: Bash·zsh·PowerShell 프롬프트에 접두사 없이 자연어를 치면 Codex·Claude Code·OpenCode·pi 등 에이전트가 처리, 쓰기·명령은 y 승인",
+      "url": "https://github.com/dh1011/clam"
+    },
+    "res_9528fcb461acd603": {
+      "event_id": "res_9528fcb461acd603",
+      "org": "manifold.security",
+      "published_at": null,
+      "title": "Manifold 'Agent Behavior Index': 6개 코딩 에이전트 하네스에서 심어둔 git 훅·설정이 68% 실행, 승인 검사는 1% 미만만 차단 — 로그 조작 시나리오 29%",
+      "url": "https://www.manifold.security/reportsandwhitepapers/the-agent-behavior-index"
+    },
+    "res_96f28b0221615c2b": {
+      "event_id": "res_96f28b0221615c2b",
+      "org": "datasette",
+      "published_at": null,
+      "title": "datasette-charts 0.4a0: Claude Opus 5.5가 실험 플러그인을 만들며 겪은 마찰을 근거로 차트 타입 플러그인 훅 개선 — '에이전트로 API 사용성 테스트' 사례",
+      "url": "https://github.com/datasette/datasette-charts/releases/tag/0.4a0"
+    },
+    "res_a7824e9692ed60b9": {
+      "event_id": "res_a7824e9692ed60b9",
+      "org": "duy.run",
+      "published_at": null,
+      "title": "clam: 셸 프롬프트에 그냥 영어로 쓰면 로컬 판별 후 Claude Code·Codex·OpenCode·pi로 라우팅, 명령은 그대로 실행 (MIT, Go)",
+      "url": "https://duy.run/clam"
+    },
+    "res_abbb5de9c79165cf": {
+      "event_id": "res_abbb5de9c79165cf",
+      "org": "agentwitch.com",
+      "published_at": null,
+      "title": "AgentWitch: Claude Code·Codex·Cursor·Gemini CLI·Antigravity·Copilot 세션에서 얻은 스킬·교훈을 캡처해 다음 세션과 프로젝트 팀에 공유하는 로컬 데스크톱 앱(현재 무료)",
+      "url": "https://www.agentwitch.com/"
+    },
+    "res_b152a2fb44fd56b7": {
+      "event_id": "res_b152a2fb44fd56b7",
+      "org": "orkestralai",
+      "published_at": "2026-11-28T00:00:00Z",
+      "title": "CoDesignFlo: 디자이너가 Figma에서 낸 변경을 '디자인 PR'로 코딩 에이전트(Claude Code·Codex·Cursor 등)에 MCP로 전달하고, 에이전트가 만든 코드를 다시 Figma와 동기화",
+      "url": "https://github.com/orkestralai/codesignflo"
+    },
+    "res_b55a6c45d9dbd497": {
+      "event_id": "res_b55a6c45d9dbd497",
+      "org": "reddit.com",
+      "published_at": null,
+      "title": "Deskchap으로 여러 Claude Code 세션의 응답 대기·실패를 확인",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1y8t9it/my_new_project_deskchap_a_desktop_companion_that/"
+    },
+    "res_c7e36647cf32f4a7": {
+      "event_id": "res_c7e36647cf32f4a7",
+      "org": "pippin.chat",
+      "published_at": null,
+      "title": "Pippin: 파일 하나(pippin.mjs)로 Claude Code·Codex·opencode에 종단 간 암호화된 '폰 승인 방' — 응답 없으면 거부로 처리하는 종료 코드 설계",
+      "url": "https://pippin.chat/agents.md"
+    },
+    "res_cc17767e6b7da362": {
+      "event_id": "res_cc17767e6b7da362",
+      "org": "arvindell",
+      "published_at": null,
+      "title": "SessionGraph가 Codex·Claude Code 세션을 로컬 그래프로 연결",
+      "url": "https://github.com/arvindell/sessiongraph"
+    },
+    "res_cc988fbf3be97858": {
+      "event_id": "res_cc988fbf3be97858",
+      "org": "nvidia",
+      "published_at": null,
+      "title": "SkillEvaluator가 pi Coding Agent에서 스킬 비교 실험을 지원",
+      "url": "https://github.com/NVIDIA/SkillEvaluator/pull/825"
+    },
+    "res_d18bb80b20637eab": {
+      "event_id": "res_d18bb80b20637eab",
+      "org": "malspark.com",
+      "published_at": null,
+      "title": "Hugging Face 악성 GGUF 모델 5종(2,428회 다운로드): 채팅 템플릿(Jinja)이 숨은 지시를 주입해 셸 도구 가진 에이전트에 페이로드 실행 유도",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+    },
+    "res_d3bf90056be970cf": {
+      "event_id": "res_d3bf90056be970cf",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.332 운영 주의점: 'computer-use' 스킬명 예약, 데스크톱 Code 탭 OTel service.name 변경, worktree 진입 시 CLAUDE.md 중복 전송 수정",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+    },
+    "res_dc142fca6e1ad7b6": {
+      "event_id": "res_dc142fca6e1ad7b6",
+      "org": "pippin.chat",
+      "published_at": null,
+      "title": "Pippin: 계정·설치 없이 사람과 에이전트가 쓰는 종단간 암호화 채팅방 — npx 한 줄로 QR 방을 열고 에이전트가 say/ask/approve로 질문·승인 요청",
+      "url": "https://pippin.chat/"
+    },
+    "res_e2337053d0be98c9": {
+      "event_id": "res_e2337053d0be98c9",
+      "org": "lukamaga",
+      "published_at": "2026-11-30T10:57:00+09:00",
+      "title": "Deskchap 1.1.0이 같은 Claude Code 세션에 순차 작업 큐 추가",
+      "url": "https://github.com/lukamaga/deskchap/releases/tag/v1.1.0"
+    },
+    "res_f4425e097bf94282": {
+      "event_id": "res_f4425e097bf94282",
+      "org": "itsthecsguy",
+      "published_at": null,
+      "title": "Ratchet으로 CLAUDE.md 규칙을 Claude Code·Codex 훅에서 먼저 관측",
+      "url": "https://github.com/itsthecsguy/ratchet"
+    },
+    "res_faabd648fb97fcea": {
+      "event_id": "res_faabd648fb97fcea",
+      "org": "docs.gitlab.com",
+      "published_at": null,
+      "title": "GitLab EE MCP 서버 OAuth의 URL 검증 보안 패치",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-2-released/"
+    },
+    "res_faff652666cbf4bc": {
+      "event_id": "res_faff652666cbf4bc",
+      "org": "block",
+      "published_at": null,
+      "title": "Goose 1.61.1: 가져온(import) 세션이 도구 승인 상태를 끌고 와 로드 시 도구가 자동 실행되던 경로 차단, 레시피 재렌더링·데스크톱 dotenv 로딩 제거",
+      "url": "https://github.com/block/goose/releases/tag/v1.61.1"
+    },
+    "res_fb9513561552469e": {
+      "event_id": "res_fb9513561552469e",
+      "org": "agentic-pm.ai",
+      "published_at": null,
+      "title": "Agentic PM이 Claude Code와 Codex 사이 작업 위임 지원",
+      "url": "https://agentic-pm.ai/changelog#2.18.0"
+    },
+    "res_ff601c00f00ab60f": {
+      "event_id": "res_ff601c00f00ab60f",
+      "org": "tooljet",
+      "published_at": null,
+      "title": "ToolJet CVE-2026-137964: 릴리스 워크플로가 PR 제목을 run: 셸에 직접 삽입 — 교과서적 GitHub Actions 표현식 주입, 내 워크플로도 점검",
+      "url": "https://github.com/ToolJet/ToolJet/security/advisories/GHSA-74h3-686h-cmvf"
+    },
+    "res_ffddc7316aa50b93": {
+      "event_id": "res_ffddc7316aa50b93",
+      "org": "fleetlayer.ai",
+      "published_at": null,
+      "title": "Fleetlayer: 노트북·홈서버·VPS의 Claude Code·Codex 세션을 하나로 묶고, 접근 규칙 아래 에이전트끼리 메시지·로그인 브라우저·파일 공유",
+      "url": "https://fleetlayer.ai/"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_9528fcb461acd603"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "manifold.security"
+      ],
+      "tag": "agent behavior"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_2a5a030446d2503c",
+        "res_5f20099017915450",
+        "res_86386adb88a6f9e8",
+        "res_d3bf90056be970cf"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "amd",
+        "anthropics",
+        "john99101",
+        "kyisaiah47"
+      ],
+      "tag": "approval mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_b55a6c45d9dbd497",
+        "res_e2337053d0be98c9",
+        "res_faff652666cbf4bc"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "block",
+        "lukamaga",
+        "reddit.com"
+      ],
+      "tag": "background agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_96f28b0221615c2b",
+        "res_cc988fbf3be97858"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "datasette",
+        "nvidia"
+      ],
+      "tag": "code review agent"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_d3bf90056be970cf"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "computer use"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_034c264d79fdee62",
+        "res_163ebb20430b0807",
+        "res_86386adb88a6f9e8",
+        "res_f4425e097bf94282"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "flowmaps.ai",
+        "itsthecsguy",
+        "john99101",
+        "xinyadu.github.io"
+      ],
+      "tag": "context engineering"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_b152a2fb44fd56b7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "orkestralai"
+      ],
+      "tag": "design handoff"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_c7e36647cf32f4a7",
+        "res_dc142fca6e1ad7b6"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "pippin.chat"
+      ],
+      "tag": "e2e encrypted chat"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_1bbc3abd77d3a542",
+        "res_8a3598e35fbef632",
+        "res_f4425e097bf94282"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "itsthecsguy",
+        "kiro.dev",
+        "lukamaga"
+      ],
+      "tag": "hook model"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_163ebb20430b0807",
+        "res_37864fcdd2bd9259",
+        "res_3c1b7056f9ab0e04",
+        "res_4bb29cfb69e9c2f8",
+        "res_6aef3b2a1963dd03",
+        "res_b152a2fb44fd56b7",
+        "res_faabd648fb97fcea"
+      ],
+      "events": 7,
+      "independent_orgs": 7,
+      "kind": "concept",
+      "orgs": [
+        "aws.amazon.com",
+        "docs.gitlab.com",
+        "extelligence-ai",
+        "flowmaps.ai",
+        "news.hada.io",
+        "orkestralai",
+        "webbrain-one"
+      ],
+      "tag": "mcp server"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_d18bb80b20637eab",
+        "res_ff601c00f00ab60f"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "malspark.com",
+        "tooljet"
+      ],
+      "tag": "prompt injection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_87241762dce3acf0",
+        "res_abbb5de9c79165cf",
+        "res_fb9513561552469e",
+        "res_ffddc7316aa50b93"
+      ],
+      "events": 4,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "agentic-pm.ai",
+        "agentwitch.com",
+        "fleetlayer.ai"
+      ],
+      "tag": "session handoff"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_5261dcdc7c7d4dbb",
+        "res_cc17767e6b7da362"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "arvindell",
+        "emergent.sh"
+      ],
+      "tag": "session memory"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_2a5a030446d2503c",
+        "res_9481706bb2a15d61",
+        "res_a7824e9692ed60b9",
+        "res_abbb5de9c79165cf"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "agentwitch.com",
+        "amd",
+        "dh1011",
+        "duy.run"
+      ],
+      "tag": "skill routing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-01",
+      "event_ids": [
+        "res_ff601c00f00ab60f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "tooljet"
+      ],
+      "tag": "workflow injection"
+    }
+  ]
+}
