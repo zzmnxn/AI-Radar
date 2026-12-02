@@ -1,0 +1,463 @@
+{
+  "events": [
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:7a43533725f9bdf630610257b8e8a61d"
+      ],
+      "error": null,
+      "event_id": "res_21c30e44ed3d293d",
+      "evidence": [
+        {
+          "chars": 9312,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://confluence.atlassian.com/security/cve-2026-114938-memory-corruption-in-openjdk-leading-to-possible-remote-code-execution-in-multiple-products-1899528215.html",
+          "http_status": 200,
+          "text_sha256": "cd118f2d6c4d32d120f55049229ea2d7194aac34aaadeb01c676a3284414f0b1",
+          "truncated": false,
+          "url": "https://confluence.atlassian.com/security/cve-2026-114938-memory-corruption-in-openjdk-leading-to-possible-remote-code-execution-in-multiple-products-1899528215.html"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:7a43533725f9bdf630610257b8e8a61d#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:7a43533725f9bdf630610257b8e8a61d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7a43533725f9bdf630610257b8e8a61d#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7a43533725f9bdf630610257b8e8a61d#3",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:ba25f762e8e8d74420af50a8c9c036ad",
+        "f:5600638bd54abb6c9a27b21af9b7173c",
+        "f:f6068dd9c89254a2c670821a1ca05c0c"
+      ],
+      "error": null,
+      "event_id": "res_876b8e176d9cb0a3",
+      "evidence": [
+        {
+          "chars": 19762,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://api.github.com/repos/google/adk-go/releases/tags/v2.9.0",
+          "http_status": 200,
+          "text_sha256": "4a1ee8b5c23d800a3d3995b6b8c7bfa9698eb7ea42f7c1f243fd47ca3cdc3a2c",
+          "truncated": false,
+          "url": "https://github.com/google/adk-go/releases/tag/v2.9.0"
+        },
+        {
+          "chars": 7761,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/google/adk-go/pull/2579",
+          "http_status": 200,
+          "text_sha256": "926dedbd4098dd8d4a0412702289cadcf6ab133537b0f92e6d797a596287de40",
+          "truncated": false,
+          "url": "https://github.com/google/adk-go/pull/2579"
+        },
+        {
+          "chars": 34082,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/google/adk-go/pull/1951",
+          "http_status": 200,
+          "text_sha256": "d39843028e149ce99375a90269b616d6189f3a8600ef66dfcd3ef48123e25612",
+          "truncated": false,
+          "url": "https://github.com/google/adk-go/pull/1951"
+        },
+        {
+          "chars": 40679,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/google/adk-go/pull/1688",
+          "http_status": 200,
+          "text_sha256": "5e51e1cb8222aafb138dffb0b0e412a483a99500adde8abd55169a2d14b26620",
+          "truncated": false,
+          "url": "https://github.com/google/adk-go/pull/1688"
+        }
+      ],
+      "rejection": "judge_failed",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:ba25f762e8e8d74420af50a8c9c036ad#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:ba25f762e8e8d74420af50a8c9c036ad#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:ba25f762e8e8d74420af50a8c9c036ad#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:ba25f762e8e8d74420af50a8c9c036ad#3",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5600638bd54abb6c9a27b21af9b7173c#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5600638bd54abb6c9a27b21af9b7173c#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5600638bd54abb6c9a27b21af9b7173c#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5600638bd54abb6c9a27b21af9b7173c#3",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f6068dd9c89254a2c670821a1ca05c0c#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f6068dd9c89254a2c670821a1ca05c0c#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f6068dd9c89254a2c670821a1ca05c0c#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f6068dd9c89254a2c670821a1ca05c0c#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_3567767092503d59",
+      "entry_keys": [
+        "f:76641a906d4dfdadcb5bc1c6bb0e8a6f",
+        "f:8d817184803c20c72dd2a10529fd59d6"
+      ],
+      "error": null,
+      "event_id": "res_c5380e5240cb7fbb",
+      "evidence": [
+        {
+          "chars": 22399,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.29.1",
+          "http_status": 200,
+          "text_sha256": "f67b4d86c2fa54624742a24db18bd0e3759251c8011638ffada4f38083438930",
+          "truncated": false,
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/QwenLM/qwen-code/pull/18580",
+          "http_status": 200,
+          "text_sha256": "97c487f54383292923187766291efc0b029c63a95ade0cce25e39076da1d0097",
+          "truncated": true,
+          "url": "https://github.com/QwenLM/qwen-code/pull/18580"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8d817184803c20c72dd2a10529fd59d6#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8d817184803c20c72dd2a10529fd59d6#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8d817184803c20c72dd2a10529fd59d6#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8d817184803c20c72dd2a10529fd59d6#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:1ce80e93e005cd61eb25408aeeceee81"
+      ],
+      "error": null,
+      "event_id": "res_2fd25f4dba3649a2",
+      "evidence": [
+        {
+          "chars": 49781,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://developers.cloudflare.com/changelog/product-group/developer-platform/",
+          "http_status": 200,
+          "text_sha256": "4752a87eb60a8c7341808dd1a1e8ae17c323b3239c75f5b83352c019b2e4dc61",
+          "truncated": false,
+          "url": "https://developers.cloudflare.com/changelog/product-group/developer-platform/"
+        },
+        {
+          "chars": 9512,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/cloudflare/workerd/blob/main/README.md?plain=1",
+          "http_status": 200,
+          "text_sha256": "74233e7e076bba3f0966eb9276cb2dee127371219724d792c36e0fcef767cb09",
+          "truncated": false,
+          "url": "https://github.com/cloudflare/workerd/blob/main/README.md?plain=1"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:1ce80e93e005cd61eb25408aeeceee81#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:1ce80e93e005cd61eb25408aeeceee81#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:1ce80e93e005cd61eb25408aeeceee81#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1ce80e93e005cd61eb25408aeeceee81#3",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:8e7c8e4bc44e8aff8437cf9e29361b6b"
+      ],
+      "error": null,
+      "event_id": "res_c522f8249d06a175",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:8e7c8e4bc44e8aff8437cf9e29361b6b#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8e7c8e4bc44e8aff8437cf9e29361b6b#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8e7c8e4bc44e8aff8437cf9e29361b6b#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8e7c8e4bc44e8aff8437cf9e29361b6b#3",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:1185c60356dfeabd7d524f30378c33f7"
+      ],
+      "error": null,
+      "event_id": "res_da0c0b522a005126",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://gist.github.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2",
+          "http_status": 200,
+          "text_sha256": "f3c93613d68e2d2552c030c8bbbc269c92830c589378362d3d3817f4d041a3b9",
+          "truncated": true,
+          "url": "https://gist.github.com/wuaishare/a17ad727368e33ce9ed7c025e34186d2"
+        },
+        {
+          "chars": 31605,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md",
+          "http_status": 200,
+          "text_sha256": "b558a8fe0bc063905660216dd01e075980c78a84732cfa93c74809c4f62e43e4",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-security/CI.md"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:1185c60356dfeabd7d524f30378c33f7#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:1185c60356dfeabd7d524f30378c33f7#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1185c60356dfeabd7d524f30378c33f7#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1185c60356dfeabd7d524f30378c33f7#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:5d3b39447952f9e92aed85876de4e2b3"
+      ],
+      "error": null,
+      "event_id": "res_19b6004ce11ae65c",
+      "evidence": [
+        {
+          "chars": 16644,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+          "http_status": 200,
+          "text_sha256": "3beb91bf0590435ce211ac468a2e237b8c9c8b87df1e73932181afd7a7792b9c",
+          "truncated": false,
+          "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:5d3b39447952f9e92aed85876de4e2b3#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:5d3b39447952f9e92aed85876de4e2b3#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5d3b39447952f9e92aed85876de4e2b3#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:5d3b39447952f9e92aed85876de4e2b3#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:aae4e58b750806e780fcca41cff7e75e"
+      ],
+      "error": null,
+      "event_id": "res_7068f0d48b9b1f8f",
+      "evidence": [
+        {
+          "chars": 1699,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-02T15:45:30.109969Z",
+          "final_url": "https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/",
+          "http_status": 200,
+          "text_sha256": "19d220cf78a494f7d93150dbdad7db6fab6b2b881739812e06df49a8b767f61b",
+          "truncated": false,
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-01-temporal-api/"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:aae4e58b750806e780fcca41cff7e75e#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:aae4e58b750806e780fcca41cff7e75e#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:aae4e58b750806e780fcca41cff7e75e#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:aae4e58b750806e780fcca41cff7e75e#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:28d576095c898a726f7fa4d9af445216"
+      ],
+      "error": null,
+      "event_id": "res_d87e7ef4f84ae06b",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:28d576095c898a726f7fa4d9af445216#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:28d576095c898a726f7fa4d9af445216#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:28d576095c898a726f7fa4d9af445216#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:28d576095c898a726f7fa4d9af445216#3",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    }
+  ],
+  "run_id": "af04be14656d4de4b1a0a20c6403c2bf"
+}

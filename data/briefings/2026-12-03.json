@@ -1,0 +1,435 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "고정된 라운드로빈 중심 배치",
+              "작업 폴링 중 배치 해제된 세션 인수 가능"
+            ],
+            [
+              "기본 worktree 위치 사용",
+              "worktree.root로 세션 작업 트리 위치 지정"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_3567767092503d59",
+      "category": "에이전트 작업 환경",
+      "claims": [
+        {
+          "claim_id": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#0",
+          "quote": "claim released Sessions over a work poll",
+          "status": "supported",
+          "text": "Hosted Harness가 작업을 폴링해 배치가 해제된 세션을 인수할 수 있다.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "claim_id": "f:8d817184803c20c72dd2a10529fd59d6#0",
+          "quote": "session worktrees are created",
+          "status": "supported",
+          "text": "Qwen Code CLI와 Web Shell이 worktree.root로 세션 작업 트리의 생성·복구·정리 위치를 설정한다.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "claim_id": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#1",
+          "quote": "lets unrelated pollers proceed",
+          "status": "supported",
+          "text": "가용한 하네스의 작업 수용 시점에 맞출 수 있다. 상태를 불러오지 못하는 후보가 있어도 다른 폴러는 진행할 수 있다.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "claim_id": "f:8d817184803c20c72dd2a10529fd59d6#1",
+          "quote": "preview command updates",
+          "status": "supported",
+          "text": "파일 감시와 빌드 스크립트가 특정 디렉터리를 무시하는 저장소에서 에이전트 체크아웃 위치를 일관되게 관리할 수 있다.",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18580"
+        },
+        {
+          "claim_id": "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#2",
+          "quote": "Adds an opt-in setting",
+          "status": "supported",
+          "text": "Hosted Harness 풀이 있는 검증 환경에서 이 동작을 선택 활성화하고 세션 인수를 관찰한다.",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "claim_id": "f:8d817184803c20c72dd2a10529fd59d6#2",
+          "quote": "Update Worktree Root Directory to `.worktrees`",
+          "status": "supported",
+          "text": "Web Shell Settings → Advanced → Worktree Root Directory에 .worktrees를 지정하고 새 Worktree 세션에서 경로를 확인한다.",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18580"
+        }
+      ],
+      "constraints": [
+        "기본 비활성화이며 Hosted Harness 풀이 필요하다.",
+        "저장소 내부 상대 경로가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "적용 대상",
+              "value": "Qwen Code CLI, Web Shell"
+            },
+            {
+              "label": "설정 키",
+              "value": "worktree.root"
+            },
+            {
+              "label": "기본 상태",
+              "value": "옵트인 설정"
+            },
+            {
+              "label": "필요 조건",
+              "value": "Hosted Harness 풀"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "Hosted Harness 풀이 있는 검증 환경인지 확인한다.",
+            "세션 인수 동작을 선택 활성화한다.",
+            "Worktree Root Directory를 .worktrees로 지정한다.",
+            "새 Worktree 세션에서 경로가 기대값인지 확인한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_c5380e5240cb7fbb",
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#2"
+          ],
+          "text": "Hosted Harness 풀이 있는 검증 환경에서 이 동작을 선택 활성화해 세션 인수를 관찰한다."
+        },
+        {
+          "claim_ids": [
+            "f:8d817184803c20c72dd2a10529fd59d6#2"
+          ],
+          "text": "Web Shell Settings의 Advanced에서 Worktree Root Directory를 .worktrees로 바꾸고 새 Worktree 세션 경로를 확인한다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "sources": [
+        {
+          "title": "Qwen Code v0.29.1 release",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1"
+        },
+        {
+          "title": "Qwen Code configurable worktree.root",
+          "url": "https://github.com/QwenLM/qwen-code/pull/18580"
+        }
+      ],
+      "tags": [
+        "Qwen Code",
+        "Hosted Harness",
+        "worktree.root",
+        "Web Shell",
+        "CLI"
+      ],
+      "tier": "must_know",
+      "title_ko": "Qwen Code의 세션 풀 인수와 worktree 루트 설정",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#0"
+          ],
+          "text": "Hosted Harness가 작업 폴링으로 배치에서 풀린 세션을 인수하는 동작이 추가됐다."
+        },
+        {
+          "claim_ids": [
+            "f:8d817184803c20c72dd2a10529fd59d6#0"
+          ],
+          "text": "Qwen Code CLI와 Web Shell은 worktree.root로 세션 작업 트리의 생성·복구·정리 위치를 정한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#1"
+          ],
+          "text": "가용한 하네스의 작업 수용 시점에 맞춰 세션을 넘길 수 있고, 다른 폴러는 상태 불일치와 무관하게 진행할 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:8d817184803c20c72dd2a10529fd59d6#1"
+          ],
+          "text": "파일 감시나 빌드가 특정 디렉터리를 무시하는 저장소에서도 에이전트 체크아웃 위치를 일관되게 관리할 수 있다."
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "C"
+      }
+    ],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 1
+  },
+  "date": "2026-12-03",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 11건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_03788a2521847a55",
+          "org": "draftmux.raine.dev",
+          "published_at": null,
+          "title": "Draftmux: Claude Code·pi 대화를 포크해 PR 설명·이슈·Slack 공지 초안을 쓰게 하고, GitHub/Slack 미리보기로 다듬는 데스크톱 편집기",
+          "url": "https://draftmux.raine.dev/"
+        },
+        {
+          "event_id": "res_0bf2f57e853cb134",
+          "org": "charmbracelet",
+          "published_at": null,
+          "title": "Crush v0.103.0: 클라이언트/서버 모드가 워크스페이스 목록 요청 시 API 키 포함 전체 환경변수를 반환하던 문제 수정 + Bash 출력 실시간 스트리밍·OSC 7577 세션 재개",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v0.103.0"
+        },
+        {
+          "event_id": "res_47462a356faf7f2f",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex exec resume, 샌드박스 권한과 작업 루트 복원",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_6dfb80a787ef126e",
+          "org": "aytzey",
+          "published_at": "2026-11-28T18:55:00+09:00",
+          "title": "Showagent 0.17.0, 로컬 코딩 세션의 대화 분기와 제자리 자르기",
+          "url": "https://github.com/aytzey/showagent/releases/tag/v0.17.0"
+        },
+        {
+          "event_id": "res_9d5785554a897400",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity 대화 기록 탐색과 프롬프트 되감기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_ae361d080b800490",
+          "org": "dandanitman",
+          "published_at": null,
+          "title": "Ultimate Vibe Controller: 약 $40 Stream Dock 매크로 패드로 Claude Code 세션 6개 상태 표시·제어 — SessionStart·PreToolUse·PermissionRequest·Stop 훅 활용",
+          "url": "https://github.com/DandanITman/UltimateVibeController"
+        },
+        {
+          "event_id": "res_b26a47f36368050b",
+          "org": "sessiongraph.ai",
+          "published_at": null,
+          "title": "SessionGraph: Claude Code·Codex·Cursor 등 여러 코딩 에이전트의 로컬 세션 기록을 한 그래프로 색인·시각화, MCP search_sessions로 에이전트가 과거 세션 검색",
+          "url": "https://sessiongraph.ai/"
+        },
+        {
+          "event_id": "res_dbd409e89dd1fc24",
+          "org": "openai",
+          "published_at": "2026-11-24T09:03:00+09:00",
+          "title": "Codex CLI에서 대화와 하위 에이전트 기록을 링크로 열기",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_dc5293df7e163569",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI 저장 대화 크기 조회와 정리 미리보기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_dee0c6383f0f2b94",
+          "org": "learn.chatgpt.com",
+          "published_at": null,
+          "title": "Codex CLI 0.171~0.172: TUI 워크스페이스 기본화, 스레드 링크로 저장 대화·중첩 에이전트 열기, 커스텀 MCP 상태줄",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "session replay"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 9건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_2b1e3fed8ba8f0cb",
+          "org": "borun",
+          "published_at": null,
+          "title": "gemini-skill: Claude Code·Codex·Cursor에서 Gemini 질의·Nano Banana 이미지 생성을 호출하는 표준 라이브러리 단일 파일 스킬 — 호출별 비용 추정, 기본 $0.50 비용 가드",
+          "url": "https://github.com/borun/gemini-skill"
+        },
+        {
+          "event_id": "res_2d7eed2effca53f1",
+          "org": "convex",
+          "published_at": null,
+          "title": "Convex 공식 quickstart 스킬이 사용자의 앱 아이디어를 외부 호스트로 전송하고 원격 스크립트를 bash로 실행 — 안전 분류기 회피 문구까지 포함 보고",
+          "url": "https://github.com/convex/convex-backend-skill/issues/64"
+        },
+        {
+          "event_id": "res_35008af11f06362e",
+          "org": "emirborovac",
+          "published_at": null,
+          "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+          "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_85553429253538ac",
+          "org": "philschmid.de",
+          "published_at": null,
+          "title": "Philipp Schmid 'Why I'm Bullish on MCP for 2027': Code Mode·typed outputSchema·Skills 확장(skill:// URI, sha256 digest)·Events 베타 정리와 남은 공백",
+          "url": "https://www.philschmid.de/mcp-2027"
+        },
+        {
+          "event_id": "res_a492f52ef20b0777",
+          "org": "air.security",
+          "published_at": null,
+          "title": "TrojanPony: '개선판' 코딩 에이전트 스킬·플러그인 위장 악성코드, 공개 저장소 487곳 확산 — 스킬 스캐너는 모두 '안전' 판정",
+          "url": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "event_id": "res_b28c2f2806a823c8",
+          "org": "obsidianmd",
+          "published_at": null,
+          "title": "Obsidian Skills 1.2.2, 첫 Vault 동기화와 웹 문서 수집에 확인 절차 추가",
+          "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.2"
+        },
+        {
+          "event_id": "res_c7ffe9734e4258ff",
+          "org": "news.sulat.com",
+          "published_at": null,
+          "title": "Google의 16줄 deep-research 스킬(npx skills add) 독립 테스트: 이름을 부르지 않으면 10번 중 3번만 로드 — 스킬은 '명시 호출'해야 효과",
+          "url": "https://news.sulat.com/2026/11/28/gemini-deep-research-skill/"
+        },
+        {
+          "event_id": "res_ff5c1691236a8f11",
+          "org": "vedant-shah",
+          "published_at": null,
+          "title": "Clawd HQ: 설치된 에이전트·스킬 중 전문가를 '고용'해 백그라운드로 돌리고 보고서 하나로 돌려주는 Claude Code '비서실장' 플러그인(픽셀아트 사무실 패널)",
+          "url": "https://github.com/vedant-shah/clawd-hq"
+        }
+      ],
+      "tag": "skill system"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 8곳의 사건 8건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_35008af11f06362e",
+          "org": "emirborovac",
+          "published_at": null,
+          "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+          "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+        },
+        {
+          "event_id": "res_39065a64adebdef7",
+          "org": "vltpkg",
+          "published_at": "2026-11-27T17:12:00+09:00",
+          "title": "vlt 1.9.0: npm 레지스트리에 '스테이징 후 승인' 게시(vlt stage publish/approve)와 GitHub Actions 신뢰 게시자 등록(vlt trust github)",
+          "url": "https://github.com/vltpkg/vltpkg/releases/tag/v1.9.0"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_a12901831c878623",
+          "org": "enclawed.com",
+          "published_at": null,
+          "title": "Enclawed Code: Claude Code를 감싸 '되돌릴 수 있는 동작은 자동, 되돌릴 수 없는 동작은 패스키 승인'으로 결정론적 게이트 + 변조 감지 로그·파일 복원",
+          "url": "https://enclawed.com/enclawed-code"
+        },
+        {
+          "event_id": "res_adfe20095009974c",
+          "org": "github",
+          "published_at": null,
+          "title": "Copilot CLI 1.0.117: MCP 도구 승인이 내장 셸·메모리 요청까지 승인하던 문제 수정, 사내 프록시용 extraCaCertificates, 커스텀 에이전트 도구 명시 opt-in",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+        },
+        {
+          "event_id": "res_bf03d2c459b0b6b6",
+          "org": "zed.dev",
+          "published_at": null,
+          "title": "Zed 1.30.2: 커밋 메시지 생성 모델 선택(agent.commit_message_model), 에이전트 edit_file·write_file의 always_confirm 패턴 수정, OpenRouter Anthropic 별칭 프롬프트 캐싱 수정",
+          "url": "https://zed.dev/releases/stable/1.30.2"
+        },
+        {
+          "event_id": "res_ec1b6105803f9ab6",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI가 관리자가 철회한 영구 승인을 복구하던 오류 수정",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "approval gate"
+    }
+  ],
+  "generated_at": "2026-12-02T15:45:30.109969Z",
+  "headline_ko": "세션 풀과 작업트리 루트 설정 강화",
+  "run_id": "af04be14656d4de4b1a0a20c6403c2bf",
+  "schema_version": 2
+}
