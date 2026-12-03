@@ -15,6 +15,9 @@ editorial_matches_research() {
 import json
 from pathlib import Path
 
+from radar.editorial.models import research_history_sha256
+from radar.models import PublishedSnapshot
+
 data = Path("data")
 editorial_path = data / "editorial/manifest.json"
 if not editorial_path.exists():
@@ -24,7 +27,10 @@ try:
     research = json.loads((data / "manifest.json").read_bytes())["published"]
     day = editorial["published_date"]
     matches = (
-        day == research["date"]
+        (editorial.get("source_history_sha256") is None
+         or editorial["source_history_sha256"] == research_history_sha256(
+             PublishedSnapshot.model_validate(research)))
+        and day == research["date"]
         and editorial["source_run_id"] == research["run_id"]
         and editorial["source_sha256"] == research["files"][f"briefings/{day}.json"]
     )

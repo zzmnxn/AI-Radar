@@ -57,3 +57,21 @@ GitHub에서는 API 키를 Actions secret, 나머지 값을 Actions variables로
 - `fail_stage=verify`는 검증 단계 실패를 주입합니다. 실데이터 드릴에서는 직전 브리핑을 유지하면서 실패 상태를 배포합니다. 테스트 데이터에서 검증하려면 `no_llm`도 선택합니다.
 - `deploy_only`는 브리핑 생성과 모델 호출 없이 마지막 스냅샷을 검증하고 재배포합니다.
 - 실행 요약에서 Generation, Validation, Commit, Deployment를 각각 확인할 수 있습니다.
+
+### Editorial 검증과 복구
+
+공개 Research와 Editorial을 함께 확인하려면 `python -m radar validate-data --strict`를 실행합니다. `editorial: not_published`는 아직 편집본이 없는 상태입니다. `editorial: invalid`면 오류에 표시된 파일과 원본 브리핑 해시를 확인합니다. 같은 날짜로 일반 발행을 재실행하면 Research를 유지한 채 Editorial을 다시 생성합니다. 손상된 편집본을 제외한 배포에서는 Today가 원본 Research 카드를 표시합니다.
+
+격리된 디렉터리에서 다음 순서로 실패와 복구를 재현할 수 있습니다. 첫 실행 후 Research는 정상이고 Editorial은 미발행이어야 합니다. 재실행 후에는 둘 다 정상이고 Research 매니페스트 해시는 같아야 합니다.
+
+```sh
+preview_dir="$(mktemp -d)"
+RADAR_FAIL_STAGE=editorial python -m radar run --no-llm --data "$preview_dir"
+python -m radar validate-data --data "$preview_dir"
+shasum -a 256 "$preview_dir/manifest.json"
+python -m radar run --no-llm --data "$preview_dir"
+python -m radar validate-data --strict --data "$preview_dir"
+shasum -a 256 "$preview_dir/manifest.json"
+```
+
+공개 편집본이 있는 날짜에는 `uv sync --extra editorial` 후 위의 모델 환경 변수를 설정하고 `python -m radar run --editorial-shadow --date YYYY-MM-DD`로 유료 비교를 실행할 수 있습니다. 결과 파일 `out/editorial-shadow/YYYY-MM-DD.json`에는 기준선 카드 ID, 편집 결과, 호출 횟수, 추정 비용, 제외 사유가 담깁니다. 공개 전환 판단에는 같은 날의 기준선과 편집본에 대한 선호 평가, 1주 실사용 관찰, 2회 연속 정상 발행·배포 기록, 운영자 승인이 필요합니다.

@@ -133,8 +133,12 @@ with transaction(data, editorial=True) as stage:
     assert cli(tmp_path, "validate-data", "--strict").returncode == 0
 
 
-@pytest.mark.parametrize("remote_editorial", [False, True])
-def test_commit_data_rebase_source_mismatch_drops_editorial(tmp_path, remote_editorial):
+@pytest.mark.parametrize(
+    ("remote_editorial", "history_only"), [(False, False), (True, False), (False, True)]
+)
+def test_commit_data_rebase_source_mismatch_drops_editorial(
+    tmp_path, remote_editorial, history_only
+):
     origin, local, remote = (tmp_path / name for name in ("origin", "local", "remote"))
     env = os.environ | {
         "PYTHONPATH": str(ROOT),
@@ -158,6 +162,11 @@ def test_commit_data_rebase_source_mismatch_drops_editorial(tmp_path, remote_edi
     git(tmp_path, "init", "--bare", "--initial-branch=main", str(origin))
     git(tmp_path, "clone", str(origin), str(local))
     data = local / "data"
+    if history_only:
+        previous = cli(
+            data, "run", "--no-llm", "--date", "2025-01-01", fail_stage="editorial"
+        )
+        assert previous.returncode == 0
     assert preview(data, fail_stage="editorial").returncode == 0
     git(local, "add", "data/manifest.json", "data/briefings", "data/index")
     git(local, "commit", "-m", "Publish Research")
@@ -166,14 +175,25 @@ def test_commit_data_rebase_source_mismatch_drops_editorial(tmp_path, remote_edi
 
     assert preview(data).returncode == 0
     (data / "local-report.json").write_text("{}")
-    result = cli(
-        remote / "data",
-        "run",
-        "--no-llm",
-        "--force",
-        fail_stage="" if remote_editorial else "editorial",
-    )
-    assert result.returncode == 0
+    if history_only:
+        from hashlib import sha256
+
+        path = "briefings/2025-01-01.json"
+        past = remote / "data" / path
+        past.write_bytes(past.read_bytes() + b"\n")
+        manifest_path = remote / "data/manifest.json"
+        manifest = json.loads(manifest_path.read_bytes())
+        manifest["published"]["files"][path] = sha256(past.read_bytes()).hexdigest()
+        manifest_path.write_text(json.dumps(manifest))
+    else:
+        result = cli(
+            remote / "data",
+            "run",
+            "--no-llm",
+            "--force",
+            fail_stage="" if remote_editorial else "editorial",
+        )
+        assert result.returncode == 0
     if remote_editorial:
         git(remote, "add", "data/editorial")
     git(remote, "add", "data/manifest.json", "data/briefings", "data/index")
