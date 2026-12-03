@@ -94,5 +94,3 @@ def test_headline_is_capped_at_30_characters():
     with pytest.raises(ValidationError):
         Headline(headline_ko="가" * 31)
     assert "30자" in Path("prompts/headline.md").read_text(encoding="utf-8")
-
-

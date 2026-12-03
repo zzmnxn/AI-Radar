@@ -31,5 +31,3 @@ def test_validate_snapshot_rejects_modified_data(tmp_path):
     (tmp_path / "manifest.json").write_text(json.dumps(manifest))
     with pytest.raises(ValueError, match="hash mismatch"):
         validate_snapshot(tmp_path)
-
-
