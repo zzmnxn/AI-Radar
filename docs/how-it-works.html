@@ -330,7 +330,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: rebase 뒤 과거 브리핑이 바뀐 경우에도 Editorial 변경 복구</span>
+    <span>마지막 반영: Today 읽기 화면과 접이식 원문 근거</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -817,7 +817,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>Today 카드뉴스와 리서치 브리핑(v2) 화면</h3>
     <p class="files"><code>web/src/today-stories.tsx</code> · <code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
-    <p>Today는 공개 Editorial 피드의 해시를 확인하고 각 스토리를 원본 v2 카드와 통합 기술 색인에 연결한다. 이야기·대화·비교 스토리는 한눈에 목차, 한 장씩 읽기, 완독 목록을 공유한다. 대화는 화자를 표시하고 비교는 이전과 이번 내용을 위아래로 배치한다. 읽은 위치는 탭의 세션 저장소에 피드 해시와 함께 기록한다. 편집본을 읽지 못하거나 스토리를 원본 카드에 연결하지 못하면 안내와 함께 v2 원본 리서치 카드 중 등급·점수 상위 최대 다섯 장을 같은 페이저로 표시한다. 로딩 중에는 날짜와 로딩 표시를, 원본 요청에 실패하면 마지막 성공 시각과 다시 시도 버튼을 표시한다. v1 원본은 기존 브리핑 화면으로 연다.</p>
+    <p>Today는 제목과 첫 문단을 강조하고, 원문 인용은 ‘원문 근거 보기’를 펼쳐 읽는다. 공개 Editorial 피드의 해시를 확인하고 각 스토리를 원본 v2 카드와 통합 기술 색인에 연결한다. 이야기·대화·비교 스토리는 한눈에 목차, 한 장씩 읽기, 완독 목록을 공유한다. 대화는 화자를 표시하고 비교는 이전과 이번 내용을 위아래로 배치한다. 읽은 위치는 탭의 세션 저장소에 피드 해시와 함께 기록한다. 편집본을 읽지 못하거나 스토리를 원본 카드에 연결하지 못하면 안내와 함께 v2 원본 리서치 카드 중 등급·점수 상위 최대 다섯 장을 같은 페이저로 표시한다. 로딩 중에는 날짜와 로딩 표시를, 원본 요청에 실패하면 마지막 성공 시각과 다시 시도 버튼을 표시한다. v1 원본은 기존 브리핑 화면으로 연다.</p>
     <p><code>schema_version</code> 2는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)으로 나눠 그리고, 레이더 링도 점수가 아니라 등급을 따른다. 카드에는 찾은 에이전트(GPT·Claude), 커뮤니티 미검증·일부 확인 표시, GenUI 블록, 인용별 확인 상태가 보인다. 누락·미완료 실행이나 형식 오류 행이 있으면 상단에 알린다.</p>
     <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 보안 권고의 내부 claim 식별자는 화면에서 숨긴다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다.</p>
   </article>

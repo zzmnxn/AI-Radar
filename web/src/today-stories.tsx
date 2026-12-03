@@ -100,7 +100,7 @@ export function TodayStories({ date, fingerprint, stories }: {
             }}>{entry.headline}</button>
         </li>)}</ol>
       </details>
-      {story ? <article className="today-story">
+      {story ? <article key={story.card.card_id} className="today-story">
         <p className="today-meta">{story.card.category} · {tiers[story.card.tier]} · {story.card.score}점
           {story.card.interest_fit != null && ` · 관심 적합도 ${story.card.interest_fit}`}</p>
         <h2 ref={heading} tabIndex={-1}>{story.headline}</h2>
@@ -111,8 +111,8 @@ export function TodayStories({ date, fingerprint, stories }: {
         <Blocks blocks={blocks.slice(0, 1)} />
         {(story.why || quote) && <section><h3>왜 볼 만할까</h3>
           {story.why && <p><Text sentence={story.why} /></p>}
-          {quote && <blockquote>{quote.quote}{/^https?:\/\//i.test(quote.url) &&
-            <> <a href={quote.url} target="_blank" rel="noreferrer">원문 ↗</a></>}</blockquote>}
+          {quote && <details className="today-source"><summary>원문 근거 보기</summary><blockquote>{quote.quote}{/^https?:\/\//i.test(quote.url) &&
+            <> <a href={quote.url} target="_blank" rel="noreferrer">원문 ↗</a></>}</blockquote></details>}
         </section>}
         <StoryBody story={story} />
         <Explanation explanation={story.card.explanation} />
