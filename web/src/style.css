@@ -1,22 +1,45 @@
 :root {
-  --paper: #f7f5f0;
-  --surface: #fcfaf6;
-  --ink: #252722;
-  --body: #34362f;
-  --muted: #5f6058;
-  --olive: #727b62;
-  --accent: #47533b;
-  --terracotta: #b0614a;
-  --line: #d9d7ce;
-  --code-bg: #ebe8df;
+  --paper: #f8f3e8;
+  --surface: #fffaf0;
+  --ink: #15271c;
+  --body: #373737;
+  --muted: #546358;
+  --olive: #555;
+  --accent: #16533b;
+  --terracotta: #333;
+  --line: #c9cec1;
+  --code-bg: #e9eadf;
   --sans: Pretendard, SUIT, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "SF Mono", Menlo, Consolas, monospace;
   --read: 40rem;
+  --ring-outer: #1b1b1b;
+  --ring-middle: #252525;
+  --ring-inner: #303030;
+  --notice-bg: #e9e9e7;
   font-family: var(--sans);
   background: var(--paper);
   color: var(--ink);
   font-synthesis: none;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #101914;
+  --surface: #19251e;
+  --ink: #edf1e3;
+  --body: #ddd;
+  --muted: #b2c1b4;
+  --olive: #aaa;
+  --accent: #a0d8af;
+  --terracotta: #ddd;
+  --line: #3c5042;
+  --code-bg: #303030;
+  --ring-outer: #1b1b1b;
+  --ring-middle: #252525;
+  --ring-inner: #303030;
+  --notice-bg: #333;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -236,40 +259,6 @@ footer.wrap { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 3re
 }
 
 /* Radar display and reading surfaces */
-:root {
-  --paper: #f3f6f2;
-  --surface: #fff;
-  --ink: #172b27;
-  --body: #30413c;
-  --muted: #50635c;
-  --olive: #39765b;
-  --accent: #176343;
-  --terracotta: #a8462d;
-  --line: #ccd9d0;
-  --code-bg: #e3ece6;
-  --ring-outer: #e8f0e9;
-  --ring-middle: #dcebe0;
-  --ring-inner: #cee3d4;
-  --notice-bg: #f8ece4;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --paper: #0d1917;
-  --surface: #172823;
-  --ink: #edf5ee;
-  --body: #d5e3d9;
-  --muted: #aec2b4;
-  --olive: #83cda5;
-  --accent: #9cdeba;
-  --terracotta: #ffad8e;
-  --line: #38534a;
-  --code-bg: #263d34;
-  --ring-outer: #1b3028;
-  --ring-middle: #203b2e;
-  --ring-inner: #294c37;
-  --notice-bg: #3a2b25;
-  color-scheme: dark;
-}
 body { background: var(--paper); }
 .masthead { background: var(--surface); }
 .masthead-inner { gap: clamp(.65rem, 2vw, 1.5rem); }
@@ -310,8 +299,6 @@ body { background: var(--paper); }
 }
 
 /* Monochrome signal briefing */
-:root { --paper:#f4f4f2; --surface:#fff; --ink:#171717; --body:#373737; --muted:#555; --olive:#555; --accent:#222; --terracotta:#333; --line:#d4d4d1; --code-bg:#e9e9e7; --ring-inner:#303030; --ring-middle:#252525; --ring-outer:#1b1b1b; --notice-bg:#e9e9e7; }
-:root[data-theme="dark"] { --paper:#101010; --surface:#1b1b1b; --ink:#f4f4f4; --body:#ddd; --muted:#bbb; --olive:#aaa; --accent:#eee; --terracotta:#ddd; --line:#444; --code-bg:#303030; --ring-inner:#303030; --ring-middle:#252525; --ring-outer:#1b1b1b; --notice-bg:#333; }
 .snapshot { max-width: 53rem; padding-block: 2rem; }
 .edition-line { font-size:.85rem; gap:.8rem; }
 .edition-line .issue { color:var(--muted); }
@@ -355,11 +342,8 @@ body { background: var(--paper); }
 
 
 /* The cover uses the original radar artwork, cropped to its circular face. */
-:root { --paper: #f8f3e8; --surface: #fffaf0; --line: #d5cfc0; }
 .snapshot { max-width: none; padding-top: 0; }
 /* The same ink, fine rules and tabular figures run from masthead to index. */
-:root { --accent: #16533b; --ink: #15271c; --muted: #546358; --line: #c9cec1; --code-bg: #e9eadf; }
-:root[data-theme="dark"] { --paper: #101914; --surface: #19251e; --accent: #a0d8af; --ink: #edf1e3; --line: #3c5042; --muted: #b2c1b4; }
 .masthead { background: var(--paper); border-top: .26rem solid var(--accent); }
 .wordmark { font: 700 2rem var(--serif); letter-spacing: -.06em; }
 .edition-cover { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; padding: clamp(1rem, 3vw, 2.2rem) 0 1rem; border-bottom: 3px double var(--accent); }
@@ -533,3 +517,6 @@ blockquote { padding: .25rem .8rem; font-size: .95rem; }
 .saved-removed h2 { color: var(--muted); }
 .research-actions { display: flex; align-items: center; gap: .75rem; padding: 0 0 .5rem 3rem; }
 .research-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.tech-explanation dt { font-weight: 700; }
+.tech-explanation dd { margin: 0 0 .75rem; }

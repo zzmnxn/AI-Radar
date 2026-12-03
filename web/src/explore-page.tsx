@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { SaveButton } from "./saved-page";
 import { DataMessage } from "./archive-page";
 import { defaultExploreFilters, techHash, type ExploreFilters } from "./lib/archive";
@@ -19,6 +20,18 @@ export function Explore({ result, filters, onFilters, retry }: {
   }).sort((a, b) => (filters.sort === "latest"
     ? b.briefing_date.localeCompare(a.briefing_date)
     : a.briefing_date.localeCompare(b.briefing_date)) || a.headline.localeCompare(b.headline, "ko"));
+
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (!archive) return;
+    const origin = window.history.state?.exploreOrigin;
+    if (typeof origin?.href !== "string" || typeof origin.scrollY !== "number") return;
+    const link = Array.from(list.current?.querySelectorAll("a") ?? [])
+      .find((candidate) => candidate.getAttribute("href") === origin.href);
+    if (!link) return;
+    window.scrollTo({ top: origin.scrollY, behavior: "instant" });
+    link.focus({ preventScroll: true });
+  }, [archive]);
 
   return <>
     <section className="lead">
@@ -42,9 +55,15 @@ export function Explore({ result, filters, onFilters, retry }: {
         </select></label>
       </div>
       <p className="muted" aria-live="polite">결과 {matches?.length ?? 0}건</p>
-      {matches?.length ? <ul className="explore-list">
+      {matches?.length ? <ul className="explore-list" ref={list}>
         {matches.map((item) => <li key={item.item_id}>
-          <a href={techHash(item.detail_key)}>
+          <a href={techHash(item.detail_key)} onClick={(event) => {
+            if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+            window.history.replaceState({
+              ...window.history.state,
+              exploreOrigin: { href: techHash(item.detail_key), scrollY: window.scrollY },
+            }, "");
+          }}>
             <h2>{item.headline}</h2>
             <p>{item.category} · Radar <time dateTime={item.briefing_date}>{item.briefing_date}</time>
               {item.coverage_count > 1 && ` · 소개 ${item.coverage_count}회`}</p>

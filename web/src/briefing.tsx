@@ -3,7 +3,7 @@ import { Blocks } from "./blocks/blocks";
 import type { AnyBriefing } from "./lib/data";
 import { byImportance, cardRing, layout, RING_LABELS, SIZE, TIER_LABELS, TIERS, type Dot, type Ring } from "./lib/radar";
 import { splitCode } from "./lib/text";
-import type { Access, Briefing, BriefingV2, Card, ResearchCard } from "./lib/types.gen";
+import type { Access, Briefing, BriefingV2, Card, ResearchCard, ResearchExplanation } from "./lib/types.gen";
 
 const availability: Record<Card["availability"], string> = {
   available: "이용 가능", beta: "베타", preview: "프리뷰", research: "연구",
@@ -144,10 +144,72 @@ const run = (item: { agent: string; slot: string }) => `${agents[item.agent] ?? 
 
 type ItemState = { open: boolean; onToggle: (open: boolean) => void; onHover: (on: boolean) => void };
 
+const explanationFields = [
+  ["what_is", "이게 뭔가요"],
+  ["how_it_works", "어떻게 동작하나요"],
+  ["difference", "기존·대안과 무엇이 다른가요"],
+  ["try_it", "써보는 법"],
+  ["limits", "한계"],
+] as const;
+
+export function Explanation({ explanation }: { explanation?: ResearchExplanation | null }) {
+  if (!explanation) return null;
+  const fields = explanationFields.map(([key, label]) => ({ label, text: explanation[key]?.trim() }));
+  const filled = fields.filter((field): field is { label: typeof field.label; text: string } =>
+    !!field.text && field.text !== "확인 안 됨");
+  if (!filled.length) return null;
+  const missing = fields.filter((field) => !filled.some(({ label }) => label === field.label)).map(({ label }) => label);
+  return <section className="tech-explanation" aria-label="이해하기">
+    <h2>이해하기</h2>
+    <p className="unverified-label">AI 정리 · 원문 확인 안 됨</p>
+    <dl>{filled.map(({ label, text }) => <div key={label}>
+      <dt>{label}</dt><dd><Text sentence={text} /></dd>
+    </div>)}</dl>
+    {missing.length > 0 && <p className="muted">확인 안 됨: {missing.join(", ")}</p>}
+  </section>;
+}
+
+export function ResearchEvidence({ card }: { card: ResearchCard }) {
+  const sentences = (items: ResearchCard["what"]) => <Sentences items={items.map((item) => item.text)} />;
+  return <>
+    {card.published_at && <p className="metadata"><time dateTime={card.published_at}>{dateTime.format(new Date(card.published_at))}</time></p>}
+    {card.what.length > 1 && sentences(card.what.slice(1))}
+    {!!card.why.length && <div className="item-why-full"><b>{labels.why}</b>{sentences(card.why)}</div>}
+    {!!card.how.length && <div className="item-why-full"><b>{labels.how}</b>{sentences(card.how)}</div>}
+    <Blocks blocks={card.blocks ?? []} />
+    {(card.detail || !!card.detail_blocks?.length || !!card.constraints?.length) && (
+      <section className="unverified" aria-label="AI 정리, 원문 확인 안 됨">
+        <p className="unverified-label">AI 정리 · 원문 확인 안 됨</p>
+        <Blocks blocks={card.detail_blocks ?? []} />
+        {!!card.constraints?.length && <><b>주의할 조건</b><ul>{card.constraints.map((text, i) => <li key={i}><Text sentence={text} /></li>)}</ul></>}
+        {card.detail && <details className="background"><summary>배경 더 읽기</summary><p><Text sentence={card.detail} /></p></details>}
+      </section>
+    )}
+    <p className="sources">
+      {card.sources.map((source) => (
+        <a key={source.url} href={safeLink(source.url)} target="_blank" rel="noreferrer">
+          {source.title} <span aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </p>
+    <details className="more">
+      <summary>자세히 · 인용 근거 {card.claims.length}개</summary>
+      <dl>
+        <dt>인용 근거</dt>
+        <dd>{card.claims.map((claim) => (
+          <blockquote key={claim.claim_id}>
+            <a href={safeLink(claim.url)} target="_blank" rel="noreferrer">{claimStatus[claim.status]}</a> {claim.quote}
+          </blockquote>
+        ))}</dd>
+        {!!card.tags.length && <><dt>태그</dt><dd className="tags">{card.tags.map((tag) => <span key={tag}>#{tag}</span>)}</dd></>}
+      </dl>
+    </details>
+  </>;
+}
+
 function ResearchItem({ card, index, open, onToggle, onHover, actions }: ItemState & {
   card: ResearchCard; index: number; actions?: React.ReactNode;
 }) {
-  const sentences = (items: ResearchCard["what"]) => <Sentences items={items.map((item) => item.text)} />;
   return (
     <li className={`item ring-${cardRing(card)}`} id={card.card_id}
       onMouseEnter={() => onHover(true)} onMouseLeave={() => onHover(false)}>
@@ -166,38 +228,7 @@ function ResearchItem({ card, index, open, onToggle, onHover, actions }: ItemSta
           </span>
         </summary>
         <div className="item-body">
-          {card.published_at && <p className="metadata"><time dateTime={card.published_at}>{dateTime.format(new Date(card.published_at))}</time></p>}
-          {card.what.length > 1 && sentences(card.what.slice(1))}
-          {!!card.why.length && <div className="item-why-full"><b>{labels.why}</b>{sentences(card.why)}</div>}
-          {!!card.how.length && <div className="item-why-full"><b>{labels.how}</b>{sentences(card.how)}</div>}
-          <Blocks blocks={card.blocks ?? []} />
-          {(card.detail || !!card.detail_blocks?.length || !!card.constraints?.length) && (
-            <section className="unverified" aria-label="AI 정리, 원문 확인 안 됨">
-              <p className="unverified-label">AI 정리 · 원문 확인 안 됨</p>
-              <Blocks blocks={card.detail_blocks ?? []} />
-              {!!card.constraints?.length && <><b>주의할 조건</b><ul>{card.constraints.map((text, i) => <li key={i}><Text sentence={text} /></li>)}</ul></>}
-              {card.detail && <details className="background"><summary>배경 더 읽기</summary><p><Text sentence={card.detail} /></p></details>}
-            </section>
-          )}
-          <p className="sources">
-            {card.sources.map((source) => (
-              <a key={source.url} href={safeLink(source.url)} target="_blank" rel="noreferrer">
-                {source.title} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </p>
-          <details className="more">
-            <summary>자세히 · 인용 근거 {card.claims.length}개</summary>
-            <dl>
-              <dt>인용 근거</dt>
-              <dd>{card.claims.map((claim) => (
-                <blockquote key={claim.claim_id}>
-                  <a href={safeLink(claim.url)} target="_blank" rel="noreferrer">{claimStatus[claim.status]}</a> {claim.quote}
-                </blockquote>
-              ))}</dd>
-              {!!card.tags.length && <><dt>태그</dt><dd className="tags">{card.tags.map((tag) => <span key={tag}>#{tag}</span>)}</dd></>}
-            </dl>
-          </details>
+          <ResearchEvidence card={card} />
         </div>
       </details>
       {actions && <div className="research-actions">{actions}</div>}

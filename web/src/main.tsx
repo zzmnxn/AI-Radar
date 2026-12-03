@@ -145,7 +145,7 @@ function App() {
           indexStatus={editorial ? "ready" : !index || !snapshot ? "loading" : "error" in index || "error" in snapshot ? "error" : "missing"}
           retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} editorial={editorial} />
           : route.page === "archive" ? <Archive manifest={data.manifest} date={route.date} />
-          : route.page === "tech" ? <TechPage index={index} detailKey={route.key} retryIndex={retryEditorial} />
+          : route.page === "tech" ? <TechPage research={data.manifest} index={index} detailKey={route.key} retryIndex={retryEditorial} />
           : <Explore result={index} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {
             replaceExploreFilters(window.history, filters);
             setRoute({ page: "explore", filters });

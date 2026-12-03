@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Explanation, ResearchEvidence } from "./briefing";
+import { loadBriefing } from "./lib/data";
 import { SaveButton } from "./saved-page";
 import { isoDay, techHash } from "./lib/archive";
 import { loadEditorialTech, replaceTechnologyRoute, resolveTechnology, type EditorialIndex } from "./lib/editorial-data";
 import { useResource, type Resource } from "./lib/resource";
-import type { EditorialArchiveItemV1, EditorialTechV1 } from "./lib/types.gen";
+import type { EditorialArchiveItemV1, EditorialTechV1, Manifest, ResearchCard } from "./lib/types.gen";
 
 const labels = { first_coverage: "첫 소개", rediscovery: "다시 소개", update: "업데이트" };
 
@@ -21,9 +23,11 @@ export function TechMissing({ back = "#explore" }: { back?: string }) {
   </section>;
 }
 
-export function TechContent({ item, detail, related = [] }: {
+export function TechContent({ item, detail, related = [], evidence, evidenceFailed }: {
   item: EditorialArchiveItemV1;
   detail: EditorialTechV1;
+  evidence?: ResearchCard;
+  evidenceFailed?: boolean;
   related?: { item: EditorialArchiveItemV1; label: string }[];
 }) {
   const sources = [...new Set([detail.canonical_url, ...detail.sources])]
@@ -36,6 +40,7 @@ export function TechContent({ item, detail, related = [] }: {
     </div>
     {detail.summary ? <p className="tech-summary">{detail.summary.text}</p>
       : <p className="notice">아직 검증된 기능 설명이 없어요</p>}
+    <Explanation explanation={evidence?.explanation} />
     <section>
       <h2>Radar 소개 이력</h2>
       <ol className="tech-history">
@@ -52,15 +57,17 @@ export function TechContent({ item, detail, related = [] }: {
         <a href={techHash(item.detail_key)}>{item.headline}</a> · {label}
       </li>)}</ul>
     </section>}
-    {sources.length > 0 && <section>
-      <h2>{detail.summary ? "근거와 원문" : "원문"}</h2>
-      <ul>{sources.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{url}</a></li>)}</ul>
+    {(sources.length > 0 || evidence || evidenceFailed) && <section>
+      <h2>{detail.summary || evidence ? "근거와 원문" : "원문"}</h2>
+      {evidence && <ResearchEvidence card={evidence} />}
+      {evidenceFailed && <p role="status">원본 카드의 근거를 불러오지 못했어요.</p>}
+      {sources.length > 0 && <ul>{sources.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{url}</a></li>)}</ul>}
     </section>}
   </article>;
 }
 
-export function TechPage({ index, detailKey, retryIndex }: {
-  index: Resource<EditorialIndex | null>; detailKey: string; retryIndex: () => void;
+export function TechPage({ index, detailKey, retryIndex, research }: {
+  research: Manifest; index: Resource<EditorialIndex | null>; detailKey: string; retryIndex: () => void;
 }) {
   const editorial = index && "data" in index ? index.data : undefined;
   const [attempt, retry] = useState(0);
@@ -92,8 +99,23 @@ export function TechPage({ index, detailKey, retryIndex }: {
     if (canonical) replaceTechnologyRoute(window.history, detailKey, canonical);
   }, [canonical, detailKey]);
 
+  const representative = data?.status === "ok" ? data.detail.articles.find(
+    (article) => article.card_id === data.item.representative_card_id,
+  ) : undefined;
+  const readEvidence = useCallback(async (signal: AbortSignal) => {
+    if (!representative || !research.published?.files[`briefings/${representative.date}.json`]) return undefined;
+    const briefing = await loadBriefing(research, representative.date, signal);
+    if (briefing.schema_version !== 2) return undefined;
+    const card = briefing.cards.find((candidate) => candidate.card_id === representative.card_id);
+    if (!card) throw new Error("Representative research card missing");
+    return card;
+  }, [representative, research]);
+  const evidence = useResource(readEvidence);
+
   if (data?.status === "missing") return <TechMissing />;
-  if (data?.status === "ok") return <TechContent key={data.item.detail_key} {...data} />;
+  if (data?.status === "ok") return <TechContent key={data.item.detail_key} {...data}
+    evidence={evidence && "data" in evidence ? evidence.data : undefined}
+    evidenceFailed={!!evidence && "error" in evidence} />;
   const indexError = index && "error" in index;
   const failed = indexError || (result && "error" in result);
   return <section className="tech-page">

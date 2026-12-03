@@ -172,3 +172,28 @@ test("Saved keeps names for removed items and waits for a verified index before 
   assert.match(page(), /이 탭에서만 기억해요/);
   assert.doesNotMatch(page(), /더 이상 공개되지 않은 기술/);
 });
+
+test("technology detail keeps original blocks, unchecked text and citations distinguishable", () => {
+  const out = html(TechContent, {
+    item: technology,
+    detail: { display_name: "Example", summary: { text: "요약" }, articles: [], sources: [] },
+    evidence: card("a", "must_know", 90, {
+      blocks: [{ type: "checklist", items: ["검증 블록"] }],
+      detail: "검증 전 배경",
+    }),
+  });
+  assert.match(out, /근거와 원문/);
+  assert.match(out, /검증 블록.*AI 정리 · 원문 확인 안 됨.*검증 전 배경.*인용 근거 1개.*Changed/);
+  assert.doesNotMatch(out, /javascript:/);
+});
+
+test("technology detail displays populated explanation fields above history and names missing fields once", () => {
+  const detail = { display_name: "Example", summary: { text: "요약" }, articles: [], sources: [] };
+  const evidence = card("a", "must_know", 90, {
+    explanation: { what_is: "첫 문단", how_it_works: null, difference: "  ", try_it: "실행 예제", limits: null },
+  });
+  const out = html(TechContent, { item: technology, detail, evidence });
+  assert.match(out, /이해하기.*AI 정리 · 원문 확인 안 됨.*첫 문단.*실행 예제.*확인 안 됨.*어떻게 동작하나요.*기존·대안과 무엇이 다른가요.*한계.*Radar 소개 이력/);
+  assert.equal(out.match(/확인 안 됨:/g)?.length, 1);
+  assert.doesNotMatch(html(TechContent, { item: technology, detail, evidence: { ...evidence, explanation: null } }), /이해하기/);
+});
