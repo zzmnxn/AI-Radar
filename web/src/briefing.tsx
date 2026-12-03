@@ -33,7 +33,7 @@ function safeLink(url: string) {
   return /^https?:\/\//i.test(url) ? url : undefined;
 }
 
-function Text({ sentence }: { sentence: string }) {
+export function Text({ sentence }: { sentence: string }) {
   return <>{splitCode(sentence).map((part, i) => part.code ? <code key={i}>{part.text}</code> : part.text)}</>;
 }
 

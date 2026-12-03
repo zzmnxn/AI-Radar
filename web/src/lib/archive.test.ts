@@ -23,6 +23,8 @@ test("archive filters combine category, tag and normalized Korean and English se
 
 test("archives are loaded only for listed years and accept date routes", () => {
   assert.deepEqual(archiveYears({ "index/2024.json": "", "index/2026.json": "", "briefings/2025-01-01.json": "" }), ["2026", "2024"]);
+  assert.deepEqual(readRoute("#archive"), readRoute("#explore"));
+  assert.deepEqual(readRoute("#briefings"), { page: "archive", date: null });
   assert.deepEqual(readRoute("#archive/2026-11-05"), { page: "archive", date: "2026-11-05" });
   assert.deepEqual(readRoute("#archive/../../index"), { page: "archive", date: null });
   assert.deepEqual(readRoute(""), { page: "today" });

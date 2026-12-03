@@ -124,6 +124,6 @@ export function TechPage({ index, detailKey, retryIndex, research }: {
     <p role="status">{editorial === null ? "아직 공개된 기술 색인이 없어요."
       : failed ? "기술 상세를 불러오지 못했어요." : "불러오는 중입니다."}</p>
     {failed && <button type="button" onClick={indexError ? retryIndex : () => retry((value) => value + 1)}>다시 시도</button>}
-    <p><a href="#archive">날짜별 브리핑 보기 →</a></p>
+    <p><a href="#briefings">날짜별 브리핑 보기 →</a></p>
   </section>;
 }

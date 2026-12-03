@@ -2,24 +2,32 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
+import { TodayLoading, TodayStories } from "./today-stories";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
-import { loadEditorial, loadEditorialArchive, loadEditorialTech, type EditorialIndex } from "./lib/editorial-data";
+import { loadEditorial, loadEditorialArchive, loadEditorialFeed, loadEditorialTech, type EditorialIndex } from "./lib/editorial-data";
 import type { EditorialArchiveItemV1 } from "./lib/types.gen";
 import { readRoute, replaceExploreFilters, techHash } from "./lib/archive";
 import { loadBriefing, loadSnapshot, type Snapshot } from "./lib/data";
-import { useResource } from "./lib/resource";
+import { useResource, type Resource } from "./lib/resource";
+import { TIERS } from "./lib/radar";
 import { briefingStatus } from "./lib/status";
 import "./style.css";
 
-function Today({ manifest, editorial }: Snapshot & {
-  editorial?: EditorialIndex;
+function Today({ manifest, index, retryEditorial }: Snapshot & {
+  index: Resource<EditorialIndex | null>;
+  retryEditorial: () => void;
 }) {
+  const editorial = index && "data" in index ? index.data : null;
+  const [attempt, retry] = useState(0);
   const published = manifest.published;
   const read = useCallback(
-    (signal: AbortSignal) => published ? loadBriefing(manifest, published.date, signal) : Promise.resolve(null),
-    [manifest, published],
+    (signal: AbortSignal) => {
+      void attempt;
+      return published ? loadBriefing(manifest, published.date, signal) : Promise.resolve(null);
+    },
+    [manifest, published, attempt],
   );
   const result = useResource(read);
   const representatives = useMemo(() => new Map(editorial?.archive.items.map(
@@ -47,6 +55,29 @@ function Today({ manifest, editorial }: Snapshot & {
     return item && <><a href={techHash(item.detail_key)}>기술 보기 →</a>
       <SaveButton id={item.technology_id} name={item.headline} /></>;
   };
+  const readFeed = useCallback((signal: AbortSignal) =>
+    editorial ? loadEditorialFeed(editorial.manifest, signal) : Promise.resolve(null), [editorial]);
+  const feedResult = useResource(readFeed);
+  const feed = feedResult && "data" in feedResult ? feedResult.data : null;
+  const storyCards = new Map(briefing?.schema_version === 2 ? briefing.cards.map((card) => [card.card_id, card]) : []);
+  const items = new Map(editorial?.archive.items.map((item) => [item.technology_id, item]));
+  const stories = feed?.stories.flatMap((story) => {
+    const card = storyCards.get(story.primary_card_id);
+    const item = items.get(story.technology_id);
+    if (!card || !item) return [];
+    return [{ headline: story.headline, what: story.what.text, why: story.why?.text, card, content: story.content,
+      actions: <><a href={techHash(item.detail_key)}>기술 보기 →</a>
+        <SaveButton id={item.technology_id} name={item.headline} /></> }];
+  });
+  const fingerprint = editorial && feed && editorial.manifest.files[`editorial/feeds/${feed.date}.json`];
+  const hasPager = !!feed && !!fingerprint && !!stories && briefing?.schema_version === 2 && stories.length === feed.stories.length;
+  const waiting = !!published && (!result || (briefing?.schema_version === 2 && (!index || (editorial && !feedResult))));
+  const fallback = briefing?.schema_version === 2 && !waiting && !hasPager;
+  const fallbackStories = fallback ? [...briefing.cards]
+    .sort((first, second) => TIERS.indexOf(first.tier) - TIERS.indexOf(second.tier) || second.score - first.score)
+    .filter((card, position, ordered) => ordered.findIndex((entry) => entry.event_id === card.event_id) === position)
+    .slice(0, 5)
+    .map((card) => ({ headline: card.title_ko, what: card.what[0].text, why: card.why[0]?.text, card, actions: actions(card.card_id) })) : [];
   const status = briefingStatus(manifest, new Date());
   const success = manifest.last_success_at
     ? dateTime.format(new Date(manifest.last_success_at)) + " KST"
@@ -58,10 +89,23 @@ function Today({ manifest, editorial }: Snapshot & {
         <strong>{status === "failed" ? "오늘 브리핑 생성 실패" : "오늘 브리핑 미발행"}</strong>
         <span>마지막 성공 {success}</span>
       </p>}
-      {result && "data" in result && result.data ? <Edition briefing={result.data} success={status === "ok" ? success : undefined} researchActions={actions} />
+      {waiting ? <TodayLoading date={published?.date} />
+        : hasPager ? <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
+        : fallback ? <>
+          <p className="notice" role="status">편집본 갱신 지연 · 원본 리서치로 표시
+            <button type="button" onClick={retryEditorial}>편집본 다시 시도</button>
+          </p>
+          <TodayStories key={`research:${briefing.run_id}`} date={briefing.date}
+            fingerprint={`research:${published?.files[`briefings/${briefing.date}.json`]}`} stories={fallbackStories} />
+        </>
+        : briefing ? <Edition briefing={briefing} success={status === "ok" ? success : undefined} />
         : <section className="lead"><h1>오늘의 브리핑</h1>
           {!published ? <p>첫 브리핑을 기다리고 있습니다.</p>
-            : <DataMessage resource={result && "error" in result ? result : null} />}
+            : <>
+              <DataMessage resource={result && "error" in result ? result : null} />
+              <p>마지막 성공 {success}</p>
+              <button type="button" onClick={() => retry((value) => value + 1)}>다시 시도</button>
+            </>}
         </section>}
     </>
   );
@@ -143,18 +187,21 @@ function App() {
       <main className="wrap" id="content" tabIndex={-1}>
         {route.page === "saved" ? <SavedPage archive={editorial?.archive}
           indexStatus={editorial ? "ready" : !index || !snapshot ? "loading" : "error" in index || "error" in snapshot ? "error" : "missing"}
-          retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} editorial={editorial} />
+          retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} index={index} retryEditorial={retryEditorial} />
           : route.page === "archive" ? <Archive manifest={data.manifest} date={route.date} />
           : route.page === "tech" ? <TechPage research={data.manifest} index={index} detailKey={route.key} retryIndex={retryEditorial} />
           : <Explore result={index} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {
             replaceExploreFilters(window.history, filters);
             setRoute({ page: "explore", filters });
           }} />)
-          : <section className="lead">
+          : !snapshot && route.page === "today" ? <TodayLoading /> : <section className="lead">
             <h1>{heading}</h1>
             {snapshot && "data" in snapshot
               ? <p>첫 브리핑을 기다리고 있습니다.</p>
-              : <DataMessage resource={snapshot} />}
+              : snapshot ? <>
+                <DataMessage resource={snapshot} />
+                {route.page === "today" && <button type="button" onClick={() => retrySnapshot((value) => value + 1)}>다시 시도</button>}
+              </> : <DataMessage resource={null} />}
           </section>}
       </main>
       {data && <Footer {...data} />}

@@ -1,3 +1,4 @@
+import { TechnologyRowText } from "./technology-row";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { techHash } from "./lib/archive";
 import { migrateSaved, readSaved, toggleSaved } from "./lib/saved";
@@ -76,9 +77,7 @@ export function SavedPage({ archive, indexStatus, retry }: {
           const name = item?.headline ?? entry.display_name ?? entry.technology_id;
           return <li key={entry.technology_id} className={archive && !item ? "saved-removed" : undefined}>
             {item ? <>
-              <a href={techHash(item.detail_key)}><h2>{name}</h2>
-                <p>{item.category} · Radar <time dateTime={item.briefing_date}>{item.briefing_date}</time></p>
-              </a>
+              <a href={techHash(item.detail_key)}><TechnologyRowText item={item} /></a>
               <SaveButton id={item.technology_id} name={name} />
             </> : <>
               <div><h2>{name}</h2>{archive && <p>더 이상 공개되지 않은 기술</p>}</div>

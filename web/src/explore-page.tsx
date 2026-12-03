@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { TechnologyRowText } from "./technology-row";
 import { SaveButton } from "./saved-page";
 import { DataMessage } from "./archive-page";
 import { defaultExploreFilters, techHash, type ExploreFilters } from "./lib/archive";
@@ -15,7 +16,7 @@ export function Explore({ result, filters, onFilters, retry }: {
   const categories = [...new Set(archive?.items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "ko"));
   const terms = filters.q.normalize("NFKC").toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = archive?.items.filter((item) => {
-    const corpus = [item.headline, item.category, item.technology_id].join(" ").normalize("NFKC").toLowerCase();
+    const corpus = [item.headline, item.summary ?? "", item.category, item.technology_id].join(" ").normalize("NFKC").toLowerCase();
     return (!filters.cat || item.category === filters.cat) && terms.every((term) => corpus.includes(term));
   }).sort((a, b) => (filters.sort === "latest"
     ? b.briefing_date.localeCompare(a.briefing_date)
@@ -36,7 +37,7 @@ export function Explore({ result, filters, onFilters, retry }: {
   return <>
     <section className="lead">
       <h1>Explore</h1>
-      <a href="#archive">날짜별 브리핑 보기 →</a>
+      <a href="#briefings">날짜별 브리핑 보기 →</a>
     </section>
     {archive ? <>
       <div className="explore-filters" role="search" aria-label="기술 탐색">
@@ -64,9 +65,7 @@ export function Explore({ result, filters, onFilters, retry }: {
               exploreOrigin: { href: techHash(item.detail_key), scrollY: window.scrollY },
             }, "");
           }}>
-            <h2>{item.headline}</h2>
-            <p>{item.category} · Radar <time dateTime={item.briefing_date}>{item.briefing_date}</time>
-              {item.coverage_count > 1 && ` · 소개 ${item.coverage_count}회`}</p>
+            <TechnologyRowText item={item} />
           </a>
           <SaveButton id={item.technology_id} name={item.headline} />
         </li>)}

@@ -520,3 +520,26 @@ blockquote { padding: .25rem .8rem; font-size: .95rem; }
 
 .tech-explanation dt { font-weight: 700; }
 .tech-explanation dd { margin: 0 0 .75rem; }
+
+.today-stories { max-width: var(--read); margin-inline: auto; }
+.today-contents, .today-story { padding-block: 1rem; }
+.today-contents summary { cursor: pointer; }
+.today-contents summary span { margin-inline-start: .5rem; font-family: var(--mono); }
+.today-story { font-size: 1.0625rem; line-height: 1.65; }
+.today-story h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.25; }
+.today-story > h2 { margin: .5rem 0 1rem; }
+.today-story > section { margin-block: 1.75rem; }
+.today-story .unverified-label, .today-meta { font-size: .8125rem; }
+.today-meta { color: var(--muted); }
+.today-what { font-size: 1.125rem; }
+.today-actions { display: flex; align-items: center; gap: .75rem; margin-block: 1rem; }
+.today-next, .today-contents button, .today-story ol button { min-height: 44px; cursor: pointer; }
+.today-next { color: var(--paper); background: var(--accent); padding: .5rem 1rem; border: 0; font-weight: 700; }
+
+.today-skeleton span { display: block; height: .9rem; margin-block: .75rem; background: var(--line); }
+.today-skeleton span:last-child { width: 65%; }
+.today-chat { padding: 0; list-style: none; }
+.today-chat li, .today-comparison section { border-top: 1px solid var(--line); padding-block: .75rem; }
+.today-chat p { margin: .25rem 0 0; }
+.today-comparison dt { font-weight: 700; }
+.today-comparison dd { margin: 0 0 .75rem; }

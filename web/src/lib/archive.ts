@@ -48,7 +48,8 @@ export function readRoute(hash: string): Route {
       },
     };
   }
-  if (hash === "#archive") return { page: "archive", date: null };
+  if (hash === "#archive") return { page: "explore", filters: defaultExploreFilters };
+  if (hash === "#briefings") return { page: "archive", date: null };
   if (hash.startsWith("#archive/")) {
     const date = hash.slice("#archive/".length);
     return { page: "archive", date: isoDay.test(date) ? date : null };

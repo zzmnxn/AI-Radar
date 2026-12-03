@@ -7,7 +7,8 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let SavedPage: any, SavedContext: any;
+let TodayStories: any;
+let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 before(async () => {
   server = await createServer({
@@ -15,7 +16,9 @@ before(async () => {
     server: { middlewareMode: true, hmr: false, ws: false },
     appType: "custom", logLevel: "error",
   });
+  ({ Explore } = await server.ssrLoadModule("/src/explore-page.tsx"));
   ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
+  ({ TodayStories } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
@@ -196,4 +199,49 @@ test("technology detail displays populated explanation fields above history and 
   assert.match(out, /이해하기.*AI 정리 · 원문 확인 안 됨.*첫 문단.*실행 예제.*확인 안 됨.*어떻게 동작하나요.*기존·대안과 무엇이 다른가요.*한계.*Radar 소개 이력/);
   assert.equal(out.match(/확인 안 됨:/g)?.length, 1);
   assert.doesNotMatch(html(TechContent, { item: technology, detail, evidence: { ...evidence, explanation: null } }), /이해하기/);
+});
+
+test("Explore and Saved show consistent row metadata while older indexes still render", () => {
+  const item = { ...technology, item_id: "row", briefing_date: "2026-12-03", coverage_count: 2,
+    summary: "문서 검색", coverage_relation: "update" };
+  const archive = { items: [item] };
+  const explore = (archive: object, q = "") => html(Explore, {
+    result: { data: { archive } }, filters: { q, cat: "", sort: "latest" },
+  });
+  const saved = html(SavedContext.Provider, {
+    value: { writable: true, has: () => true, entries: [{ technology_id: item.technology_id }] },
+    children: createElement(SavedPage, { archive }),
+  });
+  const metadata = /Example.*문서 검색.*2026-12-03.*업데이트.*소개 2회/;
+  assert.match(explore(archive, "문서"), metadata);
+  assert.match(saved, metadata);
+  assert.match(explore({ items: [{ ...item, coverage_relation: "rediscovery" }] }), /다시 소개/);
+  assert.match(explore({ items: [{ ...item, summary: undefined, coverage_relation: undefined }] }), /Example.*소개 2회/);
+});
+
+test("Today shows the first story, its source-card explanation and a single next action", () => {
+  const heading = "선정된 기술";
+  const evidence = card("a", "must_know", 90, {
+    explanation: { how_it_works: "원본 카드 설명" },
+  });
+  const out = html(TodayStories, {
+    date: v2.date, fingerprint: "first", stories: [{ headline: heading, what: "첫 문단", card: evidence }],
+  });
+  assert.match(out, /한눈에.*1\/1.*선정된 기술.*첫 문단.*원본 카드 설명/);
+  assert.equal(out.match(/완독하기/g)?.length, 1);
+  assert.match(html(TodayStories, { date: v2.date, fingerprint: "none", stories: [] }), /오늘은 주목할 새 소식이 없어요.*Explore/);
+});
+
+test("Today renders chat speakers and puts earlier comparison evidence before current evidence", () => {
+  const entry = { headline: "선정된 기술", what: "첫 문단", card: card("a", "must_know", 90) };
+  const render = (content: object) => html(TodayStories, {
+    date: v2.date, fingerprint: "format", stories: [{ ...entry, content }],
+  });
+  assert.match(render({ type: "chat", messages: [
+    { speaker: "reader", intent: "question", text: "무엇이 달라졌나요?" },
+    { speaker: "narrator", intent: "fact", text: "원문 링크가 추가됐어요." },
+  ] }), /독자.*무엇이 달라졌나요.*레이더.*원문 링크가 추가됐어요/);
+  assert.match(render({ type: "comparison", left_label: "11월 30일", right_label: "12월 1일", rows: [
+    { label: "링크", left: { text: "기존 내용" }, right: { text: "변경 내용" } },
+  ] }), /이전 \(11월 30일\).*기존 내용.*이번 \(12월 1일\).*변경 내용/);
 });
