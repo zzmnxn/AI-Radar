@@ -20,7 +20,7 @@ function ArchivedEdition({ manifest, date }: { manifest: Manifest; date: string 
   const result = useResource(read);
   return (
     <>
-      <a className="back-link" href="#archive">← 아카이브</a>
+      <a className="back-link" href="#briefings">← 아카이브</a>
       {result && "data" in result ? <Edition briefing={result.data} archived />
         : <section className="lead"><h1>{date.replaceAll("-", ".")}</h1><DataMessage resource={result} /></section>}
     </>

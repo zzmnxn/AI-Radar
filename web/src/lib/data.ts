@@ -28,8 +28,8 @@ export async function loadSnapshot(signal: AbortSignal): Promise<Snapshot | null
   return { manifest, build };
 }
 
-async function readPublished<T>(manifest: Manifest, path: string, signal: AbortSignal): Promise<T> {
-  const digest = manifest.published?.files[path];
+export async function readPublished<T>(files: Record<string, string> | undefined, path: string, signal: AbortSignal): Promise<T> {
+  const digest = files?.[path];
   if (!digest) throw new Error("File missing from manifest");
   const response = await fetch(`${base}data/${path}`, { cache: "no-store", headers, signal });
   if (!response.ok) throw new Error("Snapshot file unavailable");
@@ -42,7 +42,7 @@ async function readPublished<T>(manifest: Manifest, path: string, signal: AbortS
 
 export async function loadBriefing(manifest: Manifest, day: string, signal: AbortSignal) {
   if (!isoDay.test(day)) throw new Error("Invalid briefing date");
-  const briefing = await readPublished<AnyBriefing>(manifest, `briefings/${day}.json`, signal);
+  const briefing = await readPublished<AnyBriefing>(manifest.published?.files, `briefings/${day}.json`, signal);
   // Research briefings are version 2; older files keep the manifest's major.
   if (briefing.schema_version !== 2) {
     verifyVersion(String(briefing.schema_version ?? ""));
@@ -56,7 +56,7 @@ export async function loadBriefing(manifest: Manifest, day: string, signal: Abor
 
 export async function loadArchive(manifest: Manifest, year: string, signal: AbortSignal) {
   if (!/^\d{4}$/.test(year)) throw new Error("Invalid archive year");
-  const index = await readPublished<YearIndex>(manifest, `index/${year}.json`, signal);
+  const index = await readPublished<YearIndex>(manifest.published?.files, `index/${year}.json`, signal);
   for (const [day, entry] of Object.entries(index)) {
     if (!isoDay.test(day) || day.slice(0, 4) !== year ||
         entry.path !== `briefings/${day}.json` || !manifest.published?.files[entry.path]) {

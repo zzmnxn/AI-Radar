@@ -155,6 +155,132 @@ export type Coverage = {
   "runs_seen": number;
 };
 
+export type EditorialArchiveItemV1 = {
+  "briefing_date": string;
+  "category": string;
+  "coverage_count": number;
+  "coverage_relation"?: "first_coverage" | "rediscovery" | "update" | null;
+  "detail_key": string;
+  "headline": string;
+  "item_id": string;
+  "representative_card_id": string;
+  "summary"?: string | null;
+  "technology_id": string;
+  "type": "technology_coverage";
+};
+
+export type EditorialArchiveV1 = {
+  "aliases"?: Record<string, string>;
+  "items": Array<EditorialArchiveItemV1>;
+  "schema_version": "editorial-archive-1.0";
+};
+
+export type EditorialArticleV1 = {
+  "card_id": string;
+  "date": string;
+  "relation": "first_coverage" | "rediscovery" | "update";
+};
+
+export type EditorialChatContentV1 = {
+  "messages": Array<EditorialChatFactV1 | EditorialChatPromptV1>;
+  "type": "chat";
+};
+
+export type EditorialChatFactV1 = {
+  "claim_ids": Array<string>;
+  "intent": "fact";
+  "speaker": "narrator" | "reader";
+  "text": string;
+};
+
+export type EditorialChatPromptV1 = {
+  "claim_ids": Array<string>;
+  "intent": "question" | "transition";
+  "speaker": "narrator" | "reader";
+  "text": string;
+};
+
+export type EditorialCitedTextV1 = {
+  "claim_ids": Array<string>;
+  "text": string;
+};
+
+export type EditorialComparisonContentV1 = {
+  "left_label": string;
+  "right_label": string;
+  "rows": Array<EditorialComparisonRowV1>;
+  "type": "comparison";
+};
+
+export type EditorialComparisonRowV1 = {
+  "label": string;
+  "left": EditorialCitedTextV1;
+  "right": EditorialCitedTextV1;
+};
+
+export type EditorialFeedV1 = {
+  "date": string;
+  "dropped_count": number;
+  "editorial_run_id": string;
+  "generated_at": string;
+  "schema_version": "editorial-1.0";
+  "source_run_id": string;
+  "source_sha256": string;
+  "stories": Array<EditorialStoryV1>;
+};
+
+export type EditorialManifestV1 = {
+  "editorial_run_id": string;
+  "files": Record<string, string>;
+  "published_at": string;
+  "published_date": string;
+  "schema_version": "editorial-manifest-1.0";
+  "source_history_sha256"?: string | null;
+  "source_run_id": string;
+  "source_sha256": string;
+};
+
+export type EditorialRelationV1 = {
+  "decision_version": string | null;
+  "evidence_urls": Array<string>;
+  "relation_id": string;
+  "source_id": string;
+  "status": "proposed" | "verified" | "rejected";
+  "target_id": string;
+  "type": "same_product" | "rediscovery" | "update" | "related" | "alternative";
+};
+
+export type EditorialStoryContentV1 = {
+  "paragraphs": Array<EditorialCitedTextV1>;
+  "type": "story";
+};
+
+export type EditorialStoryV1 = {
+  "content": EditorialStoryContentV1 | EditorialChatContentV1 | EditorialComparisonContentV1;
+  "headline": string;
+  "hook": string;
+  "primary_card_id": string;
+  "related_card_ids": Array<string>;
+  "source_card_ids": Array<string>;
+  "story_id": string;
+  "technology_id": string;
+  "what": EditorialCitedTextV1;
+  "why": EditorialCitedTextV1 | null;
+};
+
+export type EditorialTechV1 = {
+  "articles": Array<EditorialArticleV1>;
+  "canonical_url": string | null;
+  "display_name": string;
+  "first_seen_on": string;
+  "last_seen_on": string;
+  "related": Array<EditorialRelationV1>;
+  "schema_version": "editorial-tech-1.0";
+  "sources": Array<string>;
+  "summary": EditorialCitedTextV1 | null;
+  "technology_id": string;
+};
+
 export type EmergingItem = {
   "kind": "discovery" | "watch";
   "reason_ko": string;
@@ -302,6 +428,7 @@ export type ResearchCard = {
   "detail"?: string | null;
   "detail_blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
   "event_id": string;
+  "explanation"?: ResearchExplanation | null;
   "found_by": Array<AgentRun>;
   "how": Array<CitedSentence>;
   "interest_fit"?: number | null;
@@ -316,6 +443,14 @@ export type ResearchCard = {
   "verification": "verified" | "partial" | "community";
   "what": Array<CitedSentence>;
   "why": Array<CitedSentence>;
+};
+
+export type ResearchExplanation = {
+  "difference"?: string | null;
+  "how_it_works"?: string | null;
+  "limits"?: string | null;
+  "try_it"?: string | null;
+  "what_is"?: string | null;
 };
 
 export type ResearchSource = {

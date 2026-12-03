@@ -100,3 +100,19 @@ def test_load_batch_selects_one_batch_date():
     assert db.params == ("2026-11-27",)
     assert "radar_research_landing" in db.sql
     assert len(batch.findings) == 6
+
+
+def test_finding_reads_legacy_string_explanation():
+    data = rows()
+    data[0]["payload"]["detailed_explanation"] = "이전 메모 형식"
+    data[1]["payload"]["detailed_explanation"] = {
+        "what_is": "로컬 검색 도구",
+        "limits": "확인 안 됨",
+    }
+
+    batch = parse_batch(data, date(2026, 11, 27))
+    parsed = {row.entry_key: row.finding for row in batch.findings}
+    assert parsed[data[0]["entry_key"]].detailed_explanation == "이전 메모 형식"
+    structured = parsed[data[1]["entry_key"]].detailed_explanation
+    assert structured.what_is == "로컬 검색 도구"
+    assert structured.limits == "확인 안 됨"

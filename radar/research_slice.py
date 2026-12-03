@@ -3,6 +3,7 @@
 from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from fcntl import LOCK_EX, flock
+from statistics import median
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -13,6 +14,7 @@ from .models import (
     Coverage,
     LastRun,
     Manifest,
+    ResearchExplanation,
     SourceCounts,
     load_briefing,
 )
@@ -77,6 +79,16 @@ def _coverage(batch):
         incomplete=runs(r for r in batch.runs if r.incomplete),
         rejected_rows=len(batch.rejected),
     )
+
+
+def _explanation_sections(explanation):
+    if not isinstance(explanation, ResearchExplanation):
+        return []
+    return [
+        value
+        for text in explanation.model_dump(exclude_none=True).values()
+        if (value := text.strip()) and value.rstrip(".") != "확인 안 됨"
+    ]
 
 
 def run_research(
@@ -149,6 +161,14 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
         rejected_rows=len(batch.rejected),
         runs_seen=coverage.runs_seen,
         warnings=batch.warnings,
+        finding_explanation_coverage=sum(
+            len(_explanation_sections(row.finding.detailed_explanation)) >= 3
+            for row in batch.findings
+        )
+        / len(batch.findings)
+        if batch.findings
+        else None,
+        card_explanation_median_chars=None,
     )
     summary = f"runs={coverage.runs_seen}/{coverage.runs_expected}"
     if not batch.findings:
@@ -247,6 +267,10 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
     enter("select")
     selected = select_cards(items, shown, settings)
     stats["selected"] = len(selected)
+    if selected:
+        stats["card_explanation_median_chars"] = median(
+            sum(map(len, _explanation_sections(card.explanation))) for card in selected
+        )
     enter("assemble")
     headline = (evaluator.headline(selected) if selected else None) or (
         "오늘의 AI 브리핑" if selected else QUIET

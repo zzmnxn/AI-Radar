@@ -1,5 +1,6 @@
 import argparse
 import os
+import sys
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -8,6 +9,14 @@ from zoneinfo import ZoneInfo
 from .collect import collect, load_sources
 from .deduplicate import load_merge_config, record_events
 from .demo import demo_research
+from .editorial.build import check_editorial, publish_editorial
+from .editorial.models import (
+    EditorialArchiveV1,
+    EditorialFeedV1,
+    EditorialManifestV1,
+    EditorialRelationV1,
+    EditorialTechV1,
+)
 from .enrich import enrich
 from .health import collect_with_health
 from .llm import ModelConfig, OpenAIEvaluator
@@ -26,7 +35,14 @@ from .models import (
     load_briefing,
 )
 from .prune import RETENTION_DAYS, prune
-from .publish import SnapshotConflict, injection, reset_stage, transaction
+from .publish import (
+    EDITORIAL_MANIFEST,
+    SnapshotConflict,
+    StageFailure,
+    injection,
+    reset_stage,
+    transaction,
+)
 from .research_select import load_research_settings
 from .research_slice import run_research
 from .slice import validate_snapshot
@@ -37,6 +53,11 @@ SCHEMAS = {
     "briefing": Briefing,
     "briefing-v2": BriefingV2,
     "card": Card,
+    "editorial-archive": EditorialArchiveV1,
+    "editorial-feed": EditorialFeedV1,
+    "editorial-manifest": EditorialManifestV1,
+    "editorial-relation": EditorialRelationV1,
+    "editorial-tech": EditorialTechV1,
     "eval-result": EvalResult,
     "event-record": EventRecord,
     "manifest": Manifest,
@@ -115,6 +136,63 @@ def _load_research(batch_date):
     with ingest_store.connect(url_env="RESEARCH_DATABASE_URL") as db:
         db.execute("SET TRANSACTION READ ONLY")
         return load_batch(db, batch_date)
+
+
+def _validation_issue(scope, error):
+    code, _, context = str(error).partition(" ")
+    editorial_codes = {
+        "source_mismatch",
+        "hash_mismatch",
+        "schema_invalid",
+        "invalid_path",
+        "unreadable_file",
+        "unknown_card_id",
+        "unknown_claim_id",
+        "invalid_detail_ref",
+        "unlisted_detail",
+        "unlisted_file",
+        "unknown_technology_id",
+        "invalid_relation_ref",
+    }
+    if scope == "editorial" and code in editorial_codes and context.startswith("file="):
+        file = context.split()[0].removeprefix("file=")
+        reason = code
+    else:
+        code = "invalid_snapshot"
+        file = EDITORIAL_MANIFEST if scope == "editorial" else "manifest.json"
+        reason = type(error).__name__
+    field = "source_sha256" if code == "source_mismatch" else "files"
+    print(
+        f"{scope}.{code} file={file} field={field} reason={reason} next=regenerate_snapshot",
+        file=sys.stderr,
+    )
+    return f"{scope}.{code}"
+
+
+def _validate_data(data, strict):
+    research_ok = True
+    try:
+        with transaction(data, write=False):
+            validate_snapshot(data, references=True)
+    except (OSError, ValueError) as error:
+        research_ok = False
+        _validation_issue("research", error)
+    print("research: ok" if research_ok else "research: invalid")
+
+    status = "not_published"
+    try:
+        with transaction(data, write=False, editorial=True):
+            if (data / EDITORIAL_MANIFEST).exists():
+                research = Manifest.model_validate_json(
+                    (data / "manifest.json").read_bytes()
+                ).published
+                check_editorial(data, research)
+                status = "ok"
+    except (OSError, ValueError) as error:
+        _validation_issue("editorial", error)
+        status = "invalid"
+    print(f"editorial: {status}")
+    return int(not research_ok or (strict and status == "invalid"))
 
 
 def _run_command(arguments, data):
@@ -246,6 +324,20 @@ def _run_command(arguments, data):
         if manifest.last_run.outcome != "skipped":
             upsert_jsonl(stage / "runs" / f"{day:%Y-%m}.jsonl", [summary], "run_id")
 
+    if manifest.published and manifest.last_run.outcome in {"ok", "skipped"}:
+        try:
+            editorial = publish_editorial(
+                data,
+                day,
+                manifest.published.run_id,
+                preview=arguments.no_llm,
+                config=arguments.merge_config,
+            )
+            summary["editorial"] = {"outcome": editorial}
+        except Exception as error:
+            code = _validation_issue("editorial", error)
+            summary["editorial"] = {"outcome": "failed", "code": code}
+
     if evaluator is not None and os.environ.get("DATABASE_URL"):
         import logging
         from . import ingest_store
@@ -302,6 +394,9 @@ def main() -> None:
         "validate-data", help="Verify the briefing manifest and data"
     )
     validate.add_argument("--data", type=Path, default=Path("data"))
+    validate.add_argument(
+        "--strict", action="store_true", help="Fail on invalid Editorial data"
+    )
     run = commands.add_parser("run", help="Build and publish a briefing snapshot")
     run.add_argument("--data", type=Path)
     run.add_argument("--date", type=date.fromisoformat, help="Briefing date in Korea")
@@ -309,6 +404,21 @@ def main() -> None:
     run.add_argument("--merge-config", type=Path, default=Path("config"))
     run.add_argument(
         "--no-llm", action="store_true", help="Publish synthetic preview data locally"
+    )
+    run.add_argument(
+        "--editorial-shadow",
+        action="store_true",
+        help="Run Editorial in shadow without publishing",
+    )
+    run.add_argument(
+        "--publish-agent-feed",
+        action="store_true",
+        help="Publish the verified live Agent feed for the current Research snapshot",
+    )
+    run.add_argument(
+        "--recorded-editorial",
+        type=Path,
+        help="Recorded Curator and Editor JSON for shadow replay",
     )
     rebuild = commands.add_parser(
         "rewind", help="Drop publications from a date on so they can be rebuilt"
@@ -336,6 +446,80 @@ def main() -> None:
         return
     if arguments.command == "run":
         data = arguments.data or Path("data")
+
+        def editorial_evaluator():
+            from .editorial.sdk import require_sdk
+
+            try:
+                require_sdk()
+            except RuntimeError as exc:
+                parser.exit(1, f"{exc} Run: uv sync --extra editorial\n")
+            missing = [
+                name
+                for name in (*MODEL_SETTINGS.values(), "OPENAI_API_KEY")
+                if not os.environ.get(name)
+            ]
+            if missing:
+                parser.error("Missing settings: " + ", ".join(missing))
+            settings = {key: os.environ[name] for key, name in MODEL_SETTINGS.items()}
+            if limit := os.environ.get("RADAR_MAX_CALLS"):
+                settings["max_calls"] = limit
+            return OpenAIEvaluator(
+                ModelConfig(**settings),
+                os.environ["OPENAI_API_KEY"],
+                data,
+                datetime.now(KST),
+            )
+
+        if arguments.publish_agent_feed:
+            from .editorial.curate import publish_agent_feed
+
+            if (
+                arguments.editorial_shadow
+                or arguments.recorded_editorial is not None
+                or arguments.force
+                or arguments.no_llm
+            ):
+                parser.error(
+                    "--publish-agent-feed cannot be combined with shadow, recorded, force, or no-llm"
+                )
+            try:
+                outcome = publish_agent_feed(
+                    data,
+                    Path("out/editorial-shadow"),
+                    arguments.date,
+                    editorial_evaluator,
+                )
+            except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
+                parser.exit(
+                    1, f"Editorial agent publication failed ({type(exc).__name__})\n"
+                )
+            print(f"Editorial agent publication: {outcome}")
+            return
+        if arguments.editorial_shadow:
+            from .editorial.curate import run_live_shadow, run_recorded_shadow
+
+            if arguments.force or arguments.no_llm:
+                parser.error(
+                    "--editorial-shadow cannot be combined with --force or --no-llm"
+                )
+            destination = Path("out/editorial-shadow")
+            try:
+                if arguments.recorded_editorial is not None:
+                    path, reused = run_recorded_shadow(
+                        data, arguments.recorded_editorial, destination, arguments.date
+                    )
+                else:
+                    evaluator = editorial_evaluator()
+                    path, reused = run_live_shadow(
+                        data, evaluator, destination, arguments.date
+                    )
+            except (OSError, StageFailure, ValueError) as exc:
+                parser.exit(1, f"Editorial shadow failed ({type(exc).__name__})\n")
+            print(f"Editorial shadow {'reused' if reused else 'written'}: {path}")
+            return
+        if arguments.recorded_editorial is not None:
+            parser.error("--recorded-editorial requires --editorial-shadow")
         if arguments.no_llm and (
             arguments.data is None
             or data.resolve().is_relative_to(Path("data").resolve())
@@ -369,12 +553,9 @@ def main() -> None:
         raise SystemExit(1 if outcome == "failed" else 0)
 
     if arguments.command == "validate-data":
-        try:
-            with transaction(arguments.data, write=False):
-                validate_snapshot(arguments.data, references=True)
-        except (OSError, ValueError) as exc:
-            parser.exit(1, f"Snapshot validation failed ({type(exc).__name__})\n")
-        print("Snapshot validated")
+        status = _validate_data(arguments.data, arguments.strict)
+        if status:
+            raise SystemExit(status)
         return
 
     if arguments.command in {"sources", "collect"}:

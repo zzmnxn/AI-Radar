@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-type Resource<T> = { data: T } | { error: unknown } | null;
+export type Resource<T> = { data: T } | { error: unknown } | null;
 
 export function useResource<T>(read: (signal: AbortSignal) => Promise<T>): Resource<T> {
   const [result, setResult] = useState<{ read: typeof read; value: Resource<T> } | null>(null);

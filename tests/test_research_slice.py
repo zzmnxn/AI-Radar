@@ -141,3 +141,52 @@ def test_emerging_concepts_are_published(tmp_path):
     }
     manifest = run(tmp_path, load=two_origins, evaluator=evaluator)
     assert [e.tag for e in briefing(tmp_path, manifest).emerging] == ["agent skills"]
+
+
+def test_run_report_explanation_metrics(tmp_path):
+    from radar.research import ResearchFinding
+
+    load, evaluator, _ = demo_research(NOW)
+    synthesize = evaluator.synthesize
+
+    def batch_with_explanation(day):
+        batch = load(day)
+        row = batch.findings[0]
+        row.finding = ResearchFinding.model_validate(
+            row.finding.model_dump()
+            | {
+                "detailed_explanation": {
+                    "what_is": "로컬 검색",
+                    "how_it_works": "파일을 색인한다",
+                    "difference": "서버가 필요 없다",
+                    "limits": "확인 안 됨",
+                },
+                "sources": [{"summary_ko": "출처 요약"}, {"summary_ko": 123}],
+            }
+        )
+        return batch
+
+    def synthesize_with_explanation(payload):
+        member = payload["members"][0]
+        assert member["detailed_explanation"]["what_is"] == "로컬 검색"
+        assert member["source_summaries"] == ["출처 요약"]
+        response = synthesize(payload)
+        return type(response).model_validate(
+            response.model_dump()
+            | {
+                "explanation": {
+                    "what_is": "로컬 검색",
+                    "how_it_works": "파일을 색인한다",
+                }
+            }
+        )
+
+    evaluator.synthesize = synthesize_with_explanation
+    stats = {}
+    manifest = run(
+        tmp_path, load=batch_with_explanation, evaluator=evaluator, stats=stats
+    )
+
+    assert stats["finding_explanation_coverage"] == 1.0
+    assert stats["card_explanation_median_chars"] == 13
+    assert briefing(tmp_path, manifest).cards[0].explanation.what_is == "로컬 검색"

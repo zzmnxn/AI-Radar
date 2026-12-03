@@ -13,6 +13,7 @@ from .models import (
     CitedSentence,
     Contract,
     ResearchCard,
+    ResearchExplanation,
     ResearchSource,
     Tier,
 )
@@ -30,6 +31,7 @@ class SynthCard(Contract):
     why: list[CitedSentence]
     how: list[CitedSentence]
     detail: str | None
+    explanation: ResearchExplanation | None = None
     constraints: list[str]
     blocks: list[Block] = Field(max_length=4)
     detail_blocks: list[Block] = Field(max_length=6)
@@ -50,6 +52,12 @@ def _usable(checked):
     }
 
 
+def _explanation_note(explanation):
+    if isinstance(explanation, ResearchExplanation):
+        return explanation.model_dump(exclude_none=True)
+    return (explanation or "")[:SOURCE_TEXT_CHARS]
+
+
 def _payload(checked, usable):
     return {
         "community": checked.verification == "community",
@@ -63,10 +71,18 @@ def _payload(checked, usable):
                         "what",
                         "why",
                         "how",
-                        "detailed_explanation",
                         "technical_details",
                     )
                 },
+                "detailed_explanation": _explanation_note(
+                    m.finding.detailed_explanation
+                ),
+                "source_summaries": [
+                    summary[:SOURCE_TEXT_CHARS]
+                    for source in m.finding.sources[:10]
+                    if isinstance(summary := source.get("summary_ko"), str)
+                    and summary.strip()
+                ],
                 "constraints": m.finding.constraints[:10],
                 "proposed_categories": m.finding.proposed_categories[:5],
             }
@@ -174,6 +190,7 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         why=why,
         how=how,
         detail=answer.detail,
+        explanation=answer.explanation,
         constraints=answer.constraints,
         sources=_sources(event, claims),
         found_by=[AgentRun(agent=a, slot=s) for a, s in found_by],

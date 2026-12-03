@@ -624,6 +624,17 @@
           "title": "Event Id",
           "type": "string"
         },
+        "explanation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ResearchExplanation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "found_by": {
           "items": {
             "$ref": "#/$defs/AgentRun"
@@ -760,6 +771,83 @@
         "score"
       ],
       "title": "ResearchCard",
+      "type": "object"
+    },
+    "ResearchExplanation": {
+      "additionalProperties": false,
+      "properties": {
+        "difference": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Difference"
+        },
+        "how_it_works": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "How It Works"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limits"
+        },
+        "try_it": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Try It"
+        },
+        "what_is": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "What Is"
+        }
+      },
+      "title": "ResearchExplanation",
       "type": "object"
     },
     "ResearchSource": {

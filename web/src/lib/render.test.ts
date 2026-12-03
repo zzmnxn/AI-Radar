@@ -7,14 +7,21 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let Edition: any, Blocks: any;
+let TodayStories: any;
+let SavedPage: any, SavedContext: any, Explore: any;
+let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 before(async () => {
   server = await createServer({
     root: fileURLToPath(new URL("../..", import.meta.url)),
     server: { middlewareMode: true, hmr: false, ws: false },
     appType: "custom", logLevel: "error",
   });
+  ({ Explore } = await server.ssrLoadModule("/src/explore-page.tsx"));
+  ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
+  ({ TodayStories } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
+  ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
+  ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
   ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
 });
 after(() => server.close());
@@ -112,4 +119,129 @@ test("a v1 archive still renders", () => {
     },
   });
   assert.ok(out.includes("예전 카드") && out.includes("지난 AI 레이더"));
+});
+
+const technology = {
+  technology_id: "gh:owner/repo", detail_key: "gh-owner-repo-canonical",
+  headline: "Example", category: "도구",
+};
+
+test("v1-only technology displays historical coverage and safe source links", () => {
+  const out = html(TechContent, {
+    item: technology,
+    detail: {
+      display_name: "Example", summary: null, canonical_url: null,
+      articles: [{ card_id: "card_1", date: "2026-11-29", relation: "rediscovery" }],
+      related: [],
+      sources: ["https://example.com/release", "javascript:alert(1)"],
+    },
+  });
+  assert.match(out, /아직 검증된 기능 설명이 없어요/);
+  assert.match(out, /다시 소개/);
+  assert.match(out, /href="#archive\/2026-11-29"/);
+  assert.match(out, /href="https:\/\/example.com\/release"/);
+  assert.doesNotMatch(out, /javascript:|업데이트/);
+});
+
+test("missing technology offers a way back to Explore", () => {
+  const out = html(TechMissing, { back: "#explore?q=mcp" });
+  assert.match(out, /이 기술을 찾을 수 없어요/);
+  assert.match(out, /href="#explore\?q=mcp"/);
+});
+
+test("old ID resolves to the canonical detail key and unknown ID stays missing", async () => {
+  const archive = { items: [technology], aliases: { "unresolved:old": technology.technology_id } };
+  assert.equal(await resolveTechnology(archive, "unresolved:old"), technology);
+  const oldHash = (await import("node:crypto")).createHash("sha256").update("unresolved:old").digest("hex").slice(0, 16);
+  assert.equal(await resolveTechnology(archive, `unresolved-old-${oldHash}`), technology);
+  assert.equal(await resolveTechnology(archive, "unknown"), undefined);
+  const calls: unknown[][] = [];
+  const history = { replaceState: (...args: unknown[]) => calls.push(args) };
+  replaceTechnologyRoute(history, "unresolved:old", technology.detail_key);
+  replaceTechnologyRoute(history, technology.detail_key, technology.detail_key);
+  assert.deepEqual(calls, [[null, "", "#tech/gh-owner-repo-canonical"]]);
+});
+
+test("Saved keeps names for removed items and waits for a verified index before marking them removed", () => {
+  const saved = {
+    writable: false,
+    entries: [{ technology_id: "gh:org/removed", saved_at: "2026-12-03T00:00:00Z", schema_version: 2, display_name: "Removed tool" }],
+  };
+  const page = (archive?: { items: unknown[] }) => html(SavedContext.Provider, {
+    value: saved, children: createElement(SavedPage, { archive, indexStatus: archive ? "ready" : "error" }),
+  });
+  assert.match(page({ items: [] }), /Removed tool.*더 이상 공개되지 않은 기술/);
+  assert.match(page({ items: [] }), /목록에서 지우기/);
+  assert.match(page(), /이 탭에서만 기억해요/);
+  assert.doesNotMatch(page(), /더 이상 공개되지 않은 기술/);
+});
+
+test("technology detail keeps original blocks, unchecked text and citations distinguishable", () => {
+  const out = html(TechContent, {
+    item: technology,
+    detail: { display_name: "Example", summary: { text: "요약" }, articles: [], sources: [] },
+    evidence: card("a", "must_know", 90, {
+      blocks: [{ type: "checklist", items: ["검증 블록"] }],
+      detail: "검증 전 배경",
+    }),
+  });
+  assert.match(out, /근거와 원문/);
+  assert.match(out, /검증 블록.*AI 정리 · 원문 확인 안 됨.*검증 전 배경.*인용 근거 1개.*Changed/);
+  assert.doesNotMatch(out, /javascript:/);
+});
+
+test("technology detail displays populated explanation fields above history and names missing fields once", () => {
+  const detail = { display_name: "Example", summary: { text: "요약" }, articles: [], sources: [] };
+  const evidence = card("a", "must_know", 90, {
+    explanation: { what_is: "첫 문단", how_it_works: null, difference: "  ", try_it: "실행 예제", limits: null },
+  });
+  const out = html(TechContent, { item: technology, detail, evidence });
+  assert.match(out, /이해하기.*AI 정리 · 원문 확인 안 됨.*첫 문단.*실행 예제.*확인 안 됨.*어떻게 동작하나요.*기존·대안과 무엇이 다른가요.*한계.*Radar 소개 이력/);
+  assert.equal(out.match(/확인 안 됨:/g)?.length, 1);
+  assert.doesNotMatch(html(TechContent, { item: technology, detail, evidence: { ...evidence, explanation: null } }), /이해하기/);
+});
+
+test("Explore and Saved show consistent row metadata while older indexes still render", () => {
+  const item = { ...technology, item_id: "row", briefing_date: "2026-12-03", coverage_count: 2,
+    summary: "문서 검색", coverage_relation: "update" };
+  const archive = { items: [item] };
+  const explore = (archive: object, q = "") => html(Explore, {
+    result: { data: { archive } }, filters: { q, cat: "", sort: "latest" },
+  });
+  const saved = html(SavedContext.Provider, {
+    value: { writable: true, has: () => true, entries: [{ technology_id: item.technology_id }] },
+    children: createElement(SavedPage, { archive }),
+  });
+  const metadata = /Example.*문서 검색.*2026-12-03.*업데이트.*소개 2회/;
+  assert.match(explore(archive, "문서"), metadata);
+  assert.match(saved, metadata);
+  assert.match(explore({ items: [{ ...item, coverage_relation: "rediscovery" }] }), /다시 소개/);
+  assert.match(explore({ items: [{ ...item, summary: undefined, coverage_relation: undefined }] }), /Example.*소개 2회/);
+});
+
+test("Today shows the first story, its source-card explanation and a single next action", () => {
+  const heading = "선정된 기술";
+  const evidence = card("a", "must_know", 90, {
+    explanation: { how_it_works: "원본 카드 설명" },
+  });
+  const out = html(TodayStories, {
+    date: v2.date, fingerprint: "first", stories: [{ headline: heading, what: "첫 문단", card: evidence }],
+  });
+  assert.match(out, /한눈에.*1\/1.*선정된 기술.*첫 문단.*원본 카드 설명/);
+  assert.equal(out.match(/완독하기/g)?.length, 1);
+  assert.match(html(TodayStories, { date: v2.date, fingerprint: "none", stories: [] }), /오늘은 주목할 새 소식이 없어요.*Explore/);
+});
+
+test("Today renders chat speakers and puts earlier comparison evidence before current evidence", () => {
+  const entry = { headline: "선정된 기술", what: "첫 문단", card: card("a", "must_know", 90) };
+  const render = (content: object) => html(TodayStories, {
+    date: v2.date, fingerprint: "format", stories: [{ ...entry, content }],
+  });
+  assert.match(render({ type: "chat", messages: [
+    { speaker: "reader", intent: "question", text: "무엇이 달라졌나요?" },
+    { speaker: "narrator", intent: "fact", text: "원문 링크가 추가됐어요." },
+  ] }), /독자.*무엇이 달라졌나요.*레이더.*원문 링크가 추가됐어요/);
+  assert.match(render({ type: "comparison", left_label: "11월 30일", right_label: "12월 1일", rows: [
+    { label: "링크", left: { text: "기존 내용" }, right: { text: "변경 내용" } },
+  ] }), /이전 \(11월 30일\).*기존 내용.*이번 \(12월 1일\).*변경 내용/);
 });

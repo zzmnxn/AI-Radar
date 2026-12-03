@@ -8,9 +8,10 @@ dependencies = ["pydantic==2.12.5", "defusedxml>=0.7.1,<1", "pyyaml>=6.0.3,<7"]
 dev = ["pytest>=9,<10", "ruff>=0.15,<1"]
 
 [tool.setuptools]
-packages = ["radar"]
+packages = ["radar", "radar.editorial"]
 
 [project.optional-dependencies]
+editorial = ["openai-agents==0.26.2"]
 postgres = ["psycopg[binary]>=3.2,<4"]
 
 [tool.setuptools.package-data]

@@ -1,0 +1,77 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "decision_version": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Decision Version"
+    },
+    "evidence_urls": {
+      "items": {
+        "format": "uri",
+        "maxLength": 2083,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Urls",
+      "type": "array"
+    },
+    "relation_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Relation Id",
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "same_product",
+        "rediscovery",
+        "update",
+        "related",
+        "alternative"
+      ],
+      "title": "Type",
+      "type": "string"
+    }
+  },
+  "required": [
+    "relation_id",
+    "type",
+    "source_id",
+    "target_id",
+    "status",
+    "evidence_urls",
+    "decision_version"
+  ],
+  "title": "EditorialRelationV1",
+  "type": "object"
+}

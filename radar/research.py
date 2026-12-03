@@ -17,6 +17,8 @@ from pydantic import (
     model_validator,
 )
 
+from .models import ResearchExplanation
+
 AGENTS = ("chatgpt_scheduled", "claude_scheduled")
 SLOTS = ("A", "B", "C")
 COLUMNS = (
@@ -72,7 +74,7 @@ class ResearchFinding(BaseModel):
     ]
     topic_key: str | None = None
     how: str | None = None
-    detailed_explanation: str | None = None
+    detailed_explanation: ResearchExplanation | str | None = None
     technical_details: str | None = None
     published_at: str | None = None
     model_id: str | None = None

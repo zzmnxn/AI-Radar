@@ -167,3 +167,17 @@ def test_detail_components_never_carry_commands():
     # Memo content is unchecked, so no command is ever shown from it.
     assert [b.type for b in card.detail_blocks] == ["facts", "text", "steps"]
     assert card.detail_blocks[2].items[0].code is None
+
+
+def test_synthesize_schema_has_optional_explanation():
+    schema = SynthCard.model_json_schema()
+    assert "explanation" not in schema["required"]
+    strict = _structured_schema(schema)
+    assert "explanation" in strict["required"]
+    assert {"type": "null"} in strict["properties"]["explanation"]["anyOf"]
+
+
+def test_card_without_explanation_still_valid():
+    card = build(checked(claim()), answer())
+    payload = card.model_dump(mode="json", exclude={"explanation"})
+    assert type(card).model_validate(payload).explanation is None

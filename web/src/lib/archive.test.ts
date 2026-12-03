@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveYears, filterArchive, readRoute } from "./archive.ts";
+import { archiveYears, exploreHash, filterArchive, readRoute, replaceExploreFilters } from "./archive.ts";
 import type { YearIndex } from "./types.gen.ts";
 
 const index = {
@@ -23,7 +23,29 @@ test("archive filters combine category, tag and normalized Korean and English se
 
 test("archives are loaded only for listed years and accept date routes", () => {
   assert.deepEqual(archiveYears({ "index/2024.json": "", "index/2026.json": "", "briefings/2025-01-01.json": "" }), ["2026", "2024"]);
+  assert.deepEqual(readRoute("#archive"), readRoute("#explore"));
+  assert.deepEqual(readRoute("#briefings"), { page: "archive", date: null });
   assert.deepEqual(readRoute("#archive/2026-11-05"), { page: "archive", date: "2026-11-05" });
   assert.deepEqual(readRoute("#archive/../../index"), { page: "archive", date: null });
   assert.deepEqual(readRoute(""), { page: "today" });
+});
+
+test("Explore URL round-trips filters and ignores unknown parameters", () => {
+  const filters = { q: "도구 + MCP", cat: "코딩 도구", sort: "oldest" as const };
+  assert.deepEqual(readRoute(exploreHash(filters)), { page: "explore", filters });
+  assert.deepEqual(readRoute("#explore?sort=invalid&utm=other"), {
+    page: "explore", filters: { q: "", cat: "", sort: "latest" },
+  });
+});
+
+test("Explore filter changes replace the current URL", () => {
+  const calls: unknown[][] = [];
+  const navigation = { replaceState: (...args: unknown[]) => calls.push(args) };
+  replaceExploreFilters(navigation, { q: "MCP", cat: "", sort: "latest" });
+  assert.deepEqual(calls, [[null, "", "#explore?q=MCP"]]);
+});
+
+test("technology routes retain an encoded legacy ID without accepting invalid encoding", () => {
+  assert.deepEqual(readRoute("#tech/gh%3Aowner%2Frepo"), { page: "tech", key: "gh:owner/repo" });
+  assert.deepEqual(readRoute("#tech/%FF"), { page: "tech", key: "" });
 });
