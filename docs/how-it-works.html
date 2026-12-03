@@ -330,7 +330,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: Editorial 정적 데이터 발행과 오류 격리 추가</span>
+    <span>마지막 반영: Explore 기술 색인과 공통 탐색 메뉴 연결</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -802,9 +802,10 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   </article>
 
   <article class="module" id="m-archive">
-    <h3>아카이브</h3>
+    <h3>Explore와 날짜별 아카이브</h3>
+    <p class="files"><code>web/src/main.tsx</code> · <code>web/src/explore-page.tsx</code> · <code>web/src/lib/archive.ts</code> · <code>web/src/lib/editorial-data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
+    <p>Today와 Explore 메뉴는 768px 이상에서 제호 옆에, 그보다 좁은 화면에서는 하단에 표시한다. Explore는 검증된 Editorial 통합 색인을 읽고 기술 제목·분류·ID로 검색한다. 검색어·분류·정렬은 <code>#explore</code> 주소에 저장하고 입력을 바꿀 때는 같은 방문 기록을 교체한다. 행을 선택하면 해당 날짜의 브리핑이 열린다. 색인이 미발행이거나 읽기에 실패해도 날짜별 브리핑 링크를 제공한다.</p>
     <p>아카이브 왼쪽은 검색 결과 첫 날짜의 레이더를 표시하고 목록에 마우스를 올리거나 키보드 초점을 옮기면 해당 날짜를 표시한다. 날짜 목록에는 각 브리핑의 기사·신흥 개념 위치를 보여주는 작은 레이더가 있다. 목록 항목이 화면에 가까워지면 그 날짜의 데이터를 읽으며, 날짜를 선택하면 전체 레이더와 기사를 볼 수 있다.</p>
-    <p class="files"><code>web/src/archive-page.tsx</code> · <code>web/src/lib/archive.ts</code></p>
     <div class="flow">
       <div class="step"><b>#archive</b><small><code>index/YYYY.json</code>으로 날짜별 헤드라인 목록</small></div><span class="arrow">→</span>
       <div class="step"><b>날짜 선택</b><small>그날 <code>briefings/</code> 파일을 오늘 페이지와 같은 레이더·항목 형식으로</small></div>

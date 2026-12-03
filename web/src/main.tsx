@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { readRoute } from "./lib/archive";
+import { Explore } from "./explore-page";
+import { readRoute, replaceExploreFilters } from "./lib/archive";
 import { loadBriefing, loadSnapshot, type Snapshot } from "./lib/data";
 import { useResource } from "./lib/resource";
 import { briefingStatus } from "./lib/status";
@@ -59,7 +60,8 @@ function App() {
   }, [theme]);
   const [route, setRoute] = useState(() => readRoute(window.location.hash));
   const snapshot = useResource(loadSnapshot);
-  const heading = route.page === "today" ? "오늘의 브리핑" : "아카이브";
+  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "아카이브" }[route.page];
+  const exploreActive = route.page === "explore" || route.page === "archive";
 
   useEffect(() => {
     const change = () => {
@@ -77,8 +79,8 @@ function App() {
         <div className="wrap masthead-inner">
           <a className="wordmark" href="#today" aria-label="AI Radar 오늘의 브리핑">AI <span>Radar</span></a>
           <nav aria-label="주 메뉴">
-            <a href="#today" aria-current={route.page === "today" ? "page" : undefined}>오늘</a>
-            <a href="#archive" aria-current={route.page === "archive" ? "page" : undefined}>아카이브</a>
+            <a href="#today" aria-current={route.page === "today" ? "page" : undefined}>Today</a>
+            <a href="#explore" aria-current={exploreActive ? "page" : undefined}>Explore</a>
           </nav>
           <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             aria-label={theme === "light" ? "어두운 테마로 전환" : "밝은 테마로 전환"}>
@@ -88,7 +90,12 @@ function App() {
         </div>
       </header>
       <main className="wrap" id="content" tabIndex={-1}>
-        {data ? (route.page === "today" ? <Today {...data} /> : <Archive manifest={data.manifest} date={route.date} />)
+        {data ? (route.page === "today" ? <Today {...data} />
+          : route.page === "archive" ? <Archive manifest={data.manifest} date={route.date} />
+          : <Explore manifest={data.manifest} filters={route.filters} onFilters={(filters) => {
+            replaceExploreFilters(window.history, filters);
+            setRoute({ page: "explore", filters });
+          }} />)
           : <section className="lead">
             <h1>{heading}</h1>
             {snapshot && "data" in snapshot

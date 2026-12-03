@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { archiveYears, filterArchive, readRoute } from "./archive.ts";
+import { archiveYears, exploreHash, filterArchive, readRoute, replaceExploreFilters } from "./archive.ts";
 import type { YearIndex } from "./types.gen.ts";
 
 const index = {
@@ -26,4 +26,19 @@ test("archives are loaded only for listed years and accept date routes", () => {
   assert.deepEqual(readRoute("#archive/2026-11-05"), { page: "archive", date: "2026-11-05" });
   assert.deepEqual(readRoute("#archive/../../index"), { page: "archive", date: null });
   assert.deepEqual(readRoute(""), { page: "today" });
+});
+
+test("Explore URL round-trips filters and ignores unknown parameters", () => {
+  const filters = { q: "도구 + MCP", cat: "코딩 도구", sort: "oldest" as const };
+  assert.deepEqual(readRoute(exploreHash(filters)), { page: "explore", filters });
+  assert.deepEqual(readRoute("#explore?sort=invalid&utm=other"), {
+    page: "explore", filters: { q: "", cat: "", sort: "latest" },
+  });
+});
+
+test("Explore filter changes replace the current URL", () => {
+  const calls: unknown[][] = [];
+  const navigation = { replaceState: (...args: unknown[]) => calls.push(args) };
+  replaceExploreFilters(navigation, { q: "MCP", cat: "", sort: "latest" });
+  assert.deepEqual(calls, [[null, "", "#explore?q=MCP"]]);
 });
