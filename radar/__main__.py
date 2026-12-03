@@ -411,6 +411,11 @@ def main() -> None:
         help="Run Editorial in shadow without publishing",
     )
     run.add_argument(
+        "--publish-agent-feed",
+        action="store_true",
+        help="Publish the verified live Agent feed for the current Research snapshot",
+    )
+    run.add_argument(
         "--recorded-editorial",
         type=Path,
         help="Recorded Curator and Editor JSON for shadow replay",
@@ -441,6 +446,56 @@ def main() -> None:
         return
     if arguments.command == "run":
         data = arguments.data or Path("data")
+
+        def editorial_evaluator():
+            from .editorial.sdk import require_sdk
+
+            try:
+                require_sdk()
+            except RuntimeError as exc:
+                parser.exit(1, f"{exc} Run: uv sync --extra editorial\n")
+            missing = [
+                name
+                for name in (*MODEL_SETTINGS.values(), "OPENAI_API_KEY")
+                if not os.environ.get(name)
+            ]
+            if missing:
+                parser.error("Missing settings: " + ", ".join(missing))
+            settings = {key: os.environ[name] for key, name in MODEL_SETTINGS.items()}
+            if limit := os.environ.get("RADAR_MAX_CALLS"):
+                settings["max_calls"] = limit
+            return OpenAIEvaluator(
+                ModelConfig(**settings),
+                os.environ["OPENAI_API_KEY"],
+                data,
+                datetime.now(KST),
+            )
+
+        if arguments.publish_agent_feed:
+            from .editorial.curate import publish_agent_feed
+
+            if (
+                arguments.editorial_shadow
+                or arguments.recorded_editorial is not None
+                or arguments.force
+                or arguments.no_llm
+            ):
+                parser.error(
+                    "--publish-agent-feed cannot be combined with shadow, recorded, force, or no-llm"
+                )
+            try:
+                outcome = publish_agent_feed(
+                    data,
+                    Path("out/editorial-shadow"),
+                    arguments.date,
+                    editorial_evaluator,
+                )
+            except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
+                parser.exit(
+                    1, f"Editorial agent publication failed ({type(exc).__name__})\n"
+                )
+            print(f"Editorial agent publication: {outcome}")
+            return
         if arguments.editorial_shadow:
             from .editorial.curate import run_live_shadow, run_recorded_shadow
 
@@ -455,30 +510,7 @@ def main() -> None:
                         data, arguments.recorded_editorial, destination, arguments.date
                     )
                 else:
-                    from .editorial.sdk import require_sdk
-
-                    try:
-                        require_sdk()
-                    except RuntimeError as exc:
-                        parser.exit(1, f"{exc} Run: uv sync --extra editorial\n")
-                    missing = [
-                        name
-                        for name in (*MODEL_SETTINGS.values(), "OPENAI_API_KEY")
-                        if not os.environ.get(name)
-                    ]
-                    if missing:
-                        parser.error("Missing settings: " + ", ".join(missing))
-                    settings = {
-                        key: os.environ[name] for key, name in MODEL_SETTINGS.items()
-                    }
-                    if limit := os.environ.get("RADAR_MAX_CALLS"):
-                        settings["max_calls"] = limit
-                    evaluator = OpenAIEvaluator(
-                        ModelConfig(**settings),
-                        os.environ["OPENAI_API_KEY"],
-                        data,
-                        datetime.now(KST),
-                    )
+                    evaluator = editorial_evaluator()
                     path, reused = run_live_shadow(
                         data, evaluator, destination, arguments.date
                     )

@@ -74,4 +74,6 @@ python -m radar validate-data --strict --data "$preview_dir"
 shasum -a 256 "$preview_dir/manifest.json"
 ```
 
-공개 편집본이 있는 날짜에는 `uv sync --extra editorial` 후 위의 모델 환경 변수를 설정하고 `python -m radar run --editorial-shadow --date YYYY-MM-DD`로 유료 비교를 실행할 수 있습니다. 결과 파일 `out/editorial-shadow/YYYY-MM-DD.json`에는 기준선 카드 ID, 편집 결과, 호출 횟수, 추정 비용, 제외 사유가 담깁니다. 공개 전환 판단에는 같은 날의 기준선과 편집본에 대한 선호 평가, 1주 실사용 관찰, 2회 연속 정상 발행·배포 기록, 운영자 승인이 필요합니다.
+공개 편집본이 있는 날짜에는 `uv sync --extra editorial` 후 위의 모델 환경 변수를 설정하고 `python -m radar run --editorial-shadow --date YYYY-MM-DD`로 유료 비교를 실행할 수 있습니다. 결과 파일 `out/editorial-shadow/YYYY-MM-DD.json`에는 기준선 카드 ID, 편집 결과, 호출 횟수, 추정 비용, 제외 사유가 담깁니다.
+
+일일 발행은 Research 생성 후 같은 예산으로 Curator·Editor를 실행합니다. 검증된 결과를 Today에 반영하며, 편집 실행이 실패하면 기존 피드로 배포를 계속합니다. 합성 미리보기와 단순 재배포에서는 모델을 호출하지 않습니다.

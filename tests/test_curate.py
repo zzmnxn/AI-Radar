@@ -199,6 +199,29 @@ def test_live_shadow_reuses_validated_feed_without_calls(
     )
     assert (data / "editorial/manifest.json").read_bytes() == before
 
+    # The standalone report may have changed since the shadow run. Promotion
+    # validates checkpointed answers again while holding the publication lock.
+    from radar.editorial.curate import publish_agent_feed
+
+    report["feed"]["stories"] = []
+    path.write_text(json.dumps(report))
+    assert publish_agent_feed(data, destination, None, lambda: evaluator) == "ok"
+    assert len(calls) == (4 if retry_timeout else 3)
+    promoted = json.loads((data / "editorial/feeds/2026-12-01.json").read_bytes())
+    assert promoted["editorial_run_id"].startswith("agent-")
+    assert len(promoted["stories"]) == 2
+    published = (data / "editorial/manifest.json").read_bytes()
+    assert (
+        publish_agent_feed(
+            data,
+            destination,
+            None,
+            lambda: pytest.fail("unexpected evaluator initialization"),
+        )
+        == "skipped"
+    )
+    assert (data / "editorial/manifest.json").read_bytes() == published
+
 
 def test_live_cli_reports_missing_sdk_before_settings_or_budget(
     shadow, monkeypatch, capsys
@@ -218,3 +241,30 @@ def test_live_cli_reports_missing_sdk_before_settings_or_budget(
     assert stop.value.code == 1
     assert "uv sync --extra editorial" in capsys.readouterr().err
     assert not (data / "state/llm-budget.json").exists()
+
+
+def test_agent_publication_timeout_keeps_baseline_and_research(shadow, monkeypatch):
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.curate import publish_agent_feed
+
+    data, recorded, destination = shadow
+    selection = json.loads(recorded.read_bytes())["curator"]
+    evaluator = SimpleNamespace(
+        config=SimpleNamespace(model="test-model"),
+        budget_state=lambda: SimpleNamespace(calls=0, estimated_usd=0),
+        last_failure="timeout",
+    )
+
+    def timeout(evaluator, role, instructions, payload, output_type):
+        return output_type.model_validate(selection) if role == "curator" else None
+
+    monkeypatch.setattr(sdk, "call_agent", timeout)
+    paths = [data / "manifest.json", *sorted((data / "editorial").rglob("*.json"))]
+    before = [path.read_bytes() for path in paths]
+    assert (
+        publish_agent_feed(data, destination, None, lambda: evaluator)
+        == "baseline_retained"
+    )
+    assert [path.read_bytes() for path in paths] == before

@@ -1,19 +1,20 @@
 """Run Curator and Editor against a verified snapshot in isolated shadow output."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from fcntl import LOCK_EX, flock
 from hashlib import sha256
 from pathlib import Path
+from shutil import copyfile
 
 from pydantic import ValidationError
 
 from ..models import Contract, ResearchCard
-from ..publish import injection
+from ..publish import EDITORIAL_MANIFEST, injection, transaction
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
-from .build import _briefings
+from .build import _briefings, check_editorial
 from .models import (
     MANIFEST_PATH,
     EditorialFeedV1,
@@ -89,7 +90,7 @@ def run_live_shadow(data: Path, evaluator, output: Path, day: date | None = None
         return _run_shadow(data, output, day, evaluator=evaluator)
 
 
-def _run_shadow(data, output, day, *, recorded=None, evaluator=None):
+def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_report=True):
     if output.resolve().is_relative_to(data.resolve()):
         raise ValueError("shadow output must be outside public data")
     research = validate_snapshot(data).published
@@ -130,7 +131,11 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None):
     path = output / f"{day}.json"
     try:
         cached = json.loads(path.read_bytes())
-        if cached["fingerprint"] == fingerprint and not cached.get("retryable"):
+        if (
+            reuse_report
+            and cached["fingerprint"] == fingerprint
+            and not cached.get("retryable")
+        ):
             EditorialFeedV1.model_validate(cached["feed"])
             return path, True
     except (OSError, ValueError, KeyError, TypeError):
@@ -384,3 +389,61 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None):
         },
     )
     return path, False
+
+
+def publish_agent_feed(data, output, day, evaluator_factory):
+    """Promote a verified live result under the Editorial publication lock."""
+    with transaction(data, editorial=True) as stage:
+        research = validate_snapshot(data).published
+        if not research or (day is not None and day != research.date):
+            raise ValueError("Agent publication requires the latest Research date")
+        previous = check_editorial(data, research)
+        if previous.editorial_run_id.startswith(
+            "agent-"
+        ) and previous.source_history_sha256 == research_history_sha256(research):
+            return "skipped"
+        # Re-run evidence checks on checkpointed answers before they become public.
+        path, _ = _run_shadow(
+            data,
+            output,
+            research.date,
+            evaluator=evaluator_factory(),
+            reuse_report=False,
+        )
+        result = json.loads(path.read_bytes())
+        feed = EditorialFeedV1.model_validate(result["feed"])
+        if result["retryable"] or (feed.dropped_count and not feed.stories):
+            return "baseline_retained"
+
+        run_id = "agent-" + result["fingerprint"]
+        feed_key = f"editorial/feeds/{research.date}.json"
+        for key in previous.files:
+            if key != feed_key:
+                (stage / key).parent.mkdir(parents=True, exist_ok=True)
+                copyfile(data / key, stage / key)
+        write_json_atomic(
+            stage / feed_key,
+            feed.model_copy(update={"editorial_run_id": run_id}).model_dump(
+                mode="json"
+            ),
+        )
+        files = {
+            **previous.files,
+            feed_key: sha256((stage / feed_key).read_bytes()).hexdigest(),
+        }
+        manifest = previous.model_copy(
+            update={
+                "editorial_run_id": run_id,
+                "source_history_sha256": research_history_sha256(research),
+                "published_at": datetime.now(UTC),
+                "files": files,
+            }
+        )
+        write_json_atomic(stage / EDITORIAL_MANIFEST, manifest.model_dump(mode="json"))
+        cards = {
+            card.card_id: card
+            for briefing in _briefings(data, research)
+            for card in briefing.cards
+        }
+        validate_editorial(stage, research, cards, source_root=data)
+    return "ok"
