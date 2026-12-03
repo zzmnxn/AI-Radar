@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_9dff95cbd8dcb7b2",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "GGUF 모델 템플릿 인젝션 악성화",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:05568f2730823172d2f0d9535b7933b4#0"
+    ],
+    "text": "템플릿이 사용자에게 보이지 않는 지시를 몰래 추가해, 정상 응답처럼 보이면서도 숨은 명령을 주입한다."
+  },
+  "technology_id": "unresolved:card_9dff95cbd8dcb7b2"
+}

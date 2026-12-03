@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-03",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-2267a19608eb834cba6f5bdf59d52193a1a3a8881ed771d2cd4b04b5a4e1f8a6",
+  "generated_at": "2026-12-02T15:45:30.109969Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "af04be14656d4de4b1a0a20c6403c2bf",
+  "source_sha256": "7a072840b945865646912e4a6757b637e953649512656730942ffcd2c9d850c2",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#2"
+            ],
+            "text": "Hosted Harness 풀이 있는 검증 환경에서 이 동작을 선택 활성화하고 세션 인수를 관찰한다. [f:76641a906d4dfdadcb5bc1c6bb0e8a6f#2]"
+          },
+          {
+            "claim_ids": [
+              "f:8d817184803c20c72dd2a10529fd59d6#2"
+            ],
+            "text": "Web Shell Settings → Advanced → Worktree Root Directory에 .worktrees를 지정하고 새 Worktree 세션에서 경로를 확인한다. [f:8d817184803c20c72dd2a10529fd59d6#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Qwen Code 세션 풀과 worktree 루트 설정을 함께 다룬다",
+      "hook": "Hosted Harness와 Qwen Code 설정을 통해 세션 인수와 작업 트리 경로를 맞춘다.",
+      "primary_card_id": "card_3567767092503d59",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3567767092503d59"
+      ],
+      "story_id": "card_3567767092503d59",
+      "technology_id": "unresolved:card_3567767092503d59",
+      "what": {
+        "claim_ids": [
+          "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#0",
+          "f:8d817184803c20c72dd2a10529fd59d6#0"
+        ],
+        "text": "Hosted Harness가 작업을 폴링해 배치가 해제된 세션을 인수할 수 있고, Qwen Code CLI와 Web Shell은 worktree.root로 세션 작업 트리의 생성·복구·정리 위치를 설정한다. [f:76641a906d4dfdadcb5bc1c6bb0e8a6f#0, f:8d817184803c20c72dd2a10529fd59d6#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:76641a906d4dfdadcb5bc1c6bb0e8a6f#1",
+          "f:8d817184803c20c72dd2a10529fd59d6#1"
+        ],
+        "text": "가용한 하네스의 작업 수용 시점에 맞출 수 있고, 상태를 불러오지 못하는 후보가 있어도 다른 폴러는 진행할 수 있다. 파일 감시와 빌드 스크립트가 특정 디렉터리를 무시하는 저장소에서도 에이전트 체크아웃 위치를 일관되게 관리할 수 있다. [f:76641a906d4dfdadcb5bc1c6bb0e8a6f#1, f:8d817184803c20c72dd2a10529fd59d6#1]"
+      }
+    }
+  ]
+}

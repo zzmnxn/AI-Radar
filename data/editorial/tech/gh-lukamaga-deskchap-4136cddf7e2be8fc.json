@@ -1,0 +1,45 @@
+{
+  "articles": [
+    {
+      "card_id": "card_0e842e980dc531bf",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_a2ce7ac24bd43892",
+      "date": "2026-12-01",
+      "relation": "update"
+    }
+  ],
+  "canonical_url": "https://github.com/lukamaga/deskchap",
+  "display_name": "Deskchap 1.1.0, Claude Code 세션 큐 작업 추가",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/lukamaga/deskchap",
+        "https://github.com/lukamaga/deskchap/releases/tag/v1.0.1",
+        "https://github.com/lukamaga/deskchap/releases/tag/v1.1.0"
+      ],
+      "relation_id": "identity-e74f850a50bf3a0d",
+      "source_id": "card_a2ce7ac24bd43892",
+      "status": "verified",
+      "target_id": "card_0e842e980dc531bf",
+      "type": "update"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/lukamaga/deskchap/releases/tag/v1.0.1",
+    "https://github.com/lukamaga/deskchap/releases/tag/v1.1.0"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:6c8906792f7ae94bcdd85ac9057a4842#0"
+    ],
+    "text": "Deskchap 1.1.0은 선택한 Claude Code 세션의 큐에 작업을 넣어 순서대로 처리하게 한다."
+  },
+  "technology_id": "gh:lukamaga/deskchap"
+}

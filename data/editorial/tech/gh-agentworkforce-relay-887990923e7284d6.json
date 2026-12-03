@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "card_id": "card_22d917feaac4ca85",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_6607bbf82b62c5be",
+      "date": "2026-12-02",
+      "relation": "update"
+    },
+    {
+      "card_id": "card_b198d50431e903cc",
+      "date": "2026-12-02",
+      "relation": "rediscovery"
+    }
+  ],
+  "canonical_url": "https://agentrelay.com/",
+  "display_name": "Agent Relay 승인 DM 라우팅 변경",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-12-02",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://agentrelay.com/",
+        "https://github.com/AgentWorkforce/relay/releases/tag/v18.11.0",
+        "https://github.com/AgentWorkforce/relay/releases/tag/v18.18.0",
+        "https://github.com/agentworkforce/relay"
+      ],
+      "relation_id": "identity-510986016a6dd228",
+      "source_id": "card_6607bbf82b62c5be",
+      "status": "verified",
+      "target_id": "card_22d917feaac4ca85",
+      "type": "update"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://agentrelay.com/",
+        "https://github.com/agentworkforce/relay"
+      ],
+      "relation_id": "identity-dba7551f4d59dfe0",
+      "source_id": "card_b198d50431e903cc",
+      "status": "verified",
+      "target_id": "card_6607bbf82b62c5be",
+      "type": "rediscovery"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/AgentWorkforce/relay/releases/tag/v18.11.0",
+    "https://github.com/AgentWorkforce/relay/releases/tag/v18.18.0",
+    "https://github.com/AgentWorkforce/relay/pull/2290",
+    "https://github.com/AgentWorkforce/relay/pull/2306"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:8cd94ed60623ed182a011c17cedc2f18#0",
+      "f:8cd94ed60623ed182a011c17cedc2f18#1"
+    ],
+    "text": "조건을 충족하면 승인 DM이 시작한 에이전트에게만 전송되고, 소유자는 같은 DM을 받지 않습니다."
+  },
+  "technology_id": "gh:agentworkforce/relay"
+}

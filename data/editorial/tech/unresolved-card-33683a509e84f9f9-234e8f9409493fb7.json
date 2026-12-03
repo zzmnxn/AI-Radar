@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_33683a509e84f9f9",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "LiteLLM 프록시 샌드박스 탈출 RCE",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-11-28",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://advisories.gitlab.com/pypi/litellm/CVE-2026-40217/",
+    "https://cvebrief.com/archive/2026/11/19/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:f2d56370ddb425b49f05b02fda6ac2fc#0"
+    ],
+    "text": "LiteLLM 프록시의 가드레일 엔드포인트가 사용자 Python을 샌드박스 안에서 실행한다."
+  },
+  "technology_id": "unresolved:card_33683a509e84f9f9"
+}

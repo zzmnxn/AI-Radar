@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_0ece6f842ba68af1",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Fastify 미들웨어 인증 우회 2차 패치",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-11-28",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/fastify/middie/security/advisories/GHSA-4c7f-6888-3vrh",
+    "https://github.com/fastify/fastify-express/security/advisories/GHSA-f9qf-hfc5-7xpj"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:05a372f6ade98e983e55dc5a221cb841#2"
+    ],
+    "text": "@fastify/middie는 prefix 플러그인 안의 선행 슬래시 없는 경로만 영향받는다."
+  },
+  "technology_id": "unresolved:card_0ece6f842ba68af1"
+}

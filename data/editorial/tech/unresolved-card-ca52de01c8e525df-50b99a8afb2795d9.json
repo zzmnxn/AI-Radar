@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_ca52de01c8e525df",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "pgjdbc SQL 주입 취약점 패치",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-11-28",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/pgjdbc/pgjdbc/security/advisories/GHSA-4743-5rfh-f7mp"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:929291ea35da95b4680c506dac295c3b#0"
+    ],
+    "text": "애플리케이션이 올바르게 인용한 텍스트가 SQL로 실행될 수 있었다."
+  },
+  "technology_id": "unresolved:card_ca52de01c8e525df"
+}

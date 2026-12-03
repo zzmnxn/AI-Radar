@@ -1,0 +1,44 @@
+{
+  "articles": [
+    {
+      "card_id": "card_92e76c727c9285fb",
+      "date": "2026-11-29",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_abf7a429b1220b5d",
+      "date": "2026-11-29",
+      "relation": "rediscovery"
+    }
+  ],
+  "canonical_url": "https://github.com/prefecthq/fastmcp",
+  "display_name": "FastMCP CodeModeClient 실험 기능",
+  "first_seen_on": "2026-11-29",
+  "last_seen_on": "2026-11-29",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/prefecthq/fastmcp",
+        "https://gofastmcp.com/"
+      ],
+      "relation_id": "identity-b6e28a3ca50d015f",
+      "source_id": "card_abf7a429b1220b5d",
+      "status": "verified",
+      "target_id": "card_92e76c727c9285fb",
+      "type": "rediscovery"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.6",
+    "https://github.com/PrefectHQ/fastmcp/blob/main/docs/updates.mdx"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:b4082a8f321172f21ac6d8efd5ba0519#0"
+    ],
+    "text": "FastMCP는 클라이언트 쪽에서 CodeMode를 실행한다."
+  },
+  "technology_id": "gh:prefecthq/fastmcp"
+}

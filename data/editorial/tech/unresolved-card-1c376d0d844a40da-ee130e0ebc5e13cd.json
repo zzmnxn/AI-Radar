@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_1c376d0d844a40da",
+      "date": "2026-12-02",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "URL 읽기 MCP 서버의 SSRF·DNS 리바인딩 주의",
+  "first_seen_on": "2026-12-02",
+  "last_seen_on": "2026-12-02",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/SylphxAI/anymd/security/advisories/GHSA-5r2f-7788-qp8v"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:b83d2303b19518d05552ef92c3b61f20#0"
+    ],
+    "text": "URL 읽기 기능을 가진 MCP 서버들에서, 검증한 주소로 연결을 고정하지 않아 SSRF와 DNS 리바인딩이 가능하다는 공통 패턴이 묶여 정리됐다."
+  },
+  "technology_id": "unresolved:card_1c376d0d844a40da"
+}

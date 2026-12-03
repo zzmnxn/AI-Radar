@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_c98071ca5fc56fd0",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Airflow 데코레이터 이중 렌더링 취약점 패치",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.openwall.com/lists/oss-security/2026/11/27/1"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:b366bab3d80d6be0e6a451af1e472ea7#0"
+    ],
+    "text": "Airflow 데코레이터가 태스크 러너가 이미 렌더링한 Jinja 템플릿을 다시 렌더링해, 템플릿 안 표현식이 워커에서 한 번 더 평가됐다."
+  },
+  "technology_id": "unresolved:card_c98071ca5fc56fd0"
+}

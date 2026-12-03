@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_54bd8102b4dc4ade",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Apache Shiro 인증 우회 수정 불완전",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.openwall.com/lists/oss-security/2026/11/27/2"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:b52685af3ca6128c73ceabc2366bf6fb#0"
+    ],
+    "text": "Apache Shiro는 빈 사용자명과 비밀번호를 익명 LDAP 바인드로 여전히 받아들여 인증 우회가 가능했다."
+  },
+  "technology_id": "unresolved:card_54bd8102b4dc4ade"
+}

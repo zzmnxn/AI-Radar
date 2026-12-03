@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_6f971d87cd522618",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Jenkins Pipeline Groovy 샌드박스 우회 경고",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.jenkins.io/security/advisory/2026-11-25/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:2368c206f18532bd270bdefeaddcaa35#0"
+    ],
+    "text": "Pipeline: Groovy의 비상수 인터페이스 필드 초기화자가 샌드박스 보호를 받지 않아 우회 가능성이 생겼다."
+  },
+  "technology_id": "unresolved:card_6f971d87cd522618"
+}

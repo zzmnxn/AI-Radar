@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_591375263aae7904",
+      "date": "2026-11-29",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "MCP TypeScript SDK v2 공유 인스턴스 취약점",
+  "first_seen_on": "2026-11-29",
+  "last_seen_on": "2026-11-29",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-jm63-cq47-j5jp",
+    "https://releases.sh/modelcontextprotocol"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:34303dd32b7938ef793865c342d3d031#0"
+    ],
+    "text": "SDK 클라이언트는 요청 id를 0부터 매겨 충돌할 수 있다."
+  },
+  "technology_id": "unresolved:card_591375263aae7904"
+}

@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_5e32718254108768",
+      "date": "2026-12-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Windows Vim 실행 경로 검색 버그 수정",
+  "first_seen_on": "2026-12-01",
+  "last_seen_on": "2026-12-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/vim/vim/security/advisories/GHSA-6mf5-6cf6-hf9c",
+    "https://www.openwall.com/lists/oss-security/2026/11/28/1"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:c599f5819925a8e4de889221091d6283#0"
+    ],
+    "text": "Windows Vim에서 실행 파일 검색에 현재 경로가 포함돼, 일부 호출이 작업 디렉터리의 프로그램을 먼저 집어올 수 있었다."
+  },
+  "technology_id": "unresolved:card_5e32718254108768"
+}

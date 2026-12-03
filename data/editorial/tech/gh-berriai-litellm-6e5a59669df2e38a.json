@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_3914a4dbae62a59a",
+      "date": "2026-11-29",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": "https://docs.litellm.ai/",
+  "display_name": "LiteLLM 취소 스트림 사용량 정산 수정",
+  "first_seen_on": "2026-11-29",
+  "last_seen_on": "2026-11-29",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+    "https://github.com/BerriAI/litellm/pull/54755"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:3810e4f43db2bf3cc887ec2c29f4097e#0"
+    ],
+    "text": "LiteLLM이 취소된 OpenAI·Azure Responses 스트림 정산을 고쳤다."
+  },
+  "technology_id": "gh:berriai/litellm"
+}
