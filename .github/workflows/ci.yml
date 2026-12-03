@@ -37,7 +37,8 @@ jobs:
           python -m pytest -q
           python -m radar export-schema
           python -m radar run --no-llm --data "$RUNNER_TEMP/radar-preview"
-          python -m radar validate-data --data "$RUNNER_TEMP/radar-preview"
+          test -f "$RUNNER_TEMP/radar-preview/editorial/manifest.json"
+          python -m radar validate-data --strict --data "$RUNNER_TEMP/radar-preview"
       - run: |
           npm ci
           npm test

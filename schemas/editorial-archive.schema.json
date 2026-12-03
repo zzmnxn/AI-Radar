@@ -3,43 +3,15 @@
     "EditorialArchiveItemV1": {
       "additionalProperties": false,
       "properties": {
-        "item_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Item Id",
-          "type": "string"
-        },
-        "type": {
-          "const": "technology_coverage",
-          "title": "Type",
-          "type": "string"
-        },
-        "technology_id": {
-          "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
-          "title": "Technology Id",
-          "type": "string"
-        },
-        "representative_card_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Representative Card Id",
-          "type": "string"
-        },
-        "headline": {
-          "maxLength": 400,
-          "minLength": 1,
-          "title": "Headline",
+        "briefing_date": {
+          "format": "date",
+          "title": "Briefing Date",
           "type": "string"
         },
         "category": {
           "maxLength": 400,
           "minLength": 1,
           "title": "Category",
-          "type": "string"
-        },
-        "briefing_date": {
-          "format": "date",
-          "title": "Briefing Date",
           "type": "string"
         },
         "coverage_count": {
@@ -50,6 +22,34 @@
         "detail_key": {
           "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
           "title": "Detail Key",
+          "type": "string"
+        },
+        "headline": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "item_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "representative_card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Representative Card Id",
+          "type": "string"
+        },
+        "technology_id": {
+          "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
+          "title": "Technology Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "technology_coverage",
+          "title": "Type",
           "type": "string"
         }
       },
@@ -70,10 +70,13 @@
   },
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "editorial-archive-1.0",
-      "title": "Schema Version",
-      "type": "string"
+    "aliases": {
+      "additionalProperties": {
+        "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
+        "type": "string"
+      },
+      "title": "Aliases",
+      "type": "object"
     },
     "items": {
       "items": {
@@ -81,6 +84,11 @@
       },
       "title": "Items",
       "type": "array"
+    },
+    "schema_version": {
+      "const": "editorial-archive-1.0",
+      "title": "Schema Version",
+      "type": "string"
     }
   },
   "required": [

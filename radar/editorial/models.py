@@ -210,6 +210,7 @@ class EditorialArchiveItemV1(Contract):
 class EditorialArchiveV1(Contract):
     schema_version: Literal["editorial-archive-1.0"]
     items: list[EditorialArchiveItemV1]
+    aliases: dict[str, TechnologyId] = Field(default_factory=dict)
 
     @field_validator("items")
     @classmethod
@@ -217,6 +218,13 @@ class EditorialArchiveV1(Contract):
         for field in ("item_id", "technology_id", "detail_key"):
             _distinct(items, field)
         return items
+
+    @model_validator(mode="after")
+    def alias_targets(self):
+        ids = {item.technology_id for item in self.items}
+        if self.aliases.keys() & ids or set(self.aliases.values()) - ids:
+            raise ValueError("aliases must redirect old IDs to active technologies")
+        return self
 
 
 class EditorialArticleV1(Contract):
@@ -318,9 +326,12 @@ def validate_editorial(
     root: Path,
     research: PublishedSnapshot,
     cards: Mapping[str, Card | ResearchCard],
+    *,
+    source_root: Path | None = None,
 ) -> EditorialManifestV1:
     """Validate all files in the Editorial manifest against a public Research snapshot."""
     root = root.resolve()
+    source_root = source_root.resolve() if source_root is not None else root
     manifest = _parse(EditorialManifestV1, _read(root, MANIFEST_PATH), MANIFEST_PATH)
     current_feed = _feed_path(manifest.published_date)
     if (manifest.published_date, manifest.source_run_id) != (
@@ -349,7 +360,7 @@ def validate_editorial(
             or research.files.get(source_path) != feed.source_sha256
         ):
             raise ValueError(f"source_mismatch file={path}")
-        source = _read(root, source_path)
+        source = _read(source_root, source_path)
         if sha256(source).hexdigest() != feed.source_sha256:
             raise ValueError(f"source_mismatch file={path}")
         briefing = load_briefing(source)

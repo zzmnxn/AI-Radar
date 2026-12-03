@@ -3,11 +3,6 @@
     "EditorialChatContentV1": {
       "additionalProperties": false,
       "properties": {
-        "type": {
-          "const": "chat",
-          "title": "Type",
-          "type": "string"
-        },
         "messages": {
           "items": {
             "anyOf": [
@@ -23,6 +18,11 @@
           "minItems": 2,
           "title": "Messages",
           "type": "array"
+        },
+        "type": {
+          "const": "chat",
+          "title": "Type",
+          "type": "string"
         }
       },
       "required": [
@@ -35,12 +35,6 @@
     "EditorialChatFactV1": {
       "additionalProperties": false,
       "properties": {
-        "text": {
-          "maxLength": 400,
-          "minLength": 1,
-          "title": "Text",
-          "type": "string"
-        },
         "claim_ids": {
           "items": {
             "minLength": 1,
@@ -52,6 +46,11 @@
           "type": "array",
           "uniqueItems": true
         },
+        "intent": {
+          "const": "fact",
+          "title": "Intent",
+          "type": "string"
+        },
         "speaker": {
           "enum": [
             "narrator",
@@ -60,9 +59,10 @@
           "title": "Speaker",
           "type": "string"
         },
-        "intent": {
-          "const": "fact",
-          "title": "Intent",
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
           "type": "string"
         }
       },
@@ -78,28 +78,6 @@
     "EditorialChatPromptV1": {
       "additionalProperties": false,
       "properties": {
-        "speaker": {
-          "enum": [
-            "narrator",
-            "reader"
-          ],
-          "title": "Speaker",
-          "type": "string"
-        },
-        "intent": {
-          "enum": [
-            "question",
-            "transition"
-          ],
-          "title": "Intent",
-          "type": "string"
-        },
-        "text": {
-          "maxLength": 400,
-          "minLength": 1,
-          "title": "Text",
-          "type": "string"
-        },
         "claim_ids": {
           "items": {
             "minLength": 1,
@@ -110,6 +88,28 @@
           "title": "Claim Ids",
           "type": "array",
           "uniqueItems": true
+        },
+        "intent": {
+          "enum": [
+            "question",
+            "transition"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "speaker": {
+          "enum": [
+            "narrator",
+            "reader"
+          ],
+          "title": "Speaker",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
         }
       },
       "required": [
@@ -124,12 +124,6 @@
     "EditorialCitedTextV1": {
       "additionalProperties": false,
       "properties": {
-        "text": {
-          "maxLength": 400,
-          "minLength": 1,
-          "title": "Text",
-          "type": "string"
-        },
         "claim_ids": {
           "items": {
             "minLength": 1,
@@ -140,6 +134,12 @@
           "title": "Claim Ids",
           "type": "array",
           "uniqueItems": true
+        },
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
         }
       },
       "required": [
@@ -152,11 +152,6 @@
     "EditorialComparisonContentV1": {
       "additionalProperties": false,
       "properties": {
-        "type": {
-          "const": "comparison",
-          "title": "Type",
-          "type": "string"
-        },
         "left_label": {
           "maxLength": 60,
           "minLength": 1,
@@ -177,6 +172,11 @@
           "minItems": 1,
           "title": "Rows",
           "type": "array"
+        },
+        "type": {
+          "const": "comparison",
+          "title": "Type",
+          "type": "string"
         }
       },
       "required": [
@@ -215,11 +215,6 @@
     "EditorialStoryContentV1": {
       "additionalProperties": false,
       "properties": {
-        "type": {
-          "const": "story",
-          "title": "Type",
-          "type": "string"
-        },
         "paragraphs": {
           "items": {
             "$ref": "#/$defs/EditorialCitedTextV1"
@@ -228,6 +223,11 @@
           "minItems": 1,
           "title": "Paragraphs",
           "type": "array"
+        },
+        "type": {
+          "const": "story",
+          "title": "Type",
+          "type": "string"
         }
       },
       "required": [
@@ -240,59 +240,6 @@
     "EditorialStoryV1": {
       "additionalProperties": false,
       "properties": {
-        "story_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Story Id",
-          "type": "string"
-        },
-        "technology_id": {
-          "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
-          "title": "Technology Id",
-          "type": "string"
-        },
-        "primary_card_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Primary Card Id",
-          "type": "string"
-        },
-        "source_card_ids": {
-          "items": {
-            "minLength": 1,
-            "pattern": "^[a-zA-Z0-9_./:#-]+$",
-            "type": "string"
-          },
-          "minItems": 1,
-          "title": "Source Card Ids",
-          "type": "array",
-          "uniqueItems": true
-        },
-        "headline": {
-          "maxLength": 60,
-          "minLength": 1,
-          "title": "Headline",
-          "type": "string"
-        },
-        "hook": {
-          "maxLength": 120,
-          "minLength": 1,
-          "title": "Hook",
-          "type": "string"
-        },
-        "what": {
-          "$ref": "#/$defs/EditorialCitedTextV1"
-        },
-        "why": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/EditorialCitedTextV1"
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "content": {
           "discriminator": {
             "mapping": {
@@ -315,6 +262,24 @@
           ],
           "title": "Content"
         },
+        "headline": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "hook": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Hook",
+          "type": "string"
+        },
+        "primary_card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Primary Card Id",
+          "type": "string"
+        },
         "related_card_ids": {
           "items": {
             "minLength": 1,
@@ -325,6 +290,41 @@
           "title": "Related Card Ids",
           "type": "array",
           "uniqueItems": true
+        },
+        "source_card_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_./:#-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Source Card Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "story_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Story Id",
+          "type": "string"
+        },
+        "technology_id": {
+          "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
+          "title": "Technology Id",
+          "type": "string"
+        },
+        "what": {
+          "$ref": "#/$defs/EditorialCitedTextV1"
+        },
+        "why": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EditorialCitedTextV1"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -345,14 +345,30 @@
   },
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "editorial-1.0",
-      "title": "Schema Version",
-      "type": "string"
-    },
     "date": {
       "format": "date",
       "title": "Date",
+      "type": "string"
+    },
+    "dropped_count": {
+      "minimum": 0,
+      "title": "Dropped Count",
+      "type": "integer"
+    },
+    "editorial_run_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Editorial Run Id",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "editorial-1.0",
+      "title": "Schema Version",
       "type": "string"
     },
     "source_run_id": {
@@ -366,17 +382,6 @@
       "title": "Source Sha256",
       "type": "string"
     },
-    "editorial_run_id": {
-      "minLength": 1,
-      "pattern": "^[a-zA-Z0-9_./:#-]+$",
-      "title": "Editorial Run Id",
-      "type": "string"
-    },
-    "generated_at": {
-      "format": "date-time",
-      "title": "Generated At",
-      "type": "string"
-    },
     "stories": {
       "items": {
         "$ref": "#/$defs/EditorialStoryV1"
@@ -385,11 +390,6 @@
       "title": "Stories",
       "type": "array",
       "uniqueItems": true
-    },
-    "dropped_count": {
-      "minimum": 0,
-      "title": "Dropped Count",
-      "type": "integer"
     }
   },
   "required": [

@@ -156,20 +156,21 @@ export type Coverage = {
 };
 
 export type EditorialArchiveItemV1 = {
-  "item_id": string;
-  "type": "technology_coverage";
-  "technology_id": string;
-  "representative_card_id": string;
-  "headline": string;
-  "category": string;
   "briefing_date": string;
+  "category": string;
   "coverage_count": number;
   "detail_key": string;
+  "headline": string;
+  "item_id": string;
+  "representative_card_id": string;
+  "technology_id": string;
+  "type": "technology_coverage";
 };
 
 export type EditorialArchiveV1 = {
-  "schema_version": "editorial-archive-1.0";
+  "aliases"?: Record<string, string>;
   "items": Array<EditorialArchiveItemV1>;
+  "schema_version": "editorial-archive-1.0";
 };
 
 export type EditorialArticleV1 = {
@@ -179,34 +180,34 @@ export type EditorialArticleV1 = {
 };
 
 export type EditorialChatContentV1 = {
-  "type": "chat";
   "messages": Array<EditorialChatFactV1 | EditorialChatPromptV1>;
+  "type": "chat";
 };
 
 export type EditorialChatFactV1 = {
-  "text": string;
   "claim_ids": Array<string>;
-  "speaker": "narrator" | "reader";
   "intent": "fact";
+  "speaker": "narrator" | "reader";
+  "text": string;
 };
 
 export type EditorialChatPromptV1 = {
-  "speaker": "narrator" | "reader";
-  "intent": "question" | "transition";
-  "text": string;
   "claim_ids": Array<string>;
+  "intent": "question" | "transition";
+  "speaker": "narrator" | "reader";
+  "text": string;
 };
 
 export type EditorialCitedTextV1 = {
-  "text": string;
   "claim_ids": Array<string>;
+  "text": string;
 };
 
 export type EditorialComparisonContentV1 = {
-  "type": "comparison";
   "left_label": string;
   "right_label": string;
   "rows": Array<EditorialComparisonRowV1>;
+  "type": "comparison";
 };
 
 export type EditorialComparisonRowV1 = {
@@ -216,65 +217,65 @@ export type EditorialComparisonRowV1 = {
 };
 
 export type EditorialFeedV1 = {
-  "schema_version": "editorial-1.0";
   "date": string;
-  "source_run_id": string;
-  "source_sha256": string;
+  "dropped_count": number;
   "editorial_run_id": string;
   "generated_at": string;
+  "schema_version": "editorial-1.0";
+  "source_run_id": string;
+  "source_sha256": string;
   "stories": Array<EditorialStoryV1>;
-  "dropped_count": number;
 };
 
 export type EditorialManifestV1 = {
-  "schema_version": "editorial-manifest-1.0";
+  "editorial_run_id": string;
+  "files": Record<string, string>;
+  "published_at": string;
   "published_date": string;
+  "schema_version": "editorial-manifest-1.0";
   "source_run_id": string;
   "source_sha256": string;
-  "editorial_run_id": string;
-  "published_at": string;
-  "files": Record<string, string>;
 };
 
 export type EditorialRelationV1 = {
-  "relation_id": string;
-  "type": "same_product" | "rediscovery" | "update" | "related" | "alternative";
-  "source_id": string;
-  "target_id": string;
-  "status": "proposed" | "verified" | "rejected";
-  "evidence_urls": Array<string>;
   "decision_version": string | null;
+  "evidence_urls": Array<string>;
+  "relation_id": string;
+  "source_id": string;
+  "status": "proposed" | "verified" | "rejected";
+  "target_id": string;
+  "type": "same_product" | "rediscovery" | "update" | "related" | "alternative";
 };
 
 export type EditorialStoryContentV1 = {
-  "type": "story";
   "paragraphs": Array<EditorialCitedTextV1>;
+  "type": "story";
 };
 
 export type EditorialStoryV1 = {
-  "story_id": string;
-  "technology_id": string;
-  "primary_card_id": string;
-  "source_card_ids": Array<string>;
+  "content": EditorialStoryContentV1 | EditorialChatContentV1 | EditorialComparisonContentV1;
   "headline": string;
   "hook": string;
+  "primary_card_id": string;
+  "related_card_ids": Array<string>;
+  "source_card_ids": Array<string>;
+  "story_id": string;
+  "technology_id": string;
   "what": EditorialCitedTextV1;
   "why": EditorialCitedTextV1 | null;
-  "content": EditorialStoryContentV1 | EditorialChatContentV1 | EditorialComparisonContentV1;
-  "related_card_ids": Array<string>;
 };
 
 export type EditorialTechV1 = {
-  "schema_version": "editorial-tech-1.0";
-  "technology_id": string;
-  "display_name": string;
+  "articles": Array<EditorialArticleV1>;
   "canonical_url": string | null;
-  "summary": EditorialCitedTextV1 | null;
+  "display_name": string;
   "first_seen_on": string;
   "last_seen_on": string;
-  "articles": Array<EditorialArticleV1>;
   "related": Array<EditorialRelationV1>;
+  "schema_version": "editorial-tech-1.0";
   "sources": Array<string>;
+  "summary": EditorialCitedTextV1 | null;
+  "technology_id": string;
 };
 
 export type EmergingItem = {

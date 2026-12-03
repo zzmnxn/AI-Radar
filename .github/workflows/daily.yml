@@ -21,7 +21,7 @@ on:
         description: Inject a failure for a recovery drill
         type: choice
         default: none
-        options: [none, research, cluster, verify, synthesize, select, assemble, prune, publish]
+        options: [none, research, cluster, verify, synthesize, select, assemble, prune, publish, editorial]
       deploy_only:
         description: Redeploy the last validated snapshot
         type: boolean
@@ -112,8 +112,11 @@ jobs:
           RUN_PREVIEW: ${{ inputs.no_llm && !inputs.deploy_only }}
         run: |
           data=data
-          if [[ "$RUN_PREVIEW" == true ]]; then data="$RUNNER_TEMP/radar-preview"; fi
-          python -m radar validate-data --data "$data"
+          if [[ "$RUN_PREVIEW" == true ]]; then
+            python -m radar validate-data --strict --data "$RUNNER_TEMP/radar-preview"
+          else
+            python -m radar validate-data
+          fi
       - name: Commit validated data
         id: commit
         if: always() && steps.validate.outcome == 'success' && (!inputs.no_llm || inputs.deploy_only)
@@ -149,7 +152,13 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install .
-      - run: python -m radar validate-data
+      - name: Validate snapshot for the web build
+        run: |
+          status="$(python -m radar validate-data)"
+          printf '%s\n' "$status"
+          if grep -qx 'editorial: invalid' <<< "$status"; then
+            echo 'RADAR_EDITORIAL_INVALID=1' >> "$GITHUB_ENV"
+          fi
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '24'

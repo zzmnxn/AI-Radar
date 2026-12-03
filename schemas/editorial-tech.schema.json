@@ -35,12 +35,6 @@
     "EditorialCitedTextV1": {
       "additionalProperties": false,
       "properties": {
-        "text": {
-          "maxLength": 400,
-          "minLength": 1,
-          "title": "Text",
-          "type": "string"
-        },
         "claim_ids": {
           "items": {
             "minLength": 1,
@@ -51,6 +45,12 @@
           "title": "Claim Ids",
           "type": "array",
           "uniqueItems": true
+        },
+        "text": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
         }
       },
       "required": [
@@ -63,54 +63,6 @@
     "EditorialRelationV1": {
       "additionalProperties": false,
       "properties": {
-        "relation_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Relation Id",
-          "type": "string"
-        },
-        "type": {
-          "enum": [
-            "same_product",
-            "rediscovery",
-            "update",
-            "related",
-            "alternative"
-          ],
-          "title": "Type",
-          "type": "string"
-        },
-        "source_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Source Id",
-          "type": "string"
-        },
-        "target_id": {
-          "minLength": 1,
-          "pattern": "^[a-zA-Z0-9_./:#-]+$",
-          "title": "Target Id",
-          "type": "string"
-        },
-        "status": {
-          "enum": [
-            "proposed",
-            "verified",
-            "rejected"
-          ],
-          "title": "Status",
-          "type": "string"
-        },
-        "evidence_urls": {
-          "items": {
-            "format": "uri",
-            "maxLength": 2083,
-            "minLength": 1,
-            "type": "string"
-          },
-          "title": "Evidence Urls",
-          "type": "array"
-        },
         "decision_version": {
           "anyOf": [
             {
@@ -123,6 +75,54 @@
             }
           ],
           "title": "Decision Version"
+        },
+        "evidence_urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Evidence Urls",
+          "type": "array"
+        },
+        "relation_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Relation Id",
+          "type": "string"
+        },
+        "source_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Source Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "verified",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "target_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Target Id",
+          "type": "string"
+        },
+        "type": {
+          "enum": [
+            "same_product",
+            "rediscovery",
+            "update",
+            "related",
+            "alternative"
+          ],
+          "title": "Type",
+          "type": "string"
         }
       },
       "required": [
@@ -140,21 +140,13 @@
   },
   "additionalProperties": false,
   "properties": {
-    "schema_version": {
-      "const": "editorial-tech-1.0",
-      "title": "Schema Version",
-      "type": "string"
-    },
-    "technology_id": {
-      "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
-      "title": "Technology Id",
-      "type": "string"
-    },
-    "display_name": {
-      "maxLength": 400,
-      "minLength": 1,
-      "title": "Display Name",
-      "type": "string"
+    "articles": {
+      "items": {
+        "$ref": "#/$defs/EditorialArticleV1"
+      },
+      "minItems": 1,
+      "title": "Articles",
+      "type": "array"
     },
     "canonical_url": {
       "anyOf": [
@@ -170,15 +162,11 @@
       ],
       "title": "Canonical Url"
     },
-    "summary": {
-      "anyOf": [
-        {
-          "$ref": "#/$defs/EditorialCitedTextV1"
-        },
-        {
-          "type": "null"
-        }
-      ]
+    "display_name": {
+      "maxLength": 400,
+      "minLength": 1,
+      "title": "Display Name",
+      "type": "string"
     },
     "first_seen_on": {
       "format": "date",
@@ -190,20 +178,17 @@
       "title": "Last Seen On",
       "type": "string"
     },
-    "articles": {
-      "items": {
-        "$ref": "#/$defs/EditorialArticleV1"
-      },
-      "minItems": 1,
-      "title": "Articles",
-      "type": "array"
-    },
     "related": {
       "items": {
         "$ref": "#/$defs/EditorialRelationV1"
       },
       "title": "Related",
       "type": "array"
+    },
+    "schema_version": {
+      "const": "editorial-tech-1.0",
+      "title": "Schema Version",
+      "type": "string"
     },
     "sources": {
       "items": {
@@ -214,6 +199,21 @@
       },
       "title": "Sources",
       "type": "array"
+    },
+    "summary": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EditorialCitedTextV1"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "technology_id": {
+      "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
+      "title": "Technology Id",
+      "type": "string"
     }
   },
   "required": [

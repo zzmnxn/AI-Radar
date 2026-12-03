@@ -1,54 +1,6 @@
 {
   "additionalProperties": false,
   "properties": {
-    "relation_id": {
-      "minLength": 1,
-      "pattern": "^[a-zA-Z0-9_./:#-]+$",
-      "title": "Relation Id",
-      "type": "string"
-    },
-    "type": {
-      "enum": [
-        "same_product",
-        "rediscovery",
-        "update",
-        "related",
-        "alternative"
-      ],
-      "title": "Type",
-      "type": "string"
-    },
-    "source_id": {
-      "minLength": 1,
-      "pattern": "^[a-zA-Z0-9_./:#-]+$",
-      "title": "Source Id",
-      "type": "string"
-    },
-    "target_id": {
-      "minLength": 1,
-      "pattern": "^[a-zA-Z0-9_./:#-]+$",
-      "title": "Target Id",
-      "type": "string"
-    },
-    "status": {
-      "enum": [
-        "proposed",
-        "verified",
-        "rejected"
-      ],
-      "title": "Status",
-      "type": "string"
-    },
-    "evidence_urls": {
-      "items": {
-        "format": "uri",
-        "maxLength": 2083,
-        "minLength": 1,
-        "type": "string"
-      },
-      "title": "Evidence Urls",
-      "type": "array"
-    },
     "decision_version": {
       "anyOf": [
         {
@@ -61,6 +13,54 @@
         }
       ],
       "title": "Decision Version"
+    },
+    "evidence_urls": {
+      "items": {
+        "format": "uri",
+        "maxLength": 2083,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Evidence Urls",
+      "type": "array"
+    },
+    "relation_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Relation Id",
+      "type": "string"
+    },
+    "source_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "verified",
+        "rejected"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "target_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Target Id",
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "same_product",
+        "rediscovery",
+        "update",
+        "related",
+        "alternative"
+      ],
+      "title": "Type",
+      "type": "string"
     }
   },
   "required": [

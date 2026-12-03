@@ -6,12 +6,12 @@ AI 기술 소식을 한국어 카드로 정리하고 원문과 인용 근거를 
 
 ## 로컬 미리보기
 
-Python 3.12 이상과 Node 24 이상이 필요합니다. 테스트 데이터로 전체 발행 경로와 화면을 확인할 수 있습니다.
+Python 3.12 이상과 Node 24 이상이 필요합니다. 별도 키 없이 합성 Research 브리핑과 Editorial 피드·아카이브·기술 상세 데이터를 생성해 미리보기에서 확인할 수 있습니다.
 
 ```sh
 python -m pip install .
 python -m radar run --no-llm --data .preview-data
-python -m radar validate-data --data .preview-data
+python -m radar validate-data --strict --data .preview-data
 npm --prefix web ci
 RADAR_DATA="$PWD/.preview-data" npm --prefix web run dev
 ```
