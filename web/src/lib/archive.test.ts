@@ -42,3 +42,8 @@ test("Explore filter changes replace the current URL", () => {
   replaceExploreFilters(navigation, { q: "MCP", cat: "", sort: "latest" });
   assert.deepEqual(calls, [[null, "", "#explore?q=MCP"]]);
 });
+
+test("technology routes retain an encoded legacy ID without accepting invalid encoding", () => {
+  assert.deepEqual(readRoute("#tech/gh%3Aowner%2Frepo"), { page: "tech", key: "gh:owner/repo" });
+  assert.deepEqual(readRoute("#tech/%FF"), { page: "tech", key: "" });
+});

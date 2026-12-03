@@ -502,3 +502,14 @@ blockquote { padding: .25rem .8rem; font-size: .95rem; }
   .masthead nav a { min-height: 44px; }
   body { padding-bottom: calc(44px + env(safe-area-inset-bottom)); }
 }
+
+.tech-page { max-width: var(--read); margin-inline: auto; padding-block: 2rem; overflow-wrap: anywhere; }
+.tech-page h1 { margin: .5rem 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.25; }
+.tech-category { margin-bottom: 0; }
+.tech-summary { font-size: 1.125rem; }
+.tech-page section { border-top: 1px solid var(--line); margin-top: 1.75rem; padding-top: .75rem; }
+.tech-page h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.tech-page ul { padding-inline-start: 1.25rem; }
+.tech-history { list-style: none; padding: 0; }
+.tech-history li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding-block: .5rem; }
+.tech-history time { font-family: var(--mono); color: var(--muted); }

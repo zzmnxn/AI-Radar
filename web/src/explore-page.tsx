@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { DataMessage } from "./archive-page";
-import { defaultExploreFilters, type ExploreFilters } from "./lib/archive";
+import { defaultExploreFilters, techHash, type ExploreFilters } from "./lib/archive";
 import { loadEditorial, loadEditorialArchive } from "./lib/editorial-data";
 import { useResource } from "./lib/resource";
 import type { EditorialArchiveV1, Manifest } from "./lib/types.gen";
@@ -61,7 +61,7 @@ function ExploreResults({ read, filters, onFilters, retry }: {
       <p className="muted" aria-live="polite">결과 {matches?.length ?? 0}건</p>
       {matches?.length ? <ul className="explore-list">
         {matches.map((item) => <li key={item.item_id}>
-          <a href={`#archive/${item.briefing_date}`}>
+          <a href={techHash(item.detail_key)}>
             <h2>{item.headline}</h2>
             <p>{item.category} · Radar <time dateTime={item.briefing_date}>{item.briefing_date}</time>
               {item.coverage_count > 1 && ` · 소개 ${item.coverage_count}회`}</p>

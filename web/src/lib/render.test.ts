@@ -7,7 +7,7 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let Edition: any, Blocks: any;
+let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 before(async () => {
   server = await createServer({
     root: fileURLToPath(new URL("../..", import.meta.url)),
@@ -15,6 +15,8 @@ before(async () => {
     appType: "custom", logLevel: "error",
   });
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
+  ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
+  ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
   ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
 });
 after(() => server.close());
@@ -112,4 +114,45 @@ test("a v1 archive still renders", () => {
     },
   });
   assert.ok(out.includes("예전 카드") && out.includes("지난 AI 레이더"));
+});
+
+const technology = {
+  technology_id: "gh:owner/repo", detail_key: "gh-owner-repo-canonical",
+  headline: "Example", category: "도구",
+};
+
+test("v1-only technology displays historical coverage and safe source links", () => {
+  const out = html(TechContent, {
+    item: technology,
+    detail: {
+      display_name: "Example", summary: null, canonical_url: null,
+      articles: [{ card_id: "card_1", date: "2026-11-29", relation: "rediscovery" }],
+      related: [],
+      sources: ["https://example.com/release", "javascript:alert(1)"],
+    },
+  });
+  assert.match(out, /아직 검증된 기능 설명이 없어요/);
+  assert.match(out, /다시 소개/);
+  assert.match(out, /href="#archive\/2026-11-29"/);
+  assert.match(out, /href="https:\/\/example.com\/release"/);
+  assert.doesNotMatch(out, /javascript:|업데이트/);
+});
+
+test("missing technology offers a way back to Explore", () => {
+  const out = html(TechMissing, { back: "#explore?q=mcp" });
+  assert.match(out, /이 기술을 찾을 수 없어요/);
+  assert.match(out, /href="#explore\?q=mcp"/);
+});
+
+test("old ID resolves to the canonical detail key and unknown ID stays missing", async () => {
+  const archive = { items: [technology], aliases: { "unresolved:old": technology.technology_id } };
+  assert.equal(await resolveTechnology(archive, "unresolved:old"), technology);
+  const oldHash = (await import("node:crypto")).createHash("sha256").update("unresolved:old").digest("hex").slice(0, 16);
+  assert.equal(await resolveTechnology(archive, `unresolved-old-${oldHash}`), technology);
+  assert.equal(await resolveTechnology(archive, "unknown"), undefined);
+  const calls: unknown[][] = [];
+  const history = { replaceState: (...args: unknown[]) => calls.push(args) };
+  replaceTechnologyRoute(history, "unresolved:old", technology.detail_key);
+  replaceTechnologyRoute(history, technology.detail_key, technology.detail_key);
+  assert.deepEqual(calls, [[null, "", "#tech/gh-owner-repo-canonical"]]);
 });

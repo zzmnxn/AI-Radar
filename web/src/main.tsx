@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
+import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { readRoute, replaceExploreFilters } from "./lib/archive";
 import { loadBriefing, loadSnapshot, type Snapshot } from "./lib/data";
@@ -60,8 +61,8 @@ function App() {
   }, [theme]);
   const [route, setRoute] = useState(() => readRoute(window.location.hash));
   const snapshot = useResource(loadSnapshot);
-  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "아카이브" }[route.page];
-  const exploreActive = route.page === "explore" || route.page === "archive";
+  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "아카이브", tech: "기술 상세" }[route.page];
+  const exploreActive = route.page === "explore" || route.page === "archive" || route.page === "tech";
 
   useEffect(() => {
     const change = () => {
@@ -92,6 +93,7 @@ function App() {
       <main className="wrap" id="content" tabIndex={-1}>
         {data ? (route.page === "today" ? <Today {...data} />
           : route.page === "archive" ? <Archive manifest={data.manifest} date={route.date} />
+          : route.page === "tech" ? <TechPage manifest={data.manifest} detailKey={route.key} />
           : <Explore manifest={data.manifest} filters={route.filters} onFilters={(filters) => {
             replaceExploreFilters(window.history, filters);
             setRoute({ page: "explore", filters });

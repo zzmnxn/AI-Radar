@@ -1,4 +1,4 @@
-import { isoDay } from "./archive.ts";
+import { isoDay, techHash } from "./archive.ts";
 import { readPublished } from "./data.ts";
 import type { EditorialArchiveV1, EditorialFeedV1, EditorialManifestV1, EditorialTechV1, Manifest } from "./types.gen.ts";
 
@@ -54,4 +54,28 @@ export async function loadEditorialTech(manifest: EditorialManifestV1, key: stri
   const detail = await readPublished<EditorialTechV1>(manifest.files, `editorial/tech/${key}.json`, signal);
   if (detail.schema_version !== "editorial-tech-1.0") throw new Error("Invalid Editorial detail");
   return detail;
+}
+
+export async function resolveTechnology(archive: EditorialArchiveV1, key: string) {
+  const direct = archive.items.find((item) => item.detail_key === key || item.technology_id === key);
+  if (direct) return direct;
+  const aliases = Object.entries(archive.aliases ?? {});
+  const oldId = aliases.find(([id]) => id === key);
+  if (oldId) return archive.items.find((item) => item.technology_id === oldId[1]);
+  const match = /^([a-z0-9-]+)-([a-f0-9]{16})$/.exec(key);
+  if (!match) return undefined;
+
+  // Old public URLs use the same slug and SHA-256 suffix as the publisher.
+  for (const [id, target] of aliases) {
+    const slug = id.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "").slice(0, 64).replace(/-$/, "");
+    if (slug !== match[1]) continue;
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(id)));
+    const suffix = Array.from(bytes.subarray(0, 8), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    if (suffix === match[2]) return archive.items.find((item) => item.technology_id === target);
+  }
+}
+
+export function replaceTechnologyRoute(history: Pick<History, "replaceState">, requested: string, canonical: string) {
+  if (requested !== canonical) history.replaceState(null, "", techHash(canonical));
 }

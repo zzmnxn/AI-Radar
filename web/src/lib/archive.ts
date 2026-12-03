@@ -6,7 +6,8 @@ export const defaultExploreFilters: ExploreFilters = { q: "", cat: "", sort: "la
 export type Route =
   | { page: "today" }
   | { page: "archive"; date: string | null }
-  | { page: "explore"; filters: ExploreFilters };
+  | { page: "explore"; filters: ExploreFilters }
+  | { page: "tech"; key: string };
 
 export function exploreHash({ q, cat, sort }: ExploreFilters) {
   const params = new URLSearchParams();
@@ -22,7 +23,18 @@ export function replaceExploreFilters(history: Pick<History, "replaceState">, fi
 
 export const isoDay = /^\d{4}-\d{2}-\d{2}$/;
 
+export function techHash(key: string) {
+  return `#tech/${encodeURIComponent(key)}`;
+}
+
 export function readRoute(hash: string): Route {
+  if (hash.startsWith("#tech/") || hash === "#tech") {
+    try {
+      return { page: "tech", key: decodeURIComponent(hash.slice("#tech/".length)) };
+    } catch {
+      return { page: "tech", key: "" };
+    }
+  }
   if (hash === "#explore" || hash.startsWith("#explore?")) {
     const params = new URLSearchParams(hash.slice("#explore".length));
     return {
