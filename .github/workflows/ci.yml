@@ -30,7 +30,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
-      - run: python -m pip install ".[postgres]" "pytest>=9,<10" ruff==0.15.0
+      - run: python -m pip install ".[postgres,editorial]" "pytest>=9,<10" ruff==0.15.0
       - run: |
           ruff check radar tests
           ruff format --check radar tests

@@ -1,7 +1,9 @@
-"""Replay recorded Curator and Editor responses against a published Research snapshot."""
+"""Run Curator and Editor against a verified snapshot in isolated shadow output."""
 
 import json
 from datetime import date
+from decimal import Decimal
+from fcntl import LOCK_EX, flock
 from hashlib import sha256
 from pathlib import Path
 
@@ -23,7 +25,8 @@ from .models import (
 )
 
 MAX_STORIES = 5
-REPLAY_VERSION = "recorded-shadow-1"
+REPLAY_VERSION = "recorded-shadow-2"
+RETRYABLE = {"budget", "api_error", "rate_limited", "timeout"}
 
 
 class CuratorSelection(Contract):
@@ -33,6 +36,10 @@ class CuratorSelection(Contract):
 class RecordedResponses(Contract):
     curator: CuratorSelection
     editor: dict[str, object]
+
+
+class EditorStories(Contract):
+    stories: list[EditorialStoryV1]
 
 
 def _supported(card):
@@ -46,7 +53,7 @@ def _story_error(story, card, cards, technology):
         return "unknown_card_id"
     supported = set().union(*(_supported(cards[key]) for key in story.source_card_ids))
     if story.claim_ids() - supported:
-        return "unsupported_claim"
+        return "unknown_claim_id"
     if story.content.type == "comparison":
         previous = cards.get(card.update_of)
         if (
@@ -71,7 +78,18 @@ def _story_error(story, card, cards, technology):
 def run_recorded_shadow(
     data: Path, recorded: Path, output: Path, day: date | None = None
 ):
-    """Return the isolated output path and whether the existing result was reused."""
+    return _run_shadow(data, output, day, recorded=recorded)
+
+
+def run_live_shadow(data: Path, evaluator, output: Path, day: date | None = None):
+    staging = data / ".staging"
+    staging.mkdir(parents=True, exist_ok=True)
+    with (staging / "publish.lock").open("a") as lock:
+        flock(lock, LOCK_EX)
+        return _run_shadow(data, output, day, evaluator=evaluator)
+
+
+def _run_shadow(data, output, day, *, recorded=None, evaluator=None):
     if output.resolve().is_relative_to(data.resolve()):
         raise ValueError("shadow output must be outside public data")
     research = validate_snapshot(data).published
@@ -86,22 +104,39 @@ def run_recorded_shadow(
         card.card_id: card for briefing in briefings for card in briefing.cards
     }
     published = validate_editorial(data, research, public_cards)
-    raw = recorded.read_bytes()
+    if recorded is not None:
+        raw = recorded.read_bytes()
+        version = REPLAY_VERSION
+    else:
+        from .sdk import EDITORIAL_SDK_VERSION, call_agent
+
+        prompts = Path(__file__).resolve().parents[2] / "prompts/editorial"
+        curator = (prompts / "curator.md").read_text()
+        editor = (prompts / "editor.md").read_text()
+        raw = json.dumps(
+            [
+                curator,
+                editor,
+                evaluator.config.model,
+                CuratorSelection.model_json_schema(),
+                EditorStories.model_json_schema(),
+            ]
+        ).encode()
+        version = f"live-shadow-3:{EDITORIAL_SDK_VERSION}"
     fingerprint = sha256(
-        f"{REPLAY_VERSION}:{day}:{research_history_sha256(research)}:"
+        f"{version}:{day}:{research_history_sha256(research)}:"
         f"{sha256((data / MANIFEST_PATH).read_bytes()).hexdigest()}:{sha256(raw).hexdigest()}".encode()
     ).hexdigest()
     path = output / f"{day}.json"
     try:
         cached = json.loads(path.read_bytes())
-        if cached["fingerprint"] == fingerprint:
+        if cached["fingerprint"] == fingerprint and not cached.get("retryable"):
             EditorialFeedV1.model_validate(cached["feed"])
             return path, True
     except (OSError, ValueError, KeyError, TypeError):
         pass
 
     injection("editorial")
-    responses = RecordedResponses.model_validate_json(raw)
     cards = {
         card.card_id: card
         for briefing in briefings
@@ -109,10 +144,6 @@ def run_recorded_shadow(
         for card in briefing.cards
         if isinstance(card, ResearchCard)
     }
-    today = {card.card_id for card in latest.cards if isinstance(card, ResearchCard)}
-    ranked = responses.curator.ranked_card_ids
-    if set(ranked) - today:
-        raise ValueError("Curator selected a card outside the target briefing")
     technologies = {}
     for name in published.files:
         if name.startswith("editorial/tech/"):
@@ -124,14 +155,184 @@ def run_recorded_shadow(
     stories, dropped = [], []
     seen_events, seen_stories = set(), set()
 
+    today = [card for card in latest.cards if isinstance(card, ResearchCard)]
+    before = evaluator.budget_state() if evaluator else None
+    progress_path = output / f"{day}.live-progress.json"
+    progress = {
+        "fingerprint": fingerprint,
+        "editor": {},
+        "model_calls": 0,
+        "estimated_usd": "0",
+    }
+    if evaluator:
+        try:
+            prior = json.loads(progress_path.read_bytes())
+            if prior["fingerprint"] == fingerprint and isinstance(
+                prior["editor"], dict
+            ):
+                progress = prior
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+
+    def checkpoint():
+        nonlocal before
+        after = evaluator.budget_state()
+        progress["model_calls"] += after.calls - before.calls
+        progress["estimated_usd"] = str(
+            Decimal(progress["estimated_usd"])
+            + after.estimated_usd
+            - before.estimated_usd
+        )
+        write_json_atomic(progress_path, progress)
+        before = after
+
+    if recorded is not None:
+        responses = RecordedResponses.model_validate_json(raw)
+        ranked = responses.curator.ranked_card_ids
+    else:
+        candidates = [
+            card.model_dump(
+                mode="json",
+                include={
+                    "card_id",
+                    "title_ko",
+                    "tier",
+                    "score",
+                    "interest_fit",
+                    "category",
+                    "verification",
+                },
+            )
+            for card in today
+            if card.card_id in technologies and _supported(card)
+        ]
+        if "curator" in progress:
+            selection = CuratorSelection.model_validate(progress["curator"])
+        elif candidates:
+            selection = call_agent(
+                evaluator,
+                "curator",
+                curator,
+                {"candidates": candidates},
+                CuratorSelection,
+            )
+        else:
+            selection = CuratorSelection(ranked_card_ids=[])
+        if selection is None:
+            code = evaluator.last_failure or "api_error"
+            progress["curator_error"] = code
+            checkpoint()
+            raise ValueError(f"Curator failed: {code}")
+        ranked = selection.ranked_card_ids
+        if set(ranked) - {card["card_id"] for card in candidates}:
+            progress["curator_error"] = "schema_invalid"
+            checkpoint()
+            raise ValueError("Curator selected an ineligible card")
+        progress.pop("curator_error", None)
+        progress["curator"] = selection.model_dump(mode="json")
+        checkpoint()
+    if set(ranked) - {card.card_id for card in today}:
+        raise ValueError("Curator selected a card outside the target briefing")
+
     def edit(candidate_ids):
+        if not candidate_ids:
+            return
+        contexts = {}
+        if recorded is not None:
+            answers = responses.editor
+        else:
+            payload = []
+            for key in candidate_ids:
+                card = cards[key]
+                related = [
+                    other.card_id
+                    for other in reversed(cards.values())
+                    if other.card_id != key
+                    and technologies.get(other.card_id) == technologies[key]
+                ]
+                context = [key]
+                if card.update_of in cards and card.update_of != key:
+                    context.append(card.update_of)
+                context.extend(
+                    candidate for candidate in related if candidate not in context
+                )
+                contexts[key] = context[:4]
+                inputs = [cards[candidate] for candidate in contexts[key]]
+                payload.append(
+                    {
+                        "primary_card_id": key,
+                        "technology_id": technologies[key],
+                        "cards": [
+                            {
+                                "card_id": item.card_id,
+                                "title_ko": item.title_ko,
+                                "update_of": item.update_of,
+                                "claims": [
+                                    {"claim_id": claim.claim_id, "text": claim.text}
+                                    for claim in item.claims
+                                    if claim.status == "supported"
+                                ],
+                            }
+                            for item in inputs
+                        ],
+                    }
+                )
+            pending = [
+                row
+                for row in payload
+                if row["primary_card_id"] not in progress["editor"]
+            ]
+            failures = {}
+            if pending:
+                batch = call_agent(
+                    evaluator, "editor", editor, {"candidates": pending}, EditorStories
+                )
+                returned = (
+                    {story.primary_card_id: story for story in batch.stories}
+                    if batch
+                    else {}
+                )
+                for row in pending:
+                    key = row["primary_card_id"]
+                    if key in returned:
+                        progress["editor"][key] = {
+                            "story": returned[key].model_dump(mode="json")
+                        }
+                    else:
+                        code = (
+                            (evaluator.last_failure or "api_error")
+                            if batch is None
+                            else "empty_output"
+                        )
+                        if code in RETRYABLE:
+                            failures[key] = code
+                        else:
+                            progress["editor"][key] = {"code": code}
+                checkpoint()
         for key in candidate_ids:
+            if recorded is None:
+                entry = progress["editor"].get(key, {})
+                if "story" not in entry:
+                    dropped.append(
+                        {"card_id": key, "code": failures.get(key) or entry["code"]}
+                    )
+                    continue
+                value = entry["story"]
+            else:
+                value = answers.get(key)
+            if value is None:
+                dropped.append({"card_id": key, "code": "empty_output"})
+                continue
             try:
-                story = EditorialStoryV1.model_validate(responses.editor[key])
-            except (KeyError, ValidationError):
-                dropped.append({"card_id": key, "code": "missing_or_invalid_story"})
+                story = EditorialStoryV1.model_validate(value)
+            except ValidationError:
+                dropped.append({"card_id": key, "code": "schema_invalid"})
                 continue
             error = _story_error(story, cards[key], cards, technologies.get(key))
+            if recorded is None and set(
+                story.source_card_ids + story.related_card_ids
+            ) - set(contexts[key]):
+                error = "unknown_card_id"
             if not error and (
                 story.story_id in seen_stories or cards[key].event_id in seen_events
             ):
@@ -145,7 +346,11 @@ def run_recorded_shadow(
             seen_events.add(cards[key].event_id)
             seen_stories.add(story.story_id)
 
-    edit(ranked[:MAX_STORIES])
+    if recorded is None:
+        for key in ranked[:MAX_STORIES]:
+            edit([key])
+    else:
+        edit(ranked[:MAX_STORIES])
     edit(ranked[MAX_STORIES : MAX_STORIES + len(dropped)])
     feed = EditorialFeedV1(
         schema_version="editorial-1.0",
@@ -157,12 +362,23 @@ def run_recorded_shadow(
         stories=stories,
         dropped_count=len(dropped),
     )
+    baseline_path = f"editorial/feeds/{day}.json"
+    baseline = (
+        EditorialFeedV1.model_validate_json((data / baseline_path).read_bytes())
+        if baseline_path in published.files
+        else None
+    )
     write_json_atomic(
         path,
         {
             "fingerprint": fingerprint,
-            "mode": "recorded",
-            "model_calls": 0,
+            "mode": "recorded" if recorded is not None else "live",
+            "model_calls": progress["model_calls"],
+            "estimated_usd": progress["estimated_usd"],
+            "baseline_card_ids": [story.primary_card_id for story in baseline.stories]
+            if baseline
+            else None,
+            "retryable": any(row["code"] in RETRYABLE for row in dropped),
             "dropped": dropped,
             "feed": feed.model_dump(mode="json"),
         },

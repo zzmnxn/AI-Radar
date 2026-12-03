@@ -83,6 +83,9 @@ class Headline(Contract):
 class BudgetState(Contract):
     date: str
     calls: Count = 0
+    # Editorial calls use the same daily ledger as Research.  Keeping their count
+    # separately makes the fixed Editorial ceiling survive process restarts.
+    editorial_calls: Count = 0
     estimated_usd: Decimal = Field(default=Decimal(0), ge=0, allow_inf_nan=False)
     input_tokens: Count = 0
     output_tokens: Count = 0
@@ -173,6 +176,7 @@ def _structured_schema(node):
         "maxLength",
         "pattern",
         "title",
+        "uniqueItems",
     }
     schema = {
         "anyOf" if key == "oneOf" else key: (
@@ -256,6 +260,65 @@ class OpenAIEvaluator:
             headline,
             max(0, (self.config.max_calls - budget.calls - 1) // 2),
         )
+
+    def reserve_editorial(self, input_tokens, output_tokens, *, max_calls):
+        """Reserve one bounded Editorial SDK call in the shared daily ledger.
+
+        The reservation is deliberately retained when a provider fails before it
+        reports usage.  This matches Research's conservative accounting and keeps
+        the seven-call guard effective for the remainder of the run.
+        """
+        if any(
+            type(value) is not int or value < 0
+            for value in (input_tokens, output_tokens, max_calls)
+        ):
+            raise ValueError("editorial budget values must be non-negative integers")
+        self.last_budget_block = False
+        self.last_failure = None
+        budget = self.budget_state()
+        reservation = self._cost(input_tokens, output_tokens)
+        if (
+            budget.calls + 1 > self.config.max_calls
+            or budget.editorial_calls + 1 > max_calls
+            or budget.estimated_usd + reservation > self.config.daily_budget_usd
+        ):
+            self.last_budget_block = True
+            self.last_failure = "budget"
+            return None
+        budget.calls += 1
+        budget.editorial_calls += 1
+        budget.estimated_usd += reservation
+        write_json_atomic(self.path, budget.model_dump(mode="json"))
+        return reservation
+
+    def finish_editorial(
+        self, reservation, role, *, input_tokens=None, output_tokens=None
+    ):
+        """Record reported SDK usage, retaining the reservation when it is absent."""
+        if (input_tokens is not None or output_tokens is not None) and any(
+            type(value) is not int or value < 0
+            for value in (input_tokens, output_tokens)
+        ):
+            raise ValueError("editorial usage must be non-negative integers")
+        budget = self.budget_state()
+        cost = reservation
+        used_input = used_output = 0
+        if input_tokens is not None and output_tokens is not None:
+            used_input, used_output = input_tokens, output_tokens
+            cost = self._cost(used_input, used_output)
+            budget.input_tokens += used_input
+            budget.output_tokens += used_output
+            budget.estimated_usd += cost - reservation
+            self.last_usage = Usage(input_tokens=used_input, output_tokens=used_output)
+        totals = self.usage_by_stage.setdefault(
+            f"editorial_{role}",
+            {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": Decimal(0)},
+        )
+        totals["calls"] += 1
+        totals["input_tokens"] += used_input
+        totals["output_tokens"] += used_output
+        totals["cost_usd"] += cost
+        write_json_atomic(self.path, budget.model_dump(mode="json"))
 
     @staticmethod
     def _untrusted(source):
@@ -592,7 +655,12 @@ class OpenAIEvaluator:
             # Keep the estimate when the provider did not report usage.
             totals = self.usage_by_stage.setdefault(
                 stage,
-                dict(calls=0, input_tokens=0, output_tokens=0, cost_usd=Decimal(0)),
+                {
+                    "calls": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "cost_usd": Decimal(0),
+                },
             )
             totals["calls"] += 1
             totals["input_tokens"] += budget.input_tokens - before_input

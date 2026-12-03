@@ -442,23 +442,46 @@ def main() -> None:
     if arguments.command == "run":
         data = arguments.data or Path("data")
         if arguments.editorial_shadow:
-            from .editorial.curate import run_recorded_shadow
+            from .editorial.curate import run_live_shadow, run_recorded_shadow
 
-            if (
-                arguments.recorded_editorial is None
-                or arguments.force
-                or arguments.no_llm
-            ):
+            if arguments.force or arguments.no_llm:
                 parser.error(
-                    "--editorial-shadow requires --recorded-editorial and cannot publish"
+                    "--editorial-shadow cannot be combined with --force or --no-llm"
                 )
+            destination = Path("out/editorial-shadow")
             try:
-                path, reused = run_recorded_shadow(
-                    data,
-                    arguments.recorded_editorial,
-                    Path("out/editorial-shadow"),
-                    arguments.date,
-                )
+                if arguments.recorded_editorial is not None:
+                    path, reused = run_recorded_shadow(
+                        data, arguments.recorded_editorial, destination, arguments.date
+                    )
+                else:
+                    from .editorial.sdk import require_sdk
+
+                    try:
+                        require_sdk()
+                    except RuntimeError as exc:
+                        parser.exit(1, f"{exc} Run: uv sync --extra editorial\n")
+                    missing = [
+                        name
+                        for name in (*MODEL_SETTINGS.values(), "OPENAI_API_KEY")
+                        if not os.environ.get(name)
+                    ]
+                    if missing:
+                        parser.error("Missing settings: " + ", ".join(missing))
+                    settings = {
+                        key: os.environ[name] for key, name in MODEL_SETTINGS.items()
+                    }
+                    if limit := os.environ.get("RADAR_MAX_CALLS"):
+                        settings["max_calls"] = limit
+                    evaluator = OpenAIEvaluator(
+                        ModelConfig(**settings),
+                        os.environ["OPENAI_API_KEY"],
+                        data,
+                        datetime.now(KST),
+                    )
+                    path, reused = run_live_shadow(
+                        data, evaluator, destination, arguments.date
+                    )
             except (OSError, StageFailure, ValueError) as exc:
                 parser.exit(1, f"Editorial shadow failed ({type(exc).__name__})\n")
             print(f"Editorial shadow {'reused' if reused else 'written'}: {path}")

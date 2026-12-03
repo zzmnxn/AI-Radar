@@ -3,9 +3,9 @@ import json
 from shutil import copytree
 
 import pytest
+from test_editorial_fixtures import FIXTURE
 
 from radar.editorial.curate import run_recorded_shadow
-from test_editorial_fixtures import FIXTURE
 
 
 @pytest.fixture
@@ -120,7 +120,7 @@ def test_invalid_claim_drops_and_refills_once(shadow, refill_succeeds):
     recorded.write_text(json.dumps(raw))
     path, _ = run_recorded_shadow(data, recorded, destination)
     result = json.loads(path.read_bytes())
-    assert result["dropped"][0]["code"] == "unsupported_claim"
+    assert result["dropped"][0]["code"] == "unknown_claim_id"
     assert len(result["feed"]["stories"]) == (5 if refill_succeeds else 4)
     assert all(
         story["primary_card_id"] != candidates[4]["card_id"]
@@ -140,3 +140,81 @@ def test_shadow_failure_leaves_public_files_and_no_output(shadow, monkeypatch):
         run_recorded_shadow(data, recorded, destination)
     assert (manifest.read_bytes(), feed.read_bytes()) == before
     assert not destination.exists()
+
+
+@pytest.mark.parametrize("retry_timeout", [False, True])
+def test_live_shadow_reuses_validated_feed_without_calls(
+    shadow, monkeypatch, retry_timeout
+):
+    from decimal import Decimal
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.curate import run_live_shadow
+
+    data, recorded, destination = shadow
+    answers = json.loads(recorded.read_bytes())
+    before = (data / "editorial/manifest.json").read_bytes()
+    calls = []
+    evaluator = SimpleNamespace(
+        config=SimpleNamespace(model="test-model"),
+        budget_state=lambda: SimpleNamespace(
+            calls=len(calls), estimated_usd=Decimal("0.01") * len(calls)
+        ),
+    )
+
+    def fake_call(evaluator, role, instructions, payload, output_type):
+        calls.append(role)
+        if role == "curator":
+            ids = {row["card_id"] for row in payload["candidates"]}
+            assert ids.issuperset(answers["curator"]["ranked_card_ids"])
+            return output_type.model_validate(answers["curator"])
+        if retry_timeout and len(calls) == 2:
+            evaluator.last_failure = "timeout"
+            return None
+        [candidate] = payload["candidates"]
+        return output_type.model_validate(
+            {"stories": [answers["editor"][candidate["primary_card_id"]]]}
+        )
+
+    monkeypatch.setattr(sdk, "call_agent", fake_call)
+    path, reused = run_live_shadow(data, evaluator, destination)
+    report = json.loads(path.read_bytes())
+    assert reused is False
+    assert report["mode"] == "live"
+    assert report["model_calls"] == len(calls) == 3
+    if retry_timeout:
+        assert report["retryable"]
+        assert report["dropped"][0]["code"] == "timeout"
+        assert len(report["feed"]["stories"]) == 1
+        assert run_live_shadow(data, evaluator, destination) == (path, False)
+        report = json.loads(path.read_bytes())
+        assert report["model_calls"] == 4
+        assert report["estimated_usd"] == "0.04"
+        assert not report["retryable"]
+    assert len(report["feed"]["stories"]) == 2
+    assert run_live_shadow(data, evaluator, destination) == (path, True)
+    assert calls == ["curator", "editor", "editor"] + (
+        ["editor"] if retry_timeout else []
+    )
+    assert (data / "editorial/manifest.json").read_bytes() == before
+
+
+def test_live_cli_reports_missing_sdk_before_settings_or_budget(
+    shadow, monkeypatch, capsys
+):
+    import sys
+
+    from radar.__main__ import main
+    from radar.editorial import sdk
+
+    data, _, _ = shadow
+    monkeypatch.setattr(sdk, "sdk_available", lambda: False)
+    monkeypatch.setattr(
+        sys, "argv", ["radar", "run", "--editorial-shadow", "--data", str(data)]
+    )
+    with pytest.raises(SystemExit) as stop:
+        main()
+    assert stop.value.code == 1
+    assert "uv sync --extra editorial" in capsys.readouterr().err
+    assert not (data / "state/llm-budget.json").exists()
