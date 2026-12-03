@@ -1,14 +1,14 @@
 :root {
-  --paper: #f8f3e8;
-  --surface: #fffaf0;
-  --ink: #15271c;
+  --paper: #f6f6f6;
+  --surface: #ffffff;
+  --ink: #202020;
   --body: #373737;
-  --muted: #546358;
+  --muted: #595959;
   --olive: #555;
   --accent: #16533b;
   --terracotta: #333;
-  --line: #c9cec1;
-  --code-bg: #e9eadf;
+  --line: #d5d5d5;
+  --code-bg: #eeeeee;
   --sans: Pretendard, SUIT, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --mono: "SF Mono", Menlo, Consolas, monospace;
@@ -25,15 +25,15 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: #101914;
-  --surface: #19251e;
-  --ink: #edf1e3;
+  --paper: #171717;
+  --surface: #222222;
+  --ink: #f4f4f4;
   --body: #ddd;
-  --muted: #b2c1b4;
+  --muted: #bdbdbd;
   --olive: #aaa;
   --accent: #a0d8af;
   --terracotta: #ddd;
-  --line: #3c5042;
+  --line: #494949;
   --code-bg: #303030;
   --ring-outer: #1b1b1b;
   --ring-middle: #252525;
