@@ -1,0 +1,59 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "editorial-manifest-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "published_date": {
+      "format": "date",
+      "title": "Published Date",
+      "type": "string"
+    },
+    "source_run_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Source Run Id",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "editorial_run_id": {
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9_./:#-]+$",
+      "title": "Editorial Run Id",
+      "type": "string"
+    },
+    "published_at": {
+      "format": "date-time",
+      "title": "Published At",
+      "type": "string"
+    },
+    "files": {
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "propertyNames": {
+        "pattern": "^editorial/(archive\\.json|feeds/[0-9]{4}-[0-9]{2}-[0-9]{2}\\.json|tech/[a-z0-9]+(?:-[a-z0-9]+)*\\.json)$"
+      },
+      "title": "Files",
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema_version",
+    "published_date",
+    "source_run_id",
+    "source_sha256",
+    "editorial_run_id",
+    "published_at",
+    "files"
+  ],
+  "title": "EditorialManifestV1",
+  "type": "object"
+}

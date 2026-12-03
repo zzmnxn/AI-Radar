@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "EditorialArchiveItemV1": {
+      "additionalProperties": false,
+      "properties": {
+        "item_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Item Id",
+          "type": "string"
+        },
+        "type": {
+          "const": "technology_coverage",
+          "title": "Type",
+          "type": "string"
+        },
+        "technology_id": {
+          "pattern": "^(gh:[a-z0-9_.-]+/[a-z0-9_.-]+|site:[a-z0-9.-]+|unresolved:[a-zA-Z0-9_-]+)$",
+          "title": "Technology Id",
+          "type": "string"
+        },
+        "representative_card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Representative Card Id",
+          "type": "string"
+        },
+        "headline": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "category": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "briefing_date": {
+          "format": "date",
+          "title": "Briefing Date",
+          "type": "string"
+        },
+        "coverage_count": {
+          "minimum": 1,
+          "title": "Coverage Count",
+          "type": "integer"
+        },
+        "detail_key": {
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "title": "Detail Key",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item_id",
+        "type",
+        "technology_id",
+        "representative_card_id",
+        "headline",
+        "category",
+        "briefing_date",
+        "coverage_count",
+        "detail_key"
+      ],
+      "title": "EditorialArchiveItemV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "editorial-archive-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/EditorialArchiveItemV1"
+      },
+      "title": "Items",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "items"
+  ],
+  "title": "EditorialArchiveV1",
+  "type": "object"
+}

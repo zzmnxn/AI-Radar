@@ -312,6 +312,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-publish"><a href="#publish"><span class="dot"></span>6 선정·발행</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>7 화면</a></li>
     <li><a href="#research">리서치 흐름</a></li>
+    <li><a href="#editorial-contracts">Editorial 데이터 계약</a></li>
     <li><a href="#example">실제 깔때기</a></li>
     <li><a href="#gold">평가용 정답 세트</a></li>
     <li><a href="#replay">오프라인 재생</a></li>
@@ -329,7 +330,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: 예약 리서치와 카드에 다섯 항목 설명 추가</span>
+    <span>마지막 반영: Editorial 데이터 계약과 오프라인 검증 추가</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -880,6 +881,16 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/research_select.py</code> · <code>config/pipeline.yaml</code> (<code>research:</code>) · <code>radar/prefilter.py</code> (<code>Pipeline.research</code>)</p>
     <p>점수는 취향 적합도(0~3)×20이 중심이고, 가장 높은 <code>importance.level</code>×8, 두 에이전트 합의 +10, 공식 확인 +5, 검증 <code>partial</code> −10을 더해 0~100으로 자른다. 40점 미만은 뺀다(<code>community</code>와 실제 악용 카드는 예외). 취향 적합도와 실제 악용 여부는 합성 단계에서 판정한다.</p>
     <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. <code>must_know</code>는 적합도 3이면서 75점 이상일 때다. 적합도 1 이하이거나 합성이 <code>worth_watching</code>으로 본 것은 지켜볼 것, 나머지는 써볼 것이다. <code>보안·운영</code>은 독자의 도구(적합도 3)이거나 실제 악용이 확인되면 <code>must_know</code>, 아니면 지켜볼 것이다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
+  </article>
+</section>
+
+<section class="part" id="editorial-contracts">
+  <div class="part-head"><h2>Editorial 데이터 계약</h2></div>
+  <article class="module">
+    <h3>공개 파일 형식과 오프라인 검증</h3>
+    <p class="files"><code>radar/editorial/models.py</code> · <code>schemas/editorial-*.schema.json</code> · <code>tests/fixtures/editorial/</code></p>
+    <p>Editorial은 날짜별 <code>feeds/YYYY-MM-DD.json</code>, 통합 <code>archive.json</code>, 기술별 <code>tech/&lt;safe-id&gt;.json</code>을 별도 <code>editorial/manifest.json</code>에 기록한다. 피드는 이야기·대화·비교 형식을 지원하며 비교의 양쪽에 각각 Claim ID를 담는다. 카드의 설명은 원본 Research 카드를 참조한다.</p>
+    <p>오프라인 검사기는 파일 경로, 목록, 바이트 해시를 확인하고 피드를 원본 Research 실행 ID와 해시에 대조한다. 사실 문장은 연결된 Research 카드의 Claim ID를 가리켜야 한다. v1 카드는 목록과 이력에 포함할 수 있으며 검증된 사실의 근거는 v2 카드에서 가져온다. 이 검사기는 테스트에서 실행한다.</p>
   </article>
 </section>
 

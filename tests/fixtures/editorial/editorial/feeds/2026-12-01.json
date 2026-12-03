@@ -1,0 +1,129 @@
+{
+  "schema_version": "editorial-1.0",
+  "date": "2026-12-01",
+  "source_run_id": "10edbff5598147a9ae7ad34b6966c4d7",
+  "source_sha256": "0ff6774f9a6cc77c85ca6df5b0dc0a1034c85969b72064268e8340853ed72f17",
+  "editorial_run_id": "fixture-2026-12-01",
+  "generated_at": "2026-12-01T05:00:00Z",
+  "stories": [
+    {
+      "story_id": "fixture-card_43bd9511fcdd378a",
+      "technology_id": "gh:arvindell/sessiongraph",
+      "primary_card_id": "card_43bd9511fcdd378a",
+      "source_card_ids": [
+        "card_cead9c97fad0ee4e",
+        "card_43bd9511fcdd378a"
+      ],
+      "headline": "SessionGraph, 로컬 세션 이력 색인 도구",
+      "hook": "공개 브리핑의 연구 카드에서 골랐습니다.",
+      "what": {
+        "text": "SessionGraph는 OpenCode·Claude Code·Codex의 로컬 세션 기록을 색인해 탐색하게 한다.",
+        "claim_ids": [
+          "f:56d3cc350d86fd5906b855164061b16a#0"
+        ]
+      },
+      "why": {
+        "text": "프로젝트 디렉터리별로 세션을 묶어, 같은 작업의 이력과 분기 흔적을 찾기 쉽게 만든다.",
+        "claim_ids": [
+          "f:56d3cc350d86fd5906b855164061b16a#1"
+        ]
+      },
+      "content": {
+        "type": "story",
+        "paragraphs": [
+          {
+            "text": "SessionGraph는 OpenCode·Claude Code·Codex의 로컬 세션 기록을 색인해 탐색하게 한다.",
+            "claim_ids": [
+              "f:56d3cc350d86fd5906b855164061b16a#0"
+            ]
+          }
+        ]
+      },
+      "related_card_ids": []
+    },
+    {
+      "story_id": "fixture-card_a2ce7ac24bd43892",
+      "technology_id": "unresolved:card_a2ce7ac24bd43892",
+      "primary_card_id": "card_a2ce7ac24bd43892",
+      "source_card_ids": [
+        "card_a2ce7ac24bd43892"
+      ],
+      "headline": "Deskchap 1.1.0, Claude Code 세션 큐 작업 추가",
+      "hook": "공개 브리핑의 연구 카드에서 골랐습니다.",
+      "what": {
+        "text": "Deskchap 1.1.0은 선택한 Claude Code 세션의 큐에 작업을 넣어 순서대로 처리하게 한다.",
+        "claim_ids": [
+          "f:6c8906792f7ae94bcdd85ac9057a4842#0"
+        ]
+      },
+      "why": {
+        "text": "권한 요청이나 답변 대기 때문에 다음 작업이 멈추는 흐름을 한 세션 안에서 이어가기 쉽다.",
+        "claim_ids": [
+          "f:6c8906792f7ae94bcdd85ac9057a4842#1"
+        ]
+      },
+      "content": {
+        "type": "chat",
+        "messages": [
+          {
+            "speaker": "reader",
+            "intent": "question",
+            "text": "작업 큐가 어떤 기능인가요?",
+            "claim_ids": []
+          },
+          {
+            "speaker": "narrator",
+            "intent": "fact",
+            "text": "Deskchap 1.1.0은 선택한 Claude Code 세션의 큐에 작업을 넣어 순서대로 처리하게 한다.",
+            "claim_ids": [
+              "f:6c8906792f7ae94bcdd85ac9057a4842#0"
+            ]
+          }
+        ]
+      },
+      "related_card_ids": []
+    },
+    {
+      "story_id": "fixture-card_34c5ab5f1ea8f10e",
+      "technology_id": "gh:simonw/datasette-charts",
+      "primary_card_id": "card_34c5ab5f1ea8f10e",
+      "source_card_ids": [
+        "card_98c0df482400f8cf",
+        "card_34c5ab5f1ea8f10e"
+      ],
+      "headline": "datasette-charts 0.4a0, 플러그인 훅 개선",
+      "hook": "공개 브리핑의 연구 카드에서 골랐습니다.",
+      "what": {
+        "text": "이번 릴리스는 마찰 지점을 해결해 추가 차트 플러그인 작성을 더 쉽게 합니다.",
+        "claim_ids": [
+          "f:1630c7bd9ea0601deceb72c5459921e8#0"
+        ]
+      },
+      "why": null,
+      "content": {
+        "type": "comparison",
+        "left_label": "11월 30일 소개",
+        "right_label": "12월 1일 소개",
+        "rows": [
+          {
+            "label": "브리핑에서 소개한 기능",
+            "left": {
+              "text": "외부 플러그인 차트 렌더러에 `ctx.helpers`가 전달된다.",
+              "claim_ids": [
+                "f:cf99d5bb3bf9584807867d2453718d03#0"
+              ]
+            },
+            "right": {
+              "text": "이번 릴리스는 마찰 지점을 해결해 추가 차트 플러그인 작성을 더 쉽게 합니다.",
+              "claim_ids": [
+                "f:1630c7bd9ea0601deceb72c5459921e8#0"
+              ]
+            }
+          }
+        ]
+      },
+      "related_card_ids": []
+    }
+  ],
+  "dropped_count": 0
+}
