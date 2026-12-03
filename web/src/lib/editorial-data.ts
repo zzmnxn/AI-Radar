@@ -28,6 +28,13 @@ export async function loadEditorial(research: Manifest, signal: AbortSignal): Pr
         !manifest.files[`editorial/feeds/${day}.json`] || !manifest.files["editorial/archive.json"]) {
       return { status: "invalid" };
     }
+    if (manifest.source_history_sha256 != null) {
+      const inputs = Object.keys(snapshot.files).filter((path) => path.startsWith("briefings/")).sort()
+        .map((path) => `${path}:${snapshot.files[path]}\n`).join("");
+      const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(inputs)));
+      const history = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      if (manifest.source_history_sha256 !== history) return { status: "invalid" };
+    }
     return { status: "ok", manifest };
   } catch (error) {
     if (signal.aborted) throw error;
@@ -48,6 +55,9 @@ export async function loadEditorialFeed(manifest: EditorialManifestV1, signal: A
 export async function loadEditorialArchive(manifest: EditorialManifestV1, signal: AbortSignal) {
   const archive = await readPublished<EditorialArchiveV1>(manifest.files, "editorial/archive.json", signal);
   if (archive.schema_version !== "editorial-archive-1.0") throw new Error("Invalid Editorial archive");
+  if (manifest.source_history_sha256 == null) {
+    return { ...archive, items: archive.items.map((item) => ({ ...item, summary: null })) };
+  }
   return archive;
 }
 
@@ -55,7 +65,7 @@ export async function loadEditorialTech(manifest: EditorialManifestV1, key: stri
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(key) || /\s/.test(key)) throw new Error("Invalid Editorial key");
   const detail = await readPublished<EditorialTechV1>(manifest.files, `editorial/tech/${key}.json`, signal);
   if (detail.schema_version !== "editorial-tech-1.0") throw new Error("Invalid Editorial detail");
-  return detail;
+  return manifest.source_history_sha256 == null ? { ...detail, summary: null } : detail;
 }
 
 export async function resolveTechnology(archive: EditorialArchiveV1, key: string) {

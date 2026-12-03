@@ -164,12 +164,22 @@ class EditorialFeedV1(Contract):
         return stories
 
 
+def research_history_sha256(research: PublishedSnapshot) -> str:
+    inputs = "".join(
+        f"{path}:{digest}\n"
+        for path, digest in sorted(research.files.items())
+        if path.startswith("briefings/")
+    )
+    return sha256(inputs.encode()).hexdigest()
+
+
 class EditorialManifestV1(Contract):
     schema_version: Literal["editorial-manifest-1.0"]
     published_date: date
     source_run_id: EditorialId
     source_sha256: Digest
     editorial_run_id: EditorialId
+    source_history_sha256: Digest | None = None
     published_at: AwareDatetime
     files: dict[str, Digest] = Field(
         json_schema_extra={"propertyNames": {"pattern": PUBLIC_PATH}}
@@ -195,6 +205,9 @@ class EditorialManifestV1(Contract):
         return self
 
 
+CoverageRelation = Literal["first_coverage", "rediscovery", "update"]
+
+
 class EditorialArchiveItemV1(Contract):
     item_id: EditorialId
     type: Literal["technology_coverage"]
@@ -204,6 +217,8 @@ class EditorialArchiveItemV1(Contract):
     category: Body
     briefing_date: date
     coverage_count: int = Field(ge=1)
+    summary: Body | None = None
+    coverage_relation: CoverageRelation | None = None
     detail_key: DetailKey
 
 
@@ -230,7 +245,7 @@ class EditorialArchiveV1(Contract):
 class EditorialArticleV1(Contract):
     card_id: EditorialId
     date: date
-    relation: Literal["first_coverage", "rediscovery", "update"]
+    relation: CoverageRelation
 
 
 class EditorialRelationV1(Contract):
@@ -306,6 +321,34 @@ def _parse(model, raw, path):
         raise ValueError(f"schema_invalid file={path}") from error
 
 
+def read_identity_snapshot(root: Path):
+    """Recover previous identity evidence without requiring the same Research run."""
+    root = root.resolve()
+    manifest = _parse(EditorialManifestV1, _read(root, MANIFEST_PATH), MANIFEST_PATH)
+
+    def read_file(path, model):
+        raw = _read(root, path)
+        if sha256(raw).hexdigest() != manifest.files.get(path):
+            raise ValueError(f"hash_mismatch file={path}")
+        return _parse(model, raw, path)
+
+    archive = read_file(ARCHIVE_PATH, EditorialArchiveV1)
+    prior = {}
+    for item in archive.items:
+        if item.technology_id.startswith("unresolved:"):
+            continue
+        detail = read_file(f"editorial/tech/{item.detail_key}.json", EditorialTechV1)
+        if detail.technology_id != item.technology_id:
+            raise ValueError(f"invalid_detail_ref file={ARCHIVE_PATH}")
+        if detail.canonical_url is not None:
+            for article in detail.articles:
+                prior[article.card_id] = (
+                    detail.technology_id,
+                    [str(detail.canonical_url)],
+                )
+    return prior, archive.aliases
+
+
 def _check_cards(index, ids, path):
     if set(ids) - index.keys():
         raise ValueError(f"unknown_card_id file={path}")
@@ -337,6 +380,12 @@ def validate_editorial(
     if (manifest.published_date, manifest.source_run_id) != (
         research.date,
         research.run_id,
+    ):
+        raise ValueError(f"source_mismatch file={MANIFEST_PATH}")
+
+    if (
+        manifest.source_history_sha256 is not None
+        and manifest.source_history_sha256 != research_history_sha256(research)
     ):
         raise ValueError(f"source_mismatch file={MANIFEST_PATH}")
 
@@ -394,7 +443,15 @@ def validate_editorial(
             or not any(
                 (article.card_id, article.date)
                 == (item.representative_card_id, item.briefing_date)
+                and (
+                    item.coverage_relation is None
+                    or item.coverage_relation == article.relation
+                )
                 for article in detail.articles
+            )
+            or (
+                item.summary is not None
+                and (detail.summary is None or item.summary != detail.summary.text)
             )
             or item.coverage_count != len(detail.articles)
         ):
@@ -414,6 +471,22 @@ def validate_editorial(
         _check_cards(cards, article_ids, path)
         if detail.summary is not None:
             _check_claims(cards, article_ids, set(detail.summary.claim_ids), path)
+            if manifest.source_history_sha256 is not None and not any(
+                set(detail.summary.claim_ids)
+                <= {
+                    claim.claim_id
+                    for claim in card.claims
+                    if claim.status == "supported"
+                }
+                and any(
+                    sentence.text == detail.summary.text
+                    and set(sentence.claim_ids) == set(detail.summary.claim_ids)
+                    for sentence in card.what
+                )
+                for card_id in article_ids
+                if isinstance(card := cards[card_id], ResearchCard)
+            ):
+                raise ValueError(f"unsupported_summary file={path}")
         for relation in detail.related:
             endpoints = {relation.source_id, relation.target_id}
             index = (

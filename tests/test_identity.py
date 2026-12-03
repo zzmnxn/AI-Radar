@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -136,3 +137,49 @@ def test_zero_lookup_budget_uses_only_manual_evidence(briefings):
     )
     assert index.technology_by_card["card_a2ce7ac24bd43892"] == "gh:lukamaga/deskchap"
     assert index.technology_by_card[OLD] == f"unresolved:{OLD}"
+
+
+def test_verified_identity_survives_unavailable_crosslinks(tmp_path, briefings, fetch):
+    from hashlib import sha256
+
+    from radar.editorial.build import _details
+    from radar.editorial.models import read_identity_snapshot
+    from radar.storage import write_json_atomic
+
+    before = build_identity_index(briefings, fetch=fetch)
+    _details(tmp_path, briefings, before)
+    manifest = json.loads((FIXTURE / "editorial/manifest.json").read_bytes())
+    manifest["files"].update(
+        {
+            path.relative_to(tmp_path).as_posix(): sha256(path.read_bytes()).hexdigest()
+            for path in (tmp_path / "editorial").rglob("*.json")
+        }
+    )
+    write_json_atomic(tmp_path / "editorial/manifest.json", manifest)
+    prior_cards, prior_aliases = read_identity_snapshot(tmp_path)
+    after = build_identity_index(
+        briefings, max_lookups=0, prior_cards=prior_cards, prior_aliases=prior_aliases
+    )
+    assert after.technology_by_card[OLD] == before.technology_by_card[OLD]
+    assert after.technology_by_card[NEW] == before.technology_by_card[NEW]
+    assert after.aliases["site:sessiongraph.ai"] == before.technology_by_card[OLD]
+
+
+def test_community_claim_is_not_used_as_public_summary(tmp_path, briefings):
+    from radar.editorial.build import _details
+    from radar.models import ResearchCard
+
+    current = briefings[-1]
+    card = next(card for card in current.cards if isinstance(card, ResearchCard))
+    community = card.model_copy(
+        update={
+            "claims": [
+                claim.model_copy(update={"status": "community_unverified"})
+                for claim in card.claims
+            ]
+        }
+    )
+    day = current.model_copy(update={"cards": [community]})
+    _details(tmp_path, [day], build_identity_index([day], max_lookups=0))
+    archive = json.loads((tmp_path / "editorial/archive.json").read_bytes())
+    assert archive["items"][0]["summary"] is None

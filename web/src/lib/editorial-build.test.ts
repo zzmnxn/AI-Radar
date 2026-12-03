@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -29,6 +30,26 @@ test("Vite includes verified Editorial data and excludes a damaged sidecar as a 
     build();
     assert.equal(status(), "ok");
     for (const path of Object.keys(editorial.files)) assert.ok(existsSync(join(out, "data", path)));
+
+    const inputs = Object.keys(research.published.files).filter((path) => path.startsWith("briefings/")).sort()
+      .map((path) => `${path}:${research.published.files[path]}\n`).join("");
+    editorial.source_history_sha256 = createHash("sha256").update(inputs).digest("hex");
+    writeFileSync(join(dir, "editorial/manifest.json"), JSON.stringify(editorial));
+    build();
+    assert.equal(status(), "ok");
+
+    const historyPath = "briefings/2026-11-29.json";
+    const previousHash = research.published.files[historyPath];
+    const previousBriefing = readFileSync(join(dir, historyPath));
+    const changedBriefing = Buffer.concat([previousBriefing, Buffer.from("\n")]);
+    writeFileSync(join(dir, historyPath), changedBriefing);
+    research.published.files[historyPath] = createHash("sha256").update(changedBriefing).digest("hex");
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify(research));
+    build();
+    assert.equal(status(), "invalid");
+    writeFileSync(join(dir, historyPath), previousBriefing);
+    research.published.files[historyPath] = previousHash;
+    writeFileSync(join(dir, "manifest.json"), JSON.stringify(research));
 
     writeFileSync(join(dir, "editorial/tech/gh-arvindell-sessiongraph.json"), "{}");
     build();

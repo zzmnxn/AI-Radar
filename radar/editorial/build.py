@@ -23,6 +23,8 @@ from .models import (
     EditorialStoryContentV1,
     EditorialStoryV1,
     EditorialTechV1,
+    read_identity_snapshot,
+    research_history_sha256,
     validate_editorial,
 )
 
@@ -74,6 +76,15 @@ def _text(sentences):
     )
 
 
+def _supported_what(card):
+    supported = {claim.claim_id for claim in card.claims if claim.status == "supported"}
+    return _text(
+        sentence
+        for sentence in card.what
+        if sentence.claim_ids and set(sentence.claim_ids) <= supported
+    )
+
+
 def _details(stage, briefings, identity):
     coverage = defaultdict(dict)
     relations = defaultdict(list)
@@ -103,7 +114,8 @@ def _details(stage, briefings, identity):
             (
                 what
                 for _, article in reversed(history)
-                if isinstance(article, ResearchCard) and (what := _text(article.what))
+                if isinstance(article, ResearchCard)
+                and (what := _supported_what(article))
             ),
             None,
         )
@@ -143,6 +155,8 @@ def _details(stage, briefings, identity):
                 category=_label(card.category, fallback="기타"),
                 briefing_date=day,
                 coverage_count=len(history),
+                summary=summary.text if summary else None,
+                coverage_relation=by_source.get(card.card_id, "first_coverage"),
                 detail_key=slug,
             )
         )
@@ -192,18 +206,26 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
             return "skipped"
         briefings = _briefings(data, research)
         cards = _index(briefings)
+        prior_cards, prior_aliases = {}, {}
         if (data / EDITORIAL_MANIFEST).is_file():
             try:
-                validate_editorial(data, research, cards)
+                previous = validate_editorial(data, research, cards)
             except (ValueError, OSError):
                 pass
             else:
-                return "skipped"
+                if previous.source_history_sha256 is not None:
+                    return "skipped"
+            try:
+                prior_cards, prior_aliases = read_identity_snapshot(data)
+            except (ValueError, OSError):
+                pass
 
         injection("editorial")
         identity = build_identity_index(
             briefings,
             overrides=load_identity_overrides(config / "merge_overrides.yaml"),
+            prior_cards=prior_cards,
+            prior_aliases=prior_aliases,
             **({"max_lookups": 0} if preview else {}),
         )
         _details(stage, briefings, identity)
@@ -229,6 +251,7 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
         manifest = EditorialManifestV1(
             schema_version="editorial-manifest-1.0",
             published_date=day,
+            source_history_sha256=research_history_sha256(research),
             published_at=now,
             **source_fields,
             files={

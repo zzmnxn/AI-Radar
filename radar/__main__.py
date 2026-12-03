@@ -38,6 +38,7 @@ from .prune import RETENTION_DAYS, prune
 from .publish import (
     EDITORIAL_MANIFEST,
     SnapshotConflict,
+    StageFailure,
     injection,
     reset_stage,
     transaction,
@@ -404,6 +405,16 @@ def main() -> None:
     run.add_argument(
         "--no-llm", action="store_true", help="Publish synthetic preview data locally"
     )
+    run.add_argument(
+        "--editorial-shadow",
+        action="store_true",
+        help="Run Editorial in shadow without publishing",
+    )
+    run.add_argument(
+        "--recorded-editorial",
+        type=Path,
+        help="Recorded Curator and Editor JSON for shadow replay",
+    )
     rebuild = commands.add_parser(
         "rewind", help="Drop publications from a date on so they can be rebuilt"
     )
@@ -430,6 +441,30 @@ def main() -> None:
         return
     if arguments.command == "run":
         data = arguments.data or Path("data")
+        if arguments.editorial_shadow:
+            from .editorial.curate import run_recorded_shadow
+
+            if (
+                arguments.recorded_editorial is None
+                or arguments.force
+                or arguments.no_llm
+            ):
+                parser.error(
+                    "--editorial-shadow requires --recorded-editorial and cannot publish"
+                )
+            try:
+                path, reused = run_recorded_shadow(
+                    data,
+                    arguments.recorded_editorial,
+                    Path("out/editorial-shadow"),
+                    arguments.date,
+                )
+            except (OSError, StageFailure, ValueError) as exc:
+                parser.exit(1, f"Editorial shadow failed ({type(exc).__name__})\n")
+            print(f"Editorial shadow {'reused' if reused else 'written'}: {path}")
+            return
+        if arguments.recorded_editorial is not None:
+            parser.error("--recorded-editorial requires --editorial-shadow")
         if arguments.no_llm and (
             arguments.data is None
             or data.resolve().is_relative_to(Path("data").resolve())

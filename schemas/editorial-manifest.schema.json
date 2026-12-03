@@ -33,6 +33,19 @@
       "title": "Schema Version",
       "type": "string"
     },
+    "source_history_sha256": {
+      "anyOf": [
+        {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source History Sha256"
+    },
     "source_run_id": {
       "minLength": 1,
       "pattern": "^[a-zA-Z0-9_./:#-]+$",

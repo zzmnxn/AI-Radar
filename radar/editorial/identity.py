@@ -182,8 +182,8 @@ def _identity(urls, overrides, crosslinks):
         candidates = set(proofs) or set(manual)
     if len(candidates) == 1:
         key = next(iter(candidates))
-        return key, proofs[key] | manual[key]
-    return None, set()
+        return key, proofs[key] | manual[key], True
+    return None, set(), bool(candidates)
 
 
 def _supported_releases(card, technology_id):
@@ -235,11 +235,14 @@ def build_identity_index(
     briefings: Iterable[Briefing | BriefingV2],
     *,
     overrides: Mapping[str, IdentityOverride] | None = None,
+    prior_cards: Mapping[str, tuple[str, list[str]]] | None = None,
+    prior_aliases: Mapping[str, str] | None = None,
     fetch=safe_get,
     max_lookups: int = MAX_LOOKUPS,
 ) -> IdentityIndex:
     """Build article membership, relationship evidence and old-ID redirects."""
     overrides = overrides or {}
+    prior_cards = prior_cards or {}
     rows = sorted(
         ((briefing.date, card) for briefing in briefings for card in briefing.cards),
         key=lambda row: (row[0], row[1].published_at or NO_TIMESTAMP, row[1].card_id),
@@ -258,7 +261,11 @@ def build_identity_index(
     previous = {}
     for _, card in rows:
         unresolved = f"unresolved:{card.card_id}"
-        technology, proof = _identity(urls[card.card_id], overrides, crosslinks)
+        technology, proof, has_candidates = _identity(
+            urls[card.card_id], overrides, crosslinks
+        )
+        if not has_candidates and card.card_id in prior_cards:
+            technology, proof = prior_cards[card.card_id]
         technology = technology or unresolved
         identities[card.card_id] = technology
         evidence[technology].update(proof)
@@ -276,6 +283,19 @@ def build_identity_index(
             new = f"gh:{next(iter(repos))}"
             if new in active:
                 aliases[old] = new
+    moved = defaultdict(set)
+    for card, (old, _) in prior_cards.items():
+        if card in identities:
+            moved[old].add(identities[card])
+    for old, targets in moved.items():
+        if old not in active and len(targets) == 1:
+            target = next(iter(targets))
+            if not target.startswith("unresolved:"):
+                aliases[old] = target
+    for old, previous_target in (prior_aliases or {}).items():
+        target = aliases.get(previous_target, previous_target)
+        if old not in active and target in active:
+            aliases.setdefault(old, target)
     return IdentityIndex(
         technology_by_card=identities,
         detail_keys={key: _detail_key(key) for key in sorted(active)},

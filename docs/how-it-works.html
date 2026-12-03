@@ -330,7 +330,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: 기술 상세에 구조화 설명 표시</span>
+    <span>마지막 반영: 녹화 응답으로 Editorial shadow 실행</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -892,7 +892,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>공개 파일 형식과 오프라인 검증</h3>
     <p class="files"><code>radar/editorial/models.py</code> · <code>schemas/editorial-*.schema.json</code> · <code>tests/fixtures/editorial/</code></p>
-    <p>Editorial은 날짜별 <code>feeds/YYYY-MM-DD.json</code>, 통합 <code>archive.json</code>, 기술별 <code>tech/&lt;safe-id&gt;.json</code>을 별도 <code>editorial/manifest.json</code>에 기록한다. 피드는 이야기·대화·비교 형식을 지원하며 비교의 양쪽에 각각 Claim ID를 담는다. 카드의 설명은 원본 Research 카드를 참조한다.</p>
+    <p>Editorial은 날짜별 <code>feeds/YYYY-MM-DD.json</code>, 통합 <code>archive.json</code>, 기술별 <code>tech/&lt;safe-id&gt;.json</code>을 별도 <code>editorial/manifest.json</code>에 기록한다. 통합 색인 항목에는 대표 카드의 소개 유형과 근거가 모두 확인된 한 줄 설명을 담는다. 전체 Research 브리핑 해시 목록의 지문이 바뀌면 최신 호가 같아도 Editorial을 다시 발행한다. 조회 증거가 없을 때 이전 발행에서 해시를 확인한 기술 ID를 재사용하며, 새로운 근거가 충돌하면 이전 ID를 자동 선택하지 않는다. 피드는 이야기·대화·비교 형식을 지원하며 비교의 양쪽에 각각 Claim ID를 담는다. 카드의 설명은 원본 Research 카드를 참조한다.</p>
     <p>오프라인 검사기는 파일 경로, 목록, 바이트 해시를 확인하고 피드를 원본 Research 실행 ID와 해시에 대조한다. 사실 문장은 연결된 Research 카드의 Claim ID를 가리켜야 한다. v1 카드는 목록과 이력에 포함할 수 있으며 검증된 사실의 근거는 v2 카드에서 가져온다. <code>validate-data</code>는 Research와 Editorial 상태를 각각 출력한다. Editorial만 잘못됐으면 기본 종료 코드는 0이며 <code>--strict</code>에서는 1이다.</p>
   </article>
   <article class="module">
@@ -906,6 +906,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/editorial/build.py</code> · <code>radar/publish.py</code> · <code>radar/__main__.py</code> · <code>web/vite.config.mjs</code> · <code>web/src/lib/editorial-data.ts</code> · <code>.github/workflows/daily.yml</code> · <code>.github/scripts/commit-data.sh</code></p>
     <p>Research 게시를 마친 뒤 공개 브리핑으로 기술 상세·통합 아카이브·별칭을 다시 만든다. 최신 피드는 등급과 점수 기준으로 최대 5장까지 고르고 원본 카드의 근거 있는 문장을 재사용한다. 새 Editorial 파일을 검증한 뒤 별도 저널로 교체하고 매니페스트를 마지막에 설치한다.</p>
     <p>Editorial 단계가 실패하면 실행 리포트에 기록한다. 같은 날짜에 다시 실행하면 Research 결과를 유지하며 실패하거나 원본과 불일치한 Editorial만 시도한다. Git rebase 뒤 원본이 달라지면 Editorial 변경을 원격 트리 기준으로 되돌린다. Vite는 불일치하거나 손상된 Editorial 세트를 배포에서 제외하고 상태 JSON과 Research 파일을 제공한다.</p>
+  </article>
+  <article class="module">
+    <h3>Editorial shadow 녹화 응답 실행</h3>
+    <p class="files"><code>radar/editorial/curate.py</code> · <code>radar/__main__.py</code> · <code>tests/fixtures/editorial/recorded/</code></p>
+    <p><code>python -m radar run --editorial-shadow --recorded-editorial 파일</code>은 발행된 Research와 Editorial을 검증한 뒤 녹화된 Curator 순위와 Editor 응답을 읽는다. 최대 다섯 장의 후보를 확인하고, 확인된 Claim ID가 맞지 않거나 구조·카드 참조가 잘못된 스토리를 제외한다. 제외한 수만큼 다음 후보를 한 번만 확인한다. 비교는 원본 카드의 <code>update_of</code> 쌍에서 이전과 이번 근거를 각각 확인한다.</p>
+    <p>결과와 제외 사유는 <code>out/editorial-shadow/YYYY-MM-DD.json</code>에 쓴다. 원본 이력, 공개 Editorial 매니페스트, 녹화 응답이 같으면 기존 결과를 재사용한다. 모델 호출은 0회이며, 공개 데이터와 Pages 빌드에는 shadow 출력이 들어가지 않는다.</p>
   </article>
 </section>
 

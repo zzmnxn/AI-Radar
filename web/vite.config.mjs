@@ -36,6 +36,12 @@ function addEditorial(files, research) {
         throw new Error("Editorial source mismatch");
       }
 
+      if (editorial.source_history_sha256 != null) {
+        const inputs = Object.keys(research.files).filter((path) => path.startsWith("briefings/")).sort()
+          .map((path) => `${path}:${research.files[path]}\n`).join("");
+        if (editorial.source_history_sha256 !== digest(inputs)) throw new Error("Editorial history mismatch");
+      }
+
       const staged = new Map();
       for (const [path, expected] of Object.entries(editorial.files)) {
         if (!editorialPaths.test(path) || path.endsWith("\n")) {

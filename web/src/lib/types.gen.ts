@@ -159,10 +159,12 @@ export type EditorialArchiveItemV1 = {
   "briefing_date": string;
   "category": string;
   "coverage_count": number;
+  "coverage_relation"?: "first_coverage" | "rediscovery" | "update" | null;
   "detail_key": string;
   "headline": string;
   "item_id": string;
   "representative_card_id": string;
+  "summary"?: string | null;
   "technology_id": string;
   "type": "technology_coverage";
 };
@@ -233,6 +235,7 @@ export type EditorialManifestV1 = {
   "published_at": string;
   "published_date": string;
   "schema_version": "editorial-manifest-1.0";
+  "source_history_sha256"?: string | null;
   "source_run_id": string;
   "source_sha256": string;
 };

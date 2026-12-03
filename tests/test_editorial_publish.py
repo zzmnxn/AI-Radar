@@ -28,6 +28,18 @@ def test_no_llm_zero_model_calls(tmp_path):
     manifest = json.loads((tmp_path / "editorial/manifest.json").read_bytes())
     assert "editorial/archive.json" in manifest["files"]
     assert any(path.startswith("editorial/tech/") for path in manifest["files"])
+    archive = json.loads((tmp_path / "editorial/archive.json").read_bytes())
+    for item in archive["items"]:
+        detail = json.loads(
+            (tmp_path / f"editorial/tech/{item['detail_key']}.json").read_bytes()
+        )
+        representative = next(
+            article
+            for article in detail["articles"]
+            if article["card_id"] == item["representative_card_id"]
+        )
+        assert item["summary"] == detail["summary"]["text"]
+        assert item["coverage_relation"] == representative["relation"]
     report = json.loads((ROOT / "out/run-log.json").read_bytes())["run"]
     assert report["calls"] == 0 and report["editorial"]["outcome"] == "ok"
 
@@ -188,3 +200,45 @@ def test_commit_data_rebase_source_mismatch_drops_editorial(tmp_path, remote_edi
         )
     else:
         assert not (data / "editorial/manifest.json").exists()
+
+
+def test_history_changes_rebuild_an_unchanged_latest_briefing(tmp_path):
+    from hashlib import sha256
+
+    from radar.editorial.build import publish_editorial
+    from radar.models import Manifest
+
+    assert preview(tmp_path).returncode == 0
+    root = json.loads((tmp_path / "manifest.json").read_bytes())
+    research = Manifest.model_validate(root).published
+    manifest_path = tmp_path / "editorial/manifest.json"
+    before = json.loads(manifest_path.read_bytes())
+    historical = json.loads((tmp_path / f"briefings/{research.date}.json").read_bytes())
+    historical["date"] = "2000-01-01"
+    historical["cards"][0]["card_id"] = "card_historical_fixture"
+    history_path = "briefings/2000-01-01.json"
+    payload = json.dumps(historical).encode()
+    (tmp_path / history_path).write_bytes(payload)
+    root["published"]["files"][history_path] = sha256(payload).hexdigest()
+    (tmp_path / "manifest.json").write_text(json.dumps(root))
+
+    assert cli(tmp_path, "validate-data", "--strict").returncode == 1
+    assert (
+        publish_editorial(
+            tmp_path,
+            research.date,
+            research.run_id,
+            preview=True,
+            config=ROOT / "config",
+        )
+        == "ok"
+    )
+    after = json.loads(manifest_path.read_bytes())
+    assert before["source_sha256"] == after["source_sha256"]
+    assert before["source_history_sha256"] != after["source_history_sha256"]
+    archive = json.loads((tmp_path / "editorial/archive.json").read_bytes())
+    assert any(
+        row["representative_card_id"] == "card_historical_fixture"
+        for row in archive["items"]
+    )
+    assert cli(tmp_path, "validate-data", "--strict").returncode == 0
