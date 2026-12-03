@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SaveButton } from "./saved-page";
 import { isoDay, techHash } from "./lib/archive";
-import { loadEditorial, loadEditorialArchive, loadEditorialTech, replaceTechnologyRoute, resolveTechnology } from "./lib/editorial-data";
-import { useResource } from "./lib/resource";
-import type { EditorialArchiveItemV1, EditorialTechV1, Manifest } from "./lib/types.gen";
+import { loadEditorialTech, replaceTechnologyRoute, resolveTechnology, type EditorialIndex } from "./lib/editorial-data";
+import { useResource, type Resource } from "./lib/resource";
+import type { EditorialArchiveItemV1, EditorialTechV1 } from "./lib/types.gen";
 
 const labels = { first_coverage: "첫 소개", rediscovery: "다시 소개", update: "업데이트" };
 
@@ -30,7 +31,9 @@ export function TechContent({ item, detail, related = [] }: {
   return <article className="tech-page">
     <a href="#explore">← Explore</a>
     <p className="muted tech-category">{item.category}</p>
-    <TechHeading>{detail.display_name}</TechHeading>
+    <div className="tech-title"><TechHeading>{detail.display_name}</TechHeading>
+      <SaveButton id={item.technology_id} name={detail.display_name} />
+    </div>
     {detail.summary ? <p className="tech-summary">{detail.summary.text}</p>
       : <p className="notice">아직 검증된 기능 설명이 없어요</p>}
     <section>
@@ -56,18 +59,18 @@ export function TechContent({ item, detail, related = [] }: {
   </article>;
 }
 
-export function TechPage({ manifest, detailKey }: { manifest: Manifest; detailKey: string }) {
+export function TechPage({ index, detailKey, retryIndex }: {
+  index: Resource<EditorialIndex | null>; detailKey: string; retryIndex: () => void;
+}) {
+  const editorial = index && "data" in index ? index.data : undefined;
   const [attempt, retry] = useState(0);
   const read = useCallback(async (signal: AbortSignal) => {
     if (!detailKey) return { status: "missing" } as const;
-    const snapshot = await loadEditorial(manifest, signal);
-    if (snapshot.status === "invalid") throw new Error("Invalid Editorial snapshot");
-    if (snapshot.status !== "ok") return { status: "not_published" } as const;
-
-    const archive = await loadEditorialArchive(snapshot.manifest, signal);
+    if (!editorial) return null;
+    const { archive, manifest } = editorial;
     const item = await resolveTechnology(archive, detailKey);
     if (!item) return { status: "missing" } as const;
-    const detail = await loadEditorialTech(snapshot.manifest, item.detail_key, signal);
+    const detail = await loadEditorialTech(manifest, item.detail_key, signal);
     if (detail.technology_id !== item.technology_id) throw new Error("Invalid Editorial technology ID");
 
     const related: { item: EditorialArchiveItemV1; label: string }[] = [];
@@ -81,7 +84,7 @@ export function TechPage({ manifest, detailKey }: { manifest: Manifest; detailKe
       if (related.length === 3) break;
     }
     return { status: "ok", item, detail, related } as const;
-  }, [manifest, detailKey, attempt]);
+  }, [editorial, detailKey, attempt]);
   const result = useResource(read);
   const data = result && "data" in result ? result.data : null;
   const canonical = data?.status === "ok" ? data.item.detail_key : null;
@@ -91,12 +94,14 @@ export function TechPage({ manifest, detailKey }: { manifest: Manifest; detailKe
 
   if (data?.status === "missing") return <TechMissing />;
   if (data?.status === "ok") return <TechContent key={data.item.detail_key} {...data} />;
+  const indexError = index && "error" in index;
+  const failed = indexError || (result && "error" in result);
   return <section className="tech-page">
     <a href="#explore">← Explore</a>
     <h1>기술 상세</h1>
-    <p role="status">{data?.status === "not_published" ? "아직 공개된 기술 색인이 없어요."
-      : result ? "기술 상세를 불러오지 못했어요." : "불러오는 중입니다."}</p>
-    {result && "error" in result && <button type="button" onClick={() => retry((value) => value + 1)}>다시 시도</button>}
+    <p role="status">{editorial === null ? "아직 공개된 기술 색인이 없어요."
+      : failed ? "기술 상세를 불러오지 못했어요." : "불러오는 중입니다."}</p>
+    {failed && <button type="button" onClick={indexError ? retryIndex : () => retry((value) => value + 1)}>다시 시도</button>}
     <p><a href="#archive">날짜별 브리핑 보기 →</a></p>
   </section>;
 }

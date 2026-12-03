@@ -5,6 +5,7 @@ export const defaultExploreFilters: ExploreFilters = { q: "", cat: "", sort: "la
 
 export type Route =
   | { page: "today" }
+  | { page: "saved" }
   | { page: "archive"; date: string | null }
   | { page: "explore"; filters: ExploreFilters }
   | { page: "tech"; key: string };
@@ -28,6 +29,7 @@ export function techHash(key: string) {
 }
 
 export function readRoute(hash: string): Route {
+  if (hash === "#saved") return { page: "saved" };
   if (hash.startsWith("#tech/") || hash === "#tech") {
     try {
       return { page: "tech", key: decodeURIComponent(hash.slice("#tech/".length)) };

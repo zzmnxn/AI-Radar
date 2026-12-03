@@ -5,6 +5,8 @@ import type { EditorialArchiveV1, EditorialFeedV1, EditorialManifestV1, Editoria
 const base = import.meta.env?.BASE_URL ?? "/";
 const options = { cache: "no-store", headers: { Accept: "application/json" } } as const;
 
+export type EditorialIndex = { manifest: EditorialManifestV1; archive: EditorialArchiveV1 };
+
 export type EditorialSnapshot =
   | { status: "ok"; manifest: EditorialManifestV1 }
   | { status: "invalid" | "not_published" };

@@ -513,3 +513,23 @@ blockquote { padding: .25rem .8rem; font-size: .95rem; }
 .tech-history { list-style: none; padding: 0; }
 .tech-history li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; padding-block: .5rem; }
 .tech-history time { font-family: var(--mono); color: var(--muted); }
+
+.explore-list li, .tech-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.explore-list li > div { padding: 1rem 0; overflow-wrap: anywhere; }
+.explore-list li > a { flex: 1; }
+.save-button, .saved-remove {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.save-button { font-size: 1.35rem; }
+.save-button[aria-pressed="true"] { border-color: var(--olive); }
+.saved-remove { padding-inline: .65rem; }
+.saved-removed h2 { color: var(--muted); }
+.research-actions { display: flex; align-items: center; gap: .75rem; padding: 0 0 .5rem 3rem; }
+.research-actions a { display: inline-flex; align-items: center; min-height: 44px; }

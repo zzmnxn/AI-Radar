@@ -1,33 +1,16 @@
-import { useCallback, useState } from "react";
+import { SaveButton } from "./saved-page";
 import { DataMessage } from "./archive-page";
 import { defaultExploreFilters, techHash, type ExploreFilters } from "./lib/archive";
-import { loadEditorial, loadEditorialArchive } from "./lib/editorial-data";
-import { useResource } from "./lib/resource";
-import type { EditorialArchiveV1, Manifest } from "./lib/types.gen";
+import type { EditorialIndex } from "./lib/editorial-data";
+import type { Resource } from "./lib/resource";
 
-export function Explore({ manifest, filters, onFilters }: {
-  manifest: Manifest;
-  filters: ExploreFilters;
-  onFilters: (filters: ExploreFilters) => void;
-}) {
-  const [attempt, setAttempt] = useState(0);
-  const read = useCallback(async (signal: AbortSignal) => {
-    const snapshot = await loadEditorial(manifest, signal);
-    if (snapshot.status === "invalid") throw new Error("Invalid Editorial snapshot");
-    return snapshot.status === "ok" ? loadEditorialArchive(snapshot.manifest, signal) : null;
-  }, [manifest]);
-  return <ExploreResults key={attempt} read={read} filters={filters} onFilters={onFilters}
-    retry={() => setAttempt((value) => value + 1)} />;
-}
-
-function ExploreResults({ read, filters, onFilters, retry }: {
-  read: (signal: AbortSignal) => Promise<EditorialArchiveV1 | null>;
+export function Explore({ result, filters, onFilters, retry }: {
+  result: Resource<EditorialIndex | null>;
   filters: ExploreFilters;
   onFilters: (filters: ExploreFilters) => void;
   retry: () => void;
 }) {
-  const result = useResource(read);
-  const archive = result && "data" in result ? result.data : null;
+  const archive = result && "data" in result ? result.data?.archive : null;
   const categories = [...new Set(archive?.items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "ko"));
   const terms = filters.q.normalize("NFKC").toLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = archive?.items.filter((item) => {
@@ -66,6 +49,7 @@ function ExploreResults({ read, filters, onFilters, retry }: {
             <p>{item.category} · Radar <time dateTime={item.briefing_date}>{item.briefing_date}</time>
               {item.coverage_count > 1 && ` · 소개 ${item.coverage_count}회`}</p>
           </a>
+          <SaveButton id={item.technology_id} name={item.headline} />
         </li>)}
       </ul> : <>
         <p>찾는 기술이 없어요.</p>

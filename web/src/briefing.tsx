@@ -144,7 +144,9 @@ const run = (item: { agent: string; slot: string }) => `${agents[item.agent] ?? 
 
 type ItemState = { open: boolean; onToggle: (open: boolean) => void; onHover: (on: boolean) => void };
 
-function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { card: ResearchCard; index: number }) {
+function ResearchItem({ card, index, open, onToggle, onHover, actions }: ItemState & {
+  card: ResearchCard; index: number; actions?: React.ReactNode;
+}) {
   const sentences = (items: ResearchCard["what"]) => <Sentences items={items.map((item) => item.text)} />;
   return (
     <li className={`item ring-${cardRing(card)}`} id={card.card_id}
@@ -198,6 +200,7 @@ function ResearchItem({ card, index, open, onToggle, onHover }: ItemState & { ca
           </details>
         </div>
       </details>
+      {actions && <div className="research-actions">{actions}</div>}
     </li>
   );
 }
@@ -215,7 +218,9 @@ function CoverageNotice({ coverage }: { coverage: BriefingV2["coverage"] }) {
   );
 }
 
-export function Edition({ briefing, success, archived = false }: { briefing: AnyBriefing; success?: string; archived?: boolean }) {
+export function Edition({ briefing, success, archived = false, researchActions }: {
+  briefing: AnyBriefing; success?: string; archived?: boolean; researchActions?: (id: string) => React.ReactNode;
+}) {
   const cards: (Card | ResearchCard)[] = byImportance<Card | ResearchCard>(briefing.cards);
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [hovered, setHovered] = useState<string | null>(null);
@@ -267,7 +272,7 @@ export function Edition({ briefing, success, archived = false }: { briefing: Any
         <div className="signals-heading"><div><span>DAILY SIGNALS</span><h2>{section.title}</h2></div><span>{section.members.length}건 · 중요도순</span></div>
         <ol className="items" aria-label={section.title}>
           {section.members.map((card) => "tier" in card
-            ? <ResearchItem key={card.card_id} card={card} index={cards.indexOf(card)} {...itemState(card.card_id)} />
+            ? <ResearchItem key={card.card_id} card={card} actions={researchActions?.(card.card_id)} index={cards.indexOf(card)} {...itemState(card.card_id)} />
             : <Item key={card.card_id} card={card} index={cards.indexOf(card)} {...itemState(card.card_id)} />)}
         </ol>
       </section>)}

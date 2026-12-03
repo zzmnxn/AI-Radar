@@ -7,6 +7,7 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
+let SavedPage: any, SavedContext: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 before(async () => {
   server = await createServer({
@@ -14,6 +15,7 @@ before(async () => {
     server: { middlewareMode: true, hmr: false, ws: false },
     appType: "custom", logLevel: "error",
   });
+  ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
@@ -155,4 +157,18 @@ test("old ID resolves to the canonical detail key and unknown ID stays missing",
   replaceTechnologyRoute(history, "unresolved:old", technology.detail_key);
   replaceTechnologyRoute(history, technology.detail_key, technology.detail_key);
   assert.deepEqual(calls, [[null, "", "#tech/gh-owner-repo-canonical"]]);
+});
+
+test("Saved keeps names for removed items and waits for a verified index before marking them removed", () => {
+  const saved = {
+    writable: false,
+    entries: [{ technology_id: "gh:org/removed", saved_at: "2026-12-03T00:00:00Z", schema_version: 2, display_name: "Removed tool" }],
+  };
+  const page = (archive?: { items: unknown[] }) => html(SavedContext.Provider, {
+    value: saved, children: createElement(SavedPage, { archive, indexStatus: archive ? "ready" : "error" }),
+  });
+  assert.match(page({ items: [] }), /Removed tool.*더 이상 공개되지 않은 기술/);
+  assert.match(page({ items: [] }), /목록에서 지우기/);
+  assert.match(page(), /이 탭에서만 기억해요/);
+  assert.doesNotMatch(page(), /더 이상 공개되지 않은 기술/);
 });
