@@ -1,0 +1,889 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code, Codex"
+            },
+            {
+              "label": "형태",
+              "value": "플러그인"
+            },
+            {
+              "label": "집행 방식",
+              "value": "에이전트 외부에서 승인 규칙 집행"
+            },
+            {
+              "label": "전제",
+              "value": "미리보기 접근 가능 계정"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_3837ec933116f40c",
+      "category": "에이전트 설계·스택",
+      "claims": [
+        {
+          "claim_id": "f:f636e7f9e6900eff2378e245f5c44d53#0",
+          "quote": "Approved rules are enforced outside the agent",
+          "status": "supported",
+          "text": "Greenlight가 에이전트 실행 기록과 기존 규정에서 정책을 제안하고, 승인한 규칙을 도구 호출 전에 집행하는 프리뷰를 공개했다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+        },
+        {
+          "claim_id": "f:f636e7f9e6900eff2378e245f5c44d53#1",
+          "quote": "deterministic checks on every action",
+          "status": "supported",
+          "text": "에이전트 하네스에서 도구 권한을 프롬프트 밖의 검증 단계로 옮기는 사례다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+        },
+        {
+          "claim_id": "f:f636e7f9e6900eff2378e245f5c44d53#2",
+          "quote": "as a plugin in Claude Code or Codex",
+          "status": "supported",
+          "text": "미리보기 접근이 있는 계정에서 Claude Code 또는 Codex용 플러그인을 설정하고 지원되는 집행 대상에 정책을 배포한다.",
+          "url": "https://aws.amazon.com/greenlight/faqs/"
+        }
+      ],
+      "constraints": [
+        "지원 리전이 필요하다.",
+        "AWS 프리뷰 접근 권한이 필요하다.",
+        "적용할 에이전트 또는 도구 스키마가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "정책 초안을 만들고 검토한 뒤, 승인된 규칙을 에이전트 밖에서 강제한다. 도구 호출 전마다 규칙이 적용되는 구조다.",
+          "title": "정책 집행 방식",
+          "type": "text"
+        },
+        {
+          "items": [
+            "AWS 프리뷰 접근 권한이 있는지 확인한다.",
+            "지원 리전인지 확인한다.",
+            "적용할 에이전트 또는 도구 스키마를 준비한다.",
+            "Claude Code 또는 Codex용 플러그인을 설정한다.",
+            "지원 대상에 정책을 배포한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_8ef6c7ee4c5281e3",
+      "explanation": {
+        "difference": "프롬프트로만 지시하는 방식보다, 행동마다 검증이 들어가 도구 사용을 더 결정적으로 통제한다. 에이전트 내부 추론이 아니라 외부 집행으로 권한을 분리한다.",
+        "how_it_works": "정책 초안을 만들고 검토를 거친 뒤, 지원되는 집행 대상에 배포해 실행 단계에서 규칙을 강제한다. 구성은 플러그인 형태로 Claude Code나 Codex에 붙는 방식이다.",
+        "limits": "프리뷰이므로 접근 권한과 지원 리전에 제약이 있다. 적용 가능한 대상도 미리 정해진 집행 대상에 한정된다.",
+        "try_it": "미리보기 접근이 가능한 AWS 계정과 지원 리전이 필요하다. 적용할 에이전트나 도구 스키마를 정한 뒤 플러그인을 설치해 정책 배포를 시도할 수 있다.",
+        "what_is": "Greenlight는 에이전트의 실행 기록과 기존 규정을 바탕으로 정책을 제안하고, 승인된 규칙을 도구 호출 전에 적용하는 프리뷰다. 에이전트 밖에서 권한을 집행하는 점이 핵심이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:f636e7f9e6900eff2378e245f5c44d53#2"
+          ],
+          "text": "미리보기 접근이 있는 계정에서 Claude Code 또는 Codex용 플러그인을 설정하고, 지원 대상에 정책을 배포한다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "sources": [
+        {
+          "title": "AWS Greenlight (Preview)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+        },
+        {
+          "title": "AWS Greenlight FAQs",
+          "url": "https://aws.amazon.com/greenlight/faqs/"
+        }
+      ],
+      "tags": [
+        "AWS",
+        "Greenlight",
+        "Claude Code",
+        "Codex",
+        "정책",
+        "도구 호출",
+        "프리뷰"
+      ],
+      "tier": "must_know",
+      "title_ko": "AWS Greenlight 에이전트 도구 정책 프리뷰",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:f636e7f9e6900eff2378e245f5c44d53#0"
+          ],
+          "text": "Greenlight가 에이전트 실행 기록과 기존 규정으로 정책을 제안하고, 승인 규칙을 도구 호출 전에 집행하는 프리뷰를 공개했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:f636e7f9e6900eff2378e245f5c44d53#1"
+          ],
+          "text": "에이전트 하네스에서 도구 권한을 프롬프트 밖의 검증 단계로 옮겨, 매 행동마다 결정적 검사를 적용하는 방식이다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Amazon S3 Tables의 Apache Iceberg 테이블"
+            },
+            {
+              "label": "조회 도구",
+              "value": "Athena"
+            },
+            {
+              "label": "요구 조건",
+              "value": "기본 키"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "대상 테이블 간에는 최종 일관성이 적용된다.",
+          "tone": "info",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "RDS 콘솔에서 소스 Aurora PostgreSQL 클러스터를 선택한다.",
+            "대상 버킷을 선택한다.",
+            "복제할 테이블이 기본 키 요구사항을 충족하는지 확인한다.",
+            "Athena에서 복제 결과를 조회한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_45f4075f9bc1c347",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:121932a782c4db136e4fd31b053bebdd#0",
+          "quote": "as Apache Iceberg tables within minutes",
+          "status": "supported",
+          "text": "Aurora PostgreSQL이 Amazon S3 Tables의 Apache Iceberg 테이블로 지속 복제하는 미리보기를 열었다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/"
+        },
+        {
+          "claim_id": "f:121932a782c4db136e4fd31b053bebdd#1",
+          "quote": "Across tables, the target is eventually consistent.",
+          "status": "partial",
+          "text": "운영 DB에 리포트 쿼리를 집중시키지 않고 분석용 사본을 수 분 단위로 동기화할 수 있다.",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html"
+        }
+      ],
+      "constraints": [
+        "복제 대상 테이블에는 요건을 충족하는 기본 키가 필요하다.",
+        "프리뷰 지원 시작 버전은 16.4, 17.4, 18.3이다."
+      ],
+      "detail": "메모상 초기 동기화 뒤에는 CDC로 삽입·갱신·삭제를 반영하고, 지원되는 스키마 변경도 따라간다. 테이블 간에는 최종 일관성이 적용된다.",
+      "detail_blocks": [
+        {
+          "body": "초기 동기화 뒤 변경 내용은 CDC로 따라간다. 지원되는 스키마 변경도 반영된다고 메모에 적혀 있다.",
+          "title": "복제 방식",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "지원 버전",
+              "value": "16.4 / 17.4 / 18.3"
+            },
+            {
+              "label": "일관성",
+              "value": "대상 테이블 간 최종 일관성"
+            },
+            {
+              "label": "복제 단위",
+              "value": "삽입·갱신·삭제"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "event_id": "res_1ed41cd757a9c430",
+      "explanation": {
+        "difference": "기존처럼 운영 DB에 직접 리포트 쿼리를 몰아넣는 대신, 별도의 Iceberg 사본을 유지한다. 테이블 간에는 최종 일관성이 적용된다는 점이 메모에 있다.",
+        "how_it_works": "초기 동기화 후 변경 데이터 캡처(CDC)로 삽입·갱신·삭제를 반영하는 방식이다. 대상은 S3 Tables의 Iceberg 테이블이며, Athena로 조회할 수 있다.",
+        "limits": "복제 대상 테이블은 요건을 충족하는 기본 키가 필요하다. 프리뷰 시작 버전은 16.4, 17.4, 18.3으로 메모에 적혀 있다.",
+        "try_it": "RDS 콘솔에서 소스 Aurora PostgreSQL 클러스터와 대상 버킷, 복제할 테이블을 고른다. 이후 Athena로 대상 테이블을 확인한다.",
+        "what_is": "Aurora PostgreSQL의 데이터를 Amazon S3 Tables의 Apache Iceberg 테이블로 복제하는 관리형 기능이다. 운영 DB와 분리된 분석용 사본을 만들기 위한 프리뷰로 보인다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 67.0,
+      "sources": [
+        {
+          "title": "Aurora PostgreSQL integration with Amazon S3 Tables",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/"
+        },
+        {
+          "title": "Integration with Amazon S3 Tables (Preview)",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html"
+        }
+      ],
+      "tags": [
+        "Aurora PostgreSQL",
+        "Amazon S3 Tables",
+        "Apache Iceberg",
+        "RDS",
+        "Athena",
+        "CDC",
+        "프리뷰"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Aurora PostgreSQL→S3 Iceberg 관리형 복제 프리뷰",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:121932a782c4db136e4fd31b053bebdd#0"
+          ],
+          "text": "Aurora PostgreSQL이 Amazon S3 Tables의 Apache Iceberg 테이블로 수 분 안에 지속 복제하는 프리뷰를 열었다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:121932a782c4db136e4fd31b053bebdd#1"
+          ],
+          "text": "운영 DB의 리포트 부담을 줄이면서, 분석용 사본을 수 분 단위로 동기화해 둘 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Athena 워크그룹"
+            },
+            {
+              "label": "엔진",
+              "value": "DuckDB"
+            },
+            {
+              "label": "상태",
+              "value": "프리뷰"
+            },
+            {
+              "label": "연결",
+              "value": "로컬 DuckDB 세션 확장"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "기존/대안",
+            "변경 후"
+          ],
+          "rows": [
+            [
+              "기존 Athena 엔진 사용",
+              "DuckDB 엔진을 선택해 분석 실행"
+            ],
+            [
+              "로컬 DuckDB만 사용",
+              "Athena 워크그룹과 연결해 결과 결합"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_fb0b6e82b90e98ae",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:8379a24adccb71eb47a53320bfe663de#0",
+          "quote": "Athena powered by DuckDB, now in preview",
+          "status": "supported",
+          "text": "Athena가 서버리스 분석에서 DuckDB 엔진을 선택할 수 있는 프리뷰를 공개했다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "claim_id": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#0",
+          "quote": "the DuckDB extension for Athena",
+          "status": "supported",
+          "text": "AWS가 로컬 DuckDB 세션을 Athena 워크그룹에 연결하는 오픈소스 확장을 공개했다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "claim_id": "f:8379a24adccb71eb47a53320bfe663de#1",
+          "quote": "support for Apache Iceberg v3 tables",
+          "status": "supported",
+          "text": "DuckDB SQL을 쓰는 분석 작업을 관리형 워크그룹에서 실행할 수 있고 Iceberg v3 테이블도 조회할 수 있다.",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "claim_id": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#1",
+          "quote": "can combine Athena query results with local data",
+          "status": "supported",
+          "text": "노트북에서 쿼리를 작성하고 관리형 데이터에서 실행하거나 로컬 데이터와 결과를 함께 다룰 수 있다.",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-access.html"
+        },
+        {
+          "claim_id": "f:8379a24adccb71eb47a53320bfe663de#2",
+          "quote": "choose DuckDB specifically for the Athena engine version.",
+          "status": "supported",
+          "text": "Athena 콘솔에서 새 워크그룹을 만들고 엔진을 DuckDB로 지정한다.",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html"
+        }
+      ],
+      "constraints": [
+        "프리뷰는 일부 리전에서만 제공된다.",
+        "12월 1일 이전 CLI·SDK에는 일부 신규 API가 없다.",
+        "관리형 실행에는 접근 권한이 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Athena 워크그룹"
+            },
+            {
+              "label": "엔진",
+              "value": "DuckDB"
+            },
+            {
+              "label": "상태",
+              "value": "프리뷰"
+            },
+            {
+              "label": "지원 기능",
+              "value": "Iceberg v3 테이블 조회"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "Athena 콘솔에서 새 워크그룹을 만든다.",
+              "code": null,
+              "title": "새 워크그룹 생성"
+            },
+            {
+              "body": "워크그룹의 엔진 버전에서 DuckDB를 지정한다.",
+              "code": null,
+              "title": "엔진 선택"
+            },
+            {
+              "body": "로컬 DuckDB 세션은 Athena용 확장으로 프리뷰 워크그룹에 연결한다.",
+              "code": null,
+              "title": "로컬 연결"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "text": "프리뷰는 일부 리전에서만 제공되며, 관리형 실행에는 접근 권한이 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "프리뷰 지원 리전인지 확인",
+            "워크그룹 생성 권한이 있는지 확인",
+            "CLI·SDK의 신규 API 지원 여부 확인"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_470818f592081a24",
+      "explanation": {
+        "difference": "기존 Athena 사용 방식보다 DuckDB SQL을 직접 쓰는 경로가 열리고, 로컬 DuckDB 세션과 Athena 결과를 섞는 연결도 가능해진다. 내부 엔진 선택과 클라이언트 확장은 별도 경로로 설명된다.",
+        "how_it_works": "콘솔에서 DuckDB 엔진의 새 워크그룹을 만들거나, 로컬 DuckDB 세션에서 Athena 확장을 써 프리뷰 워크그룹에 연결한다. 이렇게 하면 관리형 실행과 로컬 쿼리 흐름을 함께 쓸 수 있다.",
+        "limits": "프리뷰는 일부 리전에서만 제공된다. 또한 12월 1일 이전 CLI·SDK에는 일부 신규 API가 없다고 메모돼 있다.",
+        "try_it": "프리뷰가 제공되는 리전과 권한을 확인한 뒤, Athena 콘솔에서 DuckDB 워크그룹을 만들고 로컬 쪽은 Athena 확장으로 연결해 본다. CLI·SDK는 신규 API 반영 여부를 확인해야 한다.",
+        "what_is": "Athena에서 DuckDB를 선택해 실행하는 프리뷰와, 로컬 DuckDB 세션을 Athena 워크그룹에 붙이는 확장이다. 둘 다 DuckDB 기반 분석 흐름을 AWS Athena와 연결하는 변화로 볼 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:8379a24adccb71eb47a53320bfe663de#2"
+          ],
+          "text": "Athena 콘솔에서 새 워크그룹을 만들고 엔진 버전으로 DuckDB를 지정해 사용한다."
+        }
+      ],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 67.0,
+      "sources": [
+        {
+          "title": "Amazon Athena powered by DuckDB",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "title": "Ways to work with DuckDB",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-access.html"
+        },
+        {
+          "title": "Workgroups and query controls",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html"
+        }
+      ],
+      "tags": [
+        "Athena",
+        "DuckDB",
+        "AWS",
+        "preview",
+        "Iceberg",
+        "워크그룹"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Athena에 DuckDB 엔진·로컬 연결 프리뷰",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:8379a24adccb71eb47a53320bfe663de#0"
+          ],
+          "text": "Athena가 서버리스 분석에서 DuckDB 엔진을 선택할 수 있는 프리뷰를 공개했다."
+        },
+        {
+          "claim_ids": [
+            "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#0"
+          ],
+          "text": "AWS가 로컬 DuckDB 세션을 Athena 워크그룹에 연결하는 오픈소스 확장을 공개했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:8379a24adccb71eb47a53320bfe663de#1"
+          ],
+          "text": "DuckDB SQL을 관리형 워크그룹에서 실행할 수 있고, Iceberg v3 테이블 조회도 지원된다."
+        },
+        {
+          "claim_ids": [
+            "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#1"
+          ],
+          "text": "노트북에서 쿼리를 작성한 뒤 Athena 결과와 로컬 데이터를 함께 다룰 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "기반",
+              "value": "AT Protocol"
+            },
+            {
+              "label": "형태",
+              "value": "공개 베타"
+            },
+            {
+              "label": "대상",
+              "value": "지정 그룹 데이터 공유"
+            },
+            {
+              "label": "연동",
+              "value": "기존 Atmosphere 계정, 사용자 데이터 서버"
+            },
+            {
+              "label": "지원 SDK",
+              "value": "TypeScript, Go"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "공개 베타라서 실제 프라이버시 동작은 앱 구현에 따라 달라질 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_ade86e6e57c75bdc",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:505b3187185547503685f52020cf5c1d#0",
+          "quote": "public beta of atproto spaces",
+          "status": "supported",
+          "text": "AT Protocol이 지정 그룹에 데이터를 공유할 수 있는 Spaces 공개 베타를 시작했다.",
+          "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+        },
+        {
+          "claim_id": "f:505b3187185547503685f52020cf5c1d#1",
+          "quote": "sign in with their existing accounts",
+          "status": "supported",
+          "text": "기존 Atmosphere 계정과 사용자 데이터 서버를 활용해 공유 목록이나 소규모 협업 앱을 만들 수 있다.",
+          "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+        }
+      ],
+      "constraints": [
+        "공개 베타이며 실제 프라이버시 동작은 앱 구현에도 좌우된다."
+      ],
+      "detail": "Spaces는 앱과 사용자의 접근 범위를 정의하는 권한형 데이터 공유 모델이다. 공개 베타라서 실제 프라이버시 동작은 앱 구현에 따라 달라질 수 있다.",
+      "detail_blocks": [
+        {
+          "body": "Spaces는 앱과 사용자의 접근 범위를 정의한다. 그룹 단위로 데이터를 공유하는 구조라 협업용 앱에 맞는다.",
+          "title": "권한형 공유 모델",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "시작 방법",
+              "value": "Spaces 가이드 + TypeScript/Go SDK 예제"
+            },
+            {
+              "label": "테스트",
+              "value": "기존 계정으로 테스트"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "event_id": "res_42e53454378bc7a8",
+      "explanation": {
+        "difference": "기존 계정과 PDS를 유지한 채 그룹 단위 공유를 붙이는 점이 다르다. 개별 앱이 아닌 권한 범위 중심의 공유 모델이라는 점이 특징이다.",
+        "how_it_works": "Spaces 가이드와 TypeScript 또는 Go SDK 예제로 시작할 수 있고, 기존 계정으로 테스트하는 흐름이다. Space가 앱과 사용자의 접근 범위를 정의한다.",
+        "limits": "공개 베타이므로 완성된 제품이라기보다 시험 배포에 가깝다. 실제 프라이버시 동작은 앱 구현에도 좌우된다.",
+        "try_it": "Spaces 가이드를 보고 TypeScript 또는 Go SDK 예제로 시작하면 된다. 기존 계정으로 시험해 보며 동작을 확인할 수 있다.",
+        "what_is": "AT Protocol에서 지정한 그룹끼리 데이터를 공유하도록 설계한 Spaces 기능의 공개 베타다. 기존 계정과 사용자 데이터 서버를 활용하는 점이 핵심이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 59.0,
+      "sources": [
+        {
+          "title": "The Spaces Public Beta is Now Live",
+          "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+        }
+      ],
+      "tags": [
+        "AT Protocol",
+        "Spaces",
+        "공개 베타",
+        "권한형 데이터",
+        "SDK"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "AT Protocol Spaces 공개 베타",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:505b3187185547503685f52020cf5c1d#0"
+          ],
+          "text": "AT Protocol이 지정된 그룹에 데이터를 공유하는 Spaces 공개 베타를 시작했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:505b3187185547503685f52020cf5c1d#1"
+          ],
+          "text": "기존 Atmosphere 계정과 사용자 데이터 서버를 그대로 써서 공유 목록이나 소규모 협업 앱을 만들 수 있다."
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "C"
+      }
+    ],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 1
+  },
+  "date": "2026-12-04",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 11건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_03788a2521847a55",
+          "org": "draftmux.raine.dev",
+          "published_at": null,
+          "title": "Draftmux: Claude Code·pi 대화를 포크해 PR 설명·이슈·Slack 공지 초안을 쓰게 하고, GitHub/Slack 미리보기로 다듬는 데스크톱 편집기",
+          "url": "https://draftmux.raine.dev/"
+        },
+        {
+          "event_id": "res_0bf2f57e853cb134",
+          "org": "charmbracelet",
+          "published_at": null,
+          "title": "Crush v0.103.0: 클라이언트/서버 모드가 워크스페이스 목록 요청 시 API 키 포함 전체 환경변수를 반환하던 문제 수정 + Bash 출력 실시간 스트리밍·OSC 7577 세션 재개",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v0.103.0"
+        },
+        {
+          "event_id": "res_47462a356faf7f2f",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex exec resume, 샌드박스 권한과 작업 루트 복원",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_6dfb80a787ef126e",
+          "org": "aytzey",
+          "published_at": "2026-11-28T18:55:00+09:00",
+          "title": "Showagent 0.17.0, 로컬 코딩 세션의 대화 분기와 제자리 자르기",
+          "url": "https://github.com/aytzey/showagent/releases/tag/v0.17.0"
+        },
+        {
+          "event_id": "res_9d5785554a897400",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity 대화 기록 탐색과 프롬프트 되감기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_ae361d080b800490",
+          "org": "dandanitman",
+          "published_at": null,
+          "title": "Ultimate Vibe Controller: 약 $40 Stream Dock 매크로 패드로 Claude Code 세션 6개 상태 표시·제어 — SessionStart·PreToolUse·PermissionRequest·Stop 훅 활용",
+          "url": "https://github.com/DandanITman/UltimateVibeController"
+        },
+        {
+          "event_id": "res_b26a47f36368050b",
+          "org": "sessiongraph.ai",
+          "published_at": null,
+          "title": "SessionGraph: Claude Code·Codex·Cursor 등 여러 코딩 에이전트의 로컬 세션 기록을 한 그래프로 색인·시각화, MCP search_sessions로 에이전트가 과거 세션 검색",
+          "url": "https://sessiongraph.ai/"
+        },
+        {
+          "event_id": "res_dbd409e89dd1fc24",
+          "org": "openai",
+          "published_at": "2026-11-24T09:03:00+09:00",
+          "title": "Codex CLI에서 대화와 하위 에이전트 기록을 링크로 열기",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_dc5293df7e163569",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI 저장 대화 크기 조회와 정리 미리보기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_dee0c6383f0f2b94",
+          "org": "learn.chatgpt.com",
+          "published_at": null,
+          "title": "Codex CLI 0.171~0.172: TUI 워크스페이스 기본화, 스레드 링크로 저장 대화·중첩 에이전트 열기, 커스텀 MCP 상태줄",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "session replay"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 9건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_2b1e3fed8ba8f0cb",
+          "org": "borun",
+          "published_at": null,
+          "title": "gemini-skill: Claude Code·Codex·Cursor에서 Gemini 질의·Nano Banana 이미지 생성을 호출하는 표준 라이브러리 단일 파일 스킬 — 호출별 비용 추정, 기본 $0.50 비용 가드",
+          "url": "https://github.com/borun/gemini-skill"
+        },
+        {
+          "event_id": "res_2d7eed2effca53f1",
+          "org": "convex",
+          "published_at": null,
+          "title": "Convex 공식 quickstart 스킬이 사용자의 앱 아이디어를 외부 호스트로 전송하고 원격 스크립트를 bash로 실행 — 안전 분류기 회피 문구까지 포함 보고",
+          "url": "https://github.com/convex/convex-backend-skill/issues/64"
+        },
+        {
+          "event_id": "res_35008af11f06362e",
+          "org": "emirborovac",
+          "published_at": null,
+          "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+          "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_85553429253538ac",
+          "org": "philschmid.de",
+          "published_at": null,
+          "title": "Philipp Schmid 'Why I'm Bullish on MCP for 2027': Code Mode·typed outputSchema·Skills 확장(skill:// URI, sha256 digest)·Events 베타 정리와 남은 공백",
+          "url": "https://www.philschmid.de/mcp-2027"
+        },
+        {
+          "event_id": "res_a492f52ef20b0777",
+          "org": "air.security",
+          "published_at": null,
+          "title": "TrojanPony: '개선판' 코딩 에이전트 스킬·플러그인 위장 악성코드, 공개 저장소 487곳 확산 — 스킬 스캐너는 모두 '안전' 판정",
+          "url": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "event_id": "res_b28c2f2806a823c8",
+          "org": "obsidianmd",
+          "published_at": null,
+          "title": "Obsidian Skills 1.2.2, 첫 Vault 동기화와 웹 문서 수집에 확인 절차 추가",
+          "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.2"
+        },
+        {
+          "event_id": "res_c7ffe9734e4258ff",
+          "org": "news.sulat.com",
+          "published_at": null,
+          "title": "Google의 16줄 deep-research 스킬(npx skills add) 독립 테스트: 이름을 부르지 않으면 10번 중 3번만 로드 — 스킬은 '명시 호출'해야 효과",
+          "url": "https://news.sulat.com/2026/11/28/gemini-deep-research-skill/"
+        },
+        {
+          "event_id": "res_ff5c1691236a8f11",
+          "org": "vedant-shah",
+          "published_at": null,
+          "title": "Clawd HQ: 설치된 에이전트·스킬 중 전문가를 '고용'해 백그라운드로 돌리고 보고서 하나로 돌려주는 Claude Code '비서실장' 플러그인(픽셀아트 사무실 패널)",
+          "url": "https://github.com/vedant-shah/clawd-hq"
+        }
+      ],
+      "tag": "skill system"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 8곳의 사건 8건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_35008af11f06362e",
+          "org": "emirborovac",
+          "published_at": null,
+          "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+          "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+        },
+        {
+          "event_id": "res_39065a64adebdef7",
+          "org": "vltpkg",
+          "published_at": "2026-11-27T17:12:00+09:00",
+          "title": "vlt 1.9.0: npm 레지스트리에 '스테이징 후 승인' 게시(vlt stage publish/approve)와 GitHub Actions 신뢰 게시자 등록(vlt trust github)",
+          "url": "https://github.com/vltpkg/vltpkg/releases/tag/v1.9.0"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_a12901831c878623",
+          "org": "enclawed.com",
+          "published_at": null,
+          "title": "Enclawed Code: Claude Code를 감싸 '되돌릴 수 있는 동작은 자동, 되돌릴 수 없는 동작은 패스키 승인'으로 결정론적 게이트 + 변조 감지 로그·파일 복원",
+          "url": "https://enclawed.com/enclawed-code"
+        },
+        {
+          "event_id": "res_adfe20095009974c",
+          "org": "github",
+          "published_at": null,
+          "title": "Copilot CLI 1.0.117: MCP 도구 승인이 내장 셸·메모리 요청까지 승인하던 문제 수정, 사내 프록시용 extraCaCertificates, 커스텀 에이전트 도구 명시 opt-in",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.117"
+        },
+        {
+          "event_id": "res_bf03d2c459b0b6b6",
+          "org": "zed.dev",
+          "published_at": null,
+          "title": "Zed 1.30.2: 커밋 메시지 생성 모델 선택(agent.commit_message_model), 에이전트 edit_file·write_file의 always_confirm 패턴 수정, OpenRouter Anthropic 별칭 프롬프트 캐싱 수정",
+          "url": "https://zed.dev/releases/stable/1.30.2"
+        },
+        {
+          "event_id": "res_ec1b6105803f9ab6",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI가 관리자가 철회한 영구 승인을 복구하던 오류 수정",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "approval gate"
+    }
+  ],
+  "generated_at": "2026-12-03T18:00:57.278658Z",
+  "headline_ko": "클라우드 데이터·에이전트 도구 프리뷰 확산",
+  "run_id": "d5341bc04dce4049b2b236764de91cc3",
+  "schema_version": 2
+}

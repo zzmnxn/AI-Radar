@@ -1,0 +1,514 @@
+{
+  "events": [
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:f3443aa54593521f38f3a4d2deb98960",
+        "f:f3eb4092f3ca4c4ff4c1177aed9727ae"
+      ],
+      "error": null,
+      "event_id": "res_18f51f8157053e7b",
+      "evidence": [
+        {
+          "chars": 11250,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://api.github.com/repos/astral-sh/ty/releases/tags/1.0.0",
+          "http_status": 200,
+          "text_sha256": "48856347b0dd52604ed2f8a3d6b9bef2fa4693fed484b3856ab0a2c93efe3934",
+          "truncated": false,
+          "url": "https://github.com/astral-sh/ty/releases/tag/1.0.0"
+        },
+        {
+          "chars": 17202,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://astral.sh/blog/ty-1.0",
+          "http_status": 200,
+          "text_sha256": "7aa1c940632560048959eb22a5c99dde891a211684de732d33897e05a955dd77",
+          "truncated": false,
+          "url": "https://astral.sh/blog/ty-1.0"
+        }
+      ],
+      "rejection": "judge_failed",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:f3443aa54593521f38f3a4d2deb98960#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f3443aa54593521f38f3a4d2deb98960#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f3443aa54593521f38f3a4d2deb98960#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f3443aa54593521f38f3a4d2deb98960#3",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:f3eb4092f3ca4c4ff4c1177aed9727ae#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:f3eb4092f3ca4c4ff4c1177aed9727ae#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f3eb4092f3ca4c4ff4c1177aed9727ae#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:f3eb4092f3ca4c4ff4c1177aed9727ae#3",
+          "status": "nei"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_fb0b6e82b90e98ae",
+      "entry_keys": [
+        "f:8379a24adccb71eb47a53320bfe663de",
+        "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b"
+      ],
+      "error": null,
+      "event_id": "res_470818f592081a24",
+      "evidence": [
+        {
+          "chars": 1935,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/",
+          "http_status": 200,
+          "text_sha256": "03315165a1d5eac418839e0bfc31d05f369a3e5cc28a8ba89f40a2e4b4242c2e",
+          "truncated": false,
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "chars": 3418,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html",
+          "http_status": 200,
+          "text_sha256": "39fb11134bb33402628f838b349e16cc9678391068f7580edf2dc91081e3c097",
+          "truncated": false,
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-workgroups.html"
+        },
+        {
+          "chars": 1770,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-access.html",
+          "http_status": 200,
+          "text_sha256": "e81551daefa696c6b73d59428e2d83b4fb84b577fc73ed159f68b6e36bec69a6",
+          "truncated": false,
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/duckdb-access.html"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:8379a24adccb71eb47a53320bfe663de#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8379a24adccb71eb47a53320bfe663de#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8379a24adccb71eb47a53320bfe663de#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8379a24adccb71eb47a53320bfe663de#3",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:7bf4c4c05c4c829bfd4fe4e7e2ba2f7b#3",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:215b2b1fe80f8ab58284f03f0f7c0db2",
+        "f:e5f2a65787a6193588cde754454d43e4"
+      ],
+      "error": null,
+      "event_id": "res_632e57f8283ea873",
+      "evidence": [
+        {
+          "chars": 2129,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://ai-digest.fjgarciahurtado.com/sources/2026/12/2026-12-02-code-modernization-plugin-1-2/",
+          "http_status": 200,
+          "text_sha256": "f33b7c5395a50607566f88b0f9ee2a2276fa47388648fcab8a0343f0b9cc4917",
+          "truncated": false,
+          "url": "https://ai-digest.fjgarciahurtado.com/sources/2026/12/2026-12-02-code-modernization-plugin-1-2/"
+        },
+        {
+          "chars": 30429,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/README.md",
+          "http_status": 200,
+          "text_sha256": "d55f48f096e994799cd8d69011736dc305eebc6d207d14d96fc0d231ba27f24b",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/README.md"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:215b2b1fe80f8ab58284f03f0f7c0db2#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:215b2b1fe80f8ab58284f03f0f7c0db2#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:215b2b1fe80f8ab58284f03f0f7c0db2#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:215b2b1fe80f8ab58284f03f0f7c0db2#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e5f2a65787a6193588cde754454d43e4#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:e5f2a65787a6193588cde754454d43e4#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e5f2a65787a6193588cde754454d43e4#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e5f2a65787a6193588cde754454d43e4#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_45f4075f9bc1c347",
+      "entry_keys": [
+        "f:121932a782c4db136e4fd31b053bebdd"
+      ],
+      "error": null,
+      "event_id": "res_1ed41cd757a9c430",
+      "evidence": [
+        {
+          "chars": 1600,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/",
+          "http_status": 200,
+          "text_sha256": "5f5782babbc47cfb4331d5d0cfaf7943fa66803cb9b9f3cf7918e1f8603cf262",
+          "truncated": false,
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/"
+        },
+        {
+          "chars": 10584,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html",
+          "http_status": 200,
+          "text_sha256": "a6da903a63c7b46a9203c383c51f33eb8555baa1653566581a44c26deeaf2aa8",
+          "truncated": false,
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.html"
+        },
+        {
+          "chars": 6609,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.querying.html",
+          "http_status": 200,
+          "text_sha256": "c6e304a74f3728e3d242cabaac43754cb4fc0b32eac6df86f9bf4b7e56b0714a",
+          "truncated": false,
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/s3tables-integration.querying.html"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:121932a782c4db136e4fd31b053bebdd#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:121932a782c4db136e4fd31b053bebdd#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:121932a782c4db136e4fd31b053bebdd#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:121932a782c4db136e4fd31b053bebdd#3",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:075e5786f6517374019da94abda6db1d"
+      ],
+      "error": null,
+      "event_id": "res_7356ca1052cecbb5",
+      "evidence": [
+        {
+          "chars": 1925,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+          "http_status": 200,
+          "text_sha256": "607c53bae9c8588123f33b7190857c074946cb35e6f2dceae1678b49709ed857",
+          "truncated": false,
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:075e5786f6517374019da94abda6db1d#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:075e5786f6517374019da94abda6db1d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:075e5786f6517374019da94abda6db1d#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:075e5786f6517374019da94abda6db1d#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:8d866f090ee677c15cfc18e84aad26b4"
+      ],
+      "error": null,
+      "event_id": "res_875f3460379041df",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:8d866f090ee677c15cfc18e84aad26b4#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8d866f090ee677c15cfc18e84aad26b4#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8d866f090ee677c15cfc18e84aad26b4#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:8d866f090ee677c15cfc18e84aad26b4#3",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_3837ec933116f40c",
+      "entry_keys": [
+        "f:f636e7f9e6900eff2378e245f5c44d53"
+      ],
+      "error": null,
+      "event_id": "res_8ef6c7ee4c5281e3",
+      "evidence": [
+        {
+          "chars": 1761,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/",
+          "http_status": 200,
+          "text_sha256": "574cf3d09265eed09304ea578e69ba8cbf78f0283f167d46d483ea1906449225",
+          "truncated": false,
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+        },
+        {
+          "chars": 1597,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://aws.amazon.com/greenlight/faqs/",
+          "http_status": 200,
+          "text_sha256": "9e78aae25d6b9bb50ac6299a945dfdb9cde559eb7c4861c48746e2b3beaf282f",
+          "truncated": false,
+          "url": "https://aws.amazon.com/greenlight/faqs/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:f636e7f9e6900eff2378e245f5c44d53#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f636e7f9e6900eff2378e245f5c44d53#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f636e7f9e6900eff2378e245f5c44d53#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f636e7f9e6900eff2378e245f5c44d53#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:48532ea6a15306d7f64d9312ed21d414"
+      ],
+      "error": null,
+      "event_id": "res_915825b57a0f0823",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:48532ea6a15306d7f64d9312ed21d414#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:48532ea6a15306d7f64d9312ed21d414#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:48532ea6a15306d7f64d9312ed21d414#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:48532ea6a15306d7f64d9312ed21d414#3",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_ade86e6e57c75bdc",
+      "entry_keys": [
+        "f:505b3187185547503685f52020cf5c1d"
+      ],
+      "error": null,
+      "event_id": "res_42e53454378bc7a8",
+      "evidence": [
+        {
+          "chars": 5993,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+          "http_status": 200,
+          "text_sha256": "8311f4b6c79039b6d04b53b6f2b7a48215aefd64ec293452ffe82b2e78e2000c",
+          "truncated": false,
+          "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:505b3187185547503685f52020cf5c1d#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:505b3187185547503685f52020cf5c1d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:505b3187185547503685f52020cf5c1d#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:505b3187185547503685f52020cf5c1d#3",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:3ec2846910476e65d43e39a4ac1c35b3"
+      ],
+      "error": null,
+      "event_id": "res_a3fc96257ef03279",
+      "evidence": [
+        {
+          "chars": 41014,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-03T18:00:57.278658Z",
+          "final_url": "https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.334",
+          "http_status": 200,
+          "text_sha256": "50e1f154d09ad58f43b3fdf14792f076b779ac7e5de8efdcf2a08ee8322f0166",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:3ec2846910476e65d43e39a4ac1c35b3#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:3ec2846910476e65d43e39a4ac1c35b3#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:3ec2846910476e65d43e39a4ac1c35b3#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:3ec2846910476e65d43e39a4ac1c35b3#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    }
+  ],
+  "run_id": "d5341bc04dce4049b2b236764de91cc3"
+}

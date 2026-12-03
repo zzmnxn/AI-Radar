@@ -1,0 +1,218 @@
+{
+  "active_sources": 1,
+  "date": "2026-12-04",
+  "refs": {
+    "res_18f51f8157053e7b": {
+      "event_id": "res_18f51f8157053e7b",
+      "org": "astral-sh",
+      "published_at": null,
+      "title": "ty 1.0의 진단 기준선으로 기존 Python 오류 관리",
+      "url": "https://github.com/astral-sh/ty/releases/tag/1.0.0"
+    },
+    "res_1ed41cd757a9c430": {
+      "event_id": "res_1ed41cd757a9c430",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "Aurora PostgreSQL에서 S3 Iceberg로 관리형 변경 복제",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/"
+    },
+    "res_42e53454378bc7a8": {
+      "event_id": "res_42e53454378bc7a8",
+      "org": "atproto.com",
+      "published_at": null,
+      "title": "AT Protocol Spaces의 권한형 데이터 공개 베타",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live"
+    },
+    "res_470818f592081a24": {
+      "event_id": "res_470818f592081a24",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "Athena에서 DuckDB SQL 엔진 선택",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+    },
+    "res_632e57f8283ea873": {
+      "event_id": "res_632e57f8283ea873",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 현대화 플러그인의 에이전트 수 승인",
+      "url": "https://github.com/anthropics/claude-plugins-official/commit/6f41066a18fefb6768fe37f5f6ffc599204eb10"
+    },
+    "res_7356ca1052cecbb5": {
+      "event_id": "res_7356ca1052cecbb5",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "AWS Context 정식 공개와 MCP 컨텍스트 그래프",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/"
+    },
+    "res_875f3460379041df": {
+      "event_id": "res_875f3460379041df",
+      "org": "ubuntu.com",
+      "published_at": null,
+      "title": "Ubuntu GPGME 메모리 오류 수정",
+      "url": "https://ubuntu.com/security/notices/USN-9415-1"
+    },
+    "res_8ef6c7ee4c5281e3": {
+      "event_id": "res_8ef6c7ee4c5281e3",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "AWS Greenlight의 에이전트 도구 정책 프리뷰",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/"
+    },
+    "res_915825b57a0f0823": {
+      "event_id": "res_915825b57a0f0823",
+      "org": "ubuntu.com",
+      "published_at": null,
+      "title": "Ubuntu Undertow 패키지의 HTTP 요청 해석 취약점 패치",
+      "url": "https://ubuntu.com/security/notices/USN-9404-1"
+    },
+    "res_a3fc96257ef03279": {
+      "event_id": "res_a3fc96257ef03279",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 늦게 로드된 플러그인의 시작 훅 복구",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.334"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_1ed41cd757a9c430"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aws.amazon.com"
+      ],
+      "tag": "change data capture"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_7356ca1052cecbb5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aws.amazon.com"
+      ],
+      "tag": "context graph"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_18f51f8157053e7b"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "astral-sh"
+      ],
+      "tag": "diagnostic baseline"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_875f3460379041df"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ubuntu.com"
+      ],
+      "tag": "memory safety bug"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_42e53454378bc7a8"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "atproto.com"
+      ],
+      "tag": "permissioned data sharing"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_632e57f8283ea873"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "plugin approval"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_915825b57a0f0823"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ubuntu.com"
+      ],
+      "tag": "request parsing vulnerability"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_470818f592081a24"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aws.amazon.com"
+      ],
+      "tag": "sql engine selection"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_a3fc96257ef03279"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "startup hook"
+    },
+    {
+      "active_sources": 1,
+      "date": "2026-12-04",
+      "event_ids": [
+        "res_8ef6c7ee4c5281e3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aws.amazon.com"
+      ],
+      "tag": "tool policy"
+    }
+  ]
+}
