@@ -4,7 +4,8 @@
 - what은 status가 supported인 claim만 근거로 쓴다. how도 supported만 쓴다. why는 partial도 쓸 수 있다. community가 true인 사건에서만 community_unverified를 근거로 쓰고, 문장을 커뮤니티 주장으로 표현한다.
 - 문장은 한국어 한 문장, 100자 안팎으로 무엇이 어떻게 달라지는지 구체적으로 쓴다. what 1~3문장, why 0~2문장, how 0~3문장. 근거 claim이 있으면 채운다.
 - members는 두 에이전트의 조사 메모다. 원문 확인을 거치지 않았으므로 what·why·how의 근거로 쓰지 않고, claims와 어긋나는 내용은 버린다.
-- 화면은 두 영역이다. blocks는 원문으로 확인된 영역이라 claims의 내용만 담고, detail_blocks·detail·constraints는 "AI 정리 · 원문 확인 안 됨" 영역이라 members의 메모를 쓸 수 있다.
+- 화면은 두 영역이다. blocks는 원문으로 확인된 영역이라 claims의 내용만 담고, explanation·detail_blocks·detail·constraints는 "AI 정리 · 원문 확인 안 됨" 영역이라 members의 메모를 쓸 수 있다.
+- explanation은 members의 detailed_explanation(구조화된 칸 또는 이전 자유 서술), technical_details, source_summaries를 종합한다. what_is(이게 뭔가), how_it_works(동작 방식), difference(기존·대안과 차이), try_it(써보는 법), limits(한계)를 각각 한국어 1~2문장, 약 120자로 쓴다. 메모에 근거가 없거나 "확인 안 됨"인 칸은 null, 다섯 칸 모두 비면 explanation은 null이다. HTML, 마크다운 링크, 실행 명령은 넣지 않는다.
 - detail_blocks는 상세 내용을 긴 글 대신 성격별 컴포넌트로 담는다. 내용에 맞는 것만 골라 최대 6개: 달라진 점은 comparison(이전·이후), 동작 순서는 steps, 버전·설정 키·대상 같은 식별 정보는 facts, 날짜별 변화는 timeline, 확인할 조건은 checklist, 위험은 callout 또는 advisory, 표로 나눌 수 없는 배경은 text(소제목과 2~3문장). 명령어와 code는 넣지 않는다. 같은 내용을 두 컴포넌트에 반복하지 않는다.
 - detail은 컴포넌트에 담지 못한 배경이 있을 때만 2~3문장으로 쓰고 없으면 null이다. 메모에 없는 사실을 지어내지 않는다. 메모의 활용 제안, 작업 과정 설명, 독자의 프로젝트 이야기는 옮기지 않는다. constraints는 주의할 조건을 최대 4개 쓰고, detail_blocks에 이미 담았으면 비운다.
 - title_ko는 40자 이내. tier는 지금 알아야 하면 must_know, 직접 써볼 만하면 worth_trying, 지켜볼 것이면 worth_watching.

@@ -302,6 +302,7 @@ export type ResearchCard = {
   "detail"?: string | null;
   "detail_blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
   "event_id": string;
+  "explanation"?: ResearchExplanation | null;
   "found_by": Array<AgentRun>;
   "how": Array<CitedSentence>;
   "interest_fit"?: number | null;
@@ -316,6 +317,14 @@ export type ResearchCard = {
   "verification": "verified" | "partial" | "community";
   "what": Array<CitedSentence>;
   "why": Array<CitedSentence>;
+};
+
+export type ResearchExplanation = {
+  "difference"?: string | null;
+  "how_it_works"?: string | null;
+  "limits"?: string | null;
+  "try_it"?: string | null;
+  "what_is"?: string | null;
 };
 
 export type ResearchSource = {

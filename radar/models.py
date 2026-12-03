@@ -430,6 +430,14 @@ class AgentRun(Contract):
     slot: str
 
 
+class ResearchExplanation(Contract):
+    what_is: Body | None = None
+    how_it_works: Body | None = None
+    difference: Body | None = None
+    try_it: Body | None = None
+    limits: Body | None = None
+
+
 class ResearchCard(Contract):
     card_id: str
     event_id: str
@@ -456,6 +464,7 @@ class ResearchCard(Contract):
     blocks: list[Block] = Field(default_factory=list, max_length=4)
     # Components built from the agents' notes; shown as unchecked.
     detail_blocks: list[Block] = Field(default_factory=list, max_length=6)
+    explanation: ResearchExplanation | None = None
 
     @model_validator(mode="after")
     def sentences_cite_known_claims(self):
