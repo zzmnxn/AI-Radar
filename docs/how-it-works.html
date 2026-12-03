@@ -330,7 +330,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행(<code>radar run</code>)은 <a href="#research">리서치 흐름</a>이다. 아래 2~6의 수집·선별 모듈은 코드에 남아 있지만 <code>radar run</code>은 쓰지 않는다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: Editorial 데이터 계약과 오프라인 검증 추가</span>
+    <span>마지막 반영: Editorial 기술 식별·관계·별칭 추가</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회</span>
   </div>
@@ -892,6 +892,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>Editorial은 날짜별 <code>feeds/YYYY-MM-DD.json</code>, 통합 <code>archive.json</code>, 기술별 <code>tech/&lt;safe-id&gt;.json</code>을 별도 <code>editorial/manifest.json</code>에 기록한다. 피드는 이야기·대화·비교 형식을 지원하며 비교의 양쪽에 각각 Claim ID를 담는다. 카드의 설명은 원본 Research 카드를 참조한다.</p>
     <p>오프라인 검사기는 파일 경로, 목록, 바이트 해시를 확인하고 피드를 원본 Research 실행 ID와 해시에 대조한다. 사실 문장은 연결된 Research 카드의 Claim ID를 가리켜야 한다. v1 카드는 목록과 이력에 포함할 수 있으며 검증된 사실의 근거는 v2 카드에서 가져온다. 이 검사기는 테스트에서 실행한다.</p>
   </article>
+  <article class="module">
+    <h3>Editorial 기술 식별과 이력</h3>
+    <p class="files"><code>radar/editorial/identity.py</code> · <code>config/merge_overrides.yaml</code> · <code>tests/fixtures/crosslink/</code></p>
+    <p>공개 브리핑 카드의 출처에서 기술 후보를 찾는다. GitHub 저장소 메타데이터의 공식 홈페이지와 그 사이트의 저장소 링크를 서로 확인하면 <code>gh:owner/repo</code>로 묶는다. 확인된 수동 매핑도 사용한다. 근거가 없거나 식별이 모호하면 <code>unresolved:&lt;card_id&gt;</code>를 쓴다.</p>
+    <p>같은 기술의 이전 카드와 연결한다. 양쪽 카드의 검증된 what Claim이 같은 저장소의 서로 다른 릴리스에 있고 원문 공개 시각이 앞뒤를 뒷받침하면 업데이트로 분류한다. 이전 임시 ID의 별칭과 URL용 키를 인덱스에 담는다. 테스트는 녹화된 링크를 읽고 공개 발행 흐름에는 이 인덱스를 아직 연결하지 않는다.</p>
+  </article>
 </section>
 
 <section class="part" id="example">
@@ -949,6 +955,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>관심 분류·별칭·가중치</td><td><code>config/interests.yaml</code></td><td>12개, ×3/×2</td></tr>
       <tr><td>카드 설명 작성과 길이</td><td><code>prompts/synthesize.md</code> · <code>radar/models.py</code></td><td>5칸, 칸마다 1~2문장·약 120자, 최대 400자</td></tr>
       <tr><td>설명층 수집 지표</td><td><code>radar/research_slice.py</code></td><td>내용이 있는 칸 3개 이상인 발견 비율</td></tr>
+      <tr><td>Editorial 교차 링크 조회</td><td><code>radar/editorial/identity.py</code></td><td>인덱스 생성당 최대 60회, URL별 응답 재사용</td></tr>
       <tr><td>카드 분류</td><td><code>radar/models.py</code> <code>CATEGORIES</code>, <code>prompts/synthesize.md</code>, <code>web/src/lib/radar.ts</code></td><td>관심 12개 + 보안·운영 + 기타</td></tr>
       <tr><td>interest 풀 기준</td><td><code>interests.yaml threshold</code></td><td>2</td></tr>
       <tr><td>후보 수 (1차 판정 실패 시)</td><td><code>pipeline.yaml min/target/max</code></td><td>8 / 15 / 25</td></tr>

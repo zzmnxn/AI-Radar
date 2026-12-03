@@ -30,6 +30,7 @@ def load_merge_config(directory: Path) -> MergeConfig:
     overrides = yaml.safe_load(
         (directory / "merge_overrides.yaml").read_text(encoding="utf-8")
     )
+    overrides.pop("editorial_identity", None)
     taxonomy = yaml.safe_load((directory / "taxonomy.yaml").read_text(encoding="utf-8"))
     return MergeConfig.model_validate(overrides | taxonomy)
 
