@@ -1,0 +1,24 @@
+graph TD
+  subgraph NIGHT["밤사이 · 외부 에이전트"]
+    A1["GPT 예약 실행<br/>슬롯 A·B·C"]
+    A2["Claude 예약 실행<br/>슬롯 A·B·C"]
+  end
+  DB[("Research DB<br/>PostgreSQL<br/>radar_research_landing")]
+  subgraph ACT["GitHub Actions · 매일 KST 01:07"]
+    RUN["radar run<br/>묶기 · 재검증 · 카드 합성 · 선별"]
+    ED["Editorial<br/>Curator · Editor"]
+    VAL["radar validate-data<br/>스키마 · 해시 검증"]
+  end
+  GIT[("Git data/<br/>JSON 스냅샷")]
+  WEB["React + Vite<br/>정적 사이트"]
+  PAGES["GitHub Pages"]
+  READER(["독자<br/>Today · Explore · Saved"])
+  A1 -->|발견 INSERT| DB
+  A2 -->|발견 INSERT| DB
+  DB -->|읽기 전용| RUN
+  RUN --> ED
+  ED --> VAL
+  VAL -->|통과 시 커밋| GIT
+  GIT --> WEB
+  WEB --> PAGES
+  PAGES --> READER
