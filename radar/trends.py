@@ -1,14 +1,12 @@
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from datetime import date, timedelta
-from pathlib import Path
+from datetime import date
 from typing import Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field
 
-from .models import Contract, Count, EmergingItem, EmergingSource, EventRecord
-from .storage import write_json_atomic
+from .models import Contract, Count, EmergingItem
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -30,48 +28,6 @@ class TrendDay(Contract):
     date: date
     active_sources: Count
     rows: list[TrendRow]
-
-
-def rebuild_day(
-    day: date,
-    events_state: Iterable[EventRecord],
-    active_sources: int,
-    *,
-    taxonomy_tags: Iterable[str] = (),
-) -> list[TrendRow]:
-    known = set(taxonomy_tags)
-    event_ids = defaultdict(set)
-    orgs = defaultdict(set)
-    for event in events_state:
-        member_days = [
-            (member.ref.first_seen_at.astimezone(KST).date(), member.ref.org)
-            for member in event.members
-        ]
-        if (
-            event.first_seen_at.astimezone(KST).date() != day
-            and all(
-                revision.revised_at.astimezone(KST).date() != day
-                for revision in event.revision_history
-            )
-            and all(seen != day for seen, _ in member_days)
-        ):
-            continue
-        for tag in {*event.rule_tags, *event.concept_tags}:
-            event_ids[tag].add(event.event_id)
-            orgs[tag].update(org for seen, org in member_days if seen <= day)
-    return [
-        TrendRow(
-            date=day,
-            tag=tag,
-            kind="taxonomy" if tag in known else "concept",
-            events=len(ids),
-            independent_orgs=len(orgs[tag]),
-            active_sources=active_sources,
-            event_ids=sorted(ids),
-            orgs=sorted(orgs[tag]),
-        )
-        for tag, ids in sorted(event_ids.items())
-    ]
 
 
 def emerging(history: Iterable[TrendDay], today: date) -> list[EmergingItem]:
@@ -151,67 +107,3 @@ def emerging(history: Iterable[TrendDay], today: date) -> list[EmergingItem]:
                 )
             )
     return [entry[-1] for entry in sorted(ranked)[:3]]
-
-
-def record_trends(
-    directory: Path,
-    today: date,
-    events: Iterable[EventRecord],
-    active_sources: int,
-    taxonomy_tags: Iterable[str],
-) -> list[EmergingItem]:
-    events = list(events)
-    history = {}
-    for path in sorted(directory.glob("*.json")):
-        day = TrendDay.model_validate_json(path.read_bytes())
-        history[day.date] = day
-    yesterday = today - timedelta(days=1)
-    prior = history.get(yesterday)
-    for day, sources in (
-        (yesterday, prior.active_sources if prior else 0),
-        (today, active_sources),
-    ):
-        snapshot = TrendDay(
-            date=day,
-            active_sources=sources,
-            rows=rebuild_day(day, events, sources, taxonomy_tags=taxonomy_tags),
-        )
-        write_json_atomic(directory / f"{day}.json", snapshot.model_dump(mode="json"))
-        history[day] = snapshot
-    results = emerging(history.values(), today)
-    by_id = {event.event_id: event for event in events}
-    for result in results:
-        window = 14 if result.kind == "discovery" else 7
-        ids = {
-            event_id
-            for day in history.values()
-            if 0 <= (today - day.date).days < window
-            for row in day.rows
-            if row.kind == "concept" and row.tag == result.tag
-            for event_id in row.event_ids
-        }
-        for event_id in sorted(ids):
-            event = by_id.get(event_id)
-            if not event:
-                continue
-            eligible = [
-                member.ref
-                for member in event.members
-                if member.ref.first_seen_at.astimezone(KST).date() <= today
-            ]
-            if not eligible:
-                continue
-            ref = next(
-                (ref for ref in eligible if ref.item_id == event.primary_item_id),
-                eligible[0],
-            )
-            result.sources.append(
-                EmergingSource(
-                    event_id=event_id,
-                    title=ref.title,
-                    org=ref.org,
-                    url=ref.url,
-                    published_at=ref.published_at,
-                )
-            )
-    return results

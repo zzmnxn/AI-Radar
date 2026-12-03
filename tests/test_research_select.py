@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from radar.prefilter import load_candidate_settings
 from radar.research_select import ResearchSettings, load_research_settings, select_cards
 
 from test_research_cards import answer, build, checked
@@ -108,4 +107,3 @@ def test_rejected_events_have_no_card():
 def test_settings_load_from_the_shared_pipeline_file():
     config = Path(__file__).parent.parent / "config"
     assert load_research_settings(config).max_fetches == 200
-    assert load_candidate_settings(config).pipeline.research

@@ -6,8 +6,6 @@ from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
-from .collect import collect, load_sources
-from .deduplicate import load_merge_config, record_events
 from .demo import demo_research
 from .editorial.build import check_editorial, publish_editorial
 from .editorial.models import (
@@ -18,7 +16,6 @@ from .editorial.models import (
     EditorialTechV1,
 )
 from .enrich import enrich
-from .health import collect_with_health
 from .llm import ModelConfig, OpenAIEvaluator
 from .models import (
     AnalysisRecord,
@@ -64,58 +61,6 @@ SCHEMAS = {
     "raw-item": RawItem,
     "year-index": YearIndex,
 }
-
-
-def _collect_events(
-    sources, now, data, config_path, *, enter=None, details=None, concepts=None
-):
-    cfg = load_merge_config(config_path)
-    grouped = None
-
-    def save_events(results):
-        nonlocal grouped
-        if details is not None:
-            details.extend(results)
-        if enter:
-            enter("group")
-        grouped = record_events(
-            (item for result in results for item in result.items),
-            data,
-            cfg,
-            now=now,
-            orgs={source.id: source.org for source in sources},
-            trust={source.id: source.trust for source in sources},
-            active_sources=len(sources),
-            before_trends=(lambda: enter("tag")) if enter else None,
-            concepts=concepts,
-        )
-
-    from . import ingest_store
-
-    remote = os.environ.get("RADAR_INGEST_BACKEND") == "postgres"
-    if remote:
-        with ingest_store.connect() as db:
-            db.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ")
-            if (
-                not db.execute("SELECT EXISTS(SELECT 1 FROM ingest_event)").fetchone()[
-                    0
-                ]
-                and ingest_store.inventory(data)["events"]
-            ):
-                raise ValueError("Import existing events before remote collection")
-            ingest_store.export_state(db, data)
-            expected = ingest_store.health(data)
-    results = collect_with_health(
-        sources, now, data / "state/source_health.json", before_save=save_events
-    )
-    if remote:
-        with ingest_store.connect() as db:
-            changes = grouped.new + grouped.revised + grouped.touched
-            ingest_store.save_batch(
-                db, results, changes, ingest_store.health(data), now, expected
-            )
-        ingest_store.fetch_descriptions(now)
-    return results, grouped
 
 
 KST = ZoneInfo("Asia/Seoul")
@@ -348,7 +293,6 @@ def _run_command(arguments, data):
                     db,
                     manifest.last_run.run_id,
                     evaluator.usage_by_stage,
-                    evaluator.verdicts,
                 )
         except Exception as exc:
             logging.warning(
@@ -362,34 +306,14 @@ def _run_command(arguments, data):
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m radar")
     commands = parser.add_subparsers(dest="command", required=True)
-    from . import evaluate_gold, gold
-
-    evaluate_gold.register(commands)
-    gold.register(commands)
-    ingest = commands.add_parser("ingest-db", help="Manage PostgreSQL collection state")
-    ingest.add_argument(
-        "mode", choices=["dry-run", "migrate", "import", "compare", "export", "stats"]
+    ingest = commands.add_parser(
+        "ingest-db", help="Create missing tables in the observation database"
     )
-    ingest.add_argument("--data", type=Path, default=Path("data"))
+    ingest.add_argument("mode", choices=["migrate"])
     export = commands.add_parser(
         "export-schema", help="Export the Radar JSON Schema contracts"
     )
     export.add_argument("--output", type=Path, default=Path("schemas"))
-    sources = commands.add_parser("sources")
-    source_commands = sources.add_subparsers(dest="source_command", required=True)
-    verify = source_commands.add_parser(
-        "verify", help="Check source responses and dates"
-    )
-    verify.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
-    collect_cmd = commands.add_parser(
-        "collect", help="Measure the collection window or record events without a model"
-    )
-    mode = collect_cmd.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--dry-run", action="store_true")
-    mode.add_argument("--record", action="store_true")
-    collect_cmd.add_argument("--config", type=Path, default=Path("config/sources.yaml"))
-    collect_cmd.add_argument("--data", type=Path, default=Path("data"))
-    collect_cmd.add_argument("--merge-config", type=Path, default=Path("config"))
     validate = commands.add_parser(
         "validate-data", help="Verify the briefing manifest and data"
     )
@@ -433,16 +357,10 @@ def main() -> None:
         print(f"Rewound to before {arguments.since}")
         return
 
-    if arguments.command == "eval":
-        evaluate_gold.command(arguments)
-        return
-    if arguments.command == "gold":
-        gold.command(arguments)
-        return
     if arguments.command == "ingest-db":
         from .ingest_store import command
 
-        command(arguments.mode, arguments.data)
+        command(arguments.mode)
         return
     if arguments.command == "run":
         data = arguments.data or Path("data")
@@ -556,45 +474,6 @@ def main() -> None:
         status = _validate_data(arguments.data, arguments.strict)
         if status:
             raise SystemExit(status)
-        return
-
-    if arguments.command in {"sources", "collect"}:
-        now = datetime.now(timezone.utc)
-        sources = load_sources(arguments.config)
-        if arguments.command == "collect" and arguments.record:
-            with transaction(arguments.data, write=False):
-                results, grouped = _collect_events(
-                    sources, now, arguments.data, arguments.merge_config
-                )
-            print(
-                f"events: {len(grouped.observed)} observed, {len(grouped.new)} new, {len(grouped.revised)} revised, {len(grouped.touched)} touched"
-            )
-        elif arguments.command == "collect":
-            results = collect_with_health(
-                sources, now, arguments.data / "state/source_health.json", dry_run=True
-            )
-        else:
-            results = collect(sources, now)
-        print(
-            "source\tcompleteness\titems\tdated\tnewest_age_hours\trequests\telapsed_ms\tpartial_reasons\terror"
-        )
-        for result in results:
-            dates = [item.published_at for item in result.items if item.published_at]
-            age = f"{(now - max(dates)).total_seconds() / 3600:.1f}" if dates else "-"
-            print(
-                result.source.id,
-                result.completeness,
-                len(result.items),
-                len(dates),
-                age,
-                result.requests,
-                result.elapsed_ms,
-                ",".join(result.partial_reasons) or "-",
-                result.error or "-",
-                sep="\t",
-            )
-        if not results or all(result.completeness == "failed" for result in results):
-            raise SystemExit(1)
         return
 
     for name, model in SCHEMAS.items():

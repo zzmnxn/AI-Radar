@@ -36,7 +36,7 @@ Pool = Literal["interest", "explore", "impact"]
 Count = Annotated[int, Field(ge=0)]
 Revision = Annotated[int, Field(ge=1)]
 Rating = Annotated[int, Field(ge=0, le=5, description="정수 0~5")]
-# Interest categories, in config/interests.yaml order, then security news
+# Interest categories, then security news
 # (not an interest to rank by) and the fallback.
 CATEGORIES = (
     "AI 코딩 도구",

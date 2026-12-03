@@ -22,7 +22,7 @@ export function cardRing(card: Dot): Ring {
   return card.tier ? (TIERS.indexOf(card.tier) as Ring) : ringOf(card.score);
 }
 
-/** Interest categories in config/interests.yaml order plus security; each gets a fixed slice of the half circle. */
+/** Interest categories plus security; each gets a fixed slice of the half circle. */
 export const CATEGORIES = [
   "AI 코딩 도구", "에이전트 확장", "MCP·도구 연결", "에이전트 설계·스택", "컨텍스트·메모리",
   "GenUI·AI 인터페이스", "AI 개발 워크플로", "새 모델·API", "로컬·오픈 모델", "새 AI 서비스",

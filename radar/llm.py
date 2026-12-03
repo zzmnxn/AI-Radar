@@ -1,22 +1,17 @@
 import http.client
 import json
 from decimal import Decimal
-from hashlib import sha256
 from pathlib import Path
+from typing import Literal
 from zoneinfo import ZoneInfo
 
 from pydantic import Field, ValidationError
 
-from .config import SCHEMA_VERSION
-from .models import Contract, Count, EvalResult, Usage
-from .queue import Failure
-from .ranking import RANK_OUTPUT_TOKENS, RANK_PROMPT, RANK_TEXT_CHARS, Scores
+from .models import Contract, Count, Usage
 from .research_cards import SynthCard
 from .research_events import Clusters
 from .storage import write_json_atomic
-from .verify import VERSION, Support
 
-MAX_OUTPUT_TOKENS = 1600
 CLUSTER_OUTPUT_TOKENS = 4_000
 # A night has 100+ findings, above the default per-call input ceiling.
 # The daily budget still bounds the cost.
@@ -27,9 +22,14 @@ HEADLINE_OUTPUT_TOKENS = 256
 HEADLINE_INPUT_TOKENS = 4500
 JUDGE_INPUT_TOKENS = 3000
 BYTES_PER_TOKEN = 3
-MAX_ARTICLE_BYTES = 12_000
 MAX_RESPONSE_BYTES = 256_000
 TOKEN_UNIT = Decimal(1_000_000)
+
+
+Failure = Literal[
+    "budget", "api_error", "fetch_transient", "fetch_permanent", "schema_error"
+]
+Support = Literal["supported", "partial", "unsupported", "nei"]
 
 
 class ModelConfig(Contract):
@@ -59,21 +59,6 @@ CONCEPT_TITLES = 300
 CONCEPT_BATCHES = 5
 CONCEPT_TITLE_CHARS = 120
 CONCEPT_OUTPUT_TOKENS = 1_500
-
-
-class Drop(Contract):
-    number: int
-    reason_ko: str = Field(max_length=60)
-
-
-class Screened(Contract):
-    drop: list[Drop] = Field(max_length=100)
-    must_read: list[int] = Field(max_length=30)
-
-
-SCREEN_BATCH = 60
-SCREEN_TEXT_CHARS = 220
-SCREEN_OUTPUT_TOKENS = 2_000
 
 
 class Headline(Contract):
@@ -111,25 +96,6 @@ def _validation_detail(exc: ValidationError):
         f"{'.'.join(map(str, error['loc'])) or '$'}:{error['type']}"
         for error in exc.errors()[:8]
     )
-
-
-def _trim_quotes(text, limit=200):
-    # Quotes are verbatim spans, so a prefix stays verbatim; verify still checks support.
-    try:
-        answer = json.loads(text)
-    except ValueError:
-        return text
-    claims = answer.get("claims") if isinstance(answer, dict) else None
-    if not isinstance(claims, list):
-        return text
-    for claim in claims:
-        quote = claim.get("evidence_quote") if isinstance(claim, dict) else None
-        if isinstance(quote, str) and len(quote) > limit:
-            cut = quote[:limit]
-            claim["evidence_quote"] = (
-                cut.rsplit(" ", 1)[0] if " " in cut else cut
-            ).rstrip()
-    return json.dumps(answer, ensure_ascii=False)
 
 
 def _post(payload, key):
@@ -201,28 +167,13 @@ class OpenAIEvaluator:
         self.day = now.astimezone(ZoneInfo("Asia/Seoul")).date().isoformat()
         self.post = post
         prompt_dir = Path(__file__).resolve().parent.parent / "prompts"
-        self.prompt = (prompt_dir / "evaluate.md").read_text(encoding="utf-8")
         self.judge_prompt = (prompt_dir / "judge.md").read_text(encoding="utf-8")
         self.headline_prompt = (prompt_dir / "headline.md").read_text(encoding="utf-8")
         self.concept_prompt = (prompt_dir / "concepts.md").read_text(encoding="utf-8")
-        self.screen_prompt = (prompt_dir / "screen.md").read_text(encoding="utf-8")
-        self.rank_prompt = RANK_PROMPT.read_text(encoding="utf-8")
         self.cluster_prompt = (prompt_dir / "cluster.md").read_text(encoding="utf-8")
         self.synth_prompt = (prompt_dir / "synthesize.md").read_text(encoding="utf-8")
-        self.schema = _structured_schema(EvalResult.model_json_schema())
         self.judge_schema = _structured_schema(Judgment.model_json_schema())
-        version_inputs = [
-            self.prompt,
-            self.judge_prompt,
-            config.model,
-            SCHEMA_VERSION,
-            self.schema,
-            self.judge_schema,
-            VERSION,
-        ]
-        self.version = sha256(json.dumps(version_inputs).encode()).hexdigest()[:8]
         self.usage_by_stage = {}
-        self.verdicts = {}
         self.last_error = None
         self.last_budget_block = False
         self.last_failure = None
@@ -242,24 +193,6 @@ class OpenAIEvaluator:
             input_tokens * self.config.input_usd_per_million
             + output_tokens * self.config.output_usd_per_million
         ) / TOKEN_UNIT
-
-    def candidate_budget(self):
-        budget = self.budget_state()
-        remaining = self.config.daily_budget_usd - budget.estimated_usd
-        # Size the plan from the real payload ceiling, not max_input_tokens: the old
-        # 2 x 20,000 token guess was about 8x the observed cost and starved the queue.
-        overhead = len(self.prompt.encode()) + len(json.dumps(self.schema))
-        evaluation = (MAX_ARTICLE_BYTES + overhead) // BYTES_PER_TOKEN
-        estimate = self._cost(
-            evaluation + JUDGE_INPUT_TOKENS, MAX_OUTPUT_TOKENS + JUDGE_OUTPUT_TOKENS
-        )
-        headline = self._cost(HEADLINE_INPUT_TOKENS, HEADLINE_OUTPUT_TOKENS)
-        return (
-            remaining,
-            estimate,
-            headline,
-            max(0, (self.config.max_calls - budget.calls - 1) // 2),
-        )
 
     def reserve_editorial(self, input_tokens, output_tokens, *, max_calls):
         """Reserve one bounded Editorial SDK call in the shared daily ledger.
@@ -328,42 +261,6 @@ class OpenAIEvaluator:
             .replace(">", r"\u003e")
         )
         return f"<untrusted_source>\n{body}\n</untrusted_source>"
-
-    def __call__(self, item, doc, *, corroboration=None):
-        self.last_usage = Usage(input_tokens=0, output_tokens=0)
-        docs = [doc, corroboration] if corroboration else [doc]
-        sources = []
-        for index, source in enumerate(docs):
-            limit = MAX_ARTICLE_BYTES if len(docs) == 1 else (8_000, 4_000)[index]
-            sources.append(
-                {
-                    "url": str(source.evidence.url),
-                    "text": source.text.encode()[:limit].decode(errors="ignore"),
-                }
-            )
-        return self._request(
-            self.prompt,
-            self.schema,
-            EvalResult,
-            "radar_evaluation",
-            json.dumps(
-                {
-                    "title": item.title,
-                    "url": str(doc.evidence.url),
-                    "source": item.source_id,
-                    "source_class": item.source_class,
-                    "published_at": item.published_at.isoformat()
-                    if item.published_at
-                    else None,
-                    "hn_points": item.metrics.hn_points,
-                    "source_text": self._untrusted(sources),
-                },
-                ensure_ascii=False,
-            ),
-            MAX_OUTPUT_TOKENS,
-            stage="evaluate",
-            reserve_judgment=True,
-        )
 
     def judge(self, evidence):
         result = self._request(
@@ -451,84 +348,6 @@ class OpenAIEvaluator:
                     if name not in tags:
                         tags.append(name)
         return found
-
-    def screen(self, rows):
-        """Return (event_id -> drop reason, must-read event_ids) for the rows.
-
-        None when any batch fails, so the caller can keep the keyword rules.
-        """
-        dropped, must = {}, set()
-        for start in range(0, len(rows), SCREEN_BATCH):
-            batch = rows[start : start + SCREEN_BATCH]
-            texts = [
-                f"{number}. {' '.join(text.split())[:SCREEN_TEXT_CHARS]}"
-                for number, (_, text) in enumerate(batch, start=1)
-            ]
-            result = self._request(
-                self.screen_prompt,
-                _structured_schema(Screened.model_json_schema()),
-                Screened,
-                "radar_screen",
-                self._untrusted(texts),
-                SCREEN_OUTPUT_TOKENS,
-                stage="screen",
-            )
-            if result is None:
-                return None
-            for drop in result.drop:
-                if 1 <= drop.number <= len(batch):
-                    dropped[batch[drop.number - 1][0]] = drop.reason_ko
-            must.update(
-                batch[n - 1][0]
-                for n in result.must_read
-                if 1 <= n <= len(batch) and batch[n - 1][0] not in dropped
-            )
-            prompt_hash = sha256(self.screen_prompt.encode()).hexdigest()
-            for event_id, _ in batch:
-                verdict = (
-                    "drop"
-                    if event_id in dropped
-                    else "must_read"
-                    if event_id in must
-                    else "keep"
-                )
-                self.verdicts[event_id] = (verdict, dropped.get(event_id), prompt_hash)
-        return dropped, must
-
-    def rank(self, rows, examples):
-        result = self._request(
-            self.rank_prompt,
-            _structured_schema(Scores.model_json_schema()),
-            Scores,
-            "radar_ranking",
-            self._untrusted(
-                {
-                    "examples": [
-                        {"title": title, "label": label} for title, label in examples
-                    ],
-                    "candidates": [
-                        {
-                            "number": number,
-                            "text": " ".join(text.split())[:RANK_TEXT_CHARS],
-                            "source": source,
-                        }
-                        for number, (_, text, source) in enumerate(rows, start=1)
-                    ],
-                }
-            ),
-            RANK_OUTPUT_TOKENS,
-            stage="rank",
-            reserve_analysis=not self.eval_budget,
-        )
-        if result is None:
-            return None
-        by_number = {item.number: item.score for item in result.scores}
-        if len(result.scores) != len(rows) or set(by_number) != set(
-            range(1, len(rows) + 1)
-        ):
-            self.last_failure = "schema_error"
-            return None
-        return {row[0]: by_number[number] for number, row in enumerate(rows, start=1)}
 
     def headline(self, cards):
         result = self._request(
@@ -637,8 +456,7 @@ class OpenAIEvaluator:
             ]
             if len(outputs) != 1:
                 raise ModelError("missing structured output", "schema_error")
-            text = _trim_quotes(outputs[0]) if contract is EvalResult else outputs[0]
-            return contract.model_validate_json(text)
+            return contract.model_validate_json(outputs[0])
         except (ModelError, ValidationError, KeyError, TypeError) as exc:
             self.last_failure = (
                 exc.kind if isinstance(exc, ModelError) else "schema_error"

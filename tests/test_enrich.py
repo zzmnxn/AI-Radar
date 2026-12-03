@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from radar.collect import RawItem
+from radar.models import RawItem
 from radar.http import Response
 from radar.models import Claim
 from radar.enrich import enrich, verified_claims
