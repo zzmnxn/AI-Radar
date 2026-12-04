@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_5d19a89c4aa69342",
+      "date": "2026-12-05",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Pion DTLS 세션 저장소 공유 시 인증 우회",
+  "first_seen_on": "2026-12-05",
+  "last_seen_on": "2026-12-05",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/pion/dtls/security/advisories/GHSA-cqhp-ggp7-58qj"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:f9701afb5f89113826c1797979529e05#0"
+    ],
+    "text": "GitHub Advisory Database가 Pion DTLS에서 송신 연결과 리스너가 SessionStore를 공유할 때의 인증 우회를 등재했다."
+  },
+  "technology_id": "unresolved:card_5d19a89c4aa69342"
+}

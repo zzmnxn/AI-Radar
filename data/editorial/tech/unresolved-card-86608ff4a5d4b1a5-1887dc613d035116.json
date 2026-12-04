@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_86608ff4a5d4b1a5",
+      "date": "2026-12-05",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Linux conntrack IPv6 조각 재조립 결함",
+  "first_seen_on": "2026-12-05",
+  "last_seen_on": "2026-12-05",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://lkml.iu.edu/hypermail/linux/kernel/2608.2/11966.html",
+    "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:5a574fe2c26845a54b810d2365b48044#0"
+    ],
+    "text": "IPv6 조각 재조립에서 Next Header 오프셋을 다루는 부분의 잘림 문제로, 조각 패킷 추적이 어긋날 수 있는 결함이 공개됐다."
+  },
+  "technology_id": "unresolved:card_86608ff4a5d4b1a5"
+}

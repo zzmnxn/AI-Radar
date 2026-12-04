@@ -1,0 +1,417 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-05",
+  "refs": {
+    "res_042e87bdf90e70cc": {
+      "event_id": "res_042e87bdf90e70cc",
+      "org": "copetence",
+      "published_at": null,
+      "title": "speicher.md: git 마크다운 문서를 IdP 권한으로 서비스하고 내장 MCP로 AI에 허용 범위만 노출 (BSL 1.1)",
+      "url": "https://github.com/coPetence/speicher.md"
+    },
+    "res_103121017dd29938": {
+      "event_id": "res_103121017dd29938",
+      "org": "signoz",
+      "published_at": null,
+      "title": "SigNoz MCP 서버 CVE-2026-143959: 비인증 요청이 운영자 API 키를 임의 호스트로 전송, 0.18.0 수정",
+      "url": "https://github.com/SigNoz/signoz-mcp-server/security/advisories/GHSA-rhr9-6wcm-f9cj"
+    },
+    "res_1aee395beffbfc01": {
+      "event_id": "res_1aee395beffbfc01",
+      "org": "notion.com",
+      "published_at": null,
+      "title": "Notion Notetaker 출시(12/1): 구성원별 회의 받아쓰기·액션 아이템, 연결 에이전트의 컨텍스트로 활용",
+      "url": "https://www.notion.com/releases"
+    },
+    "res_1f29bae8d836a61c": {
+      "event_id": "res_1f29bae8d836a61c",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.121-0(프리릴리스): HTTPS ZIP 플러그인 설치(SHA-256)와 MCP sampling 승인 분리",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.121-0"
+    },
+    "res_2169cc04aa6ef19d": {
+      "event_id": "res_2169cc04aa6ef19d",
+      "org": "platform.claude.com",
+      "published_at": null,
+      "title": "Claude Platform 공식 Terraform provider 베타: Managed Agents의 에이전트·환경·vault·스킬을 코드로 관리",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform"
+    },
+    "res_2355ffbf9b403d1f": {
+      "event_id": "res_2355ffbf9b403d1f",
+      "org": "platform.claude.com",
+      "published_at": null,
+      "title": "Claude Enterprise Inference hooks에 파일 검사 베타: 업로드 저장 전 보안 서버가 허용·거부",
+      "url": "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks"
+    },
+    "res_2c7d454ba5faabbc": {
+      "event_id": "res_2c7d454ba5faabbc",
+      "org": "docs.factory.com",
+      "published_at": null,
+      "title": "Factory Droid 1.26.0: 일반 명령 허용 목록이 sudo 명령까지 허용하지 않도록 변경",
+      "url": "https://docs.factory.com/changelog/release-notes"
+    },
+    "res_30f56c28a24c60ed": {
+      "event_id": "res_30f56c28a24c60ed",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "Copilot PR 리뷰가 신규·변경 의존성의 취약점 경고",
+      "url": "https://blog.github.com/changelog/2026-12-03-copilot-code-review-dependency-scans/"
+    },
+    "res_3182fc2169f1edf3": {
+      "event_id": "res_3182fc2169f1edf3",
+      "org": "arxiv.org",
+      "published_at": null,
+      "title": "연구 OverReach: 게이트웨이가 허용한 MCP 도구 호출도 권한 밖 데이터를 읽고 쓴다",
+      "url": "https://arxiv.org/abs/2612.04826"
+    },
+    "res_3bbee10018ff00ce": {
+      "event_id": "res_3bbee10018ff00ce",
+      "org": "isacssw",
+      "published_at": null,
+      "title": "Serra(알파): Slack·Telegram 요청을 내 Mac의 코딩 에이전트가 새 worktree에서 처리해 답변·드래프트 PR로 돌려주는 봇",
+      "url": "https://github.com/isacssw/serra"
+    },
+    "res_3f839d6accfcd9fc": {
+      "event_id": "res_3f839d6accfcd9fc",
+      "org": "elecash",
+      "published_at": null,
+      "title": "SkillUnit: 통과한 테스트에서 에이전트 스킬 문서를 생성하고 설명을 판정 모델로 점검하는 npm 도구",
+      "url": "https://github.com/Elecash/skillunit"
+    },
+    "res_4474000e16c559be": {
+      "event_id": "res_4474000e16c559be",
+      "org": "perplexity.ai",
+      "published_at": null,
+      "title": "Perplexity 공개: 자율 AI 에이전트 공격 방어기 — 13분 4.8만 요청, SSRF는 접속 시점 IP 검사로 차단, 타사는 삭제된 git 이력의 OAuth 자격증명이 뚫림",
+      "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+    },
+    "res_51ee7f370eb98856": {
+      "event_id": "res_51ee7f370eb98856",
+      "org": "nebusec",
+      "published_at": null,
+      "title": "ArtexPot: 자율 침투 에이전트가 정상 처리 과정에서 공격자 코드를 실행하게 만드는 미끼 7종 공개",
+      "url": "https://github.com/NebuSec/ArtexPot"
+    },
+    "res_931e0d7b3f84a6e3": {
+      "event_id": "res_931e0d7b3f84a6e3",
+      "org": "anthropic.com",
+      "published_at": null,
+      "title": "Anthropic honeytoken 연구·참조 서버 공개: 에이전트가 미끼 비밀을 읽으면 응답 중단",
+      "url": "https://www.anthropic.com/research/honeytokens"
+    },
+    "res_9dd1dff89ab47bdf": {
+      "event_id": "res_9dd1dff89ab47bdf",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "Amazon Q IDE 플러그인 런타임(Language Servers for AWS): MCP 동의 우회·명령 주입·symlink 경계 CVE 5건",
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-206-aws/"
+    },
+    "res_ac07a6863ec39e6d": {
+      "event_id": "res_ac07a6863ec39e6d",
+      "org": "alittlenerdy",
+      "published_at": null,
+      "title": "claude-code-safety-hooks: 에이전트가 비밀 값을 읽기 전에 막는 Claude Code 훅 4종(Python, MIT)",
+      "url": "https://github.com/alittlenerdy/claude-code-safety-hooks"
+    },
+    "res_ba85d456075f1090": {
+      "event_id": "res_ba85d456075f1090",
+      "org": "jonnamat",
+      "published_at": null,
+      "title": "claude-skill-self-improve: N번째 프롬프트마다 회고를 띄워 ~/.claude에 교훈을 반영하는 스킬+훅",
+      "url": "https://github.com/JonnaMat/claude-skill-self-improve"
+    },
+    "res_c5a4ea1c18abdd34": {
+      "event_id": "res_c5a4ea1c18abdd34",
+      "org": "vercel.com",
+      "published_at": null,
+      "title": "Vercel MCP가 Claude 발급 Enterprise-managed Auth 지원: 관리자 1회 연결로 조직 구성원 자동 연결",
+      "url": "https://vercel.com/changelog/claude-issued-enterprise-managed-auth-for-vercel-mcp"
+    },
+    "res_cb1d48bd6528c5bd": {
+      "event_id": "res_cb1d48bd6528c5bd",
+      "org": "arxiv.org",
+      "published_at": null,
+      "title": "Tencent SkillTide: 운영 피드백으로 에이전트 스킬을 고쳐 스킬 결함 작업 15.29%→3.05% 보고",
+      "url": "https://arxiv.org/abs/2612.04441"
+    },
+    "res_d2255420b4fc95c7": {
+      "event_id": "res_d2255420b4fc95c7",
+      "org": "emergent.sh",
+      "published_at": null,
+      "title": "Gemini API 프리뷰: 대화 중간에 시스템 지시·도구 변경 (2차 출처)",
+      "url": "https://emergent.sh/news/gemini-api-adds-mid-conversation-instructions"
+    },
+    "res_d6455515b63924f8": {
+      "event_id": "res_d6455515b63924f8",
+      "org": "symphony.stavros.io",
+      "published_at": null,
+      "title": "Symphony: 티켓을 쓰면 bubblewrap 샌드박스의 Claude Code·OpenCode가 처리하고 댓글로 답하는 자체 호스팅 UI",
+      "url": "https://symphony.stavros.io/"
+    },
+    "res_d976220ad7181b94": {
+      "event_id": "res_d976220ad7181b94",
+      "org": "simonw",
+      "published_at": "2026-12-04T04:04:00+09:00",
+      "title": "Datasette GraphQL이 로그인 주체의 권한으로 쿼리 실행",
+      "url": "https://github.com/simonw/datasette-graphql/releases/tag/3.1a0"
+    },
+    "res_ec30456f0ce659d7": {
+      "event_id": "res_ec30456f0ce659d7",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.120: 모델명을 숨기는 --blind 비교 모드와 --extension-preload",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.120"
+    },
+    "res_f47cd96cadfcdedc": {
+      "event_id": "res_f47cd96cadfcdedc",
+      "org": "arktype.io",
+      "published_at": null,
+      "title": "ArkType 3.0: 빌드 시점 사전 컴파일 TS 검증기와 Zod 이전용 에이전트 스킬",
+      "url": "https://arktype.io/docs/blog/3.0"
+    },
+    "res_fee6c69d484e260d": {
+      "event_id": "res_fee6c69d484e260d",
+      "org": "openai.com",
+      "published_at": null,
+      "title": "ChatGPT Plus에 지속형 개인 에이전트 Dot 확대",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_3bbee10018ff00ce",
+        "res_fee6c69d484e260d"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "isacssw",
+        "openai.com"
+      ],
+      "tag": "background agent"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_ec30456f0ce659d7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "blind compare mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_2c7d454ba5faabbc"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "docs.factory.com"
+      ],
+      "tag": "command allowlist"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_1aee395beffbfc01",
+        "res_30f56c28a24c60ed"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "notion.com"
+      ],
+      "tag": "context injection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_c5a4ea1c18abdd34"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "vercel.com"
+      ],
+      "tag": "enterprise managed auth"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_ac07a6863ec39e6d"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "alittlenerdy"
+      ],
+      "tag": "file upload inspection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_51ee7f370eb98856",
+        "res_931e0d7b3f84a6e3"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropic.com",
+        "nebusec"
+      ],
+      "tag": "honeytoken defense"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_042e87bdf90e70cc",
+        "res_d976220ad7181b94"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "copetence",
+        "simonw"
+      ],
+      "tag": "identity-aware content serving"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_2355ffbf9b403d1f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "platform.claude.com"
+      ],
+      "tag": "inference hooks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_2169cc04aa6ef19d",
+        "res_c5a4ea1c18abdd34"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "platform.claude.com",
+        "vercel.com"
+      ],
+      "tag": "managed agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_103121017dd29938",
+        "res_3182fc2169f1edf3",
+        "res_4474000e16c559be",
+        "res_9dd1dff89ab47bdf"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "arxiv.org",
+        "aws.amazon.com",
+        "perplexity.ai",
+        "signoz"
+      ],
+      "tag": "mcp auth bypass"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_1f29bae8d836a61c"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "plugin trust installation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_d6455515b63924f8"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "symphony.stavros.io"
+      ],
+      "tag": "self-hosted work ticketing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_3f839d6accfcd9fc",
+        "res_ba85d456075f1090",
+        "res_cb1d48bd6528c5bd",
+        "res_f47cd96cadfcdedc"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "arktype.io",
+        "arxiv.org",
+        "elecash",
+        "jonnamat"
+      ],
+      "tag": "skill document generation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-05",
+      "event_ids": [
+        "res_d2255420b4fc95c7"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.google",
+        "emergent.sh"
+      ],
+      "tag": "system prompt swapping"
+    }
+  ]
+}

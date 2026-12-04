@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_09ea18db3f6ce645",
+      "date": "2026-12-05",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "SigNoz MCP 서버 API 키 유출 취약점",
+  "first_seen_on": "2026-12-05",
+  "last_seen_on": "2026-12-05",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/SigNoz/signoz-mcp-server/security/advisories/GHSA-rhr9-6wcm-f9cj"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:7ae54c3053bf3eb8e8f51b75564510e6#0"
+    ],
+    "text": "`/mcp`에 접근 가능한 호출자가 고른 호스트로 운영자 SigNoz API 키가 전달될 수 있습니다."
+  },
+  "technology_id": "unresolved:card_09ea18db3f6ce645"
+}
