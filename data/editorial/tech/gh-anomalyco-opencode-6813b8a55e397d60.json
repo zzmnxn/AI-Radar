@@ -1,0 +1,85 @@
+{
+  "articles": [
+    {
+      "card_id": "card_bcb55ba4c3a37792",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_9bcbdfd9d98ab22b",
+      "date": "2026-11-28",
+      "relation": "update"
+    },
+    {
+      "card_id": "card_bc4090c83645932c",
+      "date": "2026-11-28",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_71da7ba3129a6294",
+      "date": "2026-12-06",
+      "relation": "rediscovery"
+    }
+  ],
+  "canonical_url": "https://github.com/anomalyco/opencode",
+  "display_name": "OpenCode·T3 업데이트 6건",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-12-06",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-3932ebb5e8dfcfc6",
+      "source_id": "card_9bcbdfd9d98ab22b",
+      "status": "verified",
+      "target_id": "card_bcb55ba4c3a37792",
+      "type": "update"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-bc6836679adb96b7",
+      "source_id": "card_bc4090c83645932c",
+      "status": "verified",
+      "target_id": "card_9bcbdfd9d98ab22b",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-81df14c581988ee8",
+      "source_id": "card_71da7ba3129a6294",
+      "status": "verified",
+      "target_id": "card_bc4090c83645932c",
+      "type": "rediscovery"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+    "https://github.com/anomalyco/opencode/pull/68099",
+    "https://github.com/anomalyco/opencode/pull/68174",
+    "https://github.com/anomalyco/opencode/pull/68034",
+    "https://opencode.ai/changelog",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:b7d939f7217283c771b46effccf4163e#3"
+    ],
+    "text": "OpenCode에서 기본 모델을 비워 두면, 모델 생략 요청은 최근 세션 모델을 기본값으로 사용한다."
+  },
+  "technology_id": "gh:anomalyco/opencode"
+}

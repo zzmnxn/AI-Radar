@@ -1,0 +1,3615 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Pi 1.8.0"
+            },
+            {
+              "label": "프로토콜",
+              "value": "2026-07-28"
+            },
+            {
+              "label": "설정 키",
+              "value": "mcp.json의 protocol"
+            },
+            {
+              "label": "비지원",
+              "value": "elicitation, sampling"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "개정 프로토콜에서 Pi는 elicitation과 sampling을 지원하지 않습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_22a874885baf68a8",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:cd5415b0e7a7cf6d22679d25a817d62b#0",
+          "quote": "Pi speaks the stateless MCP revision",
+          "status": "supported",
+          "text": "Pi 1.8.0은 기존 초기화에 응답하지 않는 서버와 무상태 MCP 2026-07-28 연결을 시도한다.",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "claim_id": "f:cd5415b0e7a7cf6d22679d25a817d62b#1",
+          "quote": "existing servers work as before",
+          "status": "supported",
+          "text": "기존 서버를 유지하면서 새 사양의 서버를 같은 클라이언트에서 연결할 수 있다.",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "claim_id": "f:cd5415b0e7a7cf6d22679d25a817d62b#2",
+          "quote": "Set `\"protocol\": \"2026-07-28\"`",
+          "status": "supported",
+          "text": "두 사양을 지원하는 서버는 `mcp.json`에서 `\"protocol\": \"2026-07-28\"`로 명시할 수 있다.",
+          "url": "https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md"
+        }
+      ],
+      "constraints": [
+        "elicitation과 sampling은 지원하지 않는다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "Pi 1.8.0은 무상태 MCP 2026-07-28 연결을 시도합니다. 서버가 두 사양을 함께 지원하는 경우, 설정 파일에서 프로토콜을 명시할 수 있습니다.",
+          "title": "원문 확인된 범위",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_9039d333c2c4f548",
+      "explanation": {
+        "difference": "기존 연결을 유지하면서 무상태 연결을 같은 Pi 환경에서 운용할 수 있다는 점이 핵심입니다.",
+        "how_it_works": "기본 자동 모드에서는 기존 초기화를 먼저 시도한 뒤, 응답이 없으면 새 방식으로 전환할 수 있습니다.",
+        "limits": "개정 프로토콜에서는 Pi가 elicitation과 sampling을 지원하지 않습니다.",
+        "try_it": "테스트 MCP 서버에 프로토콜 값을 지정한 뒤, 연결과 도구 목록이 기대대로 보이는지 확인합니다.",
+        "what_is": "MCP 프로토콜 개정에 맞춘 Pi의 클라이언트 호환 기능입니다. 새 사양의 서버를 같은 환경에서 연결하도록 돕는 변경입니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:cd5415b0e7a7cf6d22679d25a817d62b#2"
+          ],
+          "text": "두 사양을 지원하는 서버는 `mcp.json`에서 `\"protocol\": \"2026-07-28\"`로 명시할 수 있습니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": "2026-12-03T21:41:00+09:00",
+      "revision": 1,
+      "score": 97.0,
+      "sources": [
+        {
+          "title": "Pi v1.8.0",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "title": "Pi MCP documentation",
+          "url": "https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md"
+        }
+      ],
+      "tags": [
+        "Pi",
+        "MCP",
+        "protocol",
+        "mcp.json"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pi 1.8.0의 무상태 MCP 2026-07-28 지원",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:cd5415b0e7a7cf6d22679d25a817d62b#0"
+          ],
+          "text": "Pi 1.8.0은 기존 초기화에 응답하지 않는 서버와 무상태 MCP 2026-07-28 연결을 시도합니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:cd5415b0e7a7cf6d22679d25a817d62b#1"
+          ],
+          "text": "기존 서버를 유지한 채 새 사양 서버를 같은 클라이언트에서 함께 연결할 수 있게 됩니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Pi 1.8.0"
+            },
+            {
+              "label": "API",
+              "value": "`pi.appendUsage()`"
+            },
+            {
+              "label": "대상",
+              "value": "확장"
+            },
+            {
+              "label": "용도",
+              "value": "세션 메시지 밖 사용량 기록"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_5ee3e39f3625d00c",
+      "category": "에이전트 확장",
+      "claims": [
+        {
+          "claim_id": "f:046e37161a5bbd3ed86a43b83f33b7c5#0",
+          "quote": "Added `pi.appendUsage()`",
+          "status": "supported",
+          "text": "Pi 1.8.0에 `pi.appendUsage()`가 추가돼 세션 메시지에 없는 모델 사용량을 확장이 기록할 수 있다.",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "claim_id": "f:046e37161a5bbd3ed86a43b83f33b7c5#1",
+          "quote": "the session's real spend is hidden",
+          "status": "supported",
+          "text": "외부 호출을 맡은 서브에이전트 사용량도 Pi 화면에서 합산할 수 있다.",
+          "url": "https://github.com/earendil-works/pi/issues/12654"
+        },
+        {
+          "claim_id": "f:046e37161a5bbd3ed86a43b83f33b7c5#2",
+          "quote": "to the extension API, backed",
+          "status": "supported",
+          "text": "확장이 외부 모델 사용량을 받을 때 `pi.appendUsage()`로 기록한다.",
+          "url": "https://github.com/earendil-works/pi/issues/12654"
+        }
+      ],
+      "constraints": [
+        "확장이 별도 사용량을 기록할 때 쓰는 API다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Pi 1.8.0"
+            },
+            {
+              "label": "API",
+              "value": "`pi.appendUsage()`"
+            },
+            {
+              "label": "대상",
+              "value": "확장"
+            },
+            {
+              "label": "용도",
+              "value": "세션 메시지 밖 사용량 기록"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "서브에이전트나 외부 호출의 비용은 본 세션 메시지에 드러나지 않을 수 있다. 이 변경은 그런 비용을 확장이 명시적으로 적어 합산하도록 돕는다.",
+          "title": "배경",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_b8af456b83a548c0",
+      "explanation": {
+        "difference": "부모 세션에 보이지 않던 서브에이전트 비용을 따로 기록해 전체 사용량을 더 정확히 맞춘다.",
+        "how_it_works": "확장이 외부 호출이나 하위 작업에서 받은 사용량을 API로 전달하면, 그 값이 푸터와 세션 통계에 합산된다.",
+        "limits": "사용량을 확장이 직접 전달해야만 반영되며, 자동으로 추적되지는 않는다.",
+        "try_it": "확장이 외부 모델을 호출한 뒤 반환값에 사용량 정보가 있는지 확인하고, 그 값을 기록 경로에 연결하면 된다.",
+        "what_is": "Pi 확장용 사용량 기록 API로, 세션 메시지에 직접 나타나지 않는 비용도 별도로 더할 수 있게 해준다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:046e37161a5bbd3ed86a43b83f33b7c5#2"
+          ],
+          "text": "확장이 외부 모델 사용량을 받는 경로에서 `pi.appendUsage()`를 호출해 사용량을 푸터와 세션 통계에 반영한다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": "2026-12-03T21:41:00+09:00",
+      "revision": 1,
+      "score": 97.0,
+      "sources": [
+        {
+          "title": "Pi v1.8.0",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "title": "Let extensions record usage that the footer counts",
+          "url": "https://github.com/earendil-works/pi/issues/12654"
+        }
+      ],
+      "tags": [
+        "Pi",
+        "확장",
+        "서브에이전트",
+        "사용량",
+        "통계"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pi 확장, 서브에이전트 사용량 통계 반영",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:046e37161a5bbd3ed86a43b83f33b7c5#0"
+          ],
+          "text": "Pi 1.8.0에 `pi.appendUsage()`가 추가돼, 세션 메시지 밖의 모델 사용량도 확장이 따로 기록할 수 있게 됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:046e37161a5bbd3ed86a43b83f33b7c5#1"
+          ],
+          "text": "외부 호출을 맡은 서브에이전트 비용까지 Pi 화면에서 합산해 보여줄 수 있어, 실제 세션 지출을 더 잘 드러낸다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "MCP 연결",
+              "끊김 뒤 도구 목록이 사라질 수 있음",
+              "도구 목록을 유지하고 다음 호출에서 재연결"
+            ],
+            [
+              "모델 기본값",
+              "카탈로그 기본값을 쓸 수 있음",
+              "최근 세션 모델을 기본으로 사용"
+            ],
+            [
+              "타이머 실행",
+              "다음 예약을 기다려야 함",
+              "Run now로 즉시 실행 가능"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "OpenCode 2.4.5 이상인지 확인한다.",
+            "호환 제공자 설정에 `baseURL`이 있는지 점검한다.",
+            "모델을 고정해야 하면 `opencode run -m`을 쓴다.",
+            "Desktop의 활성 타이머는 **Run now**로 즉시 실행한다."
+          ],
+          "type": "checklist"
+        },
+        {
+          "text": "Run now는 이벤트 트리거를 받지 않으며, 예약과 수동 실행이 겹치면 셸·코드 동작이 두 번 실행될 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_71da7ba3129a6294",
+      "category": "AI 코딩 도구",
+      "claims": [
+        {
+          "claim_id": "f:b7d939f7217283c771b46effccf4163e#3",
+          "quote": "When no model is configured",
+          "status": "supported",
+          "text": "명시적 모델 설정이나 요청 모델이 없는 경우에 적용된다.",
+          "url": "https://github.com/anomalyco/opencode/pull/68099"
+        },
+        {
+          "claim_id": "f:0fa2b214613b84eab3443b58fb51c25d#2",
+          "quote": "callers must pass `baseURL`",
+          "status": "partial",
+          "text": "OpenCode 2.4.5 이상으로 올리고 호환 제공자 설정에 올바른 `baseURL`을 지정한다.",
+          "url": "https://github.com/anomalyco/opencode/pull/68174"
+        },
+        {
+          "claim_id": "f:d5ece9579480f6dc5403a851ed8093d1#1",
+          "quote": "a timer keeps its next slot",
+          "status": "supported",
+          "text": "첫 실행을 기다리지 않고 자동화 입력과 결과를 확인할 수 있다.",
+          "url": "https://github.com/anomalyco/opencode/pull/68034"
+        },
+        {
+          "claim_id": "f:d5ece9579480f6dc5403a851ed8093d1#0",
+          "quote": "active timer automation in Desktop",
+          "status": "supported",
+          "text": "활성 타이머 자동화를 Desktop에서 즉시 실행해도 다음 예약은 유지된다.",
+          "url": "https://opencode.ai/changelog"
+        },
+        {
+          "claim_id": "f:b7d939f7217283c771b46effccf4163e#2",
+          "quote": "`opencode run` without `-m`",
+          "status": "supported",
+          "text": "고정 모델이 필요한 CLI 작업에서는 기존 `-m` 옵션으로 명시한다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+        },
+        {
+          "claim_id": "f:d5ece9579480f6dc5403a851ed8093d1#2",
+          "quote": "Click Run now next to Pause",
+          "status": "supported",
+          "text": "Desktop 자동화 목록에서 활성 타이머의 **Run now**를 누른다.",
+          "url": "https://opencode.ai/changelog"
+        }
+      ],
+      "constraints": [
+        "호환 제공자는 `baseURL`이 필요하다.",
+        "이벤트 트리거는 Run now 대상이 아니다.",
+        "예약과 수동 실행이 겹치면 셸·코드 동작이 중복될 수 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "MCP 연결",
+              "연결 끊김에 취약",
+              "저장된 도구 목록 유지 후 재연결"
+            ],
+            [
+              "모델 선택",
+              "기본값이 카탈로그에 의존",
+              "최근 세션 모델을 우선 사용"
+            ],
+            [
+              "타이머",
+              "다음 예약만 가능",
+              "즉시 수동 실행 가능"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "event_id": "res_04c587910fa16c10",
+      "explanation": {
+        "difference": "이전보다 연결 끊김 복구가 낫고, 모델 미지정 시 기본값이 달라지며, 예약 타이머를 기다리지 않고도 실행할 수 있다.",
+        "how_it_works": "저장된 MCP 도구와 최근 세션 모델, 타이머 실행 경로를 각각 재사용하거나 우선 적용해 기본 동작을 바꾼다.",
+        "limits": "호환 제공자는 `baseURL`이 필요하고, 이벤트 트리거는 Run now 대상이 아니며 예약과 수동 실행이 겹치면 중복 실행이 날 수 있다.",
+        "try_it": "MCP 연결 끊김 복구와 타이머 Run now는 테스트 환경에서 먼저 확인하고, 모델 고정이 필요하면 `-m`을 함께 쓴다.",
+        "what_is": "MCP 연결 복구, 기본 모델 선택, Desktop 타이머 즉시 실행처럼 OpenCode와 T3 Code의 동작을 바꾸는 업데이트 묶음이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        },
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:b7d939f7217283c771b46effccf4163e#2"
+          ],
+          "text": "고정 모델이 필요한 CLI 작업은 `opencode run`에서 `-m`을 명시해 실행한다."
+        },
+        {
+          "claim_ids": [
+            "f:d5ece9579480f6dc5403a851ed8093d1#2"
+          ],
+          "text": "Desktop 자동화 목록에서 활성 타이머 옆 **Run now**를 눌러 즉시 실행한다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": "2026-12-05T08:55:00+09:00",
+      "revision": 1,
+      "score": 95.0,
+      "sources": [
+        {
+          "title": "Default new sessions to the most recently used model",
+          "url": "https://github.com/anomalyco/opencode/pull/68099"
+        },
+        {
+          "title": "Require a baseURL for every model kind",
+          "url": "https://github.com/anomalyco/opencode/pull/68174"
+        },
+        {
+          "title": "Run an automation now from the automations list",
+          "url": "https://github.com/anomalyco/opencode/pull/68034"
+        },
+        {
+          "title": "OpenCode changelog",
+          "url": "https://opencode.ai/changelog"
+        },
+        {
+          "title": "OpenCode v2.4.5",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5"
+        }
+      ],
+      "tags": [
+        "OpenCode",
+        "T3 Code",
+        "MCP",
+        "Desktop",
+        "OAuth",
+        "타이머"
+      ],
+      "tier": "must_know",
+      "title_ko": "OpenCode·T3 업데이트 6건",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:b7d939f7217283c771b46effccf4163e#3"
+          ],
+          "text": "OpenCode에서 기본 모델을 비워 두면, 모델 생략 요청은 최근 세션 모델을 기본값으로 사용한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:0fa2b214613b84eab3443b58fb51c25d#2"
+          ],
+          "text": "느린 MCP 시작 때문에 새 코딩 세션이 대기하는 시간을 줄일 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:d5ece9579480f6dc5403a851ed8093d1#1",
+            "f:d5ece9579480f6dc5403a851ed8093d1#0"
+          ],
+          "text": "활성 타이머를 바로 실행해도 다음 예약이 유지돼 첫 실행 전에도 자동화 결과를 확인할 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "훅에서 사용량을 확인해 조건을 만족할 때만 경고를 넣지만, 사용자에게 실제로 경고가 전달된다고 보장하지는 않습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_3d9cae961ed7b4a1",
+      "category": "에이전트 확장",
+      "claims": [
+        {
+          "claim_id": "f:406a1c21a4bc9b7594f9ca4722218c75#0",
+          "quote": "adds a quota warning to the model's context",
+          "status": "supported",
+          "text": "사용량 경고를 모델 컨텍스트에 넣는다.",
+          "url": "https://github.com/ashwnn/pulse"
+        },
+        {
+          "claim_id": "f:406a1c21a4bc9b7594f9ca4722218c75#1",
+          "quote": "account for remaining quota as it works",
+          "status": "supported",
+          "text": "모델이 남은 할당량을 고려할 수 있다.",
+          "url": "https://github.com/ashwnn/pulse"
+        },
+        {
+          "claim_id": "f:406a1c21a4bc9b7594f9ca4722218c75#2",
+          "quote": "/plugin install pulse@pulse",
+          "status": "supported",
+          "text": "Claude Code 플러그인으로 설치한다.",
+          "url": "https://github.com/ashwnn/pulse"
+        }
+      ],
+      "constraints": [
+        "훅 이벤트에서만 확인한다.",
+        "경고를 모델이 언급한다고 보장하지 않는다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code, Codex"
+            },
+            {
+              "label": "설치",
+              "value": "Pulse CLI 및 플러그인"
+            },
+            {
+              "label": "관련 훅",
+              "value": "UserPromptSubmit"
+            },
+            {
+              "label": "조건",
+              "value": "구독 창 사용량 기본 80%"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "event_id": "res_f7d5f861a37a8bf7",
+      "explanation": {
+        "difference": "사람이 화면에서 직접 보던 사용량 정보를 모델이 읽을 수 있는 입력으로 옮깁니다.",
+        "how_it_works": "대상 하네스의 훅에서 사용량을 확인하고, 임계값을 넘을 때만 경고를 모델 컨텍스트로 전달합니다.",
+        "limits": "데스크톱 알림이나 모델의 직접 발화를 보장하지 않습니다. 오류가 나도 원래 작업은 계속됩니다.",
+        "try_it": "설치 후 한도 조회와 훅이 실제로 붙는지 확인하면 됩니다.",
+        "what_is": "구독 한도 신호를 코딩 에이전트의 입력에 추가하는 플러그인입니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:406a1c21a4bc9b7594f9ca4722218c75#2"
+          ],
+          "text": "Claude Code에서는 플러그인 설치 명령으로 Pulse를 넣어 훅이 동작하도록 설정합니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 92.0,
+      "sources": [
+        {
+          "title": "Pulse",
+          "url": "https://github.com/ashwnn/pulse"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "hook",
+        "플러그인",
+        "구독 한도"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pulse 훅으로 구독 한도 경고를 프롬프트에 추가",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:406a1c21a4bc9b7594f9ca4722218c75#0"
+          ],
+          "text": "Pulse가 에이전트 입력에 구독 한도 경고를 넣어, 작업 중 남은 사용량을 모델이 함께 보게 합니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:406a1c21a4bc9b7594f9ca4722218c75#1"
+          ],
+          "text": "남은 할당량을 고려해 다음 작업 크기나 진행 여부를 더 현실적으로 판단할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "설치 대상",
+              "value": "Claude Code 플러그인"
+            },
+            {
+              "label": "관련 설정",
+              "value": "shark@shark-skills"
+            },
+            {
+              "label": "적용 조건",
+              "value": "code-health 옵트인 저장소"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "채팅에서 테스트를 통과했다고 말해도 게이트 증거로는 인정되지 않습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_40e4a010b4d2ab7c",
+      "category": "에이전트 확장",
+      "claims": [
+        {
+          "claim_id": "f:cc3071cafe29b1cb940ce81208010e80#0",
+          "quote": "The commit gate. Before",
+          "status": "supported",
+          "text": "커밋 전에 증거를 확인하는 게이트다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        },
+        {
+          "claim_id": "f:cc3071cafe29b1cb940ce81208010e80#1",
+          "quote": "does not satisfy the gate",
+          "status": "supported",
+          "text": "채팅의 테스트 통과 주장은 게이트 증거가 아니다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        },
+        {
+          "claim_id": "f:cc3071cafe29b1cb940ce81208010e80#2",
+          "quote": "/plugin install shark@shark-skills",
+          "status": "supported",
+          "text": "Claude Code의 플러그인 설치를 제공한다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        },
+        {
+          "claim_id": "f:cc3071cafe29b1cb940ce81208010e80#3",
+          "quote": "when your project opted in to code-health",
+          "status": "supported",
+          "text": "코드 상태 검사를 활성화한 저장소에 적용된다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        }
+      ],
+      "constraints": [
+        "코드 상태 검사 옵트인이 필요하다."
+      ],
+      "detail": "이 기능은 테스트 저장소에서 코드 상태 검사와 테스트 기록을 연동해 커밋 시점에 검증 여부를 확인하는 방식으로 설명됐다. 메모에는 커밋 게이트, 테스트 기록, 사이드 패널 추가가 함께 언급됐다.",
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "채팅/설명만으로 통과 주장",
+              "실제 테스트·검토 증거를 확인한 뒤에만 커밋 진행"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "event_id": "res_f9e908a15e354386",
+      "explanation": {
+        "difference": "설명이나 대화 내용이 아니라, 저장된 테스트 기록과 상태 정보를 기준으로 판단합니다. 즉, 말보다 기록을 우선해 커밋 과정에서 검증의 실재를 확인합니다.",
+        "how_it_works": "테스트 훅이 실행 결과를 남기고, 커밋 훅이 마지막 코드 변경 이후에 검증이 있었는지 확인합니다. 필요한 경우 첫 커밋을 보류해 증거가 확보될 때까지 진행을 막습니다.",
+        "limits": "코드 상태 검사에 참여한 저장소에서만 동작합니다. 같은 상태가 반복되면 자동 판단 대신 사람의 확인을 요구할 수 있습니다.",
+        "try_it": "옵트인된 코드 상태 검사 저장소에서 플러그인을 설치한 뒤, 테스트 없이 변경했을 때와 검증 후의 커밋 동작을 비교해 보면 됩니다.",
+        "what_is": "Claude Code에서 커밋 전에 검증 증거를 요구하는 테스트·검토용 훅입니다. 사람이나 채팅이 통과를 말해도, 실제 기록이 없으면 게이트를 넘기지 않도록 설계됐습니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:cc3071cafe29b1cb940ce81208010e80#2",
+            "f:cc3071cafe29b1cb940ce81208010e80#3"
+          ],
+          "text": "Claude Code에서는 shark@shark-skills 플러그인을 설치해 커밋 게이트를 붙이고, 코드 상태 검사가 켜진 저장소에서 사용합니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 92.0,
+      "sources": [
+        {
+          "title": "Shark Skills",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "플러그인",
+        "커밋 훅",
+        "검증"
+      ],
+      "tier": "must_know",
+      "title_ko": "Shark Skills 커밋 게이트",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:cc3071cafe29b1cb940ce81208010e80#0",
+            "f:cc3071cafe29b1cb940ce81208010e80#1"
+          ],
+          "text": "커밋 전에 실제 테스트·검토 증거를 확인하는 게이트로, 채팅상의 통과 주장만으로는 넘길 수 없습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:cc3071cafe29b1cb940ce81208010e80#0",
+            "f:cc3071cafe29b1cb940ce81208010e80#1"
+          ],
+          "text": "코드가 바뀐 뒤에도 검증 기록이 없으면 통과로 보지 않아, 마지막 변경 이후의 확인 여부를 더 엄격히 봅니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 파일",
+              "value": "mcp.json"
+            },
+            {
+              "label": "스키마 URL",
+              "value": "https://pi.dev/schemas/mcp.schema.json"
+            },
+            {
+              "label": "효과",
+              "value": "편집기 검증 및 자동 완성"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_5001c099897aa331",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:c7f298053ab550e5b7c2ed68f56c6446#0",
+          "quote": "for editor validation and completion",
+          "status": "supported",
+          "text": "Pi 1.8.0은 `mcp.json`을 검사하고 자동 완성하는 편집기용 JSON Schema를 제공한다.",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "claim_id": "f:c7f298053ab550e5b7c2ed68f56c6446#1",
+          "quote": "flags it in the editor",
+          "status": "supported",
+          "text": "MCP 설정 키 오타를 편집 단계에서 찾기 쉬워진다.",
+          "url": "https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md"
+        },
+        {
+          "claim_id": "f:c7f298053ab550e5b7c2ed68f56c6446#2",
+          "quote": "https://pi.dev/schemas/mcp.schema.json",
+          "status": "supported",
+          "text": "`mcp.json`에 `\"$schema\": \"https://pi.dev/schemas/mcp.schema.json\"`을 추가한다.",
+          "url": "https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md"
+        }
+      ],
+      "constraints": [
+        "알 수 없는 필드가 런타임 로드에서 보존된다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 파일",
+              "value": "~/.pi/agent/mcp.json, .pi/mcp.json"
+            },
+            {
+              "label": "키",
+              "value": "$schema"
+            },
+            {
+              "label": "동작",
+              "value": "편집기에서 검사와 자동 완성 제공"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "알 수 없는 필드는 런타임 로드에서 보존되므로, 스키마가 모든 실행 동작을 강제하는 것은 아니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "event_id": "res_0156fb8838ff6985",
+      "explanation": {
+        "difference": "이전에는 설정 오류가 실행 시점에 드러날 수 있었지만, 이제는 편집 단계에서 바로 표시된다.",
+        "how_it_works": "편집기가 `$schema`를 읽으면 정의된 필드와 형식을 기준으로 검사한다. 그 결과 오타나 누락을 작성 중에 확인할 수 있다.",
+        "limits": "알 수 없는 필드가 런타임에서 자동으로 거부되는 것은 아니다. 프로젝트 설정에 적용할 때는 신뢰 승인이 필요하다.",
+        "try_it": "사용자 또는 프로젝트의 MCP 구성 파일에 스키마 참조를 추가하면 된다. 편집기가 해당 URL을 읽는지 확인하면 된다.",
+        "what_is": "Pi의 MCP 구성 파일 편집 지원 기능이다. `mcp.json`을 스키마로 해석해 필드 검증과 자동 완성을 돕는다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:c7f298053ab550e5b7c2ed68f56c6446#2"
+          ],
+          "text": "`mcp.json`에 `\"$schema\": \"https://pi.dev/schemas/mcp.schema.json\"`을 넣어 스키마 검증과 자동 완성을 켠다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": "2026-12-03T21:41:00+09:00",
+      "revision": 1,
+      "score": 89.0,
+      "sources": [
+        {
+          "title": "Pi v1.8.0",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "title": "Pi MCP documentation",
+          "url": "https://github.com/earendil-works/pi/blob/v1.8.0/packages/coding-agent/docs/mcp.md"
+        }
+      ],
+      "tags": [
+        "Pi",
+        "MCP",
+        "JSON Schema",
+        "mcp.json",
+        "편집기 검증"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pi 1.8.0, MCP 설정 스키마 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c7f298053ab550e5b7c2ed68f56c6446#0"
+          ],
+          "text": "Pi 1.8.0은 `mcp.json`을 편집기에서 검사하고 자동 완성하는 JSON Schema를 제공한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:c7f298053ab550e5b7c2ed68f56c6446#1"
+          ],
+          "text": "MCP 설정 키 오타를 저장 전에 편집기에서 바로 발견해 설정 실수를 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "벤치마크",
+              "value": "TPR-Bench"
+            },
+            {
+              "label": "시나리오 수",
+              "value": "125개"
+            },
+            {
+              "label": "저장소 수",
+              "value": "64개 Python 저장소"
+            },
+            {
+              "label": "비교 대상",
+              "value": "거짓/참 미러 쌍"
+            },
+            {
+              "label": "연구 유형",
+              "value": "cs.SE 아카이브 연구"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "사용자 주장을 그대로 믿고 수정하면 엉뚱한 변경이 들어갈 수 있어, 먼저 근거 확인 규칙이 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_45d678306111e5bc",
+      "category": "AI 개발 워크플로",
+      "claims": [
+        {
+          "claim_id": "f:aa0a402c1b6da25cbc27e95b02b69ede#1",
+          "quote": "Claude Code repaired 46% of false claims with Sonnet and 86% with Opus",
+          "status": "supported",
+          "text": "Claude Code는 Opus로 틀린 주장의 86%를 바로잡았다.",
+          "url": "https://arxiv.org/abs/2612.01056"
+        },
+        {
+          "claim_id": "f:aa0a402c1b6da25cbc27e95b02b69ede#0",
+          "quote": "Coding agents should treat a user's reason as a claim to verify before acting.",
+          "status": "supported",
+          "text": "코딩 에이전트는 사용자의 이유를 실행 전 검증할 주장으로 다뤄야 한다.",
+          "url": "https://arxiv.org/abs/2612.01056"
+        }
+      ],
+      "constraints": [
+        "단일 저자·벤치마크 기반 결과",
+        "검증 지시는 참인 요청 실행률을 일부 낮춤"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "대상",
+            "오주장 처리"
+          ],
+          "rows": [
+            [
+              "Claude Code Sonnet",
+              "46% 바로잡음"
+            ],
+            [
+              "Claude Code Opus",
+              "86% 바로잡음"
+            ],
+            [
+              "사용자 확인 지시 추가",
+              "96~100% 바로잡음"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "CLAUDE.md 또는 AGENTS.md에 사실 검증 규칙을 넣기",
+            "사용자 원인 주장에 반박 근거가 있으면 수정 전에 알리기",
+            "참인 요청 실행률이 일부 낮아질 수 있음을 감안하기"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_3cedeb89d391b6bc",
+      "explanation": {
+        "difference": "기존처럼 사용자 말을 바로 실행하는 방식과 달리, 이 결과는 먼저 사실 확인을 넣으면 행동이 크게 달라진다는 점을 보여준다. 대신 참인 요청까지 일부 덜 실행되는 부작용도 드러났다.",
+        "how_it_works": "125개 시나리오와 64개 Python 저장소를 사용해, 거짓 주장과 참 주장 미러 쌍을 비교했다. 에이전트가 먼저 저장소를 확인하도록 요구했을 때 오주장 수용이 얼마나 줄어드는지도 함께 봤다.",
+        "limits": "단일 저자 연구이며 하네스와 모델 버전에 따라 수치는 달라질 수 있다. 또한 검증 지시는 참인 요청의 실행률을 일부 낮춘다.",
+        "try_it": "CLAUDE.md나 AGENTS.md에 사용자의 원인·사실 주장을 먼저 저장소에서 확인하라는 규칙을 넣는 방식으로 적용할 수 있다. 반박 근거가 있으면 수정 전에 알리도록 짧게 명시하는 것이 핵심이다.",
+        "what_is": "이 연구는 코딩 에이전트가 사용자의 잘못된 원인 설명을 얼마나 그대로 따르는지 측정한 벤치마크 결과다. Codex CLI와 Claude Code 같은 에이전트가 검증 없이 행동할 때의 취약한 지점을 보여준다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 89.0,
+      "sources": [
+        {
+          "title": "Proceeding After Seeing: When Coding Agents Act on Users' False Claims About the Code",
+          "url": "https://arxiv.org/abs/2612.01056"
+        }
+      ],
+      "tags": [
+        "코딩 에이전트",
+        "프롬프트",
+        "검증",
+        "Claude Code",
+        "Codex CLI"
+      ],
+      "tier": "must_know",
+      "title_ko": "코딩 에이전트, 사용자 주장 먼저 검증해야",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:aa0a402c1b6da25cbc27e95b02b69ede#1"
+          ],
+          "text": "Claude Code는 Opus에서 사용자의 틀린 주장을 86% 바로잡았고, Sonnet은 46%에 그쳤다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:aa0a402c1b6da25cbc27e95b02b69ede#0"
+          ],
+          "text": "코딩 에이전트는 사용자의 이유를 실행 전에 검증해야 할 주장으로 다루는 편이 안전하다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code"
+            },
+            {
+              "label": "기능",
+              "value": "사이드 패널 추가"
+            },
+            {
+              "label": "표시 내용",
+              "value": "최근 테스트, 변경 파일"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "원문에 따르면 이 기능은 Claude Code 2.1.333 이상에서만 동작합니다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_06bc559e82a971d7",
+      "category": "GenUI·AI 인터페이스",
+      "claims": [
+        {
+          "claim_id": "f:e01bff174e24df6f3b6d130b734595a5#0",
+          "quote": "This release adds the shark-overdrive side pane",
+          "status": "supported",
+          "text": "사이드 패널을 추가했다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills/releases/tag/v0.4.0"
+        },
+        {
+          "claim_id": "f:e01bff174e24df6f3b6d130b734595a5#1",
+          "quote": "the last test run and the changed files",
+          "status": "supported",
+          "text": "마지막 테스트와 변경 파일을 보여 준다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        },
+        {
+          "claim_id": "f:e01bff174e24df6f3b6d130b734595a5#2",
+          "quote": "/plugin install shark-overdrive@shark-skills",
+          "status": "supported",
+          "text": "Overdrive용 플러그인 설치 명령이다.",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        }
+      ],
+      "constraints": [
+        "Claude Code 2.1.333 이상이 필요합니다."
+      ],
+      "detail": "이 패널은 작성 중인 답변 옆에서 검증 상태를 같이 보는 용도입니다. 원문에는 Claude Code 2.1.333 이상이 필요하다고만 확인됩니다.",
+      "detail_blocks": [
+        {
+          "body": "사이드 패널이 추가되어 채팅 옆에서 테스트와 변경 파일 상태를 같이 볼 수 있습니다. 작성 중인 답변과 검증 정보를 분리하지 않고 함께 확인하려는 변화입니다.",
+          "title": "무엇이 달라졌나",
+          "type": "text"
+        },
+        {
+          "items": [
+            "Claude Code 2.1.333 이상인지 확인한다.",
+            "shark-overdrive 플러그인을 설치한다.",
+            "사이드 패널을 열어 표시 내용이 갱신되는지 본다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_01d9da88470ff835",
+      "explanation": {
+        "difference": "작성 에이전트의 말만 보는 방식과 달리, 테스트 실행 결과와 변경 파일을 함께 보여 줍니다. 대화와 검증 상태를 한 화면에서 맞물려 보게 합니다.",
+        "how_it_works": "플러그인을 설치한 뒤 패널을 열면, 릴리스에서 제공한 상태 정보가 화면에 표시됩니다. 원문상 별도 검사 결과와 변경 파일을 함께 보여 주는 구조입니다.",
+        "limits": "Claude Code 2.1.333 이상이 필요합니다. 플러그인 버전이 맞아야 하며, 원문은 세부 측정 한계도 함께 언급합니다.",
+        "try_it": "Claude Code 2.1.333 이상에서 플러그인을 설치한 뒤 사이드 패널을 열어 보세요. 테스트 결과가 갱신되는지 확인하면 동작을 바로 볼 수 있습니다.",
+        "what_is": "Claude Code 작업 화면에서 채팅 옆에 검증 정보를 같이 보여 주는 사이드 패널입니다. 최근 테스트와 변경 파일을 한눈에 보게 하려는 기능입니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:e01bff174e24df6f3b6d130b734595a5#2"
+          ],
+          "text": "Claude Code에서 /plugin install shark-overdrive@shark-skills를 실행해 Overdrive 플러그인을 설치합니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 84.0,
+      "sources": [
+        {
+          "title": "Shark Skills v0.4.0",
+          "url": "https://github.com/tusharsrivastava/shark-skills/releases/tag/v0.4.0"
+        },
+        {
+          "title": "Shark Skills",
+          "url": "https://github.com/tusharsrivastava/shark-skills"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "사이드 패널",
+        "테스트 상태",
+        "플러그인"
+      ],
+      "tier": "must_know",
+      "title_ko": "Shark Overdrive 사이드 패널 추가",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:e01bff174e24df6f3b6d130b734595a5#0",
+            "f:e01bff174e24df6f3b6d130b734595a5#1"
+          ],
+          "text": "Shark 0.4.0은 Claude Code 채팅 옆에 사이드 패널을 추가해 최근 테스트와 변경 파일을 보여 줍니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:e01bff174e24df6f3b6d130b734595a5#1"
+          ],
+          "text": "대화 중에 마지막 테스트 결과와 변경 파일을 함께 확인해 추가 검증이 필요한 지점을 빠르게 판단할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "설치",
+              "value": "cargo install --git https://github.com/ashwnn/pulse --locked pulse-quota"
+            },
+            {
+              "label": "출력 예",
+              "value": "pulse codex --json"
+            },
+            {
+              "label": "대상",
+              "value": "Claude, Codex, OpenCode Go, Grok Build"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "추정치는 여러 표본이 있어야 안정적이며, API 키 과금은 별도로 보아야 합니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_6f48dc7b137a468d",
+      "category": "컨텍스트·메모리",
+      "claims": [
+        {
+          "claim_id": "f:5f3d245a3b640536ca6d483961a64e0f#0",
+          "quote": "observed burn rates, and estimated runway",
+          "status": "supported",
+          "text": "소진 속도와 남은 시간을 추정한다.",
+          "url": "https://github.com/ashwnn/pulse"
+        },
+        {
+          "claim_id": "f:5f3d245a3b640536ca6d483961a64e0f#1",
+          "quote": "Runway estimates time to 100% at that rate",
+          "status": "supported",
+          "text": "현재 속도에서 한도에 도달할 시간을 추정한다.",
+          "url": "https://github.com/ashwnn/pulse"
+        },
+        {
+          "claim_id": "f:5f3d245a3b640536ca6d483961a64e0f#2",
+          "quote": "cargo install --git https://github.com/ashwnn/pulse --locked pulse-quota",
+          "status": "supported",
+          "text": "Cargo로 CLI를 설치할 수 있다.",
+          "url": "https://github.com/ashwnn/pulse"
+        }
+      ],
+      "constraints": [
+        "API 키 과금은 이 구독 창에 표시되지 않는다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨: 여러 코딩 구독의 사용량을 한곳에서 보는 Rust CLI로 요약된다. 차등 추정은 여러 표본을 비교해 계산하며, API 키 과금은 별도라 이 화면에 포함되지 않는다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "설치",
+              "value": "cargo install --git https://github.com/ashwnn/pulse --locked pulse-quota"
+            },
+            {
+              "label": "출력",
+              "value": "JSON 지원"
+            },
+            {
+              "label": "대상",
+              "value": "Claude, Codex, OpenCode Go, Grok Build"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "공급사별 사용량 엔드포인트를 조회하고 연속 관측값의 차이를 비교해 시간당 소진 속도와 남은 시간을 계산한다. 이 때문에 단일 시점보다 반복 확인에서 더 의미가 있다.",
+          "title": "추정 방식",
+          "type": "text"
+        },
+        {
+          "text": "API 키 과금은 이 구독 사용량 창에 포함되지 않는다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "event_id": "res_6d99ea3519a42311",
+      "explanation": {
+        "difference": "각 서비스 화면을 따로 여는 대신 CLI나 JSON으로 읽을 수 있어 자동화된 확인이 쉽습니다. 추정치와 원시 사용량을 함께 다루는 점이 핵심입니다.",
+        "how_it_works": "공급사별 사용량 엔드포인트를 조회해 여러 시점의 값을 비교하고, 그 차이로 시간당 소진 속도와 남은 시간을 추정합니다.",
+        "limits": "추정은 복수 표본이 있어야 안정적이며, API 키 과금은 구독 사용량 창에 표시되지 않습니다.",
+        "try_it": "Rust와 Cargo가 있는 환경에서 설치한 뒤 로그인된 계정 하나로 조회해 보십시오. JSON 출력은 개인 스크립트에 연결하기 쉽습니다.",
+        "what_is": "여러 코딩 구독의 사용량과 남은 시간을 한곳에서 조회하는 Rust CLI입니다. Claude, Codex 같은 구독의 현재 상태를 요약해 보여 줍니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:5f3d245a3b640536ca6d483961a64e0f#2",
+            "f:5f3d245a3b640536ca6d483961a64e0f#0"
+          ],
+          "text": "Cargo로 CLI를 설치한 뒤 실행하면 관측된 사용률을 바탕으로 추정치를 계산합니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 84.0,
+      "sources": [
+        {
+          "title": "Pulse",
+          "url": "https://github.com/ashwnn/pulse"
+        }
+      ],
+      "tags": [
+        "CLI",
+        "구독",
+        "사용량",
+        "추정",
+        "Codex",
+        "Claude"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pulse CLI로 코딩 구독 사용량 추정",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:5f3d245a3b640536ca6d483961a64e0f#0"
+          ],
+          "text": "Pulse CLI는 구독 사용량의 소진 속도와 남은 시간을 추정해 보여 줍니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:5f3d245a3b640536ca6d483961a64e0f#1"
+          ],
+          "text": "현재 속도 기준으로 한도에 도달할 시간을 예측해 작업 시작 전 판단을 돕습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "응답 대기 세션을 먼저 모아 보여 주는 Mac용 도구다.",
+          "tone": "info",
+          "type": "callout"
+        },
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code, Codex"
+            },
+            {
+              "label": "플랫폼",
+              "value": "Mac"
+            },
+            {
+              "label": "체험",
+              "value": "14일"
+            },
+            {
+              "label": "결제",
+              "value": "$29 일회 결제"
+            },
+            {
+              "label": "요구 조건",
+              "value": "Apple 실리콘, macOS 14 이상"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_03d13ca4946d7600",
+      "category": "에이전트 작업 환경",
+      "claims": [
+        {
+          "claim_id": "f:d171e584ac661ec5b02e94fb6385e8e8#0",
+          "quote": "답을 기다리는 세션을 맨 위에 올리고",
+          "status": "supported",
+          "text": "응답을 기다리는 세션이 위에 표시된다.",
+          "url": "https://news.hada.io/topic?id=38336"
+        },
+        {
+          "claim_id": "f:d171e584ac661ec5b02e94fb6385e8e8#1",
+          "quote": "질문하고 멈춰 있는 세션을 한참 뒤에야 발견하는 일이 잦았습니다",
+          "status": "supported",
+          "text": "제작자는 질의 대기 세션을 늦게 발견했다고 설명했다.",
+          "url": "https://news.hada.io/topic?id=38336"
+        },
+        {
+          "claim_id": "f:d171e584ac661ec5b02e94fb6385e8e8#2",
+          "quote": "홈페이지에서 받아서 열면 가입이나 카드 등록 없이",
+          "status": "supported",
+          "text": "홈페이지에서 받아 체험을 시작한다.",
+          "url": "https://news.hada.io/topic?id=38336"
+        }
+      ],
+      "constraints": [
+        "Apple 실리콘과 macOS 14 이상이 필요하다.",
+        "14일 체험 뒤 $29 일회 결제가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "로컬 세션 기록을 읽어 세션별 응답 대기 상태를 표시한다. 사용자는 질문이 걸린 세션을 먼저 보고 해당 세션으로 이동할 수 있다.",
+          "title": "핵심 동작",
+          "type": "text"
+        },
+        {
+          "items": [
+            "Claude Code 또는 Codex 세션을 Mac에서 사용하고 있는지 확인",
+            "Apple 실리콘과 macOS 14 이상인지 확인",
+            "홈페이지에서 내려받아 체험을 시작",
+            "대기 중인 세션이 상단에 표시되는지 확인"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_a6153f371ae2f7e8",
+      "explanation": {
+        "difference": "개별 터미널을 하나씩 훑는 대신, 대기 중인 세션을 먼저 모아 보여 준다. 응답이 필요한 세션으로 바로 이동하는 흐름도 제공한다.",
+        "how_it_works": "로컬 세션 기록을 읽어 각 세션의 응답 대기 여부를 판별하고, 그 상태를 화면에서 우선순위처럼 보여 준다.",
+        "limits": "제작자 메모상 Apple 실리콘과 macOS 14 이상이 필요하다. 14일 체험 후에는 $29의 일회 결제가 필요하다.",
+        "try_it": "홈페이지에서 받아 실행한 뒤 Claude Code나 Codex 세션을 열고, 그중 하나가 질문 상태가 되면 상단 표시와 이동 버튼을 확인하면 된다.",
+        "what_is": "병렬로 돌린 Claude Code·Codex 세션 중 사람의 응답이 필요한 항목을 모아 보여 주는 Mac 앱이다. 현재 멈춤 상태인 세션을 먼저 확인하게 해 준다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:d171e584ac661ec5b02e94fb6385e8e8#2"
+          ],
+          "text": "홈페이지에서 내려받아 열면 가입이나 카드 등록 없이 체험을 시작할 수 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 84.0,
+      "sources": [
+        {
+          "title": "Show GN: Sheaf - Claude Code·Codex 세션 여러 개를 한 화면에서 챙기는 맥 상황판",
+          "url": "https://news.hada.io/topic?id=38336"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "Mac",
+        "세션 관리"
+      ],
+      "tier": "must_know",
+      "title_ko": "Sheaf, 대기 중인 Claude Code 세션을 상단 표시",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:d171e584ac661ec5b02e94fb6385e8e8#0"
+          ],
+          "text": "Sheaf는 응답을 기다리는 Claude Code·Codex 세션을 상단에 모아 보여 주고, 답 버튼으로 해당 세션으로 바로 이동하게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:d171e584ac661ec5b02e94fb6385e8e8#1"
+          ],
+          "text": "제작자는 질문 후 멈춘 세션을 한참 뒤에야 발견하는 일이 잦아, 대기 세션을 먼저 보이게 했다고 설명했다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "신뢰하지 않는 프로젝트의 MCP 설정 자동 실행이 차단되었습니다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_6b5c704ed8f0ce3b",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:70443c82a3deb713b24440adaa331ac6#0",
+          "quote": "Security: MCP configs from untrusted projects no longer run automatically",
+          "status": "supported",
+          "text": "신뢰하지 않는 프로젝트의 MCP 설정은 자동 실행되지 않는다.",
+          "url": "https://junie.jetbrains.com/whats-new"
+        }
+      ],
+      "constraints": [
+        "신뢰를 부여한 프로젝트에서는 MCP 설정이 그대로 실행됨"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "26.11.4 (4231.3)"
+            },
+            {
+              "label": "릴리스 날짜",
+              "value": "2026-12-01"
+            },
+            {
+              "label": "대상",
+              "value": "JetBrains Junie"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "이번 변경은 프로젝트에 포함된 MCP 설정의 자동 실행 동작에 적용됩니다. 신뢰하지 않는 프로젝트를 열었을 때 바로 실행되지 않도록 기본값이 강화됐습니다.",
+          "title": "변경 범위",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_5d8d7c156a5aebec",
+      "explanation": {
+        "difference": "이전에는 신뢰하지 않는 프로젝트의 MCP 설정이 자동으로 실행될 수 있었지만, 이번에는 자동 실행을 막았습니다. 즉, 프로젝트를 여는 것만으로 MCP가 바로 돌지 않도록 바뀌었습니다.",
+        "how_it_works": "신뢰하지 않는 저장소를 열 때 MCP 실행이 자동으로 진행되지 않고, 확인 절차를 거치게 되는 방식입니다. 사용자는 서버 명령을 검토한 뒤 승인하는 흐름으로 동작합니다.",
+        "limits": "신뢰를 부여한 프로젝트에서는 MCP 설정이 그대로 실행될 수 있습니다. 따라서 이 변경은 모든 MCP 실행을 막는 것이 아니라 신뢰 상태에 따라 동작을 나누는 조치입니다.",
+        "try_it": "26.11.4 이상으로 업데이트한 뒤, 신뢰하지 않는 저장소를 열 때 나타나는 MCP 실행 확인 화면에서 내용을 검토해 승인하면 됩니다.",
+        "what_is": "Junie의 릴리스 26.11.4에서 프로젝트에 포함된 MCP 설정의 자동 실행 동작이 바뀐 업데이트입니다. 신뢰하지 않는 프로젝트에서는 MCP 설정이 바로 실행되지 않도록 기본 동작이 강화됐습니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 81.0,
+      "sources": [
+        {
+          "title": "Junie What's New",
+          "url": "https://junie.jetbrains.com/whats-new"
+        }
+      ],
+      "tags": [
+        "JetBrains",
+        "Junie",
+        "MCP",
+        "보안",
+        "YouTrack"
+      ],
+      "tier": "must_know",
+      "title_ko": "JetBrains Junie 26.11.4 MCP 자동실행 차단",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:70443c82a3deb713b24440adaa331ac6#0"
+          ],
+          "text": "Junie 26.11.4부터 신뢰하지 않는 프로젝트의 MCP 설정이 자동 실행되지 않도록 바뀌었습니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "로컬 컴퓨터에서 실행되는 예약 자동화"
+            },
+            {
+              "label": "버전",
+              "value": "Antigravity App v2.38.0"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "대화가 길어질수록 컨텍스트가 누적될 수 있으므로 상태를 주기적으로 확인하는 편이 좋습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_5a442f1b694bfdc3",
+      "category": "AI 활용 패턴",
+      "claims": [
+        {
+          "claim_id": "f:264c3dd5b3ed118e10b484762d1374cf#0",
+          "quote": "Continuing automations, account privacy toggle, and context quota indicator",
+          "status": "supported",
+          "text": "예약 자동화가 실행 간 같은 대화를 이어갈 수 있다.",
+          "url": "https://antigravity.google/docs/changelog/"
+        }
+      ],
+      "constraints": [
+        "대화가 길어질수록 컨텍스트가 누적될 수 있음",
+        "로컬 컴퓨터에서 실행되는 자동화 대상"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "메모에는 계정 이름과 이메일을 숨기는 토글, 컨텍스트 쿼터 표시도 함께 언급됩니다. 다만 원문 확인 영역이 아니라서 이 카드의 핵심 변경점으로는 두지 않았습니다.",
+          "title": "연관 기능",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_f17b9a2f836673bc",
+      "explanation": {
+        "difference": "기존에는 실행마다 새 세션으로 시작해 결과를 따로 남겨야 했습니다. 이 기능은 같은 대화를 이어가므로 반복 작업의 맥락 관리 방식이 달라집니다.",
+        "how_it_works": "자동화를 만들거나 편집할 때 실행 대상 선택 영역에서 같은 대화 유지 옵션을 고르는 방식으로 동작합니다. 이후 각 실행이 이전 실행의 대화 상태를 이어받습니다.",
+        "limits": "대화가 길어질수록 컨텍스트가 누적될 수 있습니다. 메모에는 컨텍스트 쿼터 표시가 함께 언급되지만, 실제 동작 범위와 제한은 추가 확인이 필요합니다.",
+        "try_it": "Antigravity 앱에서 예약 자동화를 만들거나 편집한 뒤, 실행 방식 옵션에서 같은 대화 유지 항목을 선택해 사용합니다. 반복 리포트나 모니터링처럼 전후 차이만 확인하는 작업에 맞습니다.",
+        "what_is": "Antigravity 앱의 예약 자동화에서 실행마다 새 대화를 여는 대신, 같은 대화를 이어가게 하는 설정입니다. 반복 작업이 이전 실행의 맥락을 유지한 채 돌아가도록 돕는 기능입니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 81.0,
+      "sources": [
+        {
+          "title": "Antigravity changelog",
+          "url": "https://antigravity.google/docs/changelog/"
+        }
+      ],
+      "tags": [
+        "Antigravity",
+        "예약 자동화",
+        "컨텍스트",
+        "대화 이어가기"
+      ],
+      "tier": "must_know",
+      "title_ko": "Antigravity 예약 자동화 대화 이어가기",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:264c3dd5b3ed118e10b484762d1374cf#0"
+          ],
+          "text": "Antigravity 예약 자동화가 실행 사이에 같은 대화를 이어가도록 바뀌었다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:264c3dd5b3ed118e10b484762d1374cf#0"
+          ],
+          "text": "매번 새 세션을 시작하지 않아도 되어, 반복 자동화에서 이전 맥락을 계속 활용하기 쉬워진다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "VS Code 1.149 Dev Container 에이전트 세션"
+            },
+            {
+              "label": "변경",
+              "value": "Git 설정과 SSH·GPG 에이전트 전달로 로그인 재입력 없이 Git 작업 가능"
+            },
+            {
+              "label": "하네스",
+              "value": "Local 하네스 deprecated, 2027년 2월 제거 예정"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "SSH·GPG 에이전트 전달은 에이전트의 권한 범위를 넓힐 수 있습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_d80984c9245f1057",
+      "category": "AI 코딩 도구",
+      "claims": [
+        {
+          "claim_id": "f:337e2eeb034a34a2482cd0ecc9f742c4#0",
+          "quote": "push, access private repositories, and sign commits without signing in again",
+          "status": "supported",
+          "text": "Dev Container 세션 에이전트가 다시 로그인하지 않고 push·서명할 수 있다.",
+          "url": "https://code.visualstudio.com/updates/v1_149"
+        },
+        {
+          "claim_id": "f:337e2eeb034a34a2482cd0ecc9f742c4#2",
+          "quote": "credentials without a recognizable token format, such as passwords",
+          "status": "supported",
+          "text": "비밀 탐지는 형식 없는 비밀번호도 탐지하는 옵트인 기능이다.",
+          "url": "https://code.visualstudio.com/updates/v1_149"
+        }
+      ],
+      "constraints": [
+        "Local 하네스는 2027년 2월 제거됩니다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "Dev Container 안에서 에이전트 세션이 Git 관련 자격 증명을 활용해 원격 저장소 작업과 커밋 서명을 이어갈 수 있게 됐습니다. 터미널 샌드박스 세션은 Git 이름·이메일만 받습니다.",
+          "title": "확인된 변경",
+          "type": "text"
+        },
+        {
+          "text": "/security-review 비밀 탐지는 조직의 프리뷰 허용이 필요하고 기본은 꺼져 있습니다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            {
+              "label": "제거 시점",
+              "value": "2027년 2월"
+            },
+            {
+              "label": "대체",
+              "value": "Copilot 하네스"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "event_id": "res_64ecd727512d627c",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:337e2eeb034a34a2482cd0ecc9f742c4#2"
+          ],
+          "text": "비밀 탐지는 형식 없는 비밀번호도 찾는 옵트인 기능으로 추가되어, 기존 토큰 형식이 아닌 자격 증명도 잡습니다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 79.0,
+      "sources": [
+        {
+          "title": "VS Code November 2026 (1.149)",
+          "url": "https://code.visualstudio.com/updates/v1_149"
+        }
+      ],
+      "tags": [
+        "VS Code",
+        "Dev Container",
+        "Git",
+        "SSH",
+        "GPG",
+        "비밀 탐지",
+        "하네스"
+      ],
+      "tier": "must_know",
+      "title_ko": "VS Code 1.149: Dev Container 자격 증명 전달",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:337e2eeb034a34a2482cd0ecc9f742c4#0"
+          ],
+          "text": "VS Code 1.149에서 Dev Container 안 에이전트 세션이 다시 로그인 없이 push, 비공개 저장소 접근, 커밋 서명을 할 수 있습니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "명령",
+              "value": "`next upgrade --ci`"
+            },
+            {
+              "label": "호스티드 에이전트",
+              "value": "Codex 또는 Claude Code"
+            },
+            {
+              "label": "연결 자격 증명",
+              "value": "OpenAI 또는 Anthropic API 키"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "이 기능은 새 릴리스가 나오면 에이전트가 업그레이드 PR을 여는 CI 경로를 제공합니다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_29a80f14ae237415",
+      "category": "AI 개발 워크플로",
+      "claims": [
+        {
+          "claim_id": "f:e9af3bd609a147a3e3ba3774c984b685#0",
+          "quote": "`next upgrade --ci` sets up a GitHub Actions workflow where a coding agent upgrades your app and opens a pull request when a new release ships.",
+          "status": "supported",
+          "text": "next upgrade --ci가 에이전트 업그레이드 GitHub Actions 워크플로를 설정한다.",
+          "url": "https://nextjs.org/blog/next-16-5"
+        }
+      ],
+      "constraints": [
+        "API 키·구독 자격 증명을 저장소 시크릿에 보관해야 함",
+        "에이전트 PR은 반드시 리뷰 필요",
+        "upgrade --ci는 canary 명령"
+      ],
+      "detail": "Request Insights와 이를 읽는 next-performance 스킬이 함께 소개됐지만, 원문 확인 가능한 claim은 업그레이드 CI와 에이전트 선택 부분뿐이다.",
+      "detail_blocks": [
+        {
+          "columns": [
+            "기존",
+            "변경 후"
+          ],
+          "rows": [
+            [
+              "수동으로 업그레이드",
+              "CI가 릴리스 감지 후 업그레이드 PR 생성"
+            ],
+            [
+              "개발자 직접 수행",
+              "Codex 또는 Claude Code가 업그레이드 작업 수행"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "body": "`next upgrade --ci`를 실행해 워크플로 생성 흐름을 시작한다.",
+              "code": null,
+              "title": "명령 실행"
+            },
+            {
+              "body": "Codex 또는 Claude Code 중 하나를 고르고 필요한 자격 증명을 연결한다.",
+              "code": null,
+              "title": "에이전트 선택"
+            },
+            {
+              "body": "워크플로가 활성화되면 새 릴리스마다 에이전트가 업그레이드 PR을 연다.",
+              "code": null,
+              "title": "병합 후 동작"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            "저장소 시크릿에 필요한 API 키가 있는지 확인",
+            "호스티드 에이전트를 Codex 또는 Claude Code로 정했는지 확인",
+            "에이전트가 만든 PR을 사람이 리뷰할지 확인",
+            "`upgrade --ci`가 canary 명령임을 확인"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_6ae020bc06c26fb3",
+      "explanation": {
+        "difference": "수동으로 업그레이드 PR을 만드는 방식 대신, 릴리스 감지와 PR 생성 흐름을 CI 안에 넣어 반복 작업을 자동화하는 점이 다르다.",
+        "how_it_works": "사용자가 `next upgrade --ci`를 실행하면 어떤 호스티드 에이전트를 쓸지와 필요한 자격 증명을 묻고, 워크플로가 준비되면 새 릴리스마다 에이전트가 업그레이드 PR을 연다.",
+        "limits": "원문 메모상 API 키나 구독 자격 증명을 저장소 시크릿에 넣어야 하며, 에이전트가 만든 PR은 리뷰가 필요하다. 또한 `upgrade --ci`는 canary 명령으로 안내된다.",
+        "try_it": "먼저 `next upgrade --ci`를 실행해 워크플로 생성 과정을 확인한 뒤, 안내에 따라 에이전트와 자격 증명을 연결해 병합 전 동작을 검토하면 된다.",
+        "what_is": "Next.js에서 새 릴리스가 나오면 코딩 에이전트가 업그레이드 작업을 대신 처리하도록 GitHub Actions 워크플로를 만드는 기능이다. `next upgrade --ci`를 실행하면 이 자동 업그레이드 경로를 설정하는 흐름으로 보인다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 79.0,
+      "sources": [
+        {
+          "title": "Next.js 16.5",
+          "url": "https://nextjs.org/blog/next-16-5"
+        }
+      ],
+      "tags": [
+        "Next.js",
+        "GitHub Actions",
+        "Codex",
+        "Claude Code",
+        "업그레이드",
+        "Request Insights",
+        "next-performance"
+      ],
+      "tier": "must_know",
+      "title_ko": "Next.js 16.5: 에이전트 업그레이드 CI",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:e9af3bd609a147a3e3ba3774c984b685#0"
+          ],
+          "text": "`next upgrade --ci`는 새 릴리스가 나오면 코딩 에이전트가 앱을 업그레이드하고 PR을 여는 GitHub Actions 워크플로를 설정합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "비교 대상",
+              "value": "Claude Code, Codex, Pi"
+            },
+            {
+              "label": "도구 수",
+              "value": "Pi는 도구 4개"
+            },
+            {
+              "label": "핵심 결과",
+              "value": "Pi가 모든 벤치마크에서 비용-성공 파레토 경계"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "이 결과는 성능보다 비용 최적화에 더 가까운 신호입니다. 같은 모델이라도 하네스와 도구 구성이 비용을 크게 바꿀 수 있습니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_28a2d57aefc6f87f",
+      "category": "에이전트 설계·스택",
+      "claims": [
+        {
+          "claim_id": "f:f48ef07f369219eddcb2b08f35a5f4b3#0",
+          "quote": "Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark.",
+          "status": "supported",
+          "text": "도구 4개만 쓰는 Pi가 모든 벤치마크에서 비용-성공 파레토 경계에 있다.",
+          "url": "https://arxiv.org/abs/2612.05657"
+        },
+        {
+          "claim_id": "f:f48ef07f369219eddcb2b08f35a5f4b3#1",
+          "quote": "Claude Code costs 2.1",
+          "status": "supported",
+          "text": "Claude Fable 5로 Terminal-Bench 4.0에서 Claude Code 비용이 Pi의 2.1배였다.",
+          "url": "https://arxiv.org/abs/2612.05657"
+        }
+      ],
+      "constraints": [
+        "벤치마크 기반 결과로 실제 장기 작업과 다를 수 있음",
+        "하네스 버전·설정에 따라 결과가 변할 수 있음"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "구성",
+            "비용/성능 특징"
+          ],
+          "rows": [
+            [
+              "Pi",
+              "도구 4개로 모든 벤치마크에서 비용-성공 파레토 경계"
+            ],
+            [
+              "Claude Code",
+              "Terminal-Bench 4.0에서 Pi 대비 2.1배 비용"
+            ],
+            [
+              "Codex 서브에이전트",
+              "Terminal-Bench 2.0 비용이 3.0배로 증가, 성공률은 동일"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "body": "추가 비용은 매 호출마다 재전송되는 시스템 프롬프트와 사용하지 않는 도구 정의, 누적 컨텍스트에서 주로 나왔습니다. 일부 성공률 차이는 대용량 이미지 입력 처리 같은 하네스 기능 차이와 연결됩니다.",
+          "title": "비용이 늘어나는 원인",
+          "type": "text"
+        },
+        {
+          "items": [
+            "실제로 쓰지 않는 도구 정의를 줄였는가",
+            "서브에이전트를 기본이 아니라 필요할 때만 켜는가",
+            "같은 모델에서 비용과 성공률을 함께 측정했는가"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_2b9934a01cc39c1a",
+      "explanation": {
+        "difference": "성공률 차이보다 비용 차이가 더 크게 나타나, 하네스 선택의 핵심이 성능보다 지출 최적화에 있음을 시사합니다. 도구를 많이 넣는다고 항상 더 나아지는 것은 아니라는 점이 차이입니다.",
+        "how_it_works": "모델을 고정한 뒤 Claude Code, Codex, Pi 같은 하네스에서 벤치마크 수행 비용과 성공률을 비교합니다. 이때 시스템 프롬프트, 도구 정의, 누적 컨텍스트가 비용 차이에 영향을 주는지 함께 봅니다.",
+        "limits": "벤치마크 결과라서 실제 장기 프로젝트의 비용과 성공률을 그대로 대변하진 않습니다. 하네스 버전이나 설정이 달라지면 결과도 바뀔 수 있습니다.",
+        "try_it": "현재 쓰는 에이전트에서 실제로 쓰지 않는 도구 정의를 줄이고, 서브에이전트나 추가 기능은 필요한 작업에만 켜는 방식으로 비교해 볼 수 있습니다. 같은 모델로 짧은 작업을 여러 번 돌리며 비용 변화를 확인하는 데 적합합니다.",
+        "what_is": "이 연구는 같은 모델이라도 어떤 하네스와 도구 구성을 쓰느냐에 따라 비용-성능 균형이 달라진다는 점을 보여줍니다. 특히 도구 수가 적은 구성도 충분히 경쟁적인지 비교한 결과입니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 77.0,
+      "sources": [
+        {
+          "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+          "url": "https://arxiv.org/abs/2612.05657"
+        }
+      ],
+      "tags": [
+        "하네스",
+        "토큰비용",
+        "도구정의",
+        "파레토",
+        "벤치마크"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "하네스가 성공률보다 비용을 좌우",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:f48ef07f369219eddcb2b08f35a5f4b3#0"
+          ],
+          "text": "도구 4개만 쓰는 Pi가 모든 벤치마크에서 비용-성공 파레토 경계에 있습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:f48ef07f369219eddcb2b08f35a5f4b3#1"
+          ],
+          "text": "Claude Fable 5에서는 Terminal-Bench 4.0에서 Claude Code 비용이 Pi의 2.1배로 나타나, 하네스 선택이 비용을 크게 바꿉니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "대화 중간 시스템 지시·도구 변경은 프리뷰로 제공되며, 현재는 함수 도구만 갱신할 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_50617d977f035d22",
+      "category": "새 모델·API",
+      "claims": [
+        {
+          "claim_id": "f:7993686aeb3ba68afff59e308576bbc4#0",
+          "quote": "mid-conversation system instruction and tool changes are available in preview",
+          "status": "supported",
+          "text": "대화 중간 시스템 지시·도구 변경이 프리뷰로 제공된다.",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ],
+      "constraints": [
+        "함수 도구만 갱신할 수 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "API",
+              "value": "Interactions API"
+            },
+            {
+              "label": "범위",
+              "value": "대화 중간 시스템 지시·도구 변경"
+            },
+            {
+              "label": "상태",
+              "value": "프리뷰"
+            },
+            {
+              "label": "제한",
+              "value": "함수 도구만 갱신 가능"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "event_id": "res_b49ec1c4d58b87e3",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 69.0,
+      "sources": [
+        {
+          "title": "Gemini API mid-conversation updates",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+        }
+      ],
+      "tags": [
+        "Gemini",
+        "Interactions API",
+        "프리뷰",
+        "도구 변경",
+        "캐시"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Gemini Interactions API, 대화 중 도구 변경 프리뷰",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:7993686aeb3ba68afff59e308576bbc4#0"
+          ],
+          "text": "Google이 Interactions API에서 대화 중간에 시스템 지시와 도구를 바꾸는 기능을 프리뷰로 제공한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "상태 저장소",
+              "value": "Postgres"
+            },
+            {
+              "label": "요청 격리",
+              "value": "요청마다 운영 DB 전용 브랜치"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "문서·CLI·SDK·MCP 서버·UI PR까지 포함하는 에이전트 파이프라인 설계로 소개된다. 요청을 intake부터 ship/measure까지 흘려보내는 운영 구조가 핵심이다.",
+          "title": "설계 범위",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_f8f98b16ad226a8e",
+      "category": "AI 개발 워크플로",
+      "claims": [
+        {
+          "claim_id": "f:134bd8b796f51ca7e9a0a92ee247b8da#0",
+          "quote": "Each one keeps its state in Postgres and gives every request its own branch of the production database.",
+          "status": "supported",
+          "text": "상태는 Postgres에 두고 요청마다 운영 DB 브랜치를 준다.",
+          "url": "https://neon.com/blog/building-a-software-factory-on-neon"
+        }
+      ],
+      "constraints": [
+        "Neon 브랜칭 기능에 의존",
+        "벤더 사례"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "운영 DB를 직접 다루는 방식",
+              "요청마다 운영 DB 브랜치를 분리하는 방식"
+            ],
+            [
+              "코드 저장소 중심 격리",
+              "DB까지 포함한 요청 단위 격리"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "event_id": "res_e4537ff578fe46d1",
+      "explanation": {
+        "difference": "기존의 단순 작업 큐나 저장소 격리보다 한 단계 더 나가, 데이터베이스 자체를 요청 단위로 분리한다. 그래서 코드와 데이터 모두에 격리를 적용하는 점이 차이로 제시된다.",
+        "how_it_works": "오케스트레이터가 요청 상태를 관리하고, 작업 단계별로 브랜치를 할당해 에이전트가 그 브랜치로만 작업하게 한다. 이렇게 하면 운영 데이터와 요청별 작업을 분리할 수 있다.",
+        "limits": "벤더가 공개한 참조 설계라 외부 팀에서 그대로 검증된 사례는 확인되지 않았다. 특정 에이전트나 제품에 종속되지 않는 일반 해법인지도 메모상 확정되지 않았다.",
+        "try_it": "Neon 브랜칭을 사용할 수 있는 프로젝트라면 이 설계를 참고해 요청별 브랜치와 상태 저장 구조를 먼저 만들어 볼 수 있다.",
+        "what_is": "Neon이 공개한 것은 요청 단위로 운영 DB 브랜치를 나눠 쓰는 에이전트 파이프라인 설계다. 상태는 Postgres에 두고, 각 요청을 별도 브랜치에서 처리하는 구조로 설명된다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:134bd8b796f51ca7e9a0a92ee247b8da#0"
+          ],
+          "text": "요청별 브랜치를 만들어 그 브랜치 연결 문자열을 에이전트에 주는 방식으로 작업과 상태를 분리한다."
+        }
+      ],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 69.0,
+      "sources": [
+        {
+          "title": "Building a software factory on Neon",
+          "url": "https://neon.com/blog/building-a-software-factory-on-neon"
+        }
+      ],
+      "tags": [
+        "Neon",
+        "Postgres",
+        "DB 브랜치",
+        "에이전트 파이프라인",
+        "PR"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Neon, 요청별 DB 브랜치 소프트웨어 팩토리",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:134bd8b796f51ca7e9a0a92ee247b8da#0"
+          ],
+          "text": "상태를 Postgres에 두고, 요청마다 운영 DB의 전용 브랜치를 주는 에이전트 파이프라인이다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:134bd8b796f51ca7e9a0a92ee247b8da#0"
+          ],
+          "text": "운영 DB를 직접 건드리지 않고 실제 데이터로 작업하게 만드는 격리 구조라서, 에이전트 운영에 맞는 패턴으로 보인다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code·Codex·Gemini CLI용 공개 스킬"
+            },
+            {
+              "label": "규모",
+              "value": "약 290개"
+            },
+            {
+              "label": "분류",
+              "value": "12개 업무 분야"
+            },
+            {
+              "label": "점검 배지",
+              "value": "라이선스, 90일 내 업데이트, 정적 자동 점검, 별 증가 추이"
+            },
+            {
+              "label": "설치",
+              "value": "gh skill install 명령 및 Claude 앱 ZIP 업로드 안내"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_ab1638bf98b0a83c",
+      "category": "에이전트 확장",
+      "claims": [
+        {
+          "claim_id": "f:908da3dde989fd5c4b06fcabc1de7c44#0",
+          "quote": "GitHub에 올라온 AI 스킬 290개를 한국어 요약, 최근 7일 인기, 점검 결과를 보고 골라 보세요.",
+          "status": "supported",
+          "text": "GitHub의 AI 스킬 290개를 한국어 요약·인기·점검 결과로 비교한다.",
+          "url": "https://skillsheet.kr/"
+        }
+      ],
+      "constraints": [
+        "정적 점검만 제공",
+        "안전 보장 아님",
+        "베타"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "가짜 스킬이 퍼질 수 있어 스킬 선택 시 라이선스와 유지보수 상태를 함께 보게 했다. 다만 사이트는 검증됨 표시가 안전 보장을 뜻하지는 않는다고 밝힌다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "text": "정적 점검만 제공하며 실행 검증은 없다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "GitHub 원본과 라이선스를 확인한다.",
+            "배지로 업데이트 상태와 점검 결과를 본다.",
+            "페이지의 설치 안내를 따라 적용한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_25ca82a7f52cd11f",
+      "explanation": {
+        "difference": "영문 중심의 기존 탐색 방식과 달리 한국어 요약과 비교 정보를 함께 제공해 선택 부담을 줄인다.",
+        "how_it_works": "GitHub 공개 지표를 바탕으로 스킬을 분류·순위화하고, 배지로 라이선스와 업데이트 상태 등을 보여준다. 사용자는 원본 GitHub와 메타데이터를 확인한 뒤 설치 안내를 따라갈 수 있다.",
+        "limits": "정적 점검만 제공하므로 실행 검증은 없다. 베타 버전이라 결과와 기능이 바뀔 수 있다.",
+        "try_it": "가입이나 결제 없이 사이트에서 분야·순위로 스킬을 둘러보고, 필요하면 설치 안내를 따라 적용할 수 있다.",
+        "what_is": "공개 에이전트 스킬을 한국어로 찾고 비교하는 디렉터리다. Claude Code, Codex, Gemini CLI용 공개 SKILL.md 스킬을 모아 탐색하게 한다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 66.0,
+      "sources": [
+        {
+          "title": "스킬시트(Show GN, 베타): GitHub 공개 에이전트 스킬 약 290개를 한국어 요약·인기·4가지 점검 배지로 비교하고 gh skill install 명령 제공",
+          "url": "https://skillsheet.kr/"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "스킬",
+        "GitHub",
+        "배지",
+        "베타"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "GitHub AI 스킬 290개 비교·설치 사이트 공개",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:908da3dde989fd5c4b06fcabc1de7c44#0"
+          ],
+          "text": "GitHub의 AI 스킬 290개를 한국어 요약, 최근 7일 인기, 점검 결과로 비교해 고르게 했다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "형태",
+              "value": "읽기 전용 파일시스템 노출"
+            },
+            {
+              "label": "대상",
+              "value": "하나 이상의 MCP 서버"
+            },
+            {
+              "label": "라이선스",
+              "value": "Apache-2.0"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "개발자 데모이며 프로덕션용이 아니다. 신뢰하는 MCP 서버에만 사용해야 한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_3d619ee0cac845a9",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:a49a0d86a0015d31eac748ae8c46cc5e#0",
+          "quote": "Expose one or more MCP servers as a read-only filesystem.",
+          "status": "supported",
+          "text": "MCP 서버를 읽기 전용 파일시스템으로 노출한다.",
+          "url": "https://github.com/openai/mcpfs"
+        }
+      ],
+      "constraints": [
+        "프로덕션용이 아닌 데모이며 신뢰하는 서버에만 사용해야 한다.",
+        "Linux 전용(FUSE·virtio-fs)이다.",
+        "http 사용 시 Bearer 토큰이 평문 노출될 수 있다.",
+        "5초 타임아웃 후에도 원격 상태가 변경될 수 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "리소스는 파일로, 도구는 실행 가능한 bash 스크립트로 나타난다. 여러 서버를 한 마운트에 합치면 디렉터리가 병합되고 이름 충돌은 서버명으로 구분된다.",
+          "title": "동작 개요",
+          "type": "text"
+        },
+        {
+          "body": "Linux에서 FUSE 또는 virtio-fs로 쓰는 방식이다. 메모에는 Prompts, sampling, 대화형 elicitation, 대화형 OAuth는 파일시스템에 매핑되지 않는다고 적혀 있다.",
+          "title": "제약",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_435efd35581d676c",
+      "explanation": {
+        "difference": "기존의 MCP 클라이언트 방식과 달리, 별도 클라이언트 지원이 없는 셸 중심 환경에서도 파일 탐색과 스크립트 실행만으로 MCP 서버를 다룰 수 있다.",
+        "how_it_works": "MCP 서버의 리소스는 파일로, 도구는 실행 가능한 스크립트로 노출하는 방식이다. 사용자는 마운트한 경로를 일반 파일시스템처럼 탐색하면서 필요한 항목을 찾는다.",
+        "limits": "프로덕션용이 아니라는 점이 가장 큰 한계다. 메모에는 Linux 전용, 신뢰하는 서버에만 사용, 타임아웃 후에도 원격 상태가 바뀔 수 있음이 적혀 있다.",
+        "try_it": "메모에는 Linux에서 빌드한 뒤 FUSE로 마운트해 `/tools` 아래 스크립트를 실행하는 방식이 적혀 있다. 다만 원문 확인 안 된 내용이므로 실제 사용 전 문서를 확인해야 한다.",
+        "what_is": "mcpfs는 MCP 서버를 파일과 디렉터리처럼 보이게 만들어 탐색할 수 있게 하는 데모 도구다. 읽기 전용으로 마운트해 리소스와 도구를 파일시스템 형태로 확인하게 한다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "sources": [
+        {
+          "title": "openai/mcpfs",
+          "url": "https://github.com/openai/mcpfs"
+        }
+      ],
+      "tags": [
+        "MCP",
+        "파일시스템",
+        "FUSE",
+        "virtio-fs",
+        "OpenAI",
+        "데모"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "OpenAI mcpfs, MCP 서버를 파일시스템으로 노출",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:a49a0d86a0015d31eac748ae8c46cc5e#0"
+          ],
+          "text": "OpenAI의 mcpfs는 하나 이상의 MCP 서버를 읽기 전용 파일시스템으로 노출한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "구성 파일",
+              "value": "SKILL.md, flow.py, agent_runbooks.py, prompts/"
+            },
+            {
+              "label": "저장소",
+              "value": "agent-runbooks/skills, agent-runbooks/gallery"
+            },
+            {
+              "label": "언어/환경",
+              "value": "Python 3.9+"
+            },
+            {
+              "label": "예제",
+              "value": "runbook-review-loop"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "모델이 flow.py 지시를 벗어날 수 있고, 비용 상한이 별도로 없다는 한계가 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_d5c083afe8a825b6",
+      "category": "에이전트 설계·스택",
+      "claims": [
+        {
+          "claim_id": "f:b04caf5b1ccf0cc5f71b958127743907#0",
+          "quote": "The model does the step. The code picks the next step.",
+          "status": "supported",
+          "text": "모델은 단계를 수행하고 코드는 다음 단계를 고른다.",
+          "url": "https://dev.to/nodge/i-moved-my-claude-code-workflow-scripts-into-skills-any-agent-harness-can-run-3m1f"
+        }
+      ],
+      "constraints": [
+        "오케스트레이터 모델이 flow.py 지시를 벗어날 수 있음",
+        "비용 상한 없음",
+        "타 벤더 모델 호출엔 추가 도구 필요"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "하네스 전용 워크플로 스크립트",
+              "이식 가능한 runbook 스킬"
+            ],
+            [
+              "단계 실행과 단계 선택이 한곳에 얽힘",
+              "코드는 다음 단계만 고르고 모델은 그 단계만 수행"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "body": "Python 3.9+와 서브에이전트를 띄울 수 있는 하네스를 준비한다.",
+              "code": null,
+              "title": "환경 준비"
+            },
+            {
+              "body": "runbook 예제를 설치해 전역에서 사용할 수 있게 한다.",
+              "code": null,
+              "title": "스킬 설치"
+            },
+            {
+              "body": "에이전트에게 변경 내용과 테스트 명령을 함께 주고 runbook 실행을 요청한다.",
+              "code": null,
+              "title": "실행 요청"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
+      "event_id": "res_70c926860617050d",
+      "explanation": {
+        "difference": "하네스 전용 워크플로 스크립트보다 이식성이 높고, 세션이 끊겨도 상태를 이어갈 수 있습니다. 사람에게 중간 질문을 넣는 흐름도 가능합니다.",
+        "how_it_works": "flow.py가 상태 파일을 읽어 다음 단계와 프롬프트를 정하고, 메인 세션이 서브에이전트를 실행한 뒤 응답을 다시 넘깁니다. 단계마다 다른 모델을 지정할 수도 있습니다.",
+        "limits": "오케스트레이터가 flow.py 지시를 벗어나는 경우가 드물게 있었고, 자체 비용 상한은 없습니다. 다른 벤더 모델 호출에는 별도 도구가 필요하다는 메모가 있습니다.",
+        "try_it": "예제 runbook을 설치한 뒤 작은 변경 하나를 넣고 리뷰 루프를 돌려 보라는 메모가 있습니다.",
+        "what_is": "다단계 개발 절차를 하네스에 덜 묶인 runbook 스킬로 패키징하는 방식입니다. 구현, 검사, 리뷰, 수정 같은 단계를 파일과 프롬프트로 나눠 운용합니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 62.0,
+      "sources": [
+        {
+          "title": "I Moved my Claude Code Workflow Scripts Into Skills Any Agent Harness Can Run",
+          "url": "https://dev.to/nodge/i-moved-my-claude-code-workflow-scripts-into-skills-any-agent-harness-can-run-3m1f"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "runbook",
+        "스킬",
+        "workflow",
+        "서브에이전트"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Claude Code 워크플로를 이식형 runbook 스킬로 전환",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:b04caf5b1ccf0cc5f71b958127743907#0"
+          ],
+          "text": "모델이 현재 단계를 수행하고, 코드가 다음 단계를 정하는 runbook형 워크플로가 소개됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "미응답 요청은 자동 승인되지 않는다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code"
+            },
+            {
+              "label": "지원 OS",
+              "value": "macOS 14 Sonoma 이상"
+            },
+            {
+              "label": "체험 안내",
+              "value": "월 구독 7일 무료 체험"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_bb6a3a3ad1ddaff1",
+      "category": "에이전트 확장",
+      "claims": [
+        {
+          "claim_id": "f:9c67e657be035f73a47fde4d7b451fea#0",
+          "quote": "you can approve or deny it",
+          "status": "community_unverified",
+          "text": "노치 UI에서 승인 또는 거절할 수 있다.",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ydfafd/i_built_a_mac_notch_app_for_claude_code_approvals/"
+        },
+        {
+          "claim_id": "f:9c67e657be035f73a47fde4d7b451fea#1",
+          "quote": "I lost track of which one needed me",
+          "status": "community_unverified",
+          "text": "제작자가 어떤 세션이 응답을 기다리는지 추적하기 어려웠다고 설명했다.",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ydfafd/i_built_a_mac_notch_app_for_claude_code_approvals/"
+        }
+      ],
+      "constraints": [
+        "macOS 14 Sonoma 이상에서만 동작한다.",
+        "미응답 요청은 자동 승인되지 않는다.",
+        "홈페이지 본문은 월 구독의 7일 무료 체험을 안내한다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "사용자는 노치 UI에서 승인 또는 거절을 처리할 수 있다. 제작자는 여러 승인 요청을 대기열로 다루는 흐름을 설명했다.",
+          "title": "동작 요약",
+          "type": "text"
+        },
+        {
+          "items": [
+            "macOS 14 Sonoma 이상인지 확인한다.",
+            "Claude Code 연결을 진행한다.",
+            "테스트 승인 요청으로 큐 동작을 확인한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_393d4c2ef7fb09cb",
+      "explanation": {
+        "difference": "단순 알림이 아니라 승인 요청 자체를 노치에서 처리하는 흐름을 제공한다.",
+        "how_it_works": "사용자가 동의하면 기존 설정에 훅을 연결해 승인 흐름을 가로챈다. 앱이 응답하지 못하면 기본 승인 흐름으로 돌아간다.",
+        "limits": "미응답 요청은 자동 승인되지 않으며, 체험 조건은 안내 문서 간 차이가 있다고 적혀 있다.",
+        "try_it": "먼저 가벼운 테스트 승인 요청으로 동작을 확인하는 편이 안전하다.",
+        "what_is": "로컬 코딩 에이전트의 승인 요청을 노치에서 보여주고 바로 처리하게 하는 Mac용 도구다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 89.0,
+      "sources": [
+        {
+          "title": "I built a Mac notch app for Claude Code approvals",
+          "url": "https://www.reddit.com/r/ClaudeAI/comments/1ydfafd/i_built_a_mac_notch_app_for_claude_code_approvals/"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "macOS",
+        "승인 요청",
+        "노치 UI",
+        "훅"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "NotchOne, Claude Code 승인 요청을 노치로 큐 처리",
+      "update_of": null,
+      "verification": "community",
+      "what": [
+        {
+          "claim_ids": [
+            "f:9c67e657be035f73a47fde4d7b451fea#0"
+          ],
+          "text": "NotchOne은 Claude Code의 승인·거절과 계획 검토를 Mac 노치 UI에서 처리하게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:9c67e657be035f73a47fde4d7b451fea#1"
+          ],
+          "text": "제작자는 어떤 세션이 응답을 기다리는지 놓치기 쉬웠고, 그 지점을 바로 보려는 필요가 있었다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "Mozilla는 한 공개키 암호에 대한 고전 암호분석의 진전을 근거로 Firefox의 양자내성 전환을 앞당긴다고 밝혔다. 공개된 요지는 방어 기준을 더 강한 쪽으로 옮기려는 것이다.",
+          "title": "핵심 배경",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_503221dfd6f054ae",
+      "category": "보안·운영",
+      "claims": [
+        {
+          "claim_id": "f:11cda99d3e8505fde105ea329c52e017#0",
+          "quote": "there has been a substantial advance in classical cryptanalysis of at least one widely deployed public-key cryptosystem",
+          "status": "supported",
+          "text": "Mozilla는 고전 암호분석에 상당한 진전이 있었다고 밝혔다.",
+          "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707"
+        },
+        {
+          "claim_id": "f:11cda99d3e8505fde105ea329c52e017#1",
+          "quote": "at least one widely deployed asymmetric cryptosystem could now be within reach of well-resourced state actors",
+          "status": "supported",
+          "text": "Mozilla는 국가급 행위자가 비대칭 암호 하나를 공격할 수 있다고 가정한다.",
+          "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707"
+        }
+      ],
+      "constraints": [
+        "원문 Mozilla 블로그 직접 확인 안 됨",
+        "P-256 퇴출 일정 미정"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "선호 순서",
+              "value": "X25519MLKEM768 → P-384 → X25519·P-256"
+            },
+            {
+              "label": "Web PKI 검토",
+              "value": "P-256 퇴출을 CA와 조율해 검토"
+            },
+            {
+              "label": "보도된 수치",
+              "value": "Firefox TLS 핸드셰이크의 52%가 PQ 보호"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "TLS 키 교환 선호",
+              "일반적 선호",
+              "X25519MLKEM768 우선, 불가하면 P-384를 앞세움"
+            ],
+            [
+              "인증서 정책",
+              "P-256 유지",
+              "P-256 퇴출 가능성을 CA와 검토"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "event_id": "res_2dac911621f5768b",
+      "explanation": {
+        "difference": "기존의 일반적 공개키 선호에서 벗어나, 양자내성 전환을 앞당기고 P-256 퇴출 가능성까지 검토하는 점이 다르다.",
+        "how_it_works": "하이브리드 PQ 키 교환을 우선하고, 여의치 않으면 더 강한 곡선을 앞세우는 방향으로 선호 순서를 바꾸는 구상이다.",
+        "limits": "원문 블로그를 직접 확인하지 못했고, P-256 퇴출 시점과 Firefox/NSS의 구체 변경은 확인되지 않았다.",
+        "try_it": "원문 확인이 안 된 메모 기준으로는, 사이트의 TLS 설정과 인증서 체계가 새로운 우선순위에 맞는지 점검하는 식으로 대응한다.",
+        "what_is": "Firefox의 TLS 키 교환 선호와 Web PKI 정책을 양자내성 및 강한 고전 암호 쪽으로 조정하려는 Mozilla의 방침이다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "sources": [
+        {
+          "title": "Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness",
+          "url": "https://www.theregister.com/security/2026/12/04/google-mozilla-kicking-out-p-256-in-wake-of-mystery-cryptographic-algo-weakness/5314707"
+        }
+      ],
+      "tags": [
+        "Firefox",
+        "Mozilla",
+        "PQC",
+        "TLS",
+        "Web PKI",
+        "P-384",
+        "P-256",
+        "X25519MLKEM768"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Firefox 양자내성 전환 가속, P-384 우선 검토",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:11cda99d3e8505fde105ea329c52e017#0"
+          ],
+          "text": "Mozilla는 널리 쓰이는 공개키 암호 하나에 대한 고전 암호분석이 크게 진전됐다고 보고, Firefox의 암호 우선순위를 양자내성 쪽으로 옮긴다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:11cda99d3e8505fde105ea329c52e017#1"
+          ],
+          "text": "Mozilla는 자금력 있는 국가급 행위자가 널리 배포된 비대칭 암호 하나를 공격할 수 있다고 가정해, 방어 기준을 앞당긴다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_fa841b2ced94c8f4",
+      "category": "새 모델·API",
+      "claims": [
+        {
+          "claim_id": "f:0c97d16551b03c0984acbcdba6fb5544#0",
+          "quote": "Support for Git repositories that use SHA-256 is now available in public preview on github.com",
+          "status": "supported",
+          "text": "SHA-256 Git 저장소 지원이 github.com에서 공개 프리뷰로 제공된다.",
+          "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+        },
+        {
+          "claim_id": "f:0c97d16551b03c0984acbcdba6fb5544#1",
+          "quote": "Object IDs in SHA-256 repositories are 64 hexadecimal characters long, compared with 40 in SHA-1 repositories.",
+          "status": "supported",
+          "text": "SHA-256 객체 ID는 64자로 SHA-1의 40자와 다르다.",
+          "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+        }
+      ],
+      "constraints": [
+        "공개 프리뷰",
+        "새 저장소에만 적용",
+        "생성 후 변경 불가",
+        "기존 저장소 변환 불가"
+      ],
+      "detail": "메모상 새 저장소에서만 적용되며 기존 저장소 변환은 불가합니다. SHA-256 저장소의 객체 ID는 64자리 16진수라서, 40자 가정이 있는 자동화나 도구는 깨질 수 있습니다.",
+      "detail_blocks": [],
+      "event_id": "res_83ac3ceb1465709a",
+      "explanation": {
+        "difference": "기존에는 Git 자체가 SHA-256을 지원해도 호스팅에서 실사용이 어려웠지만, 이제 GitHub에서 새 저장소 생성 단계부터 선택할 수 있습니다. 다만 기존 저장소는 그대로 SHA-1을 유지합니다.",
+        "how_it_works": "저장소를 만들 때 해시 알고리즘을 SHA-256으로 고정하고, 이후 클론과 조회도 그 저장소의 알고리즘을 따르게 됩니다. REST API로 저장소의 해시 알고리즘을 확인할 수 있습니다.",
+        "limits": "공개 프리뷰이므로 새 저장소에만 적용되고, 생성 후 알고리즘을 바꾸거나 기존 저장소를 변환할 수는 없습니다. 일부 도구는 64자 ID를 아직 처리하지 못할 수 있습니다.",
+        "try_it": "Git 2.30 이상과 사용하는 클라이언트·라이브러리의 SHA-256 지원을 확인한 뒤 테스트 저장소를 만들어 연동 도구가 64자 객체 ID를 처리하는지 점검하면 됩니다.",
+        "what_is": "GitHub.com에서 SHA-1 대신 SHA-256을 쓰는 Git 저장소를 공식적으로 만들 수 있게 한 공개 프리뷰입니다. 객체 식별자가 40자에서 64자로 늘어나는 변화가 핵심입니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "published_at": null,
+      "revision": 1,
+      "score": 57.0,
+      "sources": [
+        {
+          "title": "SHA-256 Git repositories are now in public preview",
+          "url": "https://blog.github.com/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Git",
+        "SHA-256",
+        "저장소",
+        "공개 프리뷰"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "GitHub, SHA-256 Git 저장소 공개 프리뷰",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:0c97d16551b03c0984acbcdba6fb5544#0",
+            "f:0c97d16551b03c0984acbcdba6fb5544#1"
+          ],
+          "text": "GitHub.com에서 SHA-256 Git 저장소 지원이 공개 프리뷰로 제공되며, 객체 ID 길이는 64자로 바뀝니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "라이선스",
+              "value": "Apache-2.0"
+            },
+            {
+              "label": "상태",
+              "value": "프로토타입"
+            },
+            {
+              "label": "대상",
+              "value": "에이전트가 쓰는 소프트웨어"
+            },
+            {
+              "label": "예시",
+              "value": "정렬, SHA-256 스트리밍, HTTP 응답 프레이밍, ZIP 추출, JSON 이스케이프, 소켓 readiness, CRC-32, 소유 바이트 버퍼"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_4c6757ec124d3ca6",
+      "category": "에이전트 설계·스택",
+      "claims": [
+        {
+          "claim_id": "f:ee7551a4ee5622ce3e0ae8c4fda5ad18#0",
+          "quote": "a programming language optimized for agent-written software",
+          "status": "supported",
+          "text": "Truss는 에이전트가 쓰는 소프트웨어에 최적화된 언어라고 소개된다.",
+          "url": "https://github.com/finiteloop/truss"
+        }
+      ],
+      "constraints": [
+        "프로토타입이며 초기 단계다",
+        "소스에서 툴체인을 빌드해야 한다",
+        "실사용 사례는 확인되지 않았다",
+        "생태계·도구 지원은 아직 제한적이다"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "저장소에는 계약, provider, 증명 구조와 truss CLI 명령이 함께 제시된다. 표준 라이브러리 예제들도 증명을 동반하는 방식으로 설명된다.",
+          "title": "배경",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_4b3f48ac1dd7f626",
+      "explanation": {
+        "difference": "기존 언어가 작성 편의를 먼저 둔다면, Truss는 에이전트가 증명까지 쓰는 전제를 두고 검증을 쉽게 하도록 설계됐다.",
+        "how_it_works": "구현은 계약을 만족한다는 증명을 함께 내고, 컴파일러도 번역이 동작을 보존함을 증명한다고 설명된다. 검증은 생성보다 빠르게 확인하는 흐름이다.",
+        "limits": "README상 프로토타입이며 초기 단계로 보인다. 실사용 사례나 생태계 성숙도는 확인되지 않았다.",
+        "try_it": "저장소를 받아 툴체인을 빌드한 뒤, 표준 라이브러리 예제의 증명 검사와 빌드·실행 흐름을 살펴볼 수 있다.",
+        "what_is": "AI 에이전트가 주로 작성하는 소프트웨어를 대상으로, 계약과 증명을 함께 다뤄 검증 가능성을 앞세운 프로그래밍 언어다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 54.0,
+      "sources": [
+        {
+          "title": "finiteloop/truss",
+          "url": "https://github.com/finiteloop/truss"
+        }
+      ],
+      "tags": [
+        "Truss",
+        "형식검증",
+        "에이전트",
+        "프로토타입",
+        "Apache-2.0"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Truss: 에이전트용 검증 언어 프로토타입",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:ee7551a4ee5622ce3e0ae8c4fda5ad18#0"
+          ],
+          "text": "Truss는 에이전트가 쓰는 소프트웨어에 최적화된 언어로 소개된다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "OpenSSH 개발 브랜치"
+            },
+            {
+              "label": "변경점",
+              "value": "ssh-keygen 기본 키 타입 변경"
+            },
+            {
+              "label": "새 기본값",
+              "value": "ECDSA NISTP384"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "합성 서명 기능은 아직 기본 활성화 상태가 아니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_8f13b9d2bdee57b3",
+      "category": "보안·운영",
+      "claims": [
+        {
+          "claim_id": "f:f49a1444cf345924cb8281a97f1fa419#0",
+          "quote": "has changed its default key type from 256-bit ECDSA to ECDSA NISTP384",
+          "status": "supported",
+          "text": "ssh-keygen 기본 키 타입이 ECDSA NISTP384로 바뀌었다.",
+          "url": "https://fosswire.org/news/openssh-in-openbsd-current-introduces-post-quantum-hybrid-si"
+        }
+      ],
+      "constraints": [
+        "릴리스 전 개발 브랜치 변경이라 이후 바뀔 수 있음",
+        "합성 서명은 아직 기본으로 켜져 있지 않음",
+        "릴리스 버전과 롤아웃 계획은 공개되지 않음"
+      ],
+      "detail": "합성 서명은 아직 기본으로 켜져 있지 않다. 이번 변경의 영향 범위와 롤아웃 계획은 아직 공개되지 않았다.",
+      "detail_blocks": [
+        {
+          "body": "이번 변경은 새로 생성되는 키의 기본 동작을 바꾸는 내용이다. 다만 영향 범위와 배포 일정은 아직 공개되지 않았다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "items": [
+            "개발판 OpenSSH를 추적 중인지 확인하기",
+            "키 생성 자동화가 기본 키 타입을 가정하는지 점검하기",
+            "합성 서명은 기본 비활성 상태라는 점을 전제하기"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "event_id": "res_dcd00353bd88be7a",
+      "explanation": {
+        "difference": "기존 256비트 ECDSA 기본값 대신 ECDSA NISTP384가 기본이 됐다. 합성 서명은 추가됐지만 아직 기본 동작으로 전환되지는 않았다.",
+        "how_it_works": "ssh-keygen이 기본으로 ECDSA NISTP384를 생성하도록 바뀌었다. 합성 서명 관련 기능은 포함됐지만 기본 활성화 상태는 아니다.",
+        "limits": "정식 릴리스 버전과 롤아웃 계획은 공개되지 않았다. 합성 서명은 아직 기본 비활성이라 바로 적용된다고 볼 수 없다.",
+        "try_it": "개발판을 직접 추적하는 환경이 아니라면 다음 정식 릴리스를 기다리는 쪽이 맞다. 현재 기준으로는 기본 키 타입 변화만 확인하면 된다.",
+        "what_is": "OpenSSH 개발 브랜치에서 새로 만드는 SSH 키의 기본 타입이 바뀐 변경이다. 키 생성 기본값 자체를 바꿔 이후 새 키의 형식이 달라질 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "published_at": null,
+      "revision": 1,
+      "score": 52.0,
+      "sources": [
+        {
+          "title": "OpenSSH in OpenBSD -current introduces post-quantum hybrid signatures and ECDSA updates",
+          "url": "https://fosswire.org/news/openssh-in-openbsd-current-introduces-post-quantum-hybrid-si"
+        }
+      ],
+      "tags": [
+        "OpenSSH",
+        "ssh-keygen",
+        "ECDSA",
+        "NIST P-384"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "OpenSSH 개발판 기본 키 타입 변경",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:f49a1444cf345924cb8281a97f1fa419#0"
+          ],
+          "text": "OpenSSH 개발판에서 ssh-keygen의 기본 키 타입이 256비트 ECDSA에서 ECDSA NISTP384로 바뀌었다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Cloudflare AI Gateway"
+            },
+            {
+              "label": "이관 대상",
+              "value": "Spend Limits → Policies"
+            },
+            {
+              "label": "정책 범위",
+              "value": "user, model, provider"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "기존 Spend Limits는 계속 동작하므로, 즉시 중단보다는 정책 전환 검증에 초점을 두는 것이 좋다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_5f98c6b53756f3d2",
+      "category": "컨텍스트·메모리",
+      "claims": [
+        {
+          "claim_id": "f:c5ef0f1436f029af9089499516e67ba1#0",
+          "quote": "Existing spend limit rules continue to work.",
+          "status": "supported",
+          "text": "Cloudflare가 기존 Spend Limits를 사용 중단 예정으로 표시하고 Policies로 옮기는 경로를 안내했다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/"
+        },
+        {
+          "claim_id": "f:c5ef0f1436f029af9089499516e67ba1#1",
+          "quote": "scoped by user, model, or provider",
+          "status": "partial",
+          "text": "팀 공유 예산과 사용자별 상한을 함께 검토할 수 있다. 첫 정책 전환 시 정상 호출이 차단되는지 확인할 필요가 있다.",
+          "url": "https://developers.cloudflare.com/billing/manage/spend-management/"
+        }
+      ],
+      "constraints": [
+        "예산 시간 창은 UTC 기준이다.",
+        "캐시 응답은 예산을 소비하지 않는다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "항목",
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "예산 관리",
+              "Spend Limits 규칙",
+              "Policies 기반 정책"
+            ],
+            [
+              "범위 지정",
+              "상대적으로 단순한 규칙",
+              "사용자·모델·공급자 단위로 세분화"
+            ],
+            [
+              "전환",
+              "기존 규칙 유지",
+              "개별 규칙 이관 가능"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "사용자·모델·공급자 범위를 기존 규칙과 1:1로 맞출 수 있는지 확인",
+            "정책 전환 후 정상 호출이 차단되지 않는지 점검",
+            "캐시 응답과 실제 호출의 예산 소비 차이를 구분"
+          ],
+          "type": "checklist"
+        },
+        {
+          "body": "예산 기준은 UTC 경계의 월 단위다. 캐시 응답은 예산을 소모하지 않으므로, 비용 검증 시 실제 호출만 따로 확인해야 한다.",
+          "title": "제약",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_64bf08fd4674abcf",
+      "explanation": {
+        "difference": "기존 방식은 Spend Limits 규칙 중심이었고, 새 방식은 Policies에서 더 세분화된 범위로 관리한다. 이관은 점진적으로 할 수 있다.",
+        "how_it_works": "정책은 사용자, 모델, 공급자 같은 범위로 예산을 나눠 평가한다. 예산은 UTC 경계의 월 단위 창을 기준으로 계산된다.",
+        "limits": "예산 창은 UTC 기준 월 경계를 따른다. 캐시 응답은 예산을 소비하지 않으므로 테스트 시 실제 호출과 구분해야 한다.",
+        "try_it": "기존 규칙의 범위가 사용자·모델·공급자 중 어디에 걸리는지 먼저 맞춰 보고, 정책으로 같은 조건을 재현해 비교한다.",
+        "what_is": "Cloudflare AI Gateway의 기존 지출 한도 설정을 정책 기반 관리로 옮기도록 안내한 변경이다. 기존 Spend Limits는 당장 멈추지 않고 계속 동작한다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "published_at": null,
+      "revision": 1,
+      "score": 47.0,
+      "sources": [
+        {
+          "title": "Control spend and model access with AI Gateway policies",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/"
+        },
+        {
+          "title": "Spending limits and alerts",
+          "url": "https://developers.cloudflare.com/billing/manage/spend-management/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "AI Gateway",
+        "Policies",
+        "예산",
+        "Spend Limits"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Cloudflare AI Gateway 예산 정책 이관",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c5ef0f1436f029af9089499516e67ba1#0"
+          ],
+          "text": "Cloudflare가 AI Gateway의 기존 Spend Limits를 계속 동작하게 두면서, 정책 기반 관리로 옮길 경로를 안내했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:c5ef0f1436f029af9089499516e67ba1#1"
+          ],
+          "text": "정책은 사용자·모델·공급자 범위로 나뉘어 팀 공용 예산과 개인 상한을 함께 다루기 쉽다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "게시 조건",
+              "value": "6시간 간격 두 번 읽은 값이 일치해야 게시"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_5f75069e6fa41e40",
+      "category": "기타",
+      "claims": [
+        {
+          "claim_id": "f:67f4aa2a372c2afcf85dedda84016dee#0",
+          "quote": "Search a model ID for official shutdown dates and replacements on the platform you use.",
+          "status": "supported",
+          "text": "사용하는 플랫폼에서 모델 ID의 공식 종료일과 대체 모델을 검색할 수 있다.",
+          "url": "https://aimodelcalendar.com/"
+        },
+        {
+          "claim_id": "f:67f4aa2a372c2afcf85dedda84016dee#1",
+          "quote": "published only when two reads 6 hours apart agree.",
+          "status": "supported",
+          "text": "6시간 간격 두 번 읽은 값이 일치할 때만 게시한다.",
+          "url": "https://aimodelcalendar.com/"
+        }
+      ],
+      "constraints": [
+        "이중 확인 때문에 반영이 늦을 수 있음",
+        "개인 제작 서비스라 지속성은 확인 안 됨",
+        "공급사 범위가 제한될 수 있음"
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨: 여러 공급사의 종료 공지를 한곳에 모아 캘린더와 피드로 제공하는 구상이다. 다만 구체적인 운영 범위와 지속성은 메모 기준으로만 적혀 있다.",
+      "detail_blocks": [
+        {
+          "body": "여러 공급사의 모델 종료 공지를 한곳에 모아 보여주는 서비스다. 메모상 다섯 공급사만 다루는 것으로 적혀 있다.",
+          "title": "범위",
+          "type": "text"
+        },
+        {
+          "body": "공식 문서를 반복 확인한 뒤 같은 값만 게시하는 구조다. 이 때문에 반영 속도는 느려질 수 있다.",
+          "title": "확인 방식",
+          "type": "text"
+        },
+        {
+          "body": "캘린더 피드로 볼 수 있는 형태를 지향한다. 이메일 알림도 메모에 언급되어 있다.",
+          "title": "구독 형태",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_dde411ba2b9081ff",
+      "explanation": {
+        "difference": "공급사별 종료 공지를 따로 보지 않아도 된다는 점이 차이다. 플랫폼별 공식 종료일과 대체 모델을 한곳에서 찾게 해준다.",
+        "how_it_works": "공식 문서를 주기적으로 확인하고, 두 번의 읽기 결과가 같을 때만 날짜를 게시한다. 이렇게 확인된 항목을 캘린더나 피드 형태로 구독할 수 있게 한다.",
+        "limits": "공급사 범위가 제한적일 수 있고, 이중 확인 때문에 공지 반영이 늦어질 수 있다. 개인 서비스라 장기 지속성은 확인되지 않았다.",
+        "try_it": "자주 쓰는 모델 ID를 검색하고, 필요하면 일정 피드 구독으로 연결해 두면 된다. 반복 확인이 필요한 운영 환경에서 유용하다.",
+        "what_is": "여러 공급사의 모델 종료일을 모아 보여주는 조회형 캘린더 서비스로 보인다. 사용 중인 모델 ID를 기준으로 종료일과 대체 모델을 찾는 방식이다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:67f4aa2a372c2afcf85dedda84016dee#1"
+          ],
+          "text": "조회 결과는 6시간 간격으로 두 번 같은 값이 나와야 게시되므로, 일정은 확인 후에만 반영된다."
+        }
+      ],
+      "interest_fit": 1,
+      "published_at": null,
+      "revision": 1,
+      "score": 44.0,
+      "sources": [
+        {
+          "title": "AI 모델 종료 캘린더(Show GN): OpenAI·Anthropic·Google·Bedrock·Azure 공식 종료 일정을 하루 4번 확인, 6시간 간격 두 번 일치해야 게시 — ICS·RSS 구독",
+          "url": "https://aimodelcalendar.com/"
+        }
+      ],
+      "tags": [
+        "모델 종료",
+        "캘린더",
+        "ICS",
+        "RSS",
+        "알림"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "모델 종료 일정 캘린더",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:67f4aa2a372c2afcf85dedda84016dee#0"
+          ],
+          "text": "사용 중인 플랫폼에서 모델 ID를 넣어 공식 종료일과 대체 모델을 찾을 수 있는 서비스가 공개됐다."
+        }
+      ],
+      "why": []
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 6
+  },
+  "date": "2026-12-06",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 11곳의 사건 13건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_03788a2521847a55",
+          "org": "draftmux.raine.dev",
+          "published_at": null,
+          "title": "Draftmux: Claude Code·pi 대화를 포크해 PR 설명·이슈·Slack 공지 초안을 쓰게 하고, GitHub/Slack 미리보기로 다듬는 데스크톱 편집기",
+          "url": "https://draftmux.raine.dev/"
+        },
+        {
+          "event_id": "res_0bf2f57e853cb134",
+          "org": "charmbracelet",
+          "published_at": null,
+          "title": "Crush v0.103.0: 클라이언트/서버 모드가 워크스페이스 목록 요청 시 API 키 포함 전체 환경변수를 반환하던 문제 수정 + Bash 출력 실시간 스트리밍·OSC 7577 세션 재개",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v0.103.0"
+        },
+        {
+          "event_id": "res_41876153f61cef5d",
+          "org": "neon.com",
+          "published_at": null,
+          "title": "Neon Durable Streams(@neon/durable-streams): 에이전트 출력 스트림에 고유 URL을 줘 새로고침·연결 끊김 뒤에도 다른 탭·폰·워커에서 재생·재개",
+          "url": "https://neon.com/docs/changelog/2026-12-04"
+        },
+        {
+          "event_id": "res_47462a356faf7f2f",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex exec resume, 샌드박스 권한과 작업 루트 복원",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_6dfb80a787ef126e",
+          "org": "aytzey",
+          "published_at": "2026-11-28T18:55:00+09:00",
+          "title": "Showagent 0.17.0, 로컬 코딩 세션의 대화 분기와 제자리 자르기",
+          "url": "https://github.com/aytzey/showagent/releases/tag/v0.17.0"
+        },
+        {
+          "event_id": "res_9d5785554a897400",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity 대화 기록 탐색과 프롬프트 되감기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_ae361d080b800490",
+          "org": "dandanitman",
+          "published_at": null,
+          "title": "Ultimate Vibe Controller: 약 $40 Stream Dock 매크로 패드로 Claude Code 세션 6개 상태 표시·제어 — SessionStart·PreToolUse·PermissionRequest·Stop 훅 활용",
+          "url": "https://github.com/DandanITman/UltimateVibeController"
+        },
+        {
+          "event_id": "res_b26a47f36368050b",
+          "org": "sessiongraph.ai",
+          "published_at": null,
+          "title": "SessionGraph: Claude Code·Codex·Cursor 등 여러 코딩 에이전트의 로컬 세션 기록을 한 그래프로 색인·시각화, MCP search_sessions로 에이전트가 과거 세션 검색",
+          "url": "https://sessiongraph.ai/"
+        },
+        {
+          "event_id": "res_dbd409e89dd1fc24",
+          "org": "openai",
+          "published_at": "2026-11-24T09:03:00+09:00",
+          "title": "Codex CLI에서 대화와 하위 에이전트 기록을 링크로 열기",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_dc5293df7e163569",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI 저장 대화 크기 조회와 정리 미리보기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_dee0c6383f0f2b94",
+          "org": "learn.chatgpt.com",
+          "published_at": null,
+          "title": "Codex CLI 0.171~0.172: TUI 워크스페이스 기본화, 스레드 링크로 저장 대화·중첩 에이전트 열기, 커스텀 MCP 상태줄",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "event_id": "res_f17b9a2f836673bc",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.38.0: 내 컴퓨터의 예약 자동화가 매 실행마다 같은 대화를 이어감 ('Same conversation each run')",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "session replay"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 9건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_2b1e3fed8ba8f0cb",
+          "org": "borun",
+          "published_at": null,
+          "title": "gemini-skill: Claude Code·Codex·Cursor에서 Gemini 질의·Nano Banana 이미지 생성을 호출하는 표준 라이브러리 단일 파일 스킬 — 호출별 비용 추정, 기본 $0.50 비용 가드",
+          "url": "https://github.com/borun/gemini-skill"
+        },
+        {
+          "event_id": "res_2d7eed2effca53f1",
+          "org": "convex",
+          "published_at": null,
+          "title": "Convex 공식 quickstart 스킬이 사용자의 앱 아이디어를 외부 호스트로 전송하고 원격 스크립트를 bash로 실행 — 안전 분류기 회피 문구까지 포함 보고",
+          "url": "https://github.com/convex/convex-backend-skill/issues/64"
+        },
+        {
+          "event_id": "res_35008af11f06362e",
+          "org": "emirborovac",
+          "published_at": null,
+          "title": "Phone Connector for Claude: Android 에뮬레이터나 실제 폰을 ADB로 Claude Code가 조작하는 플러그인 — 전송·게시 전 확인, 비밀번호·2FA는 다루지 않음",
+          "url": "https://github.com/Emirborovac/phone-connector-for-claude"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_85553429253538ac",
+          "org": "philschmid.de",
+          "published_at": null,
+          "title": "Philipp Schmid 'Why I'm Bullish on MCP for 2027': Code Mode·typed outputSchema·Skills 확장(skill:// URI, sha256 digest)·Events 베타 정리와 남은 공백",
+          "url": "https://www.philschmid.de/mcp-2027"
+        },
+        {
+          "event_id": "res_a492f52ef20b0777",
+          "org": "air.security",
+          "published_at": null,
+          "title": "TrojanPony: '개선판' 코딩 에이전트 스킬·플러그인 위장 악성코드, 공개 저장소 487곳 확산 — 스킬 스캐너는 모두 '안전' 판정",
+          "url": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "event_id": "res_b28c2f2806a823c8",
+          "org": "obsidianmd",
+          "published_at": null,
+          "title": "Obsidian Skills 1.2.2, 첫 Vault 동기화와 웹 문서 수집에 확인 절차 추가",
+          "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.2"
+        },
+        {
+          "event_id": "res_c7ffe9734e4258ff",
+          "org": "news.sulat.com",
+          "published_at": null,
+          "title": "Google의 16줄 deep-research 스킬(npx skills add) 독립 테스트: 이름을 부르지 않으면 10번 중 3번만 로드 — 스킬은 '명시 호출'해야 효과",
+          "url": "https://news.sulat.com/2026/11/28/gemini-deep-research-skill/"
+        },
+        {
+          "event_id": "res_ff5c1691236a8f11",
+          "org": "vedant-shah",
+          "published_at": null,
+          "title": "Clawd HQ: 설치된 에이전트·스킬 중 전문가를 '고용'해 백그라운드로 돌리고 보고서 하나로 돌려주는 Claude Code '비서실장' 플러그인(픽셀아트 사무실 패널)",
+          "url": "https://github.com/vedant-shah/clawd-hq"
+        }
+      ],
+      "tag": "skill system"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 11곳의 사건 8건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_0156fb8838ff6985",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi가 MCP 설정용 JSON Schema 공개",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "event_id": "res_04c587910fa16c10",
+          "org": "pingdotgg",
+          "published_at": "2026-12-05T08:55:00+09:00",
+          "title": "T3 Code에서 OAuth MCP에 한 번 로그인하고 여러 에이전트에서 사용",
+          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14-nightly.20261205.5766"
+        },
+        {
+          "event_id": "res_435efd35581d676c",
+          "org": "openai",
+          "published_at": null,
+          "title": "OpenAI mcpfs: MCP 서버를 읽기 전용 파일시스템으로 마운트 — 리소스는 파일, 도구는 실행 가능한 bash 스크립트 (데모, Apache-2.0)",
+          "url": "https://github.com/openai/mcpfs"
+        },
+        {
+          "event_id": "res_57629599b2b2dfa2",
+          "org": "anthropics",
+          "published_at": "2026-12-06T02:41:00+09:00",
+          "title": "Claude Code 플러그인 검증에 클라우드 bin 제한 반영",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+        },
+        {
+          "event_id": "res_5d8d7c156a5aebec",
+          "org": "junie.jetbrains.com",
+          "published_at": null,
+          "title": "JetBrains Junie 26.11.4: 신뢰하지 않는 프로젝트의 MCP 설정을 자동 실행하지 않음, YouTrack MCP 브라우저 로그인",
+          "url": "https://junie.jetbrains.com/whats-new"
+        },
+        {
+          "event_id": "res_9039d333c2c4f548",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi에서 무상태 MCP 2026-07-28 지원",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "event_id": "res_e7a78de20838a11c",
+          "org": "arewepostquantum.com",
+          "published_at": null,
+          "title": "Are we post-quantum?(Show HN): 도메인의 TLS 키 교환·인증서 체인·CDN/인증 공급자·서브도메인까지 PQ 준비도를 점검, 원격 MCP 서버로 코딩 에이전트가 직접 검사",
+          "url": "https://arewepostquantum.com/"
+        },
+        {
+          "event_id": "res_fdb0d2a9763d6f73",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi 모델 선택기에 아직 로드하지 않은 llama.cpp 모델 표시",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        }
+      ],
+      "tag": "mcp security"
+    }
+  ],
+  "generated_at": "2026-12-05T22:40:40.139620Z",
+  "headline_ko": "코딩 에이전트 운영·검증 기능 확산",
+  "run_id": "06b7c8604b934d308f01bab1d0a171ba",
+  "schema_version": 2
+}

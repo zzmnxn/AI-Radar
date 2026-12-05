@@ -1,0 +1,238 @@
+{
+  "date": "2026-12-06",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-59d63c623bfc2a5ac88ad5da38c04a3085443dbcc20c3365e0e1fd6bd7bf7d8c",
+  "generated_at": "2026-12-05T22:40:40.139620Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "06b7c8604b934d308f01bab1d0a171ba",
+  "source_sha256": "dd2f89180c595c9b7477e672ddadd5a930f82ab318c3b44222d52a67722bd2d2",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:cd5415b0e7a7cf6d22679d25a817d62b#0"
+            ],
+            "text": "Pi 1.8.0은 기존 초기화에 응답하지 않는 서버와 무상태 MCP 2026-07-28 연결을 시도한다."
+          },
+          {
+            "claim_ids": [
+              "f:cd5415b0e7a7cf6d22679d25a817d62b#1"
+            ],
+            "text": "기존 서버를 유지하면서 새 사양의 서버를 같은 클라이언트에서 연결할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:cd5415b0e7a7cf6d22679d25a817d62b#2"
+            ],
+            "text": "두 사양을 지원하는 서버는 `mcp.json`에서 `\"protocol\": \"2026-07-28\"`로 명시할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pi 1.8.0, 무상태 MCP 2026-07-28 연결을 시도한다",
+      "hook": "기존 초기화에 응답하지 않는 서버와도 새 사양 연결을 시도하는 변화다.",
+      "primary_card_id": "card_22a874885baf68a8",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_22a874885baf68a8"
+      ],
+      "story_id": "card_22a874885baf68a8",
+      "technology_id": "unresolved:card_22a874885baf68a8",
+      "what": {
+        "claim_ids": [
+          "f:cd5415b0e7a7cf6d22679d25a817d62b#0"
+        ],
+        "text": "Pi 1.8.0은 기존 초기화에 응답하지 않는 서버와 무상태 MCP 2026-07-28 연결을 시도한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:cd5415b0e7a7cf6d22679d25a817d62b#1",
+          "f:cd5415b0e7a7cf6d22679d25a817d62b#2"
+        ],
+        "text": "기존 서버를 유지하면서 새 사양의 서버를 같은 클라이언트에서 연결할 수 있고, 두 사양을 지원하는 서버는 `mcp.json`에서 `\"protocol\": \"2026-07-28\"`로 명시할 수 있다."
+      }
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:046e37161a5bbd3ed86a43b83f33b7c5#0"
+            ],
+            "text": "Pi 1.8.0에 `pi.appendUsage()`가 추가돼 세션 메시지에 없는 모델 사용량을 확장이 기록할 수 있다. [f:046e37161a5bbd3ed86a43b83f33b7c5#0]"
+          },
+          {
+            "claim_ids": [
+              "f:046e37161a5bbd3ed86a43b83f33b7c5#1"
+            ],
+            "text": "외부 호출을 맡은 서브에이전트 사용량도 Pi 화면에서 합산할 수 있다. [f:046e37161a5bbd3ed86a43b83f33b7c5#1]"
+          },
+          {
+            "claim_ids": [
+              "f:046e37161a5bbd3ed86a43b83f33b7c5#2"
+            ],
+            "text": "확장이 외부 모델 사용량을 받을 때 `pi.appendUsage()`로 기록한다. [f:046e37161a5bbd3ed86a43b83f33b7c5#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pi 확장, 서브에이전트 사용량 통계 반영",
+      "hook": "Pi 1.8.0에서 확장이 외부 모델 사용량까지 기록할 수 있게 됐다.",
+      "primary_card_id": "card_5ee3e39f3625d00c",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_5ee3e39f3625d00c"
+      ],
+      "story_id": "card_5ee3e39f3625d00c",
+      "technology_id": "unresolved:card_5ee3e39f3625d00c",
+      "what": {
+        "claim_ids": [
+          "f:046e37161a5bbd3ed86a43b83f33b7c5#0",
+          "f:046e37161a5bbd3ed86a43b83f33b7c5#1",
+          "f:046e37161a5bbd3ed86a43b83f33b7c5#2"
+        ],
+        "text": "Pi 1.8.0에 `pi.appendUsage()`가 추가돼 세션 메시지에 없는 모델 사용량을 확장이 기록할 수 있다. [f:046e37161a5bbd3ed86a43b83f33b7c5#0] 외부 호출을 맡은 서브에이전트 사용량도 Pi 화면에서 합산할 수 있다. [f:046e37161a5bbd3ed86a43b83f33b7c5#1] 확장이 외부 모델 사용량을 받을 때 `pi.appendUsage()`로 기록한다. [f:046e37161a5bbd3ed86a43b83f33b7c5#2]"
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:406a1c21a4bc9b7594f9ca4722218c75#0"
+            ],
+            "text": "사용량 경고를 모델 컨텍스트에 넣습니다."
+          },
+          {
+            "claim_ids": [
+              "f:406a1c21a4bc9b7594f9ca4722218c75#1"
+            ],
+            "text": "이렇게 하면 모델이 남은 할당량을 고려할 수 있습니다."
+          },
+          {
+            "claim_ids": [
+              "f:406a1c21a4bc9b7594f9ca4722218c75#2"
+            ],
+            "text": "설치는 Claude Code 플러그인으로 합니다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pulse 훅으로 구독 한도 경고를 프롬프트에 추가",
+      "hook": "사용량 경고를 모델이 볼 수 있는 컨텍스트에 넣습니다.",
+      "primary_card_id": "card_3d9cae961ed7b4a1",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3d9cae961ed7b4a1"
+      ],
+      "story_id": "card_3d9cae961ed7b4a1",
+      "technology_id": "unresolved:card_3d9cae961ed7b4a1",
+      "what": {
+        "claim_ids": [
+          "f:406a1c21a4bc9b7594f9ca4722218c75#0",
+          "f:406a1c21a4bc9b7594f9ca4722218c75#1",
+          "f:406a1c21a4bc9b7594f9ca4722218c75#2"
+        ],
+        "text": "사용량 경고를 모델 컨텍스트에 넣고, 남은 할당량을 모델이 고려할 수 있게 하며, Claude Code 플러그인으로 설치합니다."
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:cc3071cafe29b1cb940ce81208010e80#0"
+            ],
+            "text": "커밋 전에 증거를 확인하는 게이트다."
+          },
+          {
+            "claim_ids": [
+              "f:cc3071cafe29b1cb940ce81208010e80#1"
+            ],
+            "text": "채팅의 테스트 통과 주장은 게이트 증거가 아니다."
+          },
+          {
+            "claim_ids": [
+              "f:cc3071cafe29b1cb940ce81208010e80#2"
+            ],
+            "text": "Claude Code의 플러그인 설치를 제공한다."
+          },
+          {
+            "claim_ids": [
+              "f:cc3071cafe29b1cb940ce81208010e80#3"
+            ],
+            "text": "코드 상태 검사를 활성화한 저장소에 적용된다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Shark Skills 커밋 게이트",
+      "hook": "커밋 전에 증거를 확인하는 게이트를 소개한다.",
+      "primary_card_id": "card_40e4a010b4d2ab7c",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_40e4a010b4d2ab7c"
+      ],
+      "story_id": "card_40e4a010b4d2ab7c",
+      "technology_id": "unresolved:card_40e4a010b4d2ab7c",
+      "what": {
+        "claim_ids": [
+          "f:cc3071cafe29b1cb940ce81208010e80#0"
+        ],
+        "text": "커밋 전에 증거를 확인하는 게이트다."
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c7f298053ab550e5b7c2ed68f56c6446#0"
+            ],
+            "text": "Pi 1.8.0은 `mcp.json`을 검사하고 자동 완성하는 편집기용 JSON Schema를 제공한다. [f:c7f298053ab550e5b7c2ed68f56c6446#0]"
+          },
+          {
+            "claim_ids": [
+              "f:c7f298053ab550e5b7c2ed68f56c6446#2"
+            ],
+            "text": "`mcp.json`에 `\"$schema\": \"https://pi.dev/schemas/mcp.schema.json\"`을 추가한다. [f:c7f298053ab550e5b7c2ed68f56c6446#2]"
+          },
+          {
+            "claim_ids": [
+              "f:c7f298053ab550e5b7c2ed68f56c6446#1"
+            ],
+            "text": "MCP 설정 키 오타를 편집 단계에서 찾기 쉬워진다. [f:c7f298053ab550e5b7c2ed68f56c6446#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pi 1.8.0, MCP 설정 스키마 공개",
+      "hook": "Pi 1.8.0이 `mcp.json` 편집을 돕는 JSON Schema를 공개했다.",
+      "primary_card_id": "card_5001c099897aa331",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_5001c099897aa331"
+      ],
+      "story_id": "card_5001c099897aa331",
+      "technology_id": "unresolved:card_5001c099897aa331",
+      "what": {
+        "claim_ids": [
+          "f:c7f298053ab550e5b7c2ed68f56c6446#0",
+          "f:c7f298053ab550e5b7c2ed68f56c6446#2"
+        ],
+        "text": "Pi 1.8.0은 `mcp.json`을 검사하고 자동 완성하는 편집기용 JSON Schema를 제공한다. [f:c7f298053ab550e5b7c2ed68f56c6446#0] `mcp.json`에 `\"$schema\": \"https://pi.dev/schemas/mcp.schema.json\"`을 추가한다. [f:c7f298053ab550e5b7c2ed68f56c6446#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:c7f298053ab550e5b7c2ed68f56c6446#1"
+        ],
+        "text": "MCP 설정 키 오타를 편집 단계에서 찾기 쉬워진다. [f:c7f298053ab550e5b7c2ed68f56c6446#1]"
+      }
+    }
+  ]
+}
