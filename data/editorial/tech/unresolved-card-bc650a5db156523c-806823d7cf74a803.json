@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_bc650a5db156523c",
+      "date": "2026-12-07",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "MCP 참조 서버들 경계 취약점 패치",
+  "first_seen_on": "2026-12-07",
+  "last_seen_on": "2026-12-07",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-72p8-6x4x-6673",
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3xw7-4r9f-3qf8"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:cabf6e0fc753acf14334282797b0e781#0"
+    ],
+    "text": "MCP Memory 서버가 메모리 파일 저장과 잠금 처리의 파일 경계를 보강했다."
+  },
+  "technology_id": "unresolved:card_bc650a5db156523c"
+}

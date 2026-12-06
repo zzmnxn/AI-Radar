@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_98fda6db1573fba5",
+      "date": "2026-12-07",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Istio 외부 서명 경로 워크로드 신원 문제",
+  "first_seen_on": "2026-12-07",
+  "last_seen_on": "2026-12-07",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/istio/istio/security/advisories/GHSA-jjv7-h974-mjch"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:3479e549f051174b338f7f9b8e65ece5#0"
+    ],
+    "text": "외부 인증서 서명기를 쓰는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다."
+  },
+  "technology_id": "unresolved:card_98fda6db1573fba5"
+}

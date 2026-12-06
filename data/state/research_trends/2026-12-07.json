@@ -1,0 +1,342 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-07",
+  "refs": {
+    "res_04c4fc4be01db1b1": {
+      "event_id": "res_04c4fc4be01db1b1",
+      "org": "mudler",
+      "published_at": null,
+      "title": "LocalAI의 파일·일정·웹훅 기반 에이전트 워크플로",
+      "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
+    },
+    "res_12cebcfd7905161e": {
+      "event_id": "res_12cebcfd7905161e",
+      "org": "help.openai.com",
+      "published_at": null,
+      "title": "ChatGPT 플러그인 시각 편집기(12/3): 대화 없이 플러그인 이름·설명을 고치고 스킬을 추가·제거",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    "res_1e0bdf5b9c242d2f": {
+      "event_id": "res_1e0bdf5b9c242d2f",
+      "org": "cloudflare",
+      "published_at": null,
+      "title": "Cloudflare Agents의 ThinkHarness와 Code Mode",
+      "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.35.0"
+    },
+    "res_294e7208adb50428": {
+      "event_id": "res_294e7208adb50428",
+      "org": "langchain-ai",
+      "published_at": null,
+      "title": "Deep Agents SDK가 단일 SKILL.md 폴더 직접 로드 지원",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.45"
+    },
+    "res_4f176aed6d495f5a": {
+      "event_id": "res_4f176aed6d495f5a",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex가 실행 중인 세션의 서브에이전트 병렬 상한 변경 구현",
+      "url": "https://github.com/openai/codex/pull/65897"
+    },
+    "res_6a190f59b5741961": {
+      "event_id": "res_6a190f59b5741961",
+      "org": "pydantic",
+      "published_at": null,
+      "title": "Pydantic AI MCPToolset의 도구 목록 재사용과 지연 연결",
+      "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+    },
+    "res_6f72ae02863eff5c": {
+      "event_id": "res_6f72ae02863eff5c",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Anthropic '코딩 에이전트 보안 엔터프라이즈 가이드': 샌드박스 failIfUnavailable·훅 onFailure block·관리형 설정 병합 등 구체 설정 목록",
+      "url": "https://claude.com/ko/resources/articles/enterprise-guide-to-securing-coding-agents"
+    },
+    "res_7538f1488b3357c9": {
+      "event_id": "res_7538f1488b3357c9",
+      "org": "dev.to",
+      "published_at": "2026-12-04T00:00:00+09:00",
+      "title": "Claude Code가 입력을 기다릴 때 알려 주는 Notification 훅 설정(OS별 명령)과 한계",
+      "url": "https://dev.to/viswa_jagadeesan_cdcc69d3/get-a-notification-when-claude-code-is-waiting-for-input-vs-code-cursor-terminal-3ahf"
+    },
+    "res_91f52cfdb0938146": {
+      "event_id": "res_91f52cfdb0938146",
+      "org": "reddit.com",
+      "published_at": null,
+      "title": "Launch Kit 제작자의 역할별 대화로 Claude 스킬 회귀 검증",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+    },
+    "res_b6381057c9e210cf": {
+      "event_id": "res_b6381057c9e210cf",
+      "org": "modelcontextprotocol.io",
+      "published_at": null,
+      "title": "MCP Skills 확장(SEP-2640) Final: 에이전트 스킬을 MCP 서버가 skill:// 리소스로 배포하고 skills/list·skills/get으로 검색, SHA-256 무결성·내용 고정 승인 규정",
+      "url": "https://modelcontextprotocol.io/seps/2640-skills-extension"
+    },
+    "res_cb1d48bd6528c5bd": {
+      "event_id": "res_cb1d48bd6528c5bd",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex에서 승인한 서브에이전트 상한을 사용자 기본값으로 저장",
+      "url": "https://github.com/openai/codex/pull/65907"
+    },
+    "res_d3298564384be9ab": {
+      "event_id": "res_d3298564384be9ab",
+      "org": "reddit.com",
+      "published_at": null,
+      "title": "Claude Code에서 지시 없는 수동 압축을 PreCompact로 차단",
+      "url": "https://www.reddit.com/r/ClaudeCode/comments/1yeefor/small_precompact_hook_that_stops_an_accidental/"
+    },
+    "res_d7a29a5ebc937f19": {
+      "event_id": "res_d7a29a5ebc937f19",
+      "org": "dev.to",
+      "published_at": "2026-12-04T00:00:00+09:00",
+      "title": "두 대 운용법: 항상 켜 둔 머신의 tmux에서 에이전트를 돌리고 노트북은 Tailscale+SSH로 검토만, 동기화는 git과 handoff 노트로",
+      "url": "https://dev.to/secondshiftdev/two-machine-dev-home-work-macs-ssh-tmux-tailscale-workflow-14ea"
+    },
+    "res_e791318c909b53d3": {
+      "event_id": "res_e791318c909b53d3",
+      "org": "news.hada.io",
+      "published_at": null,
+      "title": "HTML Review Bridge(Show GN): 브라우저 화면 영역에 코멘트를 달아 로컬 MCP로 Claude Code에 넘기고 '검증 대기열'로 결과를 확인",
+      "url": "https://news.hada.io/topic?id=38459"
+    },
+    "res_f4d3c407301e108a": {
+      "event_id": "res_f4d3c407301e108a",
+      "org": "github",
+      "published_at": "2026-12-05T08:05:00+09:00",
+      "title": "Copilot CLI 조직의 allow-all 허용을 필수 샌드박스에 묶는 옵션",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122-1"
+    },
+    "res_f7a9eb1ad82ea6f3": {
+      "event_id": "res_f7a9eb1ad82ea6f3",
+      "org": "github",
+      "published_at": "2026-12-05T05:14:00+09:00",
+      "title": "Copilot CLI 로컬 MCP의 작업공간 독립 설정",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122-0"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_04c4fc4be01db1b1",
+        "res_d7a29a5ebc937f19"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "dev.to",
+        "mudler"
+      ],
+      "tag": "agent workflow"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_e791318c909b53d3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "news.hada.io"
+      ],
+      "tag": "browser mcp"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_1e0bdf5b9c242d2f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "cloudflare"
+      ],
+      "tag": "code mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_6a190f59b5741961"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "pydantic"
+      ],
+      "tag": "delayed tool connection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_d7a29a5ebc937f19"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "dev.to"
+      ],
+      "tag": "handoff notes"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_7538f1488b3357c9"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "dev.to"
+      ],
+      "tag": "notification hooks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_12cebcfd7905161e"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "help.openai.com",
+        "letsdatascience.com"
+      ],
+      "tag": "plugin editor"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_d3298564384be9ab"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "reddit.com"
+      ],
+      "tag": "precompact control"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_e791318c909b53d3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "news.hada.io"
+      ],
+      "tag": "review bridge"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_6f72ae02863eff5c",
+        "res_f4d3c407301e108a"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "github"
+      ],
+      "tag": "sandbox enforcement"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_294e7208adb50428",
+        "res_91f52cfdb0938146",
+        "res_b6381057c9e210cf"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "langchain-ai",
+        "modelcontextprotocol.io",
+        "reddit.com"
+      ],
+      "tag": "skill distribution"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_4f176aed6d495f5a",
+        "res_cb1d48bd6528c5bd"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "subagent limits"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_1e0bdf5b9c242d2f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "cloudflare"
+      ],
+      "tag": "thought harness"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_6a190f59b5741961",
+        "res_b6381057c9e210cf"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol.io",
+        "pydantic"
+      ],
+      "tag": "tool reuse"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-07",
+      "event_ids": [
+        "res_f7a9eb1ad82ea6f3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "workspace isolation"
+    }
+  ]
+}
