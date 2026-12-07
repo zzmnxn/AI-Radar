@@ -42,13 +42,27 @@ export async function loadEditorial(research: Manifest, signal: AbortSignal): Pr
   }
 }
 
-export async function loadEditorialFeed(manifest: EditorialManifestV1, signal: AbortSignal) {
-  const day = manifest.published_date;
+export async function loadEditorialFeed(
+  manifest: EditorialManifestV1,
+  signal: AbortSignal,
+  day: string = manifest.published_date,
+) {
   if (!isoDay.test(day)) throw new Error("Invalid Editorial date");
-  const feed = await readPublished<EditorialFeedV1>(manifest.files, `editorial/feeds/${day}.json`, signal);
-  if (feed.schema_version !== "editorial-1.0" || feed.date !== day ||
-      feed.source_run_id !== manifest.source_run_id || feed.source_sha256 !== manifest.source_sha256 ||
-      feed.editorial_run_id !== manifest.editorial_run_id) throw new Error("Invalid Editorial feed");
+  const path = `editorial/feeds/${day}.json`;
+  if (!manifest.files[path]) return null;
+  const feed = await readPublished<EditorialFeedV1>(manifest.files, path, signal);
+  const current = day === manifest.published_date;
+  if (
+    feed.schema_version !== "editorial-1.0" ||
+    feed.date !== day ||
+    (current && (
+      feed.source_run_id !== manifest.source_run_id ||
+      feed.source_sha256 !== manifest.source_sha256 ||
+      feed.editorial_run_id !== manifest.editorial_run_id
+    ))
+  ) {
+    throw new Error("Invalid Editorial feed");
+  }
   return feed;
 }
 

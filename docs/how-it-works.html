@@ -322,7 +322,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-07</span>
-    <span>마지막 반영: Pages 배포 후 당일 카드뉴스와 배포 링크를 Discord 웹훅으로 전송</span>
+    <span>마지막 반영: Today와 날짜별 보기를 공용 카드 덱(Facts 스펙 바·3단계 깊이 탭·인라인 인용)으로 통일하고 날짜별 핵심 카드/전체 리서치 전환 추가</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -335,7 +335,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <a class="stage cat-analyze" href="#m-reverify"><span class="k">04 VERIFY</span><strong>근거 재검증</strong><span class="n">원문</span><span class="u">인용 · 숫자 · 의미</span><span class="chip llm">LLM judge</span></a>
   <a class="stage cat-select" href="#m-synth"><span class="k">05 CARD</span><strong>합성·선별</strong><span class="n">등급 3</span><span class="u">카드 개수 상한 없음</span><span class="chip llm">LLM 합성</span></a>
   <a class="stage cat-publish" href="#editorial-contracts"><span class="k">06 EDITORIAL</span><strong>편집·발행</strong><span class="n">≤5</span><span class="u">Today 스토리</span><span class="chip llm">LLM Curator·Editor</span></a>
-  <a class="stage cat-view" href="#view"><span class="k">07 VIEW</span><strong>화면</strong><span class="n">Pages</span><span class="u">Today · Explore · Saved</span></a>
+  <a class="stage cat-view" href="#view"><span class="k">07 VIEW</span><strong>화면</strong><span class="n">Pages</span><span class="u">Today · 날짜별 · Explore · Saved</span></a>
 </div>
 <div class="legend"><span><span class="chip llm">LLM</span> 모델 호출 지점</span><span>진입점: <code>python -m radar run</code> → <code>radar/research_slice.py</code>의 <code>run_research</code>, 이어서 <code>run --publish-agent-feed</code></span></div>
 
@@ -416,12 +416,12 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="part-summary">React + Vite 정적 사이트. 브라우저는 <code>manifest.json</code>부터 읽고, manifest가 가리키는 파일만 불러온다.</p>
 
   <article class="module" id="m-today">
-    <h3>날짜별 브리핑 화면 구성</h3>
+    <h3>전체 리서치(Edition) 화면 구성</h3>
     <p class="files"><code>web/src/briefing.tsx</code> (<code>Edition</code>) · <code>web/src/style.css</code></p>
-    <p>날짜별 브리핑(<code>#briefings</code>)과 Today의 대체 화면은 상단 제목 아래 왼쪽에 원형 레이더를, 오른쪽에 기사 또는 날짜 목록을 배치한다. 좁은 화면에서는 작은 레이더와 설명 아래 목록이 이어진다. 공유 이미지의 레이더 위에 해당 날짜의 기사 번호와 신흥 개념을 표시한다. 목록에는 분류·제목·요약을 순서대로 표시하고, 펼친 본문은 별도 배경으로 구분한다. 화면 상단에서 밝은 테마와 어두운 테마를 전환할 수 있다. 최초 방문에는 기기 설정을 따르고, 선택한 테마는 브라우저에 저장한다. 브리핑과 아카이브에 같은 색상과 읽기 스타일을 적용한다.</p>
+    <p>날짜별 브리핑의 ‘전체 리서치’ 보기와 v1 브리핑은 상단 제목 아래 왼쪽에 원형 레이더를, 오른쪽에 전체 기사 카드 아코디언 목록을 배치한다. 좁은 화면에서는 작은 레이더와 설명 아래 목록이 이어진다. 공유 이미지의 레이더 위에 해당 날짜의 기사 번호와 신흥 개념을 표시한다. 화면 상단에서 밝은 테마와 어두운 테마를 전환할 수 있으며, 최초 방문에는 기기 설정을 따르고 선택한 테마는 브라우저에 저장한다.</p>
     <div class="flow">
       <div class="step"><b>날짜 줄</b><small>날짜 · No.호수 · 업데이트 시각</small></div><span class="arrow">→</span>
-      <div class="step"><b>제목</b><small>오늘의 AI 레이더</small></div><span class="arrow">→</span>
+      <div class="step"><b>제목</b><small>오늘/지난 AI 레이더</small></div><span class="arrow">→</span>
       <div class="step"><b>레이더</b><small>원형 링 위에 카드 번호 점과 신흥 개념 ▲</small></div><span class="arrow">→</span>
       <div class="step"><b>항목 목록</b><small>점수 순, 제목·핵심 내용·중요한 이유 표시</small></div><span class="arrow">→</span>
       <div class="step"><b>떠오르는 개념</b><small>칩을 누르면 판정 이유와 저장된 관련 자료</small></div><span class="arrow">→</span>
@@ -436,9 +436,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   </article>
 
   <article class="module" id="m-item">
-    <h3>항목 해부도 — 세 단계로 펼친다</h3>
-    <p class="files"><code>web/src/briefing.tsx</code> (<code>Item</code>, <code>Text</code>) · <code>web/src/lib/text.ts</code> (<code>splitCode</code>)</p>
-    <p>각 항목은 번호와 분류, 제목, 무엇이 바뀌었나 첫 문장을 기본으로 표시한다. 펼치면 출처·날짜, 이용 단계·접근 조건, 왜 중요한가와 나머지 설명, 원문 링크가 나오고, 사용법과 인용 근거는 한 번 더 펼쳐 확인한다. 백틱 안의 문장은 코드 글꼴로 표시한다.</p>
+    <h3>항목 해부도 및 인라인 인용</h3>
+    <p class="files"><code>web/src/briefing.tsx</code> (<code>Item</code>, <code>Text</code>) · <code>web/src/lib/text.ts</code> (<code>splitCode</code>, <code>parseInline</code>)</p>
+    <p><code>parseInline</code>은 문장 안의 <code>`코드`</code> 조각과 내부 인용 식별자(<code>[f:...#n]</code>)를 분리한다. 카드 덱에서는 원시 식별자를 숨기고 클릭 가능한 번호 버튼(<code>[1]</code>)으로 바꿔 누를 때만 해당 인용 문구와 원문 링크를 펼친다. 전체 리서치 목록에서는 번호와 분류, 제목, 첫 문장을 기본으로 표시하고 펼치면 상세·사용법·인용 근거를 확인한다.</p>
     <p>떠오르는 개념은 선정 이유와 함께 집계에 사용된 사건의 원문을 표시한다. 신규 발견은 최근 14일, 관찰은 최근 7일의 사건 ID를 사용하며 사건마다 대표 출처 하나를 연결한다. 자료가 저장되지 않은 과거 브리핑은 안내 문구를 표시한다.</p>
   </article>
 
@@ -454,23 +454,23 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   </article>
 
   <article class="module" id="m-archive">
-    <h3>Explore와 날짜별 아카이브</h3>
+    <h3>날짜별 보기, Explore, Saved, 기술 상세</h3>
     <p class="files"><code>web/src/main.tsx</code> · <code>web/src/explore-page.tsx</code> · <code>web/src/tech-page.tsx</code> · <code>web/src/saved-page.tsx</code> · <code>web/src/technology-row.tsx</code> · <code>web/src/lib/saved.ts</code> · <code>web/src/lib/archive.ts</code> · <code>web/src/lib/editorial-data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
-    <p>Today·Explore·Saved 메뉴는 768px 이상에서 제호 옆에, 그보다 좁은 화면에서는 하단에 표시한다. Explore는 검증된 Editorial 통합 색인을 읽고 기술 제목·한 줄 설명·분류·ID로 검색한다. Explore와 Saved의 목록은 색인에 값이 있으면 한 줄 설명과 업데이트·재소개 표시를 제공한다. 검색어·분류·정렬은 <code>#explore</code> 주소에 저장하고 입력을 바꿀 때는 같은 방문 기록을 교체한다. 결과에서 상세를 열고 브라우저 뒤로 가기를 누르면 검색 조건과 스크롤 위치를 복원하고 선택했던 링크에 초점을 돌린다. 행을 선택하면 <code>#tech/키</code>에서 기술 상세를 연다. 이전 <code>#archive</code> 주소는 Explore를 열고, 날짜별 목록은 <code>#briefings</code>에서 연다. 색인이 미발행이거나 읽기에 실패해도 날짜별 브리핑 링크를 제공한다.</p>
-    <p>기술 상세는 통합 색인에서 키를 찾고 매니페스트의 해시로 상세 파일을 확인한다. 이전 ID와 그 ID의 공유 주소는 별칭을 찾아 현재 주소로 교체한다. 상세에는 공개 설명, 소개·재소개·업데이트 이력, 원본 브리핑과 HTTP(S) 원문을 표시한다. 해시를 확인한 원본 v2 브리핑에서 대표 카드 ID를 찾아 GenUI 블록과 인용 근거를 표시하고, 원문 확인을 거치지 않은 AI 정리에는 기존 라벨을 붙인다. 대표 카드의 구조화 설명이 있으면 소개 이력 위의 이해하기 섹션에 채워진 항목과 미확인 항목을 표시한다. 설명이 없는 기술과 공개 목록에서 찾을 수 없는 기술에는 각각 안내를 표시한다.</p>
-    <p>Today의 최신 리서치 카드에서 공개 기술에 연결되면 기술 보기와 저장 버튼을 표시한다. Explore와 기술 상세의 저장 버튼도 같은 기술 ID를 사용한다. Saved는 브라우저에 기술 ID·저장일·이름을 저장하고 최근 저장순으로 표시한다. 검증된 색인의 별칭으로 이전 ID를 갱신하며, 공개 목록에서 빠진 기술은 저장 당시 이름과 삭제 버튼을 유지한다. 브라우저 저장소를 읽거나 쓸 수 없으면 이 탭에서만 기억한다.</p>
-    <p>아카이브 왼쪽은 검색 결과 첫 날짜의 레이더를 표시하고 목록에 마우스를 올리거나 키보드 초점을 옮기면 해당 날짜를 표시한다. 날짜 목록에는 각 브리핑의 기사·신흥 개념 위치를 보여주는 작은 레이더가 있다. 목록 항목이 화면에 가까워지면 그 날짜의 데이터를 읽으며, 날짜를 선택하면 전체 레이더와 기사를 볼 수 있다.</p>
+    <p>상단 주 메뉴(<code>Today · 날짜별 · Explore · Saved</code>)는 768px 이상에서 스티키 헤더에, 그보다 좁은 화면에서는 하단에 고정한다. Explore는 검증된 Editorial 통합 색인을 읽고 기술 제목·한 줄 설명·분류·ID로 검색하며, Explore와 Saved 목록은 카드형 행에 한 줄 설명과 업데이트·재소개·소개 횟수 배지를 표시한다. 검색어·분류·정렬은 <code>#explore</code> 주소에 저장하고 상세에서 돌아오면 검색 조건과 스크롤·초점을 복원한다. 이전 <code>#archive</code> 주소는 Explore를 열고, 날짜별 목록은 <code>#briefings</code>에서 연다.</p>
+    <p>기술 상세(<code>#tech/키</code>)는 통합 색인과 매니페스트 해시로 상세 파일을 확인한다. 상단에 분류·소개 횟수·저장 버튼·공개 설명을 배치하고, 대표 v2 카드가 있으면 ‘이해하기’(4문항·AI 정리 라벨), 세로 타임라인 형태의 Radar 소개 이력(각 날짜 카드 보기 링크 포함), 관련·대체 기술 칩, 근거와 원문을 차례로 표시한다. Saved는 브라우저 저장소에 기술 ID·저장일·이름을 저장하며 별칭으로 이전 ID를 자동 갱신한다.</p>
+    <p>날짜별 보기(<code>#briefings</code>)는 <code>index/YYYY.json</code>을 연도·카테고리·태그·키워드로 필터링해 날짜 카드 그리드로 보여준다. 날짜를 선택해 <code>#archive/YYYY-MM-DD</code>로 들어가면 이전·다음 날짜 이동 바 및 ‘핵심 카드 / 전체 리서치’ 전환 버튼과 함께 v2 브리핑을 Today와 동일한 카드 덱으로 연다. 해당 날짜의 Editorial 피드가 있으면 편집본을, 없으면 <code>buildFallbackStories</code>로 상위 최대 5장을 카드로 구성하며, ‘전체 리서치’로 전환하면 그날 수집된 전체 카드와 커버리지 상태를 그대로 볼 수 있다.</p>
     <div class="flow">
-      <div class="step"><b>#briefings</b><small><code>index/YYYY.json</code>으로 날짜별 헤드라인 목록</small></div><span class="arrow">→</span>
-      <div class="step"><b>날짜 선택</b><small>그날 <code>briefings/</code> 파일을 오늘 페이지와 같은 레이더·항목 형식으로</small></div>
+      <div class="step"><b>#briefings</b><small><code>index/YYYY.json</code> 날짜별 카드 그리드</small></div><span class="arrow">→</span>
+      <div class="step"><b>핵심 카드 (기본)</b><small>Editorial 피드 또는 v2 상위 ≤5장 카드 덱</small></div><span class="arrow">→</span>
+      <div class="step"><b>전체 리서치 (전환)</b><small>그날 <code>briefings/</code> 전체 카드와 레이더</small></div>
     </div>
   </article>
   <article class="module">
-    <h3>Today 카드뉴스와 리서치 브리핑(v2) 화면</h3>
-    <p class="files"><code>web/src/today-stories.tsx</code> · <code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
-    <p>화면 배경·카드·본문은 중성색을 사용하고 링크와 주요 동작에는 레이더 초록을 사용한다. Today는 제목과 첫 문단을 강조하고, 원문 인용은 ‘원문 근거 보기’를 펼쳐 읽는다. 공개 Editorial 피드의 해시를 확인하고 각 스토리를 원본 v2 카드와 통합 기술 색인에 연결한다. 이야기·대화·비교 스토리는 한눈에 목차, 한 장씩 읽기, 완독 목록을 공유한다. 대화는 화자를 표시하고 비교는 이전과 이번 내용을 위아래로 배치한다. 읽은 위치는 탭의 세션 저장소에 피드 해시와 함께 기록한다. 편집본을 읽지 못하거나 스토리를 원본 카드에 연결하지 못하면 안내와 함께 v2 원본 리서치 카드 중 등급·점수 상위 최대 다섯 장을 같은 페이저로 표시한다. 로딩 중에는 날짜와 로딩 표시를, 원본 요청에 실패하면 마지막 성공 시각과 다시 시도 버튼을 표시한다. v1 원본은 기존 브리핑 화면으로 연다.</p>
-    <p><code>schema_version</code> 2는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)으로 나눠 그리고, 레이더 링도 점수가 아니라 등급을 따른다. 카드에는 찾은 에이전트(GPT·Claude), 커뮤니티 미검증·일부 확인 표시, GenUI 블록, 인용별 확인 상태가 보인다. 누락·미완료 실행이나 형식 오류 행이 있으면 상단에 알린다.</p>
-    <p>블록 문자열은 React 텍스트로만 넣고, 모르는 블록 <code>type</code>은 그리지 않는다. 보안 권고의 내부 claim 식별자는 화면에서 숨긴다. 링크는 http(s)만 연다. v1 브리핑은 이전 화면 그대로 보인다.</p>
+    <h3>Today·날짜별 공용 카드 덱과 리서치(v2) 화면</h3>
+    <p class="files"><code>web/src/today-stories.tsx</code> · <code>web/src/lib/stories.ts</code> · <code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
+    <p>Today와 날짜별 v2 카드 보기는 공용 카드 덱(<code>TodayStories</code>)을 사용한다. 상단에 진행 막대(<code>deck-dots</code>)와 한눈에 목차를 두고, 각 카드 상단에는 분류·등급·소개 관계(첫 소개/업데이트/다시 소개)·검증 상태 배지를 표시한다. 제목과 1줄 훅 아래에는 Facts 4칸 스펙 스트립(블록 또는 출처 도메인·수집 에이전트·점수·관심 적합도)을 배치해 2~3초 안에 기술 정체를 파악하게 한다.</p>
+    <p>카드 본문은 세 깊이 탭으로 나뉜다: ① <b>핵심 이해</b>(무엇인가·왜 볼 만할까·대화/비교 형식·핵심 시각 블록 1개·인라인 인용 드로어), ② <b>어떻게·차이·한계</b>(사용법·나머지 블록·AI 이해하기·주의/배경 — 원문 확인 안 됨 라벨 분리 유지), ③ <b>원문·근거</b>(원문 링크·인용 근거 목록·선정 기준). 편집본이 지연되거나 없으면 안내와 함께 <code>buildFallbackStories</code>로 v2 상위 최대 5장을 같은 카드 덱에 띄운다.</p>
+    <p><code>schema_version</code> 2 전체 리서치 보기에서는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)과 레이더 링을 등급 기준으로 그린다. 블록 문자열은 React 텍스트로만 넣고 모르는 블록 <code>type</code>은 무시하며, 보안 권고의 내부 claim 식별자는 숨기고 <code>http(s)</code> 링크만 연다.</p>
   </article>
 </section>
 

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Blocks } from "./blocks/blocks";
 import type { AnyBriefing } from "./lib/data";
 import { byImportance, cardRing, layout, RING_LABELS, SIZE, TIER_LABELS, TIERS, type Dot, type Ring } from "./lib/radar";
-import { splitCode } from "./lib/text";
-import type { Access, Briefing, BriefingV2, Card, ResearchCard, ResearchExplanation } from "./lib/types.gen";
+import { parseInline } from "./lib/text";
+import type { Access, Briefing, BriefingV2, Card, CardClaim, ResearchCard, ResearchExplanation } from "./lib/types.gen";
 
 const availability: Record<Card["availability"], string> = {
   available: "이용 가능", beta: "베타", preview: "프리뷰", research: "연구",
@@ -33,8 +33,27 @@ function safeLink(url: string) {
   return /^https?:\/\//i.test(url) ? url : undefined;
 }
 
-export function Text({ sentence }: { sentence: string }) {
-  return <>{splitCode(sentence).map((part, i) => part.code ? <code key={i}>{part.text}</code> : part.text)}</>;
+export function Text({ sentence, claims, onCite }: {
+  sentence: string;
+  claims?: CardClaim[];
+  onCite?: (claimIds: string[]) => void;
+}) {
+  const claimOrder = new Map((claims ?? []).map((claim, index) => [claim.claim_id, index + 1]));
+  return <>{parseInline(sentence).map((part, i) => {
+    if (part.kind === "code") return <code key={i}>{part.text}</code>;
+    if (part.kind === "cite") {
+      const firstKnown = part.claimIds.find((id) => claimOrder.has(id));
+      const label = firstKnown ? claimOrder.get(firstKnown) : undefined;
+      if (!label) return null;
+      return onCite ? (
+        <button key={i} type="button" className="cite-btn" aria-label={`근거 ${label} 보기`}
+          onClick={() => onCite(part.claimIds)}>{label}</button>
+      ) : (
+        <sup key={i} className="cite-sup">[{label}]</sup>
+      );
+    }
+    return part.text;
+  })}</>;
 }
 
 function Sentences({ items }: { items: string[] }) {

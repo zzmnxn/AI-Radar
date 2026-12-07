@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { TodayLoading, TodayStories } from "./today-stories";
+import { TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
@@ -11,9 +11,34 @@ import type { EditorialArchiveItemV1 } from "./lib/types.gen";
 import { readRoute, replaceExploreFilters, techHash } from "./lib/archive";
 import { loadBriefing, loadSnapshot, type Snapshot } from "./lib/data";
 import { useResource, type Resource } from "./lib/resource";
-import { TIERS } from "./lib/radar";
+import { buildFallbackStories, buildFeedStories, type DeckStory } from "./lib/stories";
 import { briefingStatus } from "./lib/status";
 import "./style.css";
+
+function attachActions(
+  stories: DeckStory[],
+  representatives: Map<string, EditorialArchiveItemV1>,
+  remaining?: Map<string, EditorialArchiveItemV1>,
+): TodayStory[] {
+  return stories.map((story) => {
+    const detailKey = story.tech?.detailKey;
+    const techId = story.tech?.technologyId;
+    const techName = story.tech?.techHeadline ?? story.headline;
+    const item = !detailKey ? (representatives.get(story.card.card_id) ?? remaining?.get(story.card.card_id)) : undefined;
+    const key = detailKey ?? item?.detail_key;
+    const id = techId ?? item?.technology_id;
+    const name = item?.headline ?? techName;
+    return {
+      ...story,
+      actions: key && id ? (
+        <>
+          <a className="tech-link" href={techHash(key)}>기술 상세 →</a>
+          <SaveButton id={id} name={name} />
+        </>
+      ) : undefined,
+    };
+  });
+}
 
 function Today({ manifest, index, retryEditorial }: Snapshot & {
   index: Resource<EditorialIndex | null>;
@@ -50,34 +75,26 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
     return mapped;
   }, [briefing, editorial, representatives]);
   const remaining = useResource(readRemaining);
-  const actions = (id: string) => {
-    const item = representatives.get(id) ?? (remaining && "data" in remaining ? remaining.data.get(id) : undefined);
-    return item && <><a href={techHash(item.detail_key)}>기술 보기 →</a>
-      <SaveButton id={item.technology_id} name={item.headline} /></>;
-  };
+  const remainingMap = remaining && "data" in remaining ? remaining.data : undefined;
+
   const readFeed = useCallback((signal: AbortSignal) =>
     editorial ? loadEditorialFeed(editorial.manifest, signal) : Promise.resolve(null), [editorial]);
   const feedResult = useResource(readFeed);
   const feed = feedResult && "data" in feedResult ? feedResult.data : null;
-  const storyCards = new Map(briefing?.schema_version === 2 ? briefing.cards.map((card) => [card.card_id, card]) : []);
-  const items = new Map(editorial?.archive.items.map((item) => [item.technology_id, item]));
-  const stories = feed?.stories.flatMap((story) => {
-    const card = storyCards.get(story.primary_card_id);
-    const item = items.get(story.technology_id);
-    if (!card || !item) return [];
-    return [{ headline: story.headline, what: story.what.text, why: story.why?.text, card, content: story.content,
-      actions: <><a href={techHash(item.detail_key)}>기술 보기 →</a>
-        <SaveButton id={item.technology_id} name={item.headline} /></> }];
-  });
+
+  const feedStories = feed && editorial && briefing?.schema_version === 2
+    ? buildFeedStories(feed, briefing, editorial.archive)
+    : null;
   const fingerprint = editorial && feed && editorial.manifest.files[`editorial/feeds/${feed.date}.json`];
-  const hasPager = !!feed && !!fingerprint && !!stories && briefing?.schema_version === 2 && stories.length === feed.stories.length;
+  const hasPager = !!feed && !!fingerprint && !!feedStories && briefing?.schema_version === 2;
   const waiting = !!published && (!result || (briefing?.schema_version === 2 && (!index || (editorial && !feedResult))));
   const fallback = briefing?.schema_version === 2 && !waiting && !hasPager;
-  const fallbackStories = fallback ? [...briefing.cards]
-    .sort((first, second) => TIERS.indexOf(first.tier) - TIERS.indexOf(second.tier) || second.score - first.score)
-    .filter((card, position, ordered) => ordered.findIndex((entry) => entry.event_id === card.event_id) === position)
-    .slice(0, 5)
-    .map((card) => ({ headline: card.title_ko, what: card.what[0].text, why: card.why[0]?.text, card, actions: actions(card.card_id) })) : [];
+  const stories = hasPager
+    ? attachActions(feedStories, representatives, remainingMap)
+    : fallback
+      ? attachActions(buildFallbackStories(briefing, representatives, remainingMap), representatives, remainingMap)
+      : [];
+
   const status = briefingStatus(manifest, new Date());
   const success = manifest.last_success_at
     ? dateTime.format(new Date(manifest.last_success_at)) + " KST"
@@ -96,7 +113,7 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
             <button type="button" onClick={retryEditorial}>편집본 다시 시도</button>
           </p>
           <TodayStories key={`research:${briefing.run_id}`} date={briefing.date}
-            fingerprint={`research:${published?.files[`briefings/${briefing.date}.json`]}`} stories={fallbackStories} />
+            fingerprint={`research:${published?.files[`briefings/${briefing.date}.json`]}`} stories={stories} />
         </>
         : briefing ? <Edition briefing={briefing} success={status === "ok" ? success : undefined} />
         : <section className="lead"><h1>오늘의 브리핑</h1>
@@ -155,8 +172,8 @@ function App() {
   const retryEditorial = () => retryIndex((value) => value + 1);
   const editorial = index && "data" in index ? index.data ?? undefined : undefined;
   const saved = useSaved(editorial?.archive);
-  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "아카이브", tech: "기술 상세", saved: "Saved" }[route.page];
-  const exploreActive = route.page === "explore" || route.page === "archive" || route.page === "tech";
+  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "날짜별 브리핑", tech: "기술 상세", saved: "Saved" }[route.page];
+  const exploreActive = route.page === "explore" || route.page === "tech";
 
   useEffect(() => {
     const change = () => {
@@ -174,6 +191,7 @@ function App() {
           <a className="wordmark" href="#today" aria-label="AI Radar 오늘의 브리핑">AI <span>Radar</span></a>
           <nav aria-label="주 메뉴">
             <a href="#today" aria-current={route.page === "today" ? "page" : undefined}>Today</a>
+            <a href="#briefings" aria-current={route.page === "archive" ? "page" : undefined}>날짜별</a>
             <a href="#explore" aria-current={exploreActive ? "page" : undefined}>Explore</a>
             <a href="#saved" aria-current={route.page === "saved" ? "page" : undefined}>Saved {saved.entries.length}</a>
           </nav>
@@ -188,7 +206,7 @@ function App() {
         {route.page === "saved" ? <SavedPage archive={editorial?.archive}
           indexStatus={editorial ? "ready" : !index || !snapshot ? "loading" : "error" in index || "error" in snapshot ? "error" : "missing"}
           retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} index={index} retryEditorial={retryEditorial} />
-          : route.page === "archive" ? <Archive manifest={data.manifest} date={route.date} />
+          : route.page === "archive" ? <Archive manifest={data.manifest} index={index} date={route.date} />
           : route.page === "tech" ? <TechPage research={data.manifest} index={index} detailKey={route.key} retryIndex={retryEditorial} />
           : <Explore result={index} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {
             replaceExploreFilters(window.history, filters);

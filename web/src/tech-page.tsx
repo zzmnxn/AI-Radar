@@ -33,35 +33,42 @@ export function TechContent({ item, detail, related = [], evidence, evidenceFail
   const sources = [...new Set([detail.canonical_url, ...detail.sources])]
     .filter((url): url is string => !!url && /^https?:\/\//i.test(url));
   return <article className="tech-page">
-    <a href="#explore">← Explore</a>
-    <p className="muted tech-category">{item.category}</p>
-    <div className="tech-title"><TechHeading>{detail.display_name}</TechHeading>
-      <SaveButton id={item.technology_id} name={detail.display_name} />
-    </div>
-    {detail.summary ? <p className="tech-summary">{detail.summary.text}</p>
-      : <p className="notice">아직 검증된 기능 설명이 없어요</p>}
+    <a className="back-link" href="#explore">← Explore</a>
+    <header className="tech-hero">
+      <div className="story-badges">
+        <span className="pill">{item.category}</span>
+        {detail.articles.length > 1 && <span className="pill subtle">Radar 소개 {detail.articles.length}회</span>}
+      </div>
+      <div className="tech-title">
+        <TechHeading>{detail.display_name}</TechHeading>
+        <SaveButton id={item.technology_id} name={detail.display_name} />
+      </div>
+      {detail.summary ? <p className="tech-summary">{detail.summary.text}</p>
+        : <p className="notice">아직 검증된 기능 설명이 없어요</p>}
+    </header>
     <Explanation explanation={evidence?.explanation} />
     <section>
       <h2>Radar 소개 이력</h2>
       <ol className="tech-history">
         {[...detail.articles].reverse().map((entry) => <li key={entry.card_id}>
           <time dateTime={entry.date}>{entry.date}</time>
-          <strong>{labels[entry.relation]}</strong>
-          {isoDay.test(entry.date) && <a href={`#archive/${entry.date}`}>원본 브리핑 →</a>}
+          <strong className={`pill relation-${entry.relation}`}>{labels[entry.relation]}</strong>
+          {isoDay.test(entry.date) && <a href={`#archive/${entry.date}`}>이날 카드로 보기 →</a>}
         </li>)}
       </ol>
     </section>
     {related.length > 0 && <section>
       <h2>관련 기술</h2>
-      <ul>{related.map(({ item, label }) => <li key={item.technology_id}>
-        <a href={techHash(item.detail_key)}>{item.headline}</a> · {label}
+      <ul className="tech-related-list">{related.map(({ item, label }) => <li key={item.technology_id}>
+        <a href={techHash(item.detail_key)}>{item.headline}</a>
+        <span className="pill subtle">{label}</span>
       </li>)}</ul>
     </section>}
     {(sources.length > 0 || evidence || evidenceFailed) && <section>
       <h2>{detail.summary || evidence ? "근거와 원문" : "원문"}</h2>
       {evidence && <ResearchEvidence card={evidence} />}
       {evidenceFailed && <p role="status">원본 카드의 근거를 불러오지 못했어요.</p>}
-      {sources.length > 0 && <ul>{sources.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{url}</a></li>)}</ul>}
+      {sources.length > 0 && <ul className="source-links-list">{sources.map((url) => <li key={url}><a href={url} target="_blank" rel="noreferrer">{url}</a></li>)}</ul>}
     </section>}
   </article>;
 }
@@ -119,7 +126,7 @@ export function TechPage({ index, detailKey, retryIndex, research }: {
   const indexError = index && "error" in index;
   const failed = indexError || (result && "error" in result);
   return <section className="tech-page">
-    <a href="#explore">← Explore</a>
+    <a className="back-link" href="#explore">← Explore</a>
     <h1>기술 상세</h1>
     <p role="status">{editorial === null ? "아직 공개된 기술 색인이 없어요."
       : failed ? "기술 상세를 불러오지 못했어요." : "불러오는 중입니다."}</p>

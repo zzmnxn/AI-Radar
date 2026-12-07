@@ -10,6 +10,7 @@ let server: ViteDevServer;
 let TodayStories: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
+let buildFallbackStories: any, buildFeedStories: any;
 before(async () => {
   server = await createServer({
     root: fileURLToPath(new URL("../..", import.meta.url)),
@@ -22,6 +23,7 @@ before(async () => {
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
+  ({ buildFallbackStories, buildFeedStories } = await server.ssrLoadModule("/src/lib/stories.ts"));
   ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
 });
 after(() => server.close());
@@ -244,4 +246,55 @@ test("Today renders chat speakers and puts earlier comparison evidence before cu
   assert.match(render({ type: "comparison", left_label: "11월 30일", right_label: "12월 1일", rows: [
     { label: "링크", left: { text: "기존 내용" }, right: { text: "변경 내용" } },
   ] }), /이전 \(11월 30일\).*기존 내용.*이번 \(12월 1일\).*변경 내용/);
+});
+
+test("Today hides raw claim markers, renders facts anchor strip and three depth tabs", () => {
+  const c = card("c1", "must_know", 92, {
+    blocks: [{ type: "facts", items: [{ label: "형태", value: "CLI 도구" }] }],
+    claims: [{ claim_id: "f:abc123#0", text: "요약", url: "https://example.org", quote: "Quote text", status: "supported" }],
+  });
+  const out = html(TodayStories, {
+    date: v2.date,
+    fingerprint: "tabs",
+    archived: true,
+    stories: [{
+      headline: "Pithio",
+      hook: "짧은 훅",
+      what: "출력을 줄인다. [f:abc123#0]",
+      card: c,
+      tech: { relation: "update", coverageCount: 3 },
+    }],
+  });
+  assert.doesNotMatch(out, /f:abc123#0/);
+  assert.match(out, /날짜별 AI 레이더/);
+  assert.match(out, /CLI 도구/);
+  assert.match(out, /업데이트 · 3회/);
+  assert.match(out, /핵심 이해.*어떻게·차이·한계.*원문·근거/);
+  assert.match(out, /근거 1 보기/);
+});
+
+test("buildFallbackStories caps to 5 unique-event cards sorted by tier and score and buildFeedStories pairs feed items", () => {
+  const many = Array.from({ length: 7 }, (_, i) => card(`id_${i}`, i < 2 ? "worth_watching" : "must_know", 70 + i, {
+    event_id: i === 6 ? "ev_5" : `ev_${i}`,
+  }));
+  const fallback = buildFallbackStories({ ...v2, cards: many });
+  assert.equal(fallback.length, 5);
+  assert.equal(fallback[0].card.card_id, "id_6");
+  assert.ok(!fallback.some((story: any) => story.card.card_id === "id_5"));
+
+  const feed = {
+    stories: [{
+      story_id: "s1",
+      headline: "헤드라인",
+      hook: "훅",
+      primary_card_id: "must",
+      technology_id: "gh:owner/repo",
+      what: { text: "바뀌었다.", claim_ids: ["c"] },
+      why: null,
+      content: { type: "story", paragraphs: [] },
+    }],
+  };
+  const paired = buildFeedStories(feed, v2, { items: [{ ...technology, coverage_relation: "rediscovery", coverage_count: 2, representative_card_id: "must" }] });
+  assert.equal(paired?.length, 1);
+  assert.equal(paired?.[0].tech?.relation, "rediscovery");
 });
