@@ -4,23 +4,43 @@
       "card_id": "card_bcb8f409a7e1656b",
       "date": "2026-11-30",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_26878e1a64030fb5",
+      "date": "2026-12-08",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/stablyai/orca",
-  "display_name": "Orca 1.4.281, 첫 메시지 전 MCP 확인",
+  "display_name": "Orca, 멀티 저장소 작업공간과 파일 되감기 추가",
   "first_seen_on": "2026-11-30",
-  "last_seen_on": "2026-11-30",
-  "related": [],
+  "last_seen_on": "2026-12-08",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-192a81e5b856b638",
+      "source_id": "card_26878e1a64030fb5",
+      "status": "verified",
+      "target_id": "card_bcb8f409a7e1656b",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/stablyai/orca/releases/tag/v1.4.281",
-    "https://orca.dev/changelog/1-4-281"
+    "https://orca.dev/changelog/1-4-281",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.292",
+    "https://github.com/stablyai/orca/pull/57132"
   ],
   "summary": {
     "claim_ids": [
-      "f:981244de1929a11b6a1e46f3dfd320a9#0"
+      "f:80e0f6fb241b3efeb6d130a890da4cc1#0"
     ],
-    "text": "새 채팅에 연결될 서버를 첫 메시지 전에 보여준다."
+    "text": "Orca에서 여러 독립 Git 저장소가 있는 폴더를 한 프로젝트로 등록할 수 있게 됐다."
   },
   "technology_id": "gh:stablyai/orca"
 }

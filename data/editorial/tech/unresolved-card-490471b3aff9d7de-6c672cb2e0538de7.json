@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_490471b3aff9d7de",
+      "date": "2026-12-08",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "MCP Inspector 터미널 출력 제어문자 이스케이프 패치",
+  "first_seen_on": "2026-12-08",
+  "last_seen_on": "2026-12-08",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2mr9-588x-f57x"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:c2241331b421267d7e7baa693f1e1d5a#0"
+    ],
+    "text": "MCP Inspector가 CLI·TUI에서 서버가 보낸 제어문자를 이스케이프해 출력이 섞이지 않도록 바꿨다."
+  },
+  "technology_id": "unresolved:card_490471b3aff9d7de"
+}

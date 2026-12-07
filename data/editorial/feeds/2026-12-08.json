@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-08",
+  "dropped_count": 1,
+  "editorial_run_id": "agent-13fa22014cf9c80cb64c5a8bb95303a86845f8c3bdc1a17c194e7cae26db11bf",
+  "generated_at": "2026-12-07T23:07:08.578226Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "2e0b034981ff425e86aa09116a55cfdb",
+  "source_sha256": "69357faba5e635fcd0af2041e9be145b64bac02e343a272606cfbbc448bae7ff",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:1bcd2a0d36cf8763b4bd136765de58e3#0"
+            ],
+            "text": "비대화형 모드에서는 API 키가 있으면 항상 사용된다고 한다."
+          },
+          {
+            "claim_ids": [
+              "f:1bcd2a0d36cf8763b4bd136765de58e3#1"
+            ],
+            "text": "신고자는 모든 세션이 API 요금으로 청구됐다고 말한다."
+          },
+          {
+            "claim_ids": [
+              "f:1bcd2a0d36cf8763b4bd136765de58e3#2"
+            ],
+            "text": "키를 해제하면 구독으로 돌아가며 /status로 확인한다고 한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "claude -p 비대화형 모드, API 키 있으면 과금 우선",
+      "hook": "비대화형 모드에서 API 키가 있으면 과금 방식이 API 쪽으로 우선된다는 주장이다.",
+      "primary_card_id": "card_cca1e0c6af4b805b",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_cca1e0c6af4b805b"
+      ],
+      "story_id": "card_cca1e0c6af4b805b",
+      "technology_id": "unresolved:card_cca1e0c6af4b805b",
+      "what": {
+        "claim_ids": [
+          "f:1bcd2a0d36cf8763b4bd136765de58e3#0",
+          "f:1bcd2a0d36cf8763b4bd136765de58e3#1",
+          "f:1bcd2a0d36cf8763b4bd136765de58e3#2"
+        ],
+        "text": "비대화형 모드에서는 API 키가 있으면 항상 사용된다고 한다. 또한 신고자는 모든 세션이 API 요금으로 청구됐다고 말한다. 키를 해제하면 구독으로 돌아가며 /status로 확인한다고 한다."
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c2d2338cf33215f5a12178ef05fc373c#0"
+            ],
+            "text": "Bash만 바꾼 파일은 추적되지 않는다."
+          },
+          {
+            "claim_ids": [
+              "f:c2d2338cf33215f5a12178ef05fc373c#1"
+            ],
+            "text": "복원이 다른 세션의 변경을 버릴 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:c2d2338cf33215f5a12178ef05fc373c#2"
+            ],
+            "text": "복원 전에 커밋하거나 복사한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code /rewind, 복원 전에 알아둘 한계",
+      "hook": "Bash로 바꾼 파일은 추적되지 않을 수 있고, 복원은 다른 세션의 변경을 날릴 수도 있다.",
+      "primary_card_id": "card_3c5f1795e5a733c8",
+      "related_card_ids": [
+        "card_fac1238026b50f73"
+      ],
+      "source_card_ids": [
+        "card_3c5f1795e5a733c8"
+      ],
+      "story_id": "card_3c5f1795e5a733c8",
+      "technology_id": "unresolved:card_3c5f1795e5a733c8",
+      "what": {
+        "claim_ids": [
+          "f:c2d2338cf33215f5a12178ef05fc373c#0",
+          "f:c2d2338cf33215f5a12178ef05fc373c#1",
+          "f:c2d2338cf33215f5a12178ef05fc373c#2"
+        ],
+        "text": "Bash만 바꾼 파일은 추적되지 않는다. 복원이 다른 세션의 변경을 버릴 수 있다. 복원 전에 커밋하거나 복사한다."
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e73256984f1c215d3938301bdbc00346#0"
+            ],
+            "text": "실패 대부분은 모델 문제가 아니었다. [f:e73256984f1c215d3938301bdbc00346#0]"
+          },
+          {
+            "claim_ids": [
+              "f:e73256984f1c215d3938301bdbc00346#1"
+            ],
+            "text": "일부 규칙은 기계 강제가 필요하다. [f:e73256984f1c215d3938301bdbc00346#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "무인 Claude Code 8일 운영 실패와 규칙 정리",
+      "hook": "8일간의 무인 운영에서 드러난 실패를 바탕으로 규칙을 다시 정리했다.",
+      "primary_card_id": "card_591798d2875b285e",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_591798d2875b285e"
+      ],
+      "story_id": "card_591798d2875b285e",
+      "technology_id": "unresolved:card_591798d2875b285e",
+      "what": {
+        "claim_ids": [
+          "f:e73256984f1c215d3938301bdbc00346#0"
+        ],
+        "text": "실패 대부분은 모델 문제가 아니었다. [f:e73256984f1c215d3938301bdbc00346#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:e73256984f1c215d3938301bdbc00346#1"
+        ],
+        "text": "일부 규칙은 기계 강제가 필요하다. [f:e73256984f1c215d3938301bdbc00346#1]"
+      }
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c79b042eb7a1b26990baefb46671a3f9#1"
+            ],
+            "text": "초안을 열면 대화 전문 첨부가 기본 선택된다."
+          },
+          {
+            "claim_ids": [
+              "f:c79b042eb7a1b26990baefb46671a3f9#2"
+            ],
+            "text": "/config에서 끌 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code 피드백 초안 기본 활성화",
+      "hook": "피드백 초안이 기본으로 켜진다.",
+      "primary_card_id": "card_76bfe8b138cb1d89",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_76bfe8b138cb1d89"
+      ],
+      "story_id": "card_76bfe8b138cb1d89",
+      "technology_id": "unresolved:card_76bfe8b138cb1d89",
+      "what": {
+        "claim_ids": [
+          "f:c79b042eb7a1b26990baefb46671a3f9#0"
+        ],
+        "text": "기본으로 켜져 있다."
+      },
+      "why": null
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:19b4478ec519e2695b44eb04860bfb21#0"
+            ],
+            "text": "Bytebase DBHub MCP의 권한 우회 취약점은 인증 없이 악용될 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Bytebase DBHub MCP 권한 우회 취약점",
+      "hook": "인증 없이 악용할 수 있는 권한 우회 취약점이 확인됐다.",
+      "primary_card_id": "card_3c41f5756cb7a53d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3c41f5756cb7a53d"
+      ],
+      "story_id": "card_3c41f5756cb7a53d",
+      "technology_id": "unresolved:card_3c41f5756cb7a53d",
+      "what": {
+        "claim_ids": [
+          "f:19b4478ec519e2695b44eb04860bfb21#0"
+        ],
+        "text": "Bytebase DBHub MCP에서 권한 우회 취약점이 확인됐고, 악용에 인증이 필요 없다."
+      },
+      "why": null
+    }
+  ]
+}
