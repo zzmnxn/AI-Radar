@@ -321,8 +321,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">GPT·Claude 예약 리서치가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-12-03</span>
-    <span>마지막 반영: 옛 직접 수집 흐름 설명을 걷어내고 현재 흐름만 남김</span>
+    <span>최종 갱신 2026-12-07</span>
+    <span>마지막 반영: Pages 배포 후 당일 카드뉴스와 배포 링크를 Discord 웹훅으로 전송</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -346,14 +346,14 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
 
   <article class="module" id="m-actions">
     <h3>하루 실행 흐름</h3>
-    <p class="files"><code>.github/workflows/daily.yml</code> · <code>ci.yml</code> · <code>.github/scripts/commit-data.sh</code></p>
+    <p class="files"><code>.github/workflows/daily.yml</code> · <code>ci.yml</code> · <code>.github/scripts/commit-data.sh</code> · <code>radar/discord.py</code></p>
     <p>CI는 PostgreSQL과 Editorial SDK 선택 의존성을 설치해 오프라인 테스트와 스키마 검사를 실행한다.</p>
     <div class="jobs">
       <div class="job"><h4>pipeline <span class="chip">contents: write</span></h4>
         <ol><li><code>radar run</code> <span class="cond">실패해도 계속</span></li><li><code>radar run --publish-agent-feed</code> <span class="cond">Editorial · 실패해도 계속</span></li><li><code>radar validate-data</code></li><li>커밋·푸시 <span class="cond">검증 통과 + data/ 변경 시</span></li><li>로그 artifact 30일</li></ol></div>
       <div class="job"><h4>deploy <span class="chip">pages: write</span></h4>
-        <ol><li>그 HEAD checkout</li><li>다시 검증</li><li>웹 빌드</li><li>Pages 배포 <span class="cond">실패하면 30초 뒤 한 번 더</span></li></ol>
-        <p class="cond">검증 통과면 커밋이 없어도 배포 → 전날 배포 실패를 자동 복구. 수동 복구는 실패한 job 재실행 대신 <code>deploy_only</code>로 새 실행(재실행하면 같은 run에 artifact가 중복돼 실패)</p></div>
+        <ol><li>그 HEAD checkout</li><li>다시 검증</li><li>웹 빌드</li><li>Pages 배포 <span class="cond">실패하면 30초 뒤 한 번 더</span></li><li><code>radar notify-discord</code> <span class="cond">새 커밋 또는 <code>deploy_only</code> 시 · 실패해도 계속</span></li></ol>
+        <p class="cond">검증 통과면 커밋이 없어도 배포 → 전날 배포 실패를 자동 복구. 수동 복구는 실패한 job 재실행 대신 <code>deploy_only</code>로 새 실행(재실행하면 같은 run에 artifact가 중복돼 실패). 배포가 끝나고 새 커밋이 있었거나 <code>deploy_only</code>일 때만 <code>DISCORD_WEBHOOK_URL</code>로 당일 카드뉴스(최대 5장)와 배포 링크를 보낸다(편집 피드가 없으면 Research 상위 5장으로 대체, 시크릿 미설정 시 건너뜀).</p></div>
       <div class="job"><h4>report</h4>
         <ol><li>data · commit · deploy 결과를 따로 표로</li><li>하나라도 실패면 exit 1 → 알림</li></ol></div>
     </div>
@@ -609,6 +609,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>적합도×20, level×8, 합의 +10, 공식 +5, partial −10, 최저 40, must_know 75, why partial 허용, 원문 fetch 200</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
+      <tr><td>Discord 카드뉴스 알림</td><td><code>DISCORD_WEBHOOK_URL</code> 시크릿, <code>radar/discord.py</code>, <code>daily.yml</code></td><td>Today 최대 5건 + 배포 링크, 미설정 시 건너뜀</td></tr>
     </tbody>
   </table></div>
 </section>

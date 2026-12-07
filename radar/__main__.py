@@ -349,6 +349,24 @@ def main() -> None:
     )
     rebuild.add_argument("--since", type=date.fromisoformat, required=True)
     rebuild.add_argument("--data", type=Path, default=Path("data"))
+    discord = commands.add_parser(
+        "notify-discord",
+        help="Send today's briefing card summary to a Discord webhook",
+    )
+    discord.add_argument("--data", type=Path, default=Path("data"))
+    discord.add_argument(
+        "--date", type=date.fromisoformat, help="Briefing date in Korea"
+    )
+    discord.add_argument(
+        "--page-url",
+        default=os.environ.get("RADAR_PAGE_URL"),
+        help="Deployed site base URL",
+    )
+    discord.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Print the Discord webhook payload instead of sending",
+    )
     arguments = parser.parse_args()
     if arguments.command == "rewind":
         from .rewind import rewind
@@ -474,6 +492,34 @@ def main() -> None:
         status = _validate_data(arguments.data, arguments.strict)
         if status:
             raise SystemExit(status)
+        return
+
+    if arguments.command == "notify-discord":
+        import json
+
+        from .discord import build_discord_payload, notify_discord
+
+        if arguments.dry_run:
+            payload = build_discord_payload(
+                arguments.data,
+                target_date=arguments.date,
+                page_url=arguments.page_url,
+            )
+            if payload is None:
+                print("discord: skipped_no_published")
+            else:
+                print(json.dumps(payload, ensure_ascii=False, indent=2))
+            return
+
+        try:
+            outcome = notify_discord(
+                arguments.data,
+                page_url=arguments.page_url,
+                target_date=arguments.date,
+            )
+        except (OSError, RuntimeError, ValueError) as exc:
+            parser.exit(1, f"Discord notification failed: {exc}\n")
+        print(f"discord: {outcome}")
         return
 
     for name, model in SCHEMAS.items():
