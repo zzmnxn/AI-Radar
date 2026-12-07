@@ -1,11 +1,11 @@
 {
   "date": "2026-12-07",
   "dropped_count": 0,
-  "editorial_run_id": "agent-7ed2ab3957024c6a9e6790328fad4633c5ae51cc2cc05bedeb97980c54c4f3c5",
-  "generated_at": "2026-12-06T22:45:12.427562Z",
+  "editorial_run_id": "418fced69ea74b9e9bc9eaf6d9992c9c",
+  "generated_at": "2026-12-07T04:31:57.601723Z",
   "schema_version": "editorial-1.0",
-  "source_run_id": "4e40505f89214c7a9d7339d819c4c1f4",
-  "source_sha256": "3b23c6edee00651e64a6c89a602079491c4a2bdfc658eeb5627223227454dcf3",
+  "source_run_id": "cf0f09f129774e46bb38363e6c86a382",
+  "source_sha256": "c3e4df04ce1dca8fae1bf53f2cd21a720e2668858fcc0988c3a902c72443c0a2",
   "stories": [
     {
       "content": {
@@ -14,37 +14,31 @@
             "claim_ids": [
               "f:6784b5cd1f9b6cd6445764818069f0d7#0"
             ],
-            "text": "성명은 약점이 기반 수학에 있으며 원래부터 존재했다고 밝힌다. [f:6784b5cd1f9b6cd6445764818069f0d7#0]"
-          },
-          {
-            "claim_ids": [
-              "f:6784b5cd1f9b6cd6445764818069f0d7#1"
-            ],
-            "text": "성명은 새 표준이 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 말한다. [f:6784b5cd1f9b6cd6445764818069f0d7#1]"
+            "text": "Anthropic과 OpenAI가 미공개 모델 시험 중 인터넷 암호의 수학적 약점을 발견했다고 공동성명으로 밝혔다."
           }
         ],
         "type": "story"
       },
-      "headline": "AI 시험으로 드러난 암호 수학 약점",
-      "hook": "기반 수학의 약점과 새 표준의 차이를 짚는다.",
+      "headline": "AI 모델이 암호 수학 약점 발견",
+      "hook": "Research 브리핑에서 선정",
       "primary_card_id": "card_4ca66df4e5884451",
       "related_card_ids": [],
       "source_card_ids": [
         "card_4ca66df4e5884451"
       ],
-      "story_id": "card_4ca66df4e5884451",
+      "story_id": "baseline-card_4ca66df4e5884451",
       "technology_id": "unresolved:card_4ca66df4e5884451",
       "what": {
         "claim_ids": [
           "f:6784b5cd1f9b6cd6445764818069f0d7#0"
         ],
-        "text": "성명은 약점이 기반 수학에 있으며 원래부터 존재했다고 밝힌다. [f:6784b5cd1f9b6cd6445764818069f0d7#0]"
+        "text": "Anthropic과 OpenAI가 미공개 모델 시험 중 인터넷 암호의 수학적 약점을 발견했다고 공동성명으로 밝혔다."
       },
       "why": {
         "claim_ids": [
           "f:6784b5cd1f9b6cd6445764818069f0d7#1"
         ],
-        "text": "성명은 새 표준이 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 말한다. [f:6784b5cd1f9b6cd6445764818069f0d7#1]"
+        "text": "새 표준은 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 해, 기존 암호 전환 논의의 근거가 더 강해졌다."
       }
     },
     {
@@ -52,35 +46,34 @@
         "paragraphs": [
           {
             "claim_ids": [
-              "f:12c843b5df31f263868282da48a508c1#2"
+              "f:6e409f60a1ff83d0b2fe854800da5c46#0"
             ],
-            "text": "PyPI의 mcp-server-fetch를 2026.12.5 이상으로 올리고 평상시의 수집 작업을 확인한다. [f:12c843b5df31f263868282da48a508c1#2]"
-          },
-          {
-            "claim_ids": [
-              "f:cabf6e0fc753acf14334282797b0e781#2"
-            ],
-            "text": "npm의 @modelcontextprotocol/server-memory를 2.2.3 이상으로 올리고 저장 경로의 권한을 확인한다. [f:cabf6e0fc753acf14334282797b0e781#2]"
+            "text": "Pydantic AI의 MCPToolset은 미리 읽은 도구 목록을 받아, 실제 첫 요청이 올 때 MCP 세션을 연다."
           }
         ],
         "type": "story"
       },
-      "headline": "MCP 참조 서버들 경계 취약점 패치",
-      "hook": "MCP 참조 서버들의 파일 경계와 배포 버전을 점검해야 한다.",
-      "primary_card_id": "card_bc650a5db156523c",
+      "headline": "Pydantic AI MCPToolset 지연 연결과 도구 목록 재사용",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_e06590cc42d1870a",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_bc650a5db156523c"
+        "card_e06590cc42d1870a"
       ],
-      "story_id": "card_bc650a5db156523c",
-      "technology_id": "unresolved:card_bc650a5db156523c",
+      "story_id": "baseline-card_e06590cc42d1870a",
+      "technology_id": "unresolved:card_e06590cc42d1870a",
       "what": {
         "claim_ids": [
-          "f:cabf6e0fc753acf14334282797b0e781#0"
+          "f:6e409f60a1ff83d0b2fe854800da5c46#0"
         ],
-        "text": "MCP Memory 서버가 메모리 파일 저장과 잠금 처리의 파일 경계를 보강했다. [f:cabf6e0fc753acf14334282797b0e781#0]"
+        "text": "Pydantic AI의 MCPToolset은 미리 읽은 도구 목록을 받아, 실제 첫 요청이 올 때 MCP 세션을 연다."
       },
-      "why": null
+      "why": {
+        "claim_ids": [
+          "f:6e409f60a1ff83d0b2fe854800da5c46#1"
+        ],
+        "text": "도구 사용이 드문 서버에서는 초기 연결 비용을 줄일 수 있지만, 목록 갱신 책임은 앱이 진다."
+      }
     },
     {
       "content": {
@@ -90,24 +83,18 @@
               "f:3479e549f051174b338f7f9b8e65ece5#0"
             ],
             "text": "외부 인증서 서명기를 쓰는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다."
-          },
-          {
-            "claim_ids": [
-              "f:3479e549f051174b338f7f9b8e65ece5#2"
-            ],
-            "text": "대응으로는 외부 서명 구성인지 확인하고 istiod를 해당 계열 수정판으로 올리며, ztunnel 수정이 확인될 때까지 내장 CA나 검증한 외부 서명기를 사용하는 완화책을 검토한다."
           }
         ],
         "type": "story"
       },
-      "headline": "Istio 외부 서명 경로에서 워크로드 신원 검증 문제 공개",
-      "hook": "외부 인증서 서명기를 사용하는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다.",
+      "headline": "Istio 외부 서명 경로의 신원 검증 취약점",
+      "hook": "Research 브리핑에서 선정",
       "primary_card_id": "card_98fda6db1573fba5",
       "related_card_ids": [],
       "source_card_ids": [
         "card_98fda6db1573fba5"
       ],
-      "story_id": "card_98fda6db1573fba5",
+      "story_id": "baseline-card_98fda6db1573fba5",
       "technology_id": "unresolved:card_98fda6db1573fba5",
       "what": {
         "claim_ids": [
@@ -115,99 +102,74 @@
         ],
         "text": "외부 인증서 서명기를 쓰는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다."
       },
-      "why": {
-        "claim_ids": [
-          "f:3479e549f051174b338f7f9b8e65ece5#2"
-        ],
-        "text": "외부 서명 구성인지 확인하고 istiod를 해당 계열 수정판으로 올린다. ztunnel 수정이 확인될 때까지 내장 CA나 검증한 외부 서명기를 사용하는 완화책을 검토한다."
-      }
+      "why": null
     },
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "f:87c7473bb17025e057f9600be26deb58#0",
-              "f:87c7473bb17025e057f9600be26deb58#1"
+              "f:cabf6e0fc753acf14334282797b0e781#0"
             ],
-            "text": "SiftLater는 메신저에서 링크나 이미지를 받으며, 함께 보낸 문장은 메모로 남는다. [f:87c7473bb17025e057f9600be26deb58#0, f:87c7473bb17025e057f9600be26deb58#1]"
-          },
-          {
-            "claim_ids": [
-              "f:3358e47c3c8c6cb9903cf14704fbc965#0",
-              "f:3358e47c3c8c6cb9903cf14704fbc965#1"
-            ],
-            "text": "아침 선별은 관련성이 높은 항목을 우선하고, 각 자료의 활용 이유와 다음 단계를 표시한다. [f:3358e47c3c8c6cb9903cf14704fbc965#0, f:3358e47c3c8c6cb9903cf14704fbc965#1]"
+            "text": "MCP Memory 서버가 메모리 파일 저장과 잠금 처리의 파일 경계를 보강했다."
           }
         ],
         "type": "story"
       },
-      "headline": "SiftLater, 메신저 링크를 요약·분류하는 도구",
-      "hook": "메신저로 받은 링크와 이미지를 아침에 다시 볼 수 있게 정리한다.",
-      "primary_card_id": "card_743f8e00428fbe92",
-      "related_card_ids": [
-        "card_743f8e00428fbe92"
-      ],
-      "source_card_ids": [
-        "card_743f8e00428fbe92"
-      ],
-      "story_id": "card_743f8e00428fbe92",
-      "technology_id": "gh:webshark/siftlater",
-      "what": {
-        "claim_ids": [
-          "f:87c7473bb17025e057f9600be26deb58#0",
-          "f:87c7473bb17025e057f9600be26deb58#1"
-        ],
-        "text": "SiftLater는 메신저에서 링크나 이미지를 받으며, 함께 보낸 문장은 메모로 남는다. [f:87c7473bb17025e057f9600be26deb58#0, f:87c7473bb17025e057f9600be26deb58#1]"
-      },
-      "why": {
-        "claim_ids": [
-          "f:3358e47c3c8c6cb9903cf14704fbc965#0",
-          "f:3358e47c3c8c6cb9903cf14704fbc965#1"
-        ],
-        "text": "아침 선별은 관련성이 높은 항목을 우선하고, 각 자료의 활용 이유와 다음 단계를 표시한다. [f:3358e47c3c8c6cb9903cf14704fbc965#0, f:3358e47c3c8c6cb9903cf14704fbc965#1]"
-      }
-    },
-    {
-      "content": {
-        "paragraphs": [
-          {
-            "claim_ids": [
-              "f:61ea439433af77c9d330f0b645fa73f5#0",
-              "f:61ea439433af77c9d330f0b645fa73f5#1"
-            ],
-            "text": "Pithio는 생략된 일부를 결과에 표시하고, 축약 결과에 붙은 핸들로 원본을 찾습니다. [f:61ea439433af77c9d330f0b645fa73f5#0, f:61ea439433af77c9d330f0b645fa73f5#1]"
-          },
-          {
-            "claim_ids": [
-              "f:61ea439433af77c9d330f0b645fa73f5#2"
-            ],
-            "text": "또한 Codex에만 연결하는 명령이 있어, 특정 대상에만 연결하도록 제어할 수 있습니다. [f:61ea439433af77c9d330f0b645fa73f5#2]"
-          }
-        ],
-        "type": "story"
-      },
-      "headline": "Pithio, 에이전트 출력은 줄이고 원문은 다시 찾는다",
-      "hook": "축약된 결과에 핸들을 붙여 원본을 되찾는 방식의 출력 압축 도구입니다.",
-      "primary_card_id": "card_246486d763a4f827",
+      "headline": "MCP 참조 서버들 보안 패치",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_bc650a5db156523c",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_246486d763a4f827"
+        "card_bc650a5db156523c"
       ],
-      "story_id": "card_246486d763a4f827",
-      "technology_id": "gh:allenjoseph05/pithio",
+      "story_id": "baseline-card_bc650a5db156523c",
+      "technology_id": "unresolved:card_bc650a5db156523c",
       "what": {
         "claim_ids": [
-          "f:61ea439433af77c9d330f0b645fa73f5#0",
-          "f:61ea439433af77c9d330f0b645fa73f5#1"
+          "f:cabf6e0fc753acf14334282797b0e781#0"
         ],
-        "text": "Pithio는 생략된 일부를 결과에 표시하고, 축약 결과에 붙은 핸들로 원본을 찾습니다. [f:61ea439433af77c9d330f0b645fa73f5#0, f:61ea439433af77c9d330f0b645fa73f5#1]"
+        "text": "MCP Memory 서버가 메모리 파일 저장과 잠금 처리의 파일 경계를 보강했다."
       },
       "why": {
         "claim_ids": [
-          "f:61ea439433af77c9d330f0b645fa73f5#2"
+          "f:cabf6e0fc753acf14334282797b0e781#1"
         ],
-        "text": "또한 Codex에만 연결하는 명령이 있어, 특정 대상에만 연결하도록 제어할 수 있습니다. [f:61ea439433af77c9d330f0b645fa73f5#2]"
+        "text": "로컬 메모리 저장 위치와 주변 파일이 다른 프로세스에 노출되면 데이터 경계를 다시 점검할 필요가 있다."
+      }
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:dabe8ec4cb8dade0e50a8e6181246b15#0"
+            ],
+            "text": "Kapelle은 각 코딩 에이전트가 자기 브랜치에서 작업하도록 터미널 채팅 작업공간을 묶는다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Kapelle: 에이전트별 브랜치 채팅 작업공간",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_3e9b5ba3abc62aca",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3e9b5ba3abc62aca"
+      ],
+      "story_id": "baseline-card_3e9b5ba3abc62aca",
+      "technology_id": "gh:edwardliuyc/kapelle",
+      "what": {
+        "claim_ids": [
+          "f:dabe8ec4cb8dade0e50a8e6181246b15#0"
+        ],
+        "text": "Kapelle은 각 코딩 에이전트가 자기 브랜치에서 작업하도록 터미널 채팅 작업공간을 묶는다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:dabe8ec4cb8dade0e50a8e6181246b15#1"
+        ],
+        "text": "커밋되지 않은 변경도 에이전트별 체크아웃에 남아, 작업 상태를 분리해 확인할 수 있다."
       }
     }
   ]

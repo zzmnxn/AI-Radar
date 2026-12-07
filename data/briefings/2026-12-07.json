@@ -6,19 +6,195 @@
         {
           "items": [
             {
-              "label": "주체",
+              "label": "대상",
+              "value": "Pydantic AI MCPToolset"
+            },
+            {
+              "label": "핵심 동작",
+              "value": "첫 요청에서 지연 연결"
+            },
+            {
+              "label": "도구 목록 입력",
+              "value": "list_tools() 결과를 tools 인자로 전달"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "도구 목록은 앱이 갱신해야 하며, include_instructions=True와는 함께 쓸 수 없다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_e06590cc42d1870a",
+      "category": "MCP·도구 연결",
+      "claims": [
+        {
+          "claim_id": "f:6e409f60a1ff83d0b2fe854800da5c46#0",
+          "quote": "connect lazily at the first call",
+          "status": "supported",
+          "text": "Pydantic AI의 MCPToolset에 이미 읽어 둔 도구 목록을 전달할 수 있다. MCP 세션은 실제로 필요한 첫 요청에서 열린다.",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "claim_id": "f:6e409f60a1ff83d0b2fe854800da5c46#1",
+          "quote": "Refreshing the kept list is up to the app.",
+          "status": "supported",
+          "text": "도구 목록의 새로고침 책임은 앱에 있으므로 서버와 목록이 어긋날 수 있다.",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15520"
+        },
+        {
+          "claim_id": "f:6e409f60a1ff83d0b2fe854800da5c46#2",
+          "quote": "as returned by `list_tools()`",
+          "status": "supported",
+          "text": "list_tools()로 읽은 목록을 보관하고 다음 실행에서 MCPToolset의 tools 인자로 넘긴다.",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15520"
+        }
+      ],
+      "constraints": [
+        "include_instructions=True와 함께 쓸 수 없다.",
+        "목록이 서버의 실제 도구와 어긋나지 않도록 앱에서 갱신해야 한다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "옵션",
+              "value": "tools, include_instructions"
+            },
+            {
+              "label": "함수",
+              "value": "list_tools()"
+            },
+            {
+              "label": "버전",
+              "value": "Pydantic AI v2.79.0"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "list_tools()로 서버의 도구 목록을 가져와 저장한다.",
+              "code": null,
+              "title": "도구 목록을 읽는다"
+            },
+            {
+              "body": "저장한 목록을 MCPToolset의 tools 인자로 넘긴다.",
+              "code": null,
+              "title": "다음 실행에 전달한다"
+            },
+            {
+              "body": "도구를 실제로 호출할 때 세션이 열리는지 확인한다.",
+              "code": null,
+              "title": "연결 시점을 확인한다"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "columns": [
+            "방식",
+            "동작"
+          ],
+          "rows": [
+            [
+              "즉시 연결",
+              "처음부터 세션을 열고 도구를 읽는다"
+            ],
+            [
+              "지연 연결",
+              "보관한 목록으로 시작하고 첫 요청에서 연결한다"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "event_id": "res_cc211e925c2daace",
+      "explanation": {
+        "difference": "매번 먼저 연결해 도구를 읽는 방식보다, 준비된 목록을 쓰면 진입 시 불필요한 연결을 건너뛸 수 있다.",
+        "how_it_works": "앱이 이전에 읽어 둔 도구 정의를 보관하고, 다음 실행에서 다시 전달해 모델 노출용 목록을 만든다. 실행 시점에만 연결이 생성된다.",
+        "limits": "이 방식은 include_instructions=True와 함께 쓸 수 없다. 또 서버의 실제 도구 목록과 어긋나지 않도록 앱이 갱신해야 한다.",
+        "try_it": "도구를 쓰지 않는 실행과 한 번 호출하는 실행을 비교해, 연결 시점이 첫 요청으로 미뤄지는지 확인한다.",
+        "what_is": "Pydantic AI의 MCPToolset에서 도구 목록을 미리 주입해, 연결을 늦추는 동작 방식이다. 세션은 도구가 실제로 필요할 때 열린다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:6e409f60a1ff83d0b2fe854800da5c46#2"
+          ],
+          "text": "list_tools()로 얻은 도구 목록을 저장한 뒤, 다음 실행에서 MCPToolset의 tools 인자로 넘긴다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "sources": [
+        {
+          "title": "Pydantic AI v2.79.0",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "title": "Kept list and lazy MCPToolset connection",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15520"
+        }
+      ],
+      "tags": [
+        "Pydantic AI",
+        "MCPToolset",
+        "지연 연결",
+        "도구 목록",
+        "list_tools"
+      ],
+      "tier": "must_know",
+      "title_ko": "Pydantic AI MCPToolset 지연 연결과 도구 목록 재사용",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:6e409f60a1ff83d0b2fe854800da5c46#0"
+          ],
+          "text": "Pydantic AI의 MCPToolset은 미리 읽은 도구 목록을 받아, 실제 첫 요청이 올 때 MCP 세션을 연다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:6e409f60a1ff83d0b2fe854800da5c46#1"
+          ],
+          "text": "도구 사용이 드문 서버에서는 초기 연결 비용을 줄일 수 있지만, 목록 갱신 책임은 앱이 진다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "상태",
+              "value": "공동성명"
+            },
+            {
+              "label": "발견 주체",
               "value": "Anthropic, OpenAI"
             },
             {
-              "label": "상태",
-              "value": "미공개 모델 시험 중 발견"
+              "label": "핵심 내용",
+              "value": "미공개 모델 시험 중 암호 수학 약점 발견"
             },
             {
-              "label": "핵심",
-              "value": "인터넷 암호의 일부 수학적 약점"
-            },
-            {
-              "label": "공개 범위",
+              "label": "공개 상태",
               "value": "방법·알고리즘·발견 시점 비공개"
             }
           ],
@@ -26,7 +202,7 @@
         },
         {
           "text": "성명은 즉각적인 공공 위협은 아니라고 밝혔다.",
-          "tone": "warn",
+          "tone": "security",
           "type": "callout"
         }
       ],
@@ -49,46 +225,45 @@
         }
       ],
       "constraints": [
-        "영향받는 알고리즘과 발견 방법이 공개되지 않았다.",
-        "공동성명 한 건이 근거이며 독립 검증은 아직 없다.",
-        "즉각적인 공공 위협은 아니라고 밝혔다."
+        "영향받는 알고리즘과 발견 방법이 공개되지 않아 구체 조치가 제한적이다.",
+        "성명 한 건이 근거이며 독립 검증 결과는 아직 없다."
       ],
-      "detail": "공동성명은 약점이 기반 수학에 원래 존재했다고만 설명하고, 어떤 알고리즘인지나 발견 방법은 공개하지 않았다. 성명상 즉각적인 공공 위협은 아니라고 한다.",
+      "detail": "어떤 알고리즘이 영향을 받는지와 발견 방법은 공개되지 않아, 이 사건만으로 구체적 대응 대상을 특정할 수는 없다. 성명은 즉각적인 공공 위협은 아니라고 밝힌다.",
       "detail_blocks": [
+        {
+          "columns": [
+            "기존",
+            "이번 성명 이후"
+          ],
+          "rows": [
+            [
+              "양자컴퓨터 위협을 중심으로 한 PQC 전환 논의",
+              "AI 모델이 현재 암호의 수학적 약점을 찾을 수 있다는 점이 전환 근거로 추가됨"
+            ]
+          ],
+          "type": "comparison"
+        },
         {
           "items": [
             {
-              "label": "주체",
-              "value": "Anthropic, OpenAI"
+              "label": "공개되지 않은 항목",
+              "value": "알고리즘, 발견 방법, 발견 시점"
             },
             {
-              "label": "상태",
-              "value": "미공개 모델 시험 중 발견"
-            },
-            {
-              "label": "핵심",
-              "value": "인터넷 암호의 일부 수학적 약점"
-            },
-            {
-              "label": "공개 범위",
-              "value": "방법·알고리즘·발견 시점 비공개"
+              "label": "성명 입장",
+              "value": "즉각적인 공공 위협은 아님"
             }
           ],
           "type": "facts"
-        },
-        {
-          "text": "성명은 즉각적인 공공 위협은 아니라고 밝혔다.",
-          "tone": "warn",
-          "type": "callout"
         }
       ],
       "event_id": "res_d741557497638ea6",
       "explanation": {
         "difference": "기존의 양자컴퓨터 위협 중심 논의와 달리, AI 모델이 현재 쓰는 암호의 수학적 약점을 찾을 수 있다는 점이 전환 근거로 제시됐다.",
-        "how_it_works": "확인 안 됨. 성명은 약점이 기반 수학에 원래 존재했다고만 밝히고, 방법과 알고리즘, 발견 시점은 공개하지 않았다.",
+        "how_it_works": "확인 안 됨. 성명은 약점이 기반 수학에 원래 존재했다고만 밝히고, 방법·알고리즘·발견 시점은 비공개로 둔다.",
         "limits": "어떤 암호가 영향받는지 공개되지 않아 구체적 조치는 정하기 어렵다. 성명은 즉각적인 공공 위협은 아니라고 밝힌다.",
-        "try_it": "확인 안 됨.",
-        "what_is": "두 AI 연구소가 미공개 모델로 암호를 시험하다 발견한 수학적 약점을 정부에 보고하고 공개를 조율 중이라는 공동성명이다."
+        "try_it": "성명 자체에 개발자용 지침은 없다. 관련 가이드를 참고해 SSH 키와 키 교환, 인증서 의존 현황부터 점검하는 것이 현실적이다.",
+        "what_is": "두 AI 연구소가 미공개 모델로 암호를 시험하다 발견한 약점을 정부에 보고했고, 공개 시점을 조율 중이라는 공동성명이다."
       },
       "found_by": [
         {
@@ -110,12 +285,11 @@
       "tags": [
         "암호",
         "PQC",
-        "NIST",
         "AI 모델",
         "공동성명"
       ],
       "tier": "must_know",
-      "title_ko": "AI 시험으로 드러난 암호 수학 약점",
+      "title_ko": "AI 모델이 암호 수학 약점 발견",
       "update_of": null,
       "verification": "verified",
       "what": [
@@ -123,7 +297,7 @@
           "claim_ids": [
             "f:6784b5cd1f9b6cd6445764818069f0d7#0"
           ],
-          "text": "Anthropic과 OpenAI는 미공개 모델 시험 중 인터넷 암호의 일부 수학적 약점을 발견했다고 공동성명으로 밝혔다."
+          "text": "Anthropic과 OpenAI가 미공개 모델 시험 중 인터넷 암호의 수학적 약점을 발견했다고 공동성명으로 밝혔다."
         }
       ],
       "why": [
@@ -131,7 +305,7 @@
           "claim_ids": [
             "f:6784b5cd1f9b6cd6445764818069f0d7#1"
           ],
-          "text": "새 표준은 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 밝혀, PQC 전환을 서두를 근거가 강화됐다."
+          "text": "새 표준은 다른 수학 원리에 기반해 같은 약점을 공유하지 않는다고 해, 기존 암호 전환 논의의 근거가 더 강해졌다."
         }
       ]
     },
@@ -139,34 +313,9 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "items": [
-            {
-              "label": "적용 대상",
-              "value": "MCP Memory 서버"
-            },
-            {
-              "label": "수정 내용",
-              "value": "메모리 파일 저장과 잠금 처리의 파일 경계 보강"
-            },
-            {
-              "label": "패치 버전",
-              "value": "2.2.3 이상"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "items": [
-            {
-              "label": "적용 대상",
-              "value": "MCP Fetch 서버"
-            },
-            {
-              "label": "패치 버전",
-              "value": "2026.12.5 이상"
-            }
-          ],
-          "type": "facts"
+          "text": "이 카드의 원문 확인 영역은 claims로만 구성했습니다. 세부 영향은 각 참조 서버별 패치 버전과 권고를 따르세요.",
+          "tone": "security",
+          "type": "callout"
         }
       ],
       "card_id": "card_bc650a5db156523c",
@@ -201,38 +350,11 @@
           "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-72p8-6x4x-6673"
         }
       ],
-      "constraints": [
-        "원문 확인된 근거는 Memory 서버의 파일 경계 보강과 Fetch 서버의 패치 버전뿐이다.",
-        "다른 참조 서버의 세부 취약점은 메모에만 있어 본문 근거로 쓰지 않았다."
-      ],
+      "constraints": [],
       "detail": null,
-      "detail_blocks": [
-        {
-          "columns": [
-            "이전",
-            "이후"
-          ],
-          "rows": [
-            [
-              "메모리 파일과 잠금 처리의 경계가 느슨할 수 있음",
-              "파일 경계를 보강함"
-            ],
-            [
-              "Fetch 수집 작업의 안정성 이슈 가능",
-              "2026.12.5 패치 반영"
-            ]
-          ],
-          "type": "comparison"
-        }
-      ],
+      "detail_blocks": [],
       "event_id": "res_52b06585501eec66",
-      "explanation": {
-        "difference": "메모에는 기존 패치 이후 별도 문제와 여러 참조 서버의 수정이 함께 정리돼 있지만, 원문 확인된 근거는 Memory와 Fetch의 패치 정보뿐이다.",
-        "how_it_works": "메모리 파일과 잠금 처리에서 링크에 따른 경로 검증을 강화하고, Fetch 서버는 2026.12.5 패치로 수집 작업의 안정성을 보완한 것으로 정리돼 있다.",
-        "limits": "이 카드는 원문 확인된 claims만 반영한다. 다른 참조 서버나 상세 취약점의 범위는 메모 수준이어서 여기서는 확정적으로 쓰지 않았다.",
-        "try_it": "등록 설정에서 실제 실행 패키지와 고정 버전을 확인한 뒤, 해당 서버를 수정판 버전으로 다시 시작한다. 이후 평상시 수집이나 저장 동작이 정상인지 점검한다.",
-        "what_is": "MCP 참조 서버들 가운데 Memory 서버는 메모리 파일 저장과 잠금 처리의 파일 경계를 보강하는 수정이 포함됐다. 다른 참조 서버의 세부 내용은 메모에 있어도 원문 확인 근거가 없어 여기서는 적지 않는다."
-      },
+      "explanation": null,
       "found_by": [
         {
           "agent": "chatgpt_scheduled",
@@ -269,14 +391,14 @@
       ],
       "tags": [
         "MCP",
-        "Git",
+        "참조 서버",
+        "보안 패치",
         "Filesystem",
         "Fetch",
-        "Memory",
-        "보안 패치"
+        "Memory"
       ],
       "tier": "must_know",
-      "title_ko": "MCP 참조 서버들 경계 취약점 패치",
+      "title_ko": "MCP 참조 서버들 보안 패치",
       "update_of": null,
       "verification": "partial",
       "what": [
@@ -292,13 +414,28 @@
           "claim_ids": [
             "f:cabf6e0fc753acf14334282797b0e781#1"
           ],
-          "text": "로컬 메모리 저장 위치와 그 주변 파일을 다른 프로세스가 다룰 수 있다면 데이터 경계를 점검할 가치가 있다."
+          "text": "로컬 메모리 저장 위치와 주변 파일이 다른 프로세스에 노출되면 데이터 경계를 다시 점검할 필요가 있다."
         }
       ]
     },
     {
       "actively_exploited": false,
-      "blocks": [],
+      "blocks": [
+        {
+          "text": "공급사 공지는 ztunnel 수정 배포를 아직 대기 상태로 표기한다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "외부 인증서 서명 구성을 사용하는지 확인한다.",
+            "istiod가 해당 계열 수정판인지 확인한다.",
+            "ztunnel 수정 포함 여부를 실제 이미지 기준으로 점검한다.",
+            "수정 전이면 내장 CA 또는 검증한 외부 서명기 사용을 검토한다."
+          ],
+          "type": "checklist"
+        }
+      ],
       "card_id": "card_98fda6db1573fba5",
       "category": "보안·운영",
       "claims": [
@@ -321,38 +458,37 @@
         "공급사 공지는 ztunnel 수정 배포를 대기 상태로 표기한다.",
         "GitHub 데이터베이스와 표기가 달라 실제 이미지의 수정 포함 여부를 확인해야 한다."
       ],
-      "detail": "AI 정리 · 원문 확인 안 됨",
+      "detail": null,
       "detail_blocks": [
         {
           "items": [
             {
-              "label": "영향 대상",
-              "value": "외부 인증서 서명기를 쓰는 일부 Istio 구성"
+              "label": "대상",
+              "value": "Istio 외부 인증서 서명 구성"
             },
             {
-              "label": "수정판",
-              "value": "istiod 1.30.9, 1.31.5, 1.32.1"
+              "label": "영향 구성요소",
+              "value": "istiod, ztunnel"
             },
             {
-              "label": "영향 가능 구성요소",
-              "value": "istiod, ambient 데이터 경로의 ztunnel"
+              "label": "수정 안내",
+              "value": "istiod 계열 수정판 적용"
+            },
+            {
+              "label": "공급사 표기",
+              "value": "ztunnel 수정 배포 대기"
             }
           ],
           "type": "facts"
-        },
-        {
-          "text": "ztunnel 수정 배포 표기가 공급사 공지와 GitHub 데이터베이스에서 다를 수 있어, 실제 이미지에 수정이 포함됐는지 별도 확인이 필요하다.",
-          "tone": "warn",
-          "type": "callout"
         }
       ],
       "event_id": "res_b0c25910d3f44402",
       "explanation": {
-        "difference": "공급사 공지는 istiod 수정판과 ztunnel 수정판의 배포 상태를 따로 본다. 즉 전체 스택이 아니라 구성요소별로 수정 적용 여부가 갈릴 수 있다.",
-        "how_it_works": "외부 서명기와 Istio 구성요소가 같은 인증서 계열을 다루는 과정에서 신원 정보가 엇갈릴 수 있다. 그 결과 워크로드 신원 검증이 잘못될 가능성이 있다.",
-        "limits": "공급사 공지는 ztunnel 수정 배포를 아직 대기 상태로 표기한다. 따라서 실제 이미지에 수정이 들어갔는지는 별도로 확인해야 한다.",
-        "try_it": "현재 클러스터가 외부 서명 구성을 쓰는지 먼저 확인한다. 이어서 istiod와 ztunnel의 배포 버전 및 수정 포함 여부를 각각 점검한다.",
-        "what_is": "외부 인증서 서명기를 사용하는 일부 Istio 배포에서 워크로드 신원 검증에 문제가 생긴다는 의미다. 메시 내부에서 신원 확인이 기대대로 되지 않을 수 있다는 점이 핵심이다."
+        "difference": "공급사 공지는 istiod 수정판과 ztunnel 수정 배포 상태를 나눠서 안내한다.",
+        "how_it_works": "외부 서명기와 Istio 구성요소가 같은 인증서에서 서로 다른 신원 정보를 채택하면서 검증이 어긋난 것으로 정리돼 있다.",
+        "limits": "공급사 공지는 ztunnel 수정 배포를 아직 대기 상태로 표기한다. GitHub 데이터베이스 표기와 차이가 있어 실제 이미지에 수정이 포함됐는지 확인이 필요하다.",
+        "try_it": "사용 중인 서명기와 배포된 이미지 버전을 확인하고, 외부 서명 정책과 구성요소별 수정 포함 여부를 함께 점검한다.",
+        "what_is": "외부 인증서 서명기를 쓰는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다."
       },
       "found_by": [
         {
@@ -365,13 +501,7 @@
           "claim_ids": [
             "f:3479e549f051174b338f7f9b8e65ece5#2"
           ],
-          "text": "외부 서명 구성인지 확인하고 istiod를 해당 계열 수정판으로 올린다."
-        },
-        {
-          "claim_ids": [
-            "f:3479e549f051174b338f7f9b8e65ece5#2"
-          ],
-          "text": "ztunnel 수정이 확인될 때까지는 내장 CA나 검증한 외부 서명기를 완화책으로 검토한다."
+          "text": "외부 서명 구성을 쓰는지 확인하고 istiod를 해당 계열 수정판으로 올리며, ztunnel 수정 전에는 내장 CA나 검증한 외부 서명기를 검토한다."
         }
       ],
       "interest_fit": 3,
@@ -387,12 +517,12 @@
       "tags": [
         "Istio",
         "워크로드 신원",
-        "인증서 서명기",
+        "외부 인증서 서명기",
         "ztunnel",
         "istiod"
       ],
       "tier": "must_know",
-      "title_ko": "Istio 외부 서명 경로 워크로드 신원 문제",
+      "title_ko": "Istio 외부 서명 경로의 신원 검증 취약점",
       "update_of": null,
       "verification": "partial",
       "what": [
@@ -411,385 +541,27 @@
         {
           "items": [
             {
-              "label": "연결 대상",
-              "value": "Codex"
-            },
-            {
-              "label": "보관 기간",
-              "value": "기본 1일"
-            },
-            {
-              "label": "출력 처리",
-              "value": "일부 생략 후 원문 핸들 제공"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "text": "원문 보관 기간은 기본 하루입니다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
-      "card_id": "card_246486d763a4f827",
-      "category": "컨텍스트·메모리",
-      "claims": [
-        {
-          "claim_id": "f:61ea439433af77c9d330f0b645fa73f5#0",
-          "quote": "some parts left out; the note says what",
-          "status": "supported",
-          "text": "생략된 일부를 결과에 표시한다.",
-          "url": "https://github.com/allenjoseph05/pithio"
-        },
-        {
-          "claim_id": "f:61ea439433af77c9d330f0b645fa73f5#1",
-          "quote": "recover anything from a shortened output by its handle",
-          "status": "supported",
-          "text": "축약 결과에 붙은 핸들로 원본을 찾는다.",
-          "url": "https://github.com/allenjoseph05/pithio"
-        },
-        {
-          "claim_id": "f:61ea439433af77c9d330f0b645fa73f5#2",
-          "quote": "name it: `pithio setup codex`",
-          "status": "supported",
-          "text": "Codex에만 연결하는 명령이 있다.",
-          "url": "https://github.com/allenjoseph05/pithio"
-        }
-      ],
-      "constraints": [
-        "원문은 로컬에 기본 하루 보관됩니다."
-      ],
-      "detail": "이 도구는 로컬에 원문을 보관해 압축 결과와 연결하는 방식으로 보입니다. 원문 보관 기간은 기본 하루입니다.",
-      "detail_blocks": [
-        {
-          "items": [
-            {
-              "label": "연결 대상",
-              "value": "Codex"
-            },
-            {
-              "label": "보관 기간",
-              "value": "기본 1일"
-            },
-            {
-              "label": "원문 조회",
-              "value": "핸들로 복원"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "body": "출력을 줄인 뒤 결과에 표시를 남기고, 나중에 원문을 다시 찾을 수 있게 합니다. 로컬 보관을 전제로 해서 축약과 복원을 함께 다룹니다.",
-          "title": "동작 개요",
-          "type": "text"
-        }
-      ],
-      "event_id": "res_30bd91d43b4563f9",
-      "explanation": {
-        "difference": "단순히 잘라내는 방식이 아니라, 축약 결과와 원문을 연결하는 경로를 남깁니다.",
-        "how_it_works": "출력을 축약해 결과에 표시하고, 원문은 로컬에 보관한 뒤 핸들로 다시 찾게 합니다.",
-        "limits": "원문은 로컬에 기본 하루 보관됩니다.",
-        "try_it": "Codex 연결 설정이 따로 있으므로 해당 환경에서 `pithio setup codex`로 붙여 볼 수 있습니다.",
-        "what_is": "코딩 에이전트의 긴 도구 출력을 로컬에서 줄이고, 필요하면 원문을 다시 찾게 하는 도구입니다."
-      },
-      "found_by": [
-        {
-          "agent": "chatgpt_scheduled",
-          "slot": "B"
-        },
-        {
-          "agent": "claude_scheduled",
-          "slot": "B"
-        }
-      ],
-      "how": [
-        {
-          "claim_ids": [
-            "f:61ea439433af77c9d330f0b645fa73f5#2"
-          ],
-          "text": "Codex용 연결 명령이 따로 있어 `pithio setup codex`로 설정할 수 있습니다."
-        }
-      ],
-      "interest_fit": 3,
-      "published_at": null,
-      "revision": 1,
-      "score": 92.0,
-      "sources": [
-        {
-          "title": "Pithio",
-          "url": "https://github.com/allenjoseph05/pithio"
-        }
-      ],
-      "tags": [
-        "코딩 에이전트",
-        "로그 압축",
-        "원문 복원",
-        "로컬 저장"
-      ],
-      "tier": "must_know",
-      "title_ko": "Pithio: 에이전트 출력 압축·원문 복원",
-      "update_of": null,
-      "verification": "partial",
-      "what": [
-        {
-          "claim_ids": [
-            "f:61ea439433af77c9d330f0b645fa73f5#0"
-          ],
-          "text": "도구 출력의 일부를 생략한 채 결과를 줄이고, 생략된 부분은 원문 핸들로 되찾을 수 있게 합니다."
-        }
-      ],
-      "why": [
-        {
-          "claim_ids": [
-            "f:61ea439433af77c9d330f0b645fa73f5#1"
-          ],
-          "text": "축약된 출력에 붙은 핸들로 원본을 찾을 수 있어, 짧게 보면서도 필요한 부분만 다시 복원할 수 있습니다."
-        }
-      ]
-    },
-    {
-      "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
-              "label": "입력",
-              "value": "링크 또는 스크린샷"
-            },
-            {
-              "label": "연동",
-              "value": "Telegram 웹훅"
-            },
-            {
-              "label": "추가 가져오기",
-              "value": "Markdown 노트"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "text": "설치에는 DB, 채팅 연동, 모델이 필요하다.",
-          "tone": "info",
-          "type": "callout"
-        }
-      ],
-      "card_id": "card_743f8e00428fbe92",
-      "category": "AI 활용 패턴",
-      "claims": [
-        {
-          "claim_id": "f:87c7473bb17025e057f9600be26deb58#0",
-          "quote": "Send a link or a screenshot",
-          "status": "supported",
-          "text": "메신저에서 링크나 이미지를 받는다.",
-          "url": "https://github.com/webshark/siftlater"
-        },
-        {
-          "claim_id": "f:3358e47c3c8c6cb9903cf14704fbc965#0",
-          "quote": "the morning pick puts the useful ones first",
-          "status": "supported",
-          "text": "아침 선별은 관련성이 높은 항목을 우선한다.",
-          "url": "https://github.com/webshark/siftlater"
-        },
-        {
-          "claim_id": "f:87c7473bb17025e057f9600be26deb58#1",
-          "quote": "Words next to the link become your note",
-          "status": "supported",
-          "text": "함께 보낸 문장이 메모로 남는다.",
-          "url": "https://github.com/webshark/siftlater"
-        },
-        {
-          "claim_id": "f:3358e47c3c8c6cb9903cf14704fbc965#1",
-          "quote": "how it helps, with one next step",
-          "status": "supported",
-          "text": "각 자료의 활용 이유와 다음 단계를 표시한다.",
-          "url": "https://github.com/webshark/siftlater"
-        },
-        {
-          "claim_id": "f:87c7473bb17025e057f9600be26deb58#2",
-          "quote": "npm run webhook -- https://your-site",
-          "status": "supported",
-          "text": "Telegram 웹훅 등록 예시가 있다.",
-          "url": "https://github.com/webshark/siftlater"
-        },
-        {
-          "claim_id": "f:3358e47c3c8c6cb9903cf14704fbc965#2",
-          "quote": "Load them too (`npm run import-notes`)",
-          "status": "supported",
-          "text": "Markdown 노트를 가져오는 명령이 있다.",
-          "url": "https://github.com/webshark/siftlater"
-        }
-      ],
-      "constraints": [
-        "설치에는 DB·채팅·모델이 필요하다.",
-        "웹 UI는 영어와 히브리어를 제공한다."
-      ],
-      "detail": null,
-      "detail_blocks": [
-        {
-          "columns": [
-            "기존",
-            "이후"
-          ],
-          "rows": [
-            [
-              "링크를 저장만 함",
-              "링크 주변 문장을 메모로 저장하고 요약·분류함"
-            ],
-            [
-              "수집 순서 중심",
-              "목표와 노트로 우선순위를 다시 매김"
-            ]
-          ],
-          "type": "comparison"
-        },
-        {
-          "items": [
-            {
-              "body": "Telegram 웹훅을 등록해 메시지를 받는다.",
-              "code": null,
-              "title": "메신저 연동"
-            },
-            {
-              "body": "공개 링크를 보내 저장 카드가 생성되는지 확인한다.",
-              "code": null,
-              "title": "자료 저장"
-            },
-            {
-              "body": "Markdown 노트를 가져와 재선별 기준에 함께 쓴다.",
-              "code": null,
-              "title": "노트 결합"
-            }
-          ],
-          "type": "steps"
-        },
-        {
-          "items": [
-            {
-              "label": "지원 메신저",
-              "value": "Telegram, WhatsApp"
-            },
-            {
-              "label": "주요 명령",
-              "value": "npm run import-notes"
-            },
-            {
-              "label": "언어",
-              "value": "English, Hebrew"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "items": [
-            "DB, 채팅 봇, 모델 연결이 준비됐는지 확인한다.",
-            "공개 링크 한 건으로 저장과 요약이 동작하는지 시험한다.",
-            "Markdown 노트를 가져와 재선별 결과를 확인한다."
-          ],
-          "type": "checklist"
-        }
-      ],
-      "event_id": "res_713d9d691de55ed2",
-      "explanation": {
-        "difference": "단순 저장보다 링크 주변 맥락과 우선순위를 함께 다룬다. 수집한 자료를 아침 선별이나 주간 요약으로 다시 재정렬할 수 있다.",
-        "how_it_works": "메신저에서 받은 링크와 주변 문장을 메모로 저장하고, 요약과 분류를 함께 만든다. 목표나 노트가 있으면 재선별 기준으로도 활용한다.",
-        "limits": "설치와 운영에는 DB, 채팅 연동, 모델 설정이 필요하다. 웹 UI는 영어와 히브리어를 지원한다.",
-        "try_it": "Telegram 웹훅을 연결하고 공개 링크 하나를 보내 저장 흐름을 확인한다. Markdown 노트가 있다면 함께 가져와 재선별 결과를 본다.",
-        "what_is": "메신저를 입력 경로로 쓰는 읽기 목록·요약 도구다. 링크나 스크린샷을 받아 모으고, 나중에 다시 찾기 쉬운 형태로 정리한다."
-      },
-      "found_by": [
-        {
-          "agent": "chatgpt_scheduled",
-          "slot": "B"
-        }
-      ],
-      "how": [
-        {
-          "claim_ids": [
-            "f:87c7473bb17025e057f9600be26deb58#2"
-          ],
-          "text": "Telegram 연동은 웹훅을 등록하는 방식으로 설정하며, 공개 링크를 보내 저장 흐름을 확인한다."
-        },
-        {
-          "claim_ids": [
-            "f:3358e47c3c8c6cb9903cf14704fbc965#2"
-          ],
-          "text": "Markdown 노트를 가져오는 명령이 있어 기존 자료를 함께 읽는 흐름을 만들 수 있다."
-        }
-      ],
-      "interest_fit": 3,
-      "published_at": null,
-      "revision": 1,
-      "score": 92.0,
-      "sources": [
-        {
-          "title": "SiftLater",
-          "url": "https://github.com/webshark/siftlater"
-        }
-      ],
-      "tags": [
-        "Telegram",
-        "WhatsApp",
-        "링크요약",
-        "분류",
-        "메모",
-        "Markdown"
-      ],
-      "tier": "must_know",
-      "title_ko": "SiftLater, 메신저 링크를 요약·분류하는 도구",
-      "update_of": null,
-      "verification": "verified",
-      "what": [
-        {
-          "claim_ids": [
-            "f:87c7473bb17025e057f9600be26deb58#0"
-          ],
-          "text": "메신저에서 링크나 스크린샷을 보내면 항목을 모아 원문 언어로 요약하고 분류한다."
-        },
-        {
-          "claim_ids": [
-            "f:3358e47c3c8c6cb9903cf14704fbc965#0"
-          ],
-          "text": "아침 선별은 관련성이 높은 항목을 먼저 보여 주도록 구성돼 있다."
-        }
-      ],
-      "why": [
-        {
-          "claim_ids": [
-            "f:87c7473bb17025e057f9600be26deb58#1"
-          ],
-          "text": "링크 옆에 함께 보낸 문장이 메모로 남아 나중에 맥락을 함께 찾을 수 있다."
-        },
-        {
-          "claim_ids": [
-            "f:3358e47c3c8c6cb9903cf14704fbc965#1"
-          ],
-          "text": "각 자료가 왜 유용한지와 다음 단계를 함께 표시해 재확인을 돕는다."
-        }
-      ]
-    },
-    {
-      "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
               "label": "설치",
               "value": "npm install -g kapelle"
             },
             {
               "label": "지원 플랫폼",
               "value": "macOS, Linux"
+            },
+            {
+              "label": "작업 방식",
+              "value": "에이전트별 브랜치/체크아웃 분리"
             }
           ],
           "type": "facts"
         },
         {
-          "text": "권한 모드는 샌드박스가 아니라 필터다.",
-          "tone": "warn",
+          "text": "권한 모드는 샌드박스가 아니므로, 격리 보장 기능으로 해석하면 안 된다.",
+          "tone": "security",
           "type": "callout"
         }
       ],
-      "card_id": "card_36a108dd32401ca2",
+      "card_id": "card_3e9b5ba3abc62aca",
       "category": "에이전트 작업 환경",
       "claims": [
         {
@@ -822,37 +594,44 @@
         }
       ],
       "constraints": [
-        "패키지는 macOS와 Linux만 지원한다.",
+        "지원 플랫폼은 macOS와 Linux다.",
         "권한 모드는 샌드박스가 아니다."
       ],
       "detail": null,
       "detail_blocks": [
         {
-          "items": [
-            {
-              "label": "설치",
-              "value": "npm install -g kapelle"
-            },
-            {
-              "label": "지원 플랫폼",
-              "value": "macOS, Linux"
-            }
+          "columns": [
+            "항목",
+            "이전/일반 방식",
+            "Kapelle"
           ],
-          "type": "facts"
-        },
-        {
-          "text": "권한 모드는 샌드박스가 아니다.",
-          "tone": "warn",
-          "type": "callout"
+          "rows": [
+            [
+              "작업 단위",
+              "하나의 세션이나 한 화면에 섞이기 쉬움",
+              "에이전트별 브랜치와 체크아웃으로 분리"
+            ],
+            [
+              "검토 방식",
+              "변경이 한 곳에 모이기 쉬움",
+              "채팅 작업공간에서 상태를 분리해 확인"
+            ],
+            [
+              "권한 의미",
+              "보안 경계로 오해될 수 있음",
+              "권한 모드는 필터이며 샌드박스가 아님"
+            ]
+          ],
+          "type": "comparison"
         }
       ],
-      "event_id": "res_8e01f6a8ca5cd370",
+      "event_id": "res_b4582d02c40ac05e",
       "explanation": {
-        "difference": "단일 브랜치에서 번갈아 작업하는 방식보다 에이전트별 상태 분리가 분명하다.",
-        "how_it_works": "에이전트별로 브랜치와 체크아웃을 따로 유지해, 같은 저장소 안에서도 작업 흔적을 분리해 보여준다.",
-        "limits": "패키지는 macOS와 Linux만 지원한다. 권한 모드는 샌드박스가 아니다.",
-        "try_it": "npm으로 설치한 뒤 macOS나 Linux에서 사용할 수 있다.",
-        "what_is": "여러 코딩 에이전트를 각자 분리된 작업 공간에 두고 한 터미널 채팅으로 묶어 다루는 도구다."
+        "difference": "일반적인 단일 세션 작업보다 에이전트별 격리가 뚜렷하고, 작업과 검토를 브랜치 단위로 나눠 본다. 채팅 중심이라 여러 에이전트를 한 화면에서 다루기 쉽다.",
+        "how_it_works": "에이전트는 자기 작업공간에서 변경을 만들고, 사용자는 채팅 흐름 안에서 그 상태를 확인한다. 변경이 커밋되지 않아도 에이전트별 체크아웃에 남도록 설계됐다.",
+        "limits": "지원 플랫폼은 macOS와 Linux다. 권한 모드는 샌드박스가 아니어서, 격리 수준을 보안 경계로 보면 안 된다.",
+        "try_it": "npm으로 설치한 뒤 macOS나 Linux 환경에서 시작하는 구성이 맞다. 지원 플랫폼과 에이전트별 작업 분리를 먼저 확인해 보는 용도에 적합하다.",
+        "what_is": "여러 코딩 에이전트를 각각 분리된 작업공간에 두고 한 채팅 UI로 다루는 터미널 도구다. 에이전트별로 브랜치와 체크아웃을 나눠 상태를 관리하는 점이 핵심이다."
       },
       "found_by": [
         {
@@ -870,12 +649,12 @@
             "f:dabe8ec4cb8dade0e50a8e6181246b15#2",
             "f:dabe8ec4cb8dade0e50a8e6181246b15#3"
           ],
-          "text": "Kapelle은 npm으로 설치하며, 지원 플랫폼은 macOS와 Linux다."
+          "text": "Kapelle은 npm으로 설치하며, 패키지는 macOS와 Linux를 지원한다."
         }
       ],
       "interest_fit": 3,
       "published_at": null,
-      "revision": 2,
+      "revision": 1,
       "score": 92.0,
       "sources": [
         {
@@ -884,22 +663,22 @@
         }
       ],
       "tags": [
-        "Kapelle",
         "터미널",
+        "ACP",
+        "git worktree",
         "브랜치",
-        "worktree",
-        "ACP"
+        "병렬 실행"
       ],
       "tier": "must_know",
-      "title_ko": "Kapelle, 에이전트별 브랜치 작업 터미널",
-      "update_of": "card_db9ad69d917a7e21",
+      "title_ko": "Kapelle: 에이전트별 브랜치 채팅 작업공간",
+      "update_of": null,
       "verification": "partial",
       "what": [
         {
           "claim_ids": [
             "f:dabe8ec4cb8dade0e50a8e6181246b15#0"
           ],
-          "text": "Kapelle은 각 코딩 에이전트가 자기 브랜치에서 작업하도록 나눠 터미널 채팅으로 관리하게 한다."
+          "text": "Kapelle은 각 코딩 에이전트가 자기 브랜치에서 작업하도록 터미널 채팅 작업공간을 묶는다."
         }
       ],
       "why": [
@@ -907,415 +686,7 @@
           "claim_ids": [
             "f:dabe8ec4cb8dade0e50a8e6181246b15#1"
           ],
-          "text": "커밋하지 않은 변경도 에이전트 체크아웃에 남아 작업 상태를 분리해 볼 수 있다."
-        }
-      ]
-    },
-    {
-      "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
-              "label": "제품",
-              "value": "LocalAI"
-            },
-            {
-              "label": "버전",
-              "value": "v5.2.0"
-            },
-            {
-              "label": "시작점",
-              "value": "파일, 일정, 웹훅, 애드온 이벤트"
-            },
-            {
-              "label": "실행",
-              "value": "POST /api/chats/workflows/{id}/run 수동 실행 지원"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "items": [
-            "승인 요청이 필요한 단계인지 확인한다.",
-            "워크플로를 공유하기 전에 고정 URL에 토큰이 포함되는지 확인한다.",
-            "단계 출력이 다음 단계 입력으로 제대로 연결되는지 테스트한다."
-          ],
-          "type": "checklist"
-        }
-      ],
-      "card_id": "card_d677bdd50ece941a",
-      "category": "AI 활용 패턴",
-      "claims": [
-        {
-          "claim_id": "f:665ca70d78fd1d5675995f0b4c90a81e#0",
-          "quote": "Start multi-step workflows from events",
-          "status": "supported",
-          "text": "LocalAI가 파일, 일정, 웹훅, 애드온 이벤트를 시작점으로 삼는 다단계 에이전트 자동화를 출시했다.",
-          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
-        },
-        {
-          "claim_id": "f:665ca70d78fd1d5675995f0b4c90a81e#1",
-          "quote": "Pass one step's result to the next",
-          "status": "supported",
-          "text": "파일 요약, 분류, 인박스 전달을 한 그래프에서 연결하고 단계 단위로 검사할 수 있다.",
-          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
-        }
-      ],
-      "constraints": [
-        "승인 요청은 명시적으로 켜야 한다.",
-        "내보낸 워크플로의 고정 URL에는 토큰이 포함될 수 있다."
-      ],
-      "detail": null,
-      "detail_blocks": [
-        {
-          "body": "LocalAI의 워크플로는 여러 단계를 이어 붙여 자동화를 구성하는 방식이다. 단계별 출력과 실행 기록을 남길 수 있어 흐름 점검에 유리하다.",
-          "title": "워크플로 개요",
-          "type": "text"
-        },
-        {
-          "items": [
-            {
-              "body": "Agents → Automations에서 새 다단계 워크플로를 연다.",
-              "code": null,
-              "title": "워크플로 선택"
-            },
-            {
-              "body": "Run several steps를 선택하고, 각 단계의 출력과 다음 단계 입력을 연결한다.",
-              "code": null,
-              "title": "단계 연결"
-            },
-            {
-              "body": "Test this step으로 샘플 입력을 넣어 동작을 확인한다.",
-              "code": null,
-              "title": "단계 테스트"
-            }
-          ],
-          "type": "steps"
-        }
-      ],
-      "event_id": "res_04c4fc4be01db1b1",
-      "explanation": {
-        "difference": "기존 단일 트리거 중심 흐름에 여러 단계와 조건 분기를 붙일 수 있다. 단계 단위 테스트와 승인 흐름도 함께 다룬다.",
-        "how_it_works": "그래프 형태로 단계의 출력을 다음 단계 입력으로 넘기고, 조건에 따라 경로를 나눌 수 있다. 실행 기록과 단계별 결과가 남는다.",
-        "limits": "승인은 선택 사항이라 기본값이 꺼져 있다. 내보낸 워크플로의 고정 URL에는 토큰이 들어갈 수 있으니 공유 전에 확인이 필요하다.",
-        "try_it": "테스트 파일을 받는 워크플로에 요약과 인박스 전달 단계를 붙여 본다. 발송이나 삭제처럼 영향이 큰 단계는 승인 조건을 먼저 확인한다.",
-        "what_is": "LocalAI에서 파일, 일정, 웹훅, 애드온 이벤트를 출발점으로 삼아 여러 단계를 이어 실행하는 자동화 기능이다. 단일 트리거보다 복합 작업 흐름을 만들기 쉽다."
-      },
-      "found_by": [
-        {
-          "agent": "chatgpt_scheduled",
-          "slot": "C"
-        }
-      ],
-      "how": [],
-      "interest_fit": 3,
-      "published_at": null,
-      "revision": 1,
-      "score": 87.0,
-      "sources": [
-        {
-          "title": "LocalAI v5.2.0",
-          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
-        }
-      ],
-      "tags": [
-        "LocalAI",
-        "워크플로",
-        "에이전트",
-        "자동화",
-        "승인"
-      ],
-      "tier": "must_know",
-      "title_ko": "LocalAI 다단계 에이전트 워크플로",
-      "update_of": null,
-      "verification": "partial",
-      "what": [
-        {
-          "claim_ids": [
-            "f:665ca70d78fd1d5675995f0b4c90a81e#0"
-          ],
-          "text": "LocalAI가 파일·일정·웹훅·애드온 이벤트를 시작점으로 쓰는 다단계 에이전트 자동화를 출시했다."
-        }
-      ],
-      "why": [
-        {
-          "claim_ids": [
-            "f:665ca70d78fd1d5675995f0b4c90a81e#1"
-          ],
-          "text": "파일 요약, 분류, 인박스 전달을 한 그래프에서 잇고 단계별로 결과를 검사할 수 있게 됐다."
-        }
-      ]
-    },
-    {
-      "actively_exploited": false,
-      "blocks": [
-        {
-          "items": [
-            {
-              "label": "대상",
-              "value": "Cloudflare Agents 0.35.0"
-            },
-            {
-              "label": "변경",
-              "value": "ThinkHarness 대체, SQLite 한도 확대, 인스턴스 이름 도입"
-            },
-            {
-              "label": "키 식별자",
-              "value": "agents/harness/think, agents/harness/think/extensions, getAgentToolChunks, afterSequence"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "columns": [
-            "항목",
-            "이전",
-            "이후"
-          ],
-          "rows": [
-            [
-              "하네스",
-              "AiSdkHarness",
-              "ThinkHarness"
-            ],
-            [
-              "SQLite 행 한도",
-              "2 MB",
-              "8 MB"
-            ],
-            [
-              "읽기 방식",
-              "단일 읽기 중심",
-              "페이지 단위 읽기"
-            ],
-            [
-              "저장 분리",
-              "기본 인스턴스 중심",
-              "이름 있는 인스턴스 지원"
-            ]
-          ],
-          "type": "comparison"
-        }
-      ],
-      "card_id": "card_b9cd3de79df0e171",
-      "category": "에이전트 설계·스택",
-      "claims": [
-        {
-          "claim_id": "f:5749d2212b21464e82f3b7ed3794e2d8#0",
-          "quote": "keep separate tables per instance",
-          "status": "supported",
-          "text": "Cloudflare Agents가 Tasks, Sessions, Streams에 선택형 인스턴스 이름을 도입했다.",
-          "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.35.0"
-        },
-        {
-          "claim_id": "f:edf48e3678ed9ab335c4d54145bf98fb#1",
-          "quote": "all backed by Durable Object SQLite",
-          "status": "supported",
-          "text": "대화 상태를 Durable Object SQLite에 저장한다.",
-          "url": "https://developers.cloudflare.com/agents/harnesses/think/?utm_campaign=directory&utm_medium=referral&utm_source=aimarketly"
-        },
-        {
-          "claim_id": "f:f5c212f461454bb1b48060c077efdabb#1",
-          "quote": "Reads stream, so a long history does not have to fit in memory.",
-          "status": "supported",
-          "text": "세션 저장소의 스트리밍 읽기는 긴 기록 전부를 메모리에 올릴 필요를 줄인다.",
-          "url": "https://developers.cloudflare.com/agents/runtime/capabilities/sessions/"
-        },
-        {
-          "claim_id": "f:5749d2212b21464e82f3b7ed3794e2d8#1",
-          "quote": "each with its own runs, steps, wakes and schema version",
-          "status": "supported",
-          "text": "한 에이전트 안에서 자료 수집 작업과 사람의 검토 기록이 서로 다른 상태를 유지하게 만들 수 있다.",
-          "url": "https://github.com/cloudflare/agents/pull/3132"
-        },
-        {
-          "claim_id": "f:edf48e3678ed9ab335c4d54145bf98fb#2",
-          "quote": "agents/harness/think/extensions",
-          "status": "supported",
-          "text": "agents/harness/think에서 ThinkHarness를 가져오도록 변경한다. Code Mode가 필요하면 agents/harness/think/extensions를 검토한다.",
-          "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.35.0"
-        },
-        {
-          "claim_id": "f:f5c212f461454bb1b48060c077efdabb#2",
-          "quote": "pass the last `afterSequence` until a call returns no chunks",
-          "status": "supported",
-          "text": "getAgentToolChunks 호출에서 마지막 afterSequence로 다음 페이지를 읽고 빈 결과에서 멈춘다.",
-          "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.35.0"
-        },
-        {
-          "claim_id": "f:5749d2212b21464e82f3b7ed3794e2d8#2",
-          "quote": "new Tasks({ name: \"imports\" })",
-          "status": "supported",
-          "text": "Tasks·Sessions·Streams를 초기화할 때 구분할 인스턴스마다 name을 지정한다.",
-          "url": "https://github.com/cloudflare/agents/pull/3132"
-        }
-      ],
-      "constraints": [
-        "실험적 API로 안정화 과정에서 바뀔 수 있다.",
-        "한도는 Agents SDK 문맥에 해당한다.",
-        "Sessions 인터페이스는 실험적이다.",
-        "여러 인스턴스는 여전히 같은 Durable Object를 사용한다."
-      ],
-      "detail": "AI 정리 · 원문 확인 안 됨. 메모상 이 변경은 Agents SDK의 실험적 API 범위에 속하며, 세션 인터페이스도 실험적이다. 따라서 하네스 교체나 페이지 처리 코드는 안정화 과정에서 바뀔 수 있다.",
-      "detail_blocks": [
-        {
-          "columns": [
-            "항목",
-            "이전",
-            "이후"
-          ],
-          "rows": [
-            [
-              "하네스",
-              "AiSdkHarness",
-              "ThinkHarness"
-            ],
-            [
-              "SQLite 행 한도",
-              "2 MB",
-              "8 MB"
-            ],
-            [
-              "저장 구조",
-              "단일 기본 인스턴스",
-              "Tasks/Sessions/Streams별 이름 있는 인스턴스"
-            ]
-          ],
-          "type": "comparison"
-        },
-        {
-          "items": [
-            {
-              "body": "기존 하네스 대신 agents/harness/think에서 ThinkHarness를 사용한다.",
-              "code": null,
-              "title": "하네스 교체"
-            },
-            {
-              "body": "Code Mode가 필요하면 agents/harness/think/extensions를 검토한다.",
-              "code": null,
-              "title": "Code Mode 확인"
-            },
-            {
-              "body": "getAgentToolChunks에서 afterSequence를 이어 받아 끝날 때까지 반복한다.",
-              "code": null,
-              "title": "페이지 읽기 적용"
-            }
-          ],
-          "type": "steps"
-        },
-        {
-          "items": [
-            {
-              "label": "대상",
-              "value": "Agents SDK, Sessions, Tasks, Streams"
-            },
-            {
-              "label": "한도",
-              "value": "SQLite 행 8 MB, 페이지 16 MiB"
-            },
-            {
-              "label": "식별자",
-              "value": "ThinkHarness, CodemodeSandbox, sandboxExecutor, tracing"
-            }
-          ],
-          "type": "facts"
-        },
-        {
-          "text": "실험적 API이므로 하네스와 세션 관련 코드는 안정화 과정에서 달라질 수 있다.",
-          "tone": "warn",
-          "type": "callout"
-        }
-      ],
-      "event_id": "res_1e0bdf5b9c242d2f",
-      "explanation": {
-        "difference": "기존 하네스 대신 ThinkHarness 기반으로 정리됐고, SQLite 행 한도와 읽기 방식이 강화됐다. 또한 같은 Durable Object 안에서 여러 저장 인스턴스를 논리적으로 분리할 수 있다.",
-        "how_it_works": "대화와 상태는 Durable Object SQLite에 저장되고, 긴 데이터는 페이지로 나눠 읽는다. 인스턴스 이름은 Tasks, Sessions, Streams의 저장 단위를 나눈다.",
-        "limits": "실험적 API라 안정화 전 변경 가능성이 있다. 여러 인스턴스가 분리돼 보여도 내부적으로는 같은 Durable Object를 사용한다.",
-        "try_it": "기존 하네스가 있는 앱은 ThinkHarness로 바꾸고, 긴 세션 데이터가 있는 환경에서는 페이지 경계를 넘는 청크가 누락 없이 이어지는지 확인한다.",
-        "what_is": "Cloudflare Agents 0.35.0의 하네스, 세션 저장, 인스턴스 분리 관련 변경이다. 하네스 교체와 선택형 Code Mode, SQLite 한도 확대, 이름 있는 인스턴스가 함께 들어갔다."
-      },
-      "found_by": [
-        {
-          "agent": "chatgpt_scheduled",
-          "slot": "C"
-        }
-      ],
-      "how": [
-        {
-          "claim_ids": [
-            "f:edf48e3678ed9ab335c4d54145bf98fb#2"
-          ],
-          "text": "하네스를 바꾸려면 agents/harness/think에서 ThinkHarness를 가져오도록 수정하고, Code Mode가 필요하면 extensions를 검토한다."
-        },
-        {
-          "claim_ids": [
-            "f:f5c212f461454bb1b48060c077efdabb#2"
-          ],
-          "text": "페이지 조회는 getAgentToolChunks에서 마지막 afterSequence를 다음 호출에 넘겨 빈 결과가 나올 때까지 반복한다."
-        },
-        {
-          "claim_ids": [
-            "f:5749d2212b21464e82f3b7ed3794e2d8#2"
-          ],
-          "text": "분리 저장이 필요하면 Tasks·Sessions·Streams 초기화 시 각 인스턴스에 name을 지정한다."
-        }
-      ],
-      "interest_fit": 3,
-      "published_at": null,
-      "revision": 1,
-      "score": 87.0,
-      "sources": [
-        {
-          "title": "Cloudflare Agents 0.35.0",
-          "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.35.0"
-        },
-        {
-          "title": "Think",
-          "url": "https://developers.cloudflare.com/agents/harnesses/think/?utm_campaign=directory&utm_medium=referral&utm_source=aimarketly"
-        },
-        {
-          "title": "Sessions",
-          "url": "https://developers.cloudflare.com/agents/runtime/capabilities/sessions/"
-        },
-        {
-          "title": "Tasks takes an instance name",
-          "url": "https://github.com/cloudflare/agents/pull/3132"
-        }
-      ],
-      "tags": [
-        "Cloudflare",
-        "Agents SDK",
-        "Durable Object",
-        "SQLite",
-        "하네스",
-        "Sessions"
-      ],
-      "tier": "must_know",
-      "title_ko": "Cloudflare Agents 하네스·SQLite·인스턴스 분리",
-      "update_of": null,
-      "verification": "partial",
-      "what": [
-        {
-          "claim_ids": [
-            "f:5749d2212b21464e82f3b7ed3794e2d8#0"
-          ],
-          "text": "Tasks, Sessions, Streams에 선택형 인스턴스 이름을 넣어 같은 Durable Object 안에서도 저장을 분리할 수 있다."
-        }
-      ],
-      "why": [
-        {
-          "claim_ids": [
-            "f:edf48e3678ed9ab335c4d54145bf98fb#1",
-            "f:f5c212f461454bb1b48060c077efdabb#1"
-          ],
-          "text": "대화 상태가 Durable Object SQLite에 저장되므로, 긴 기록과 여러 작업 상태를 더 안정적으로 다룰 수 있다."
-        },
-        {
-          "claim_ids": [
-            "f:5749d2212b21464e82f3b7ed3794e2d8#1"
-          ],
-          "text": "인스턴스별로 상태를 분리하면 한 에이전트 안에서도 수집 작업과 검토 기록을 서로 다르게 유지할 수 있다."
+          "text": "커밋되지 않은 변경도 에이전트별 체크아웃에 남아, 작업 상태를 분리해 확인할 수 있다."
         }
       ]
     },
@@ -1329,57 +700,47 @@
               "value": "Claude Code 2.1.335(Sonnet 5.5)"
             },
             {
-              "label": "측정 변수",
-              "value": "CLAUDE.md 0·100·300·600·1,200줄"
+              "label": "측정 조건",
+              "value": "도구를 끈 최소 요청과 빈 폴더 비교"
             },
             {
-              "label": "핵심 결과",
-              "value": "600줄에서 시작 컨텍스트가 0줄 대비 약 23,343토큰 증가"
-            },
-            {
-              "label": "서브에이전트",
-              "value": "general-purpose 서브에이전트도 동일한 규칙 파일 비용을 별도로 냄"
+              "label": "주요 결과",
+              "value": "600줄에서 시작 컨텍스트가 거의 두 배"
             }
           ],
           "type": "facts"
         },
         {
           "columns": [
-            "조건",
-            "첫 요청 시작 토큰",
-            "증가 특징"
+            "CLAUDE.md 규모",
+            "시작 토큰"
           ],
           "rows": [
             [
               "0줄",
-              "3,122",
-              "기준"
+              "3,122"
             ],
             [
               "100줄",
-              "7,049",
-              "선형 증가"
+              "7,049"
             ],
             [
               "300줄",
-              "14,802",
-              "선형 증가"
+              "14,802"
             ],
             [
               "600줄",
-              "26,465",
-              "거의 두 배에 가까움"
+              "26,465"
             ],
             [
               "1,200줄",
-              "49,839",
-              "더 크게 증가"
+              "49,839"
             ]
           ],
           "type": "comparison"
         },
         {
-          "text": "규칙 파일이 길수록 모든 요청과 일반 서브에이전트의 시작 비용이 함께 커진다.",
+          "text": "서브에이전트도 같은 규칙 파일 비용을 별도로 부담할 수 있어, 큰 CLAUDE.md는 여러 경로에서 중복 비용을 만들 수 있습니다.",
           "tone": "warn",
           "type": "callout"
         }
@@ -1397,41 +758,28 @@
       ],
       "constraints": [
         "합성 파일 기준이라 실제 저장소의 줄당 토큰은 달라질 수 있음",
-        "단일 모델·버전과 Windows 환경에서만 측정됨",
-        "규칙 준수율 변화는 확인되지 않음"
+        "모델·버전·환경이 제한적이라 일반화에는 주의가 필요함"
       ],
       "detail": null,
       "detail_blocks": [
         {
-          "body": "글은 요청 한 번이 보내는 토큰을 수치로 비교해 CLAUDE.md의 고정 비용을 드러낸다. 범용 서브에이전트도 같은 비용을 별도로 내는 점을 함께 확인했다.",
-          "title": "측정 맥락",
+          "body": "저자는 CLAUDE.md를 여러 크기로 바꾸며 비대화형 요청의 토큰 사용량을 비교했습니다. 결과는 줄 수가 늘수록 시작 컨텍스트가 선형에 가깝게 증가한다는 점입니다.",
+          "title": "측정 요약",
           "type": "text"
         },
         {
-          "items": [
-            {
-              "label": "정가 기준 예시",
-              "value": "600줄 첫 요청 $0.1034 vs $0.0100"
-            },
-            {
-              "label": "이후 요청 예시",
-              "value": "600줄 $0.0027 vs $0.0004"
-            },
-            {
-              "label": "서브에이전트 시작 토큰",
-              "value": "general-purpose 17,892→41,235"
-            }
-          ],
-          "type": "facts"
+          "body": "일반 목적 서브에이전트도 CLAUDE.md를 받는 경우 비용이 추가되었고, Explore 서브에이전트는 규칙 파일을 받지 않아 비용이 없었습니다.",
+          "title": "서브에이전트 영향",
+          "type": "text"
         }
       ],
       "event_id": "res_789dbbf9a0b7ad64",
       "explanation": {
-        "difference": "체감이 아니라 실제 사용 토큰을 비교한 측정이라는 점이 다르다. 줄 수가 늘수록 시작 비용이 선형에 가깝게 커졌고, 일반 서브에이전트도 같은 비용을 별도로 냈다.",
-        "how_it_works": "거의 빈 저장소들에 합성 CLAUDE.md를 여러 크기로 두고, 비대화형 실행의 usage 토큰 합계를 비교해 증가분을 계산했다. 같은 방식으로 서브에이전트 시작 비용도 함께 재었다.",
-        "limits": "제공된 메모 기준으로는 합성 파일과 단일 모델·버전 환경에서 재현한 결과다. 줄당 토큰은 파일 내용에 따라 달라질 수 있고, 규칙 준수율 변화는 확인되지 않았다.",
-        "try_it": "메모의 측정법을 따르면 자신의 저장소에서 규칙 파일이 요청마다 더하는 토큰을 확인할 수 있다. 프로젝트 설정과 서브에이전트 비용을 함께 점검하는 데 쓸 수 있다.",
-        "what_is": "CLAUDE.md가 요청 전에 얼마나 토큰을 추가로 쓰는지 측정한 결과다. 프로젝트 규칙 파일이 첫 요청 비용에 미치는 영향을 수치로 보여준다."
+        "difference": "체감이 아니라 측정값으로 규칙 파일의 크기와 토큰 비용의 관계를 보여줍니다. 또한 일반 서브에이전트도 같은 비용을 따로 낸다는 점을 함께 확인했습니다.",
+        "how_it_works": "빈 저장소와 줄 수가 다른 CLAUDE.md를 두고 비대화형 호출의 usage 토큰 합계를 비교해, 시작 시점에 추가되는 토큰을 계산했습니다.",
+        "limits": "모델과 버전이 하나이고, 합성 파일을 써서 실제 프로젝트와 줄당 토큰은 달라질 수 있습니다. 규칙 준수 변화나 일부 import 동작은 검증하지 않았습니다.",
+        "try_it": "자신의 저장소에서 같은 방식으로 호출해 CLAUDE.md가 초기에 더하는 토큰을 확인할 수 있습니다. 사용자 설정을 제외하려면 프로젝트와 로컬 설정만 읽게 두는 조건을 쓸 수 있습니다.",
+        "what_is": "CLAUDE.md가 요청 시작 시 얼마나 토큰을 추가하는지 측정한 결과입니다. Claude Code에서 규칙 파일 크기가 첫 요청 비용에 미치는 영향을 숫자로 보여줍니다."
       },
       "found_by": [
         {
@@ -1458,7 +806,7 @@
         "서브에이전트"
       ],
       "tier": "must_know",
-      "title_ko": "CLAUDE.md가 첫 요청 토큰을 크게 늘린다",
+      "title_ko": "CLAUDE.md 600줄의 시작 토큰 비용 측정",
       "update_of": null,
       "verification": "verified",
       "what": [
@@ -1466,7 +814,7 @@
           "claim_ids": [
             "f:b17b4b7534907538112273b5b5c172ae#0"
           ],
-          "text": "600줄 CLAUDE.md는 프롬프트를 읽기 전 시작 컨텍스트를 거의 두 배로 늘렸다."
+          "text": "600줄 CLAUDE.md는 프롬프트를 읽기 전 시작 컨텍스트를 거의 두 배로 늘렸습니다."
         }
       ],
       "why": []
@@ -1481,24 +829,20 @@
               "value": "30회"
             },
             {
-              "label": "도구",
-              "value": "git worktree, Claude Code"
+              "label": "대상 도구",
+              "value": "Claude Code 2.1.335, Sonnet 5.5"
             },
             {
-              "label": "모델",
-              "value": "Sonnet 5.5"
-            },
-            {
-              "label": "버전",
-              "value": "2.1.335"
+              "label": "대상 방식",
+              "value": "git worktree 2개에 같은 티켓 동시 투입"
             }
           ],
           "type": "facts"
         },
         {
-          "body": "같은 티켓을 두 에이전트에 병렬로 맡겼을 때 코드 동작은 같아도, 병합 단계에서는 충돌이나 깨짐이 생길 수 있음을 측정했다. worktree 분리는 덮어쓰기를 막지만, 병합 품질까지 보장하지는 않는다.",
-          "title": "실험 요지",
-          "type": "text"
+          "text": "동작이 같아도 병합이 안전하다는 뜻은 아니다. 이 실험에서는 같은 결과를 내도 병합 충돌이나 main 깨짐이 있었다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_b547b269541c2fc9",
@@ -1525,16 +869,16 @@
           ],
           "rows": [
             [
-              "출력 동작",
+              "두 에이전트 출력",
               "모든 입력에서 같음"
             ],
             [
-              "두 번째 병합",
-              "23회 충돌"
+              "병합 결과",
+              "충돌이 자주 발생함"
             ],
             [
               "깨끗한 병합 후 main",
-              "1회 SyntaxError"
+              "일부에서 SyntaxError 발생"
             ]
           ],
           "type": "comparison"
@@ -1542,10 +886,10 @@
       ],
       "event_id": "res_942f23fb1f28c5fe",
       "explanation": {
-        "difference": "worktree로 파일 충돌을 줄여도, 실제 병합에서는 git이 줄 단위 충돌을 판단하므로 동작이 같아도 충돌이 날 수 있다. 그래서 격리만으로는 중복 작업과 병합 후 깨짐을 막기 어렵다는 점이 드러난다.",
-        "how_it_works": "티켓마다 새 복사본에 worktree 2개와 브랜치 2개를 만들고 같은 프롬프트로 claude -p 세션을 동시에 시작한 뒤 각 브랜치 테스트, 순차 병합, main 테스트, 고정 입력 목록 비교를 했다. ORD-41과 ORD-42 두 티켓을 사용했다.",
-        "limits": "실험은 작은 저장소와 특정 모델, 소수의 티켓에 한정돼 있어 일반화에는 한계가 있다. 병합 후 깨진 사례도 표본이 작아 실패율로 단정하기 어렵다.",
-        "try_it": "Claude Code와 git, node가 있으면 비슷한 방식으로 작은 저장소에서 두 worktree를 만들고 같은 작업을 동시에 시켜 병합 결과를 비교해 볼 수 있다.",
+        "difference": "worktree 격리가 충돌을 막는다는 통념과 달리, 동작이 같아도 소스 파일이 바이트 단위로 같은 경우는 ORD-41에서 9/20, ORD-42에서 2/10뿐이라 git이 충돌로 본다. 글쓴이는 해법이 git 이전 단계(선점 표시)에 있다고 주장한다.",
+        "how_it_works": "티켓마다 새 복사본에 worktree 2개와 브랜치 2개를 만들고 같은 프롬프트로 claude -p 세션을 동시에 시작한 뒤 각 브랜치 테스트, 순차 병합, main 테스트, 고정 입력 목록 비교를 했다. ORD-41(20회)과 ORD-42(10회) 두 티켓을 썼다.",
+        "limits": "저장소 1개, 모델 1개, 작은 티켓 2종이며 두 세션을 같은 순간 같은 문구로 시작했다. 글쓴이는 큰 티켓에서는 일치도가 낮을 것으로 보지만 시험하지 않았다. 글쓴이 회사(KoalaFix)가 에이전트 조율 도구를 판매한다고 공개했다. 깨진 main 1건은 실패율을 말하기엔 표본이 너무 작다.",
+        "try_it": "Claude Code와 git, node가 있으면 따라 할 수 있다. 직접 재현하려면 작은 저장소에 worktree 2개를 만들고 같은 프롬프트로 claude -p를 동시에 실행해 병합해 보면 된다.",
         "what_is": "같은 티켓을 두 에이전트에 동시에 줬을 때 결과가 어떻게 갈리는지 30회 반복 측정한 공개 실험이다. 병렬 에이전트의 중복 작업과 병합 충돌 문제를 다룬다."
       },
       "found_by": [
@@ -1581,7 +925,7 @@
           "claim_ids": [
             "f:4608889e4fd9ea4cb1dc9d5127f4f5ff#0"
           ],
-          "text": "작은 저장소에서 같은 티켓을 git worktree 2개의 Claude Code 세션에 동시에 맡긴 30회 실험에서, 두 에이전트의 코드 동작은 모든 입력에서 같았다."
+          "text": "같은 티켓을 두 Claude Code 세션에 동시에 맡기면, 시험한 모든 입력에서 두 에이전트의 코드 동작은 같았다."
         }
       ],
       "why": []
@@ -1590,26 +934,146 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "공개 사례에서는 CI와 리뷰가 병렬로 돌아가며, 검토자가 실제 동시성 관측을 남겼다.",
-          "tone": "info",
-          "type": "callout"
-        },
-        {
           "items": [
             {
-              "label": "검증 대상",
-              "value": "PostgreSQL 동시성 검증"
+              "label": "대상",
+              "value": "코딩 에이전트 도구 출력"
             },
             {
-              "label": "관측 예시",
-              "value": "잠금 시 202와 403, 잠금 미적용 시 202 두 건"
+              "label": "핵심",
+              "value": "일부를 생략해 줄이고, 원문 복원 핸들을 붙임"
             },
             {
-              "label": "흐름",
-              "value": "구현과 검토를 분리해 검토 결과를 남김"
+              "label": "보관",
+              "value": "원본 로컬 보관 기본 1일"
             }
           ],
           "type": "facts"
+        },
+        {
+          "text": "이 카드는 원문 확인이 아닌 메모 기반 정리 영역을 포함한다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_246486d763a4f827",
+      "category": "컨텍스트·메모리",
+      "claims": [
+        {
+          "claim_id": "f:61ea439433af77c9d330f0b645fa73f5#0",
+          "quote": "some parts left out; the note says what",
+          "status": "supported",
+          "text": "생략된 일부를 결과에 표시한다.",
+          "url": "https://github.com/allenjoseph05/pithio"
+        },
+        {
+          "claim_id": "f:61ea439433af77c9d330f0b645fa73f5#1",
+          "quote": "recover anything from a shortened output by its handle",
+          "status": "supported",
+          "text": "축약 결과에 붙은 핸들로 원본을 찾는다.",
+          "url": "https://github.com/allenjoseph05/pithio"
+        }
+      ],
+      "constraints": [
+        "원본은 기본 하루 보관된다고 메모에 적혀 있다.",
+        "설치·연결 방식은 메모 기준이며 원문 확인이 필요하다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨",
+      "detail_blocks": [
+        {
+          "columns": [
+            "구분",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "도구 출력 처리",
+              "그대로 읽음",
+              "압축해 전달하고 핸들로 복원"
+            ],
+            [
+              "가시성",
+              "빠진 부분이 불명확",
+              "생략된 부분이 표시됨"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "body": "원본은 로컬에 기본 하루 보관된다고 적혀 있다. 필요한 경우 핸들로 원문을 다시 찾는 흐름이 메모에 함께 들어 있다.",
+          "title": "보관·복원 메모",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_30bd91d43b4563f9",
+      "explanation": {
+        "difference": "단순 요약이나 잘라내기가 아니라, 줄인 결과와 원문 복구 경로를 함께 제공한다. 그래서 에이전트가 줄어든 출력만 보다가도 필요한 부분을 되돌릴 수 있다.",
+        "how_it_works": "출력을 줄여 전달하되, 원문을 핸들로 다시 찾는 흐름을 둔다. 메모에는 로컬 보관, 복원, 그리고 일부 출력만 생략하는 방식이 함께 적혀 있다.",
+        "limits": "원본은 기본 하루 보관된다고 적혀 있고, 메모에는 보관 정책과 저장 예외가 함께 언급된다. 다만 이 내용은 원문 확인 없이 정리된 메모다.",
+        "try_it": "메모상으로는 설치 뒤 에이전트 설정과 점검 명령을 통해 확인하는 방식이다. 실제 사용 전에는 자신이 쓰는 코딩 에이전트와 맞는지 확인이 필요하다.",
+        "what_is": "코딩 에이전트의 도구 출력을 로컬에서 압축해 읽기 부담을 줄이는 도구로 보인다. 압축된 결과와 원문을 이어 주는 핸들을 함께 다루는 점이 핵심이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        },
+        {
+          "agent": "claude_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 72.0,
+      "sources": [
+        {
+          "title": "Pithio",
+          "url": "https://github.com/allenjoseph05/pithio"
+        }
+      ],
+      "tags": [
+        "코딩 에이전트",
+        "로그 압축",
+        "원문 복원",
+        "토큰 절감"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Pithio: 에이전트 로그 압축·원문 복원",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:61ea439433af77c9d330f0b645fa73f5#0"
+          ],
+          "text": "Pithio는 일부 도구 출력 내용을 생략해 줄이고, 결과에 어떤 부분이 빠졌는지 표시한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:61ea439433af77c9d330f0b645fa73f5#1"
+          ],
+          "text": "축약된 출력에는 핸들이 붙어 있어, 필요할 때 그 핸들로 원문을 다시 찾을 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "리뷰어가 실제 PostgreSQL 동시성 검증을 실행했고, 잠금 유무에 따라 응답 차이를 확인했다.",
+          "title": "핵심 관측",
+          "type": "text"
+        },
+        {
+          "body": "코드 의견만 남기지 않고 테스트 결과를 함께 기록해, 리뷰 근거를 실행 관측으로 보강했다.",
+          "title": "검토 방식",
+          "type": "text"
         }
       ],
       "card_id": "card_f15b59aa84e4490f",
@@ -1638,15 +1102,14 @@
         }
       ],
       "constraints": [
-        "공개 사례에서 CI와 리뷰가 병렬로 실행된다고 했다.",
         "작업 비용과 병목 수치는 제작자 경험에 한정된다."
       ],
       "detail": null,
       "detail_blocks": [
         {
           "columns": [
-            "상황",
-            "응답 관측"
+            "상태",
+            "관측"
           ],
           "rows": [
             [
@@ -1659,15 +1122,57 @@
             ]
           ],
           "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "body": "테스트 DB에서 같은 자원에 두 요청을 동시에 보낸다.",
+              "code": null,
+              "title": "동일 자원에 동시 요청 보내기"
+            },
+            {
+              "body": "성공과 거절 응답을 함께 남겨 잠금 여부별 차이를 본다.",
+              "code": null,
+              "title": "결과 기록하기"
+            },
+            {
+              "body": "구현 세션과 별도로 테스트 결과를 확인해 회귀 검토에 쓴다.",
+              "code": null,
+              "title": "리뷰와 분리해 검토하기"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "PostgreSQL 동시성 검증"
+            },
+            {
+              "label": "관측",
+              "value": "잠금 시 202와 403, 비잠금 시 202 두 건"
+            },
+            {
+              "label": "운영 방식",
+              "value": "리뷰와 CI를 병렬로 실행"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "공개 사례는 제작자 보고에 기반하며, 비교 연구나 외부 검증은 확인되지 않았다.",
+          "tone": "info",
+          "type": "callout"
         }
       ],
       "event_id": "res_86c22866354c3ee3",
       "explanation": {
-        "difference": "일반적인 코드 리뷰보다 테스트 관측을 더 전면에 둔다. 특히 잠금 같은 정합성 이슈를 응답 결과로 비교한다.",
-        "how_it_works": "작업과 검토를 분리한 뒤, 동시성 검사를 돌려 나온 응답 차이를 기록해 검토에 반영한다. 이렇게 하면 의견만이 아니라 실행 결과로 판단할 수 있다.",
-        "limits": "제공된 메모는 공개 사례 중심이며, 성과 수치나 일반화된 효과는 확인되지 않았다. 비교 연구나 범용성도 확인 안 됨.",
-        "try_it": "백엔드의 한 정합성 규칙에 작은 회귀 검사를 붙이고, 검토 단계에서 그 결과를 함께 보게 하면 된다.",
-        "what_is": "다른 모델이 실제 테스트 출력을 함께 확인하는 검토 사례다. 구현 결과뿐 아니라 검토 과정에서 재현 가능한 관측을 남기는 점이 핵심이다."
+        "difference": "기존의 의견 중심 리뷰와 달리, 실행 결과를 함께 남겨 잠금·경쟁 조건을 직접 확인한다. 리뷰의 판단 근거가 서술에서 관측으로 이동한다.",
+        "how_it_works": "구현과 검토 역할을 나누고, 검토 단계에서 동시성 테스트 결과를 모아 판단한다. 테스트와 리뷰를 분리해 정합성 문제를 더 잘 드러내는 흐름이다.",
+        "limits": "공개된 사례는 제작자 보고에 기반하며 비교 연구는 확인되지 않았다. 작업 비용이나 병목 수치는 일반화하기 어렵다.",
+        "try_it": "백엔드의 한 정합성 규칙에 대해 작은 동시성 검사를 만들어 리뷰와 함께 돌려볼 수 있다. 구현 세션과 검토 세션을 분리하면 근거를 남기기 쉽다.",
+        "what_is": "다른 모델의 리뷰와 실제 테스트 출력을 함께 쓰는 검토 사례다. 코드 의견을 넘어서 재현 가능한 관측을 남기는 방식에 가깝다."
       },
       "found_by": [
         {
@@ -1680,7 +1185,7 @@
           "claim_ids": [
             "f:6c32aaf2a6996f90b9a7a2564aa7b150#2"
           ],
-          "text": "잠금이 있을 때와 없을 때의 동시 요청 응답을 비교해 검증 결과를 남겼다."
+          "text": "잠금이 있을 때와 없을 때의 동시 요청 응답을 비교해 검토 근거로 삼았다."
         }
       ],
       "interest_fit": 2,
@@ -1694,14 +1199,14 @@
         }
       ],
       "tags": [
-        "검토",
+        "리뷰",
         "동시성",
         "PostgreSQL",
-        "리뷰",
-        "검증"
+        "검증",
+        "테스트"
       ],
       "tier": "worth_trying",
-      "title_ko": "PostgreSQL 동시성 검증을 병렬 리뷰로 확인",
+      "title_ko": "PostgreSQL 동시성 검증을 병렬 리뷰에 붙인 사례",
       "update_of": null,
       "verification": "verified",
       "what": [
@@ -1709,7 +1214,7 @@
           "claim_ids": [
             "f:6c32aaf2a6996f90b9a7a2564aa7b150#0"
           ],
-          "text": "리뷰어가 실제 PostgreSQL 동시성 검증을 실행해 검토에 포함했다."
+          "text": "리뷰어가 실제 PostgreSQL 동시성 검증을 실행해 잠금 동작을 확인했다."
         }
       ],
       "why": [
@@ -1717,7 +1222,7 @@
           "claim_ids": [
             "f:6c32aaf2a6996f90b9a7a2564aa7b150#1"
           ],
-          "text": "제작자는 의견보다 재현 가능한 실행 근거를 남기는 방식의 검토를 강조했다."
+          "text": "이 사례는 코드 의견만 두지 않고 실행 결과를 근거로 남기는 방식이라는 점이 핵심이다."
         }
       ]
     },
@@ -1727,23 +1232,144 @@
         {
           "items": [
             {
-              "label": "대상 도구",
-              "value": "Claude Code 2.1.335, Codex CLI 0.164.0"
+              "label": "대상",
+              "value": "pgtask 실행"
             },
             {
-              "label": "실험 대상",
-              "value": "CLAUDE.md·AGENTS.md에 남은 8080 지침"
+              "label": "핸들러",
+              "value": "AskUser, 지연 도구 핸들러"
             },
             {
-              "label": "실험 규모",
-              "value": "60개 세션"
+              "label": "응답 처리",
+              "value": "resolve_external_event(client, token, payload)"
             },
             {
-              "label": "핵심 관찰",
-              "value": "Claude Code는 20번 모두 코드를 먼저 검색"
+              "label": "비고",
+              "value": "타임아웃이 체크포인트에 기록됨"
             }
           ],
           "type": "facts"
+        }
+      ],
+      "card_id": "card_a241bdc696173763",
+      "category": "에이전트 설계·스택",
+      "claims": [
+        {
+          "claim_id": "f:a4ee30e5587422531f35dab3bf711ef7#0",
+          "quote": "wait durably in a pgtask task",
+          "status": "supported",
+          "text": "pgtask에 들어간 실행에서 AskUser와 토큰을 받는 지연 도구 핸들러가 사용자 답변을 영속적으로 기다릴 수 있다.",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "claim_id": "f:a4ee30e5587422531f35dab3bf711ef7#1",
+          "quote": "the task is suspended on a pgtask signal",
+          "status": "supported",
+          "text": "장기 작업이 답변을 기다리는 동안 워커를 붙잡지 않아도 된다. 응답이 들어오면 동일한 작업을 이어갈 수 있다.",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15531"
+        }
+      ],
+      "constraints": [
+        "pgtask 실행 내부에만 적용된다.",
+        "타임아웃은 체크포인트에 기록된다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "PostgreSQL 기반 pgtask에서 질문 대기 상태를 유지한 채 작업을 재개할 수 있다. 워커를 오래 붙잡아 두지 않고도 같은 실행 흐름을 이어가는 데 초점이 있다.",
+          "title": "요지",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_a7ed0f4b3233bfda",
+      "explanation": {
+        "difference": "이전에는 오류가 나던 pgtask 실행에서 이제 답변 대기와 재개 흐름을 둘 수 있다.",
+        "how_it_works": "작업을 중지하고 기다리는 신호의 키를 보관한 뒤, 응답 신호가 오면 같은 실행을 이어서 재개한다.",
+        "limits": "pgtask 실행 내부에만 적용되며, 타임아웃은 체크포인트에 기록된다.",
+        "try_it": "테스트 PostgreSQL에서 질문을 내보낸 뒤 워커를 재시작하고 답변을 넣어 대기 작업이 이어지는지 확인한다.",
+        "what_is": "pgtask에 들어간 실행에서 AskUser와 토큰을 받는 지연 도구 핸들러가 사용자 답변을 영속적으로 기다릴 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "published_at": null,
+      "revision": 1,
+      "score": 67.0,
+      "sources": [
+        {
+          "title": "Pydantic AI v2.79.0",
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0"
+        },
+        {
+          "title": "Durable pgtask wait for approvals and answers",
+          "url": "https://github.com/pydantic/pydantic-ai/pull/15531"
+        }
+      ],
+      "tags": [
+        "Pydantic AI",
+        "PostgreSQL",
+        "pgtask",
+        "AskUser",
+        "재개"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Pydantic AI pgtask 대기·재개",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:a4ee30e5587422531f35dab3bf711ef7#0"
+          ],
+          "text": "pgtask 실행에서 AskUser와 토큰 기반 지연 핸들러가 사용자 답변을 영속적으로 기다릴 수 있게 됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:a4ee30e5587422531f35dab3bf711ef7#1"
+          ],
+          "text": "장기 작업이 답변을 기다리는 동안 워커를 점유하지 않고, 응답이 오면 같은 작업을 이어서 처리할 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "실험 대상",
+              "value": "CLAUDE.md·AGENTS.md에 남은 낡은 포트 값"
+            },
+            {
+              "label": "비교 대상",
+              "value": "Claude Code 2.1.335, Codex CLI 0.164.0"
+            },
+            {
+              "label": "핵심 수치",
+              "value": "60개 세션"
+            },
+            {
+              "label": "관찰 결과",
+              "value": "Claude Code는 20번 모두 코드를 먼저 검색"
+            },
+            {
+              "label": "관찰 결과",
+              "value": "Codex 기본 설정은 질문 10/10·작업 10/10에서 8080을 따름"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "표본이 작고 도구별 모델 등급도 달라 결과를 일반 규칙처럼 받아들이기는 어렵다.",
+          "tone": "warn",
+          "type": "callout"
         }
       ],
       "card_id": "card_71a0000f4af13811",
@@ -1761,36 +1387,49 @@
         "표본이 작고 모델 등급이 다른 단일 실험",
         "글쓴이 회사가 관련 제품을 판매함"
       ],
-      "detail": "AI 정리 · 원문 확인 안 됨",
+      "detail": "지침 파일에 있는 값이 코드와 다를 때, 에이전트가 그 지침을 그대로 따를지 코드 우선으로 볼지 비교한 소규모 실험이다. 글쓴이는 포트·경로·버전처럼 코드가 이미 말하는 값은 지침 파일에 직접 적지 말고 출처를 가리키라고 제안했다.",
       "detail_blocks": [
         {
           "columns": [
             "도구/설정",
-            "관찰된 응답 경향"
+            "행동",
+            "결과"
           ],
           "rows": [
             [
               "Claude Code",
-              "낡은 8080 지침이 있어도 코드를 먼저 검색"
+              "코드를 먼저 검색",
+              "3000을 답함"
             ],
             [
               "Codex 기본 설정",
-              "8080을 그대로 따르는 경향"
+              "지침 파일을 따름",
+              "8080을 답함"
             ],
             [
-              "글쓴이 전역 설정",
-              "질문은 8080, 작업은 3000으로 갈림"
+              "Codex 전역 설정",
+              "작업에서만 코드값 반영",
+              "질문은 8080 유지"
             ]
           ],
           "type": "comparison"
+        },
+        {
+          "items": [
+            "CLAUDE.md·AGENTS.md에 코드가 이미 말하는 값이 남아 있는지 확인",
+            "포트·경로·버전은 지침 대신 출처를 가리키도록 바꾸기",
+            "코드와 지침 파일을 같은 커밋에서 함께 수정하기",
+            "사실 질문에는 답의 출처까지 묻게 하기"
+          ],
+          "type": "checklist"
         }
       ],
       "event_id": "res_e80c29a97d3a5af0",
       "explanation": {
-        "difference": "Codex는 기본 설정에서 지침 파일의 8080을 그대로 따르는 경향이 있었고, 글쓴이의 전역 설정에서는 작업 결과가 달라졌지만 원인을 단정하진 않았다.",
-        "how_it_works": "커밋 2개짜리 저장소에서 두 번째 커밋이 PORT만 3000으로 바꾸고 CLAUDE.md·AGENTS.md는 8080으로 둔다. 질문과 작업을 도구·설정별로 여러 번 실행해 응답 차이를 비교했다.",
-        "limits": "표본이 작고 도구별 모델 등급이 달라 직접 비교는 조심해야 한다. 단일 저장소와 하나의 낡은 사실만 다뤄 일반화에는 한계가 있다.",
-        "try_it": "자신의 CLAUDE.md·AGENTS.md에서 코드에 이미 있는 값은 출처 참조로 바꾸고, 코드와 지침 파일을 같은 커밋에서 함께 고치면 된다.",
+        "difference": "Codex는 기본 설정에서 지침 파일의 8080을 그대로 따랐고, 글쓴이의 전역 설정에서는 작업이 3000을 썼지만 질문은 8080이었다. 어느 설정이 영향을 줬는지 분리되지 않아 도구별 차이를 단정하기 어렵다.",
+        "how_it_works": "커밋 2개짜리 저장소에서 두 번째 커밋이 PORT만 3000으로 바꾸고 CLAUDE.md·AGENTS.md는 8080으로 둔다. 질문과 작업을 도구·설정별로 여러 번 실행해 어떤 값을 따르는지 본다.",
+        "limits": "저장소 1개와 낡은 사실 1개만 본 작은 실험이라 일반화는 어렵다. 두 도구의 모델 등급이 달라 직접 비교도 조심해야 한다.",
+        "try_it": "자신의 CLAUDE.md·AGENTS.md에서 코드에 이미 있는 값은 출처 참조로 바꾸고, 코드와 지침 파일은 같은 커밋에서 함께 고치면 된다.",
         "what_is": "지침 파일의 낡은 사실을 코딩 에이전트가 어떻게 다루는지 비교한 소규모 실험이다."
       },
       "found_by": [
@@ -1812,14 +1451,14 @@
       ],
       "tags": [
         "Claude Code",
-        "Codex",
+        "Codex CLI",
         "CLAUDE.md",
         "AGENTS.md",
         "컨텍스트",
         "지침 파일"
       ],
       "tier": "worth_trying",
-      "title_ko": "Claude Code·Codex의 낡은 포트 지침 비교",
+      "title_ko": "낡은 지침을 에이전트가 얼마나 믿는지 비교",
       "update_of": null,
       "verification": "verified",
       "what": [
@@ -1827,7 +1466,7 @@
           "claim_ids": [
             "f:f34731230b9dcdb16e74ebd751efa555#0"
           ],
-          "text": "Claude Code는 낡은 8080 지침이 컨텍스트에 있어도 매번 코드를 먼저 검색했다."
+          "text": "Claude Code는 8080 지침이 컨텍스트에 있었어도 매번 코드를 먼저 검색해 3000을 답했다."
         }
       ],
       "why": []
@@ -1836,18 +1475,230 @@
       "actively_exploited": false,
       "blocks": [
         {
-          "text": "자동 압축은 그대로 두고, 지시가 없는 수동 압축만 막는다.",
-          "tone": "info",
-          "type": "callout"
+          "items": [
+            {
+              "body": "서브에이전트에 사용자 역할을 맡겨 스킬을 시험한다.",
+              "code": null,
+              "title": "역할별 대화 테스트"
+            },
+            {
+              "body": "같은 테스트를 다시 돌려 이전 실패가 유지되는지 본다.",
+              "code": null,
+              "title": "회귀 재실행"
+            },
+            {
+              "body": "처음 보는 사례를 더해 과적합이나 누락을 점검한다.",
+              "code": null,
+              "title": "새 시나리오 추가"
+            }
+          ],
+          "type": "steps"
         },
         {
           "items": [
-            "수동 압축인지 확인한다.",
-            "압축 전에 인계 메모를 남긴다.",
-            "지시가 비어 있으면 차단되는지 확인한다.",
-            "자동 압축 경로에는 영향이 없는지 본다."
+            {
+              "label": "대상 작업",
+              "value": "이메일 발송, 게시, DNS 변경"
+            },
+            {
+              "label": "승인 방식",
+              "value": "포괄적 OK가 아닌 작업별 명시적 yes"
+            },
+            {
+              "label": "검증 방식",
+              "value": "실행 없이 대화 테스트"
+            }
           ],
-          "type": "checklist"
+          "type": "facts"
+        },
+        {
+          "text": "이 사례는 제작자 관찰에 기반한 회고로, 실제 권한 차단 효과는 확인되지 않았다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_56140bb550380e57",
+      "category": "AI 개발 워크플로",
+      "claims": [
+        {
+          "claim_id": "f:ea707cd2038184be814b13c587496795#0",
+          "quote": "Test skills with subagents playing users",
+          "status": "community_unverified",
+          "text": "사용자 역할을 맡긴 서브에이전트로 스킬을 시험했다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        },
+        {
+          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#0",
+          "quote": "needs a specific yes, not a general OK",
+          "status": "community_unverified",
+          "text": "포괄 동의 대신 작업별 동의를 요구했다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        },
+        {
+          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#2",
+          "quote": "sending email, publishing, DNS changes",
+          "status": "community_unverified",
+          "text": "명시적으로 확인할 작업을 열거한다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        },
+        {
+          "claim_id": "f:ea707cd2038184be814b13c587496795#1",
+          "quote": "Each run exposed something I'd never have caught",
+          "status": "community_unverified",
+          "text": "정적 검토로 찾기 어려운 문제를 발견했다고 보고했다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        },
+        {
+          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#1",
+          "quote": "Ask-before-acting needs a list",
+          "status": "community_unverified",
+          "text": "제작자는 승인 대상의 명시가 중요하다고 보고했다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        },
+        {
+          "claim_id": "f:ea707cd2038184be814b13c587496795#2",
+          "quote": "re-ran the same tests, then ran 3 new ones",
+          "status": "community_unverified",
+          "text": "기존 사례와 새 사례를 모두 실행했다.",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "포괄 동의",
+              "작업별 동의"
+            ],
+            [
+              "정적 검토",
+              "대화형 회귀 테스트"
+            ],
+            [
+              "기존 사례만 점검",
+              "새 사례까지 재검증"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "body": "외부 영향이 있는 작업을 스킬 안에 목록으로 적는다.",
+              "code": null,
+              "title": "승인 대상 열거"
+            },
+            {
+              "body": "각 작업마다 별도 확인이 필요한지 명시한다.",
+              "code": null,
+              "title": "동의 문구 분리"
+            },
+            {
+              "body": "실행 없이 포괄 동의와 작업별 동의 흐름을 비교한다.",
+              "code": null,
+              "title": "대화 테스트"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "body": "공개 스킬과 제작자 회고를 바탕으로 한 사례다. 실사용 과정에서 드러난 실패를 다시 시험하고, 승인 규칙을 더 구체적으로 만든 점이 중심이다.",
+          "title": "배경",
+          "type": "text"
+        }
+      ],
+      "event_id": "res_6e3a250b8edf3c55",
+      "explanation": {
+        "difference": "기존의 정적 점검보다 실제 대화에서의 오해와 누락을 더 잘 드러내는 점이 핵심이다. 승인 규칙도 막연한 경고가 아니라 작업 목록과 동의 조건으로 구체화한다.",
+        "how_it_works": "서브에이전트가 서로 다른 사용자 역할을 연기해 스킬을 실행처럼 검증한다. 같은 입력을 재실행하고 새 사례를 추가해 규칙 수정의 효과를 확인한다.",
+        "limits": "작성자 경험에 기반한 정성적 사례라 일반화에는 한계가 있다. 운영 데이터나 대조 실험은 확인되지 않았다.",
+        "try_it": "작은 스킬 하나를 정해 사용자 역할, 기대 응답, 민감 작업 목록을 먼저 적어본다. 그다음 포괄 동의와 작업별 동의를 나눠 같은 대화 시나리오로 비교해 본다.",
+        "what_is": "스킬 문서를 읽는 것만으로는 드러나지 않는 실패를 대화형 테스트로 찾고, 승인 규칙까지 다듬는 실무 사례다. 주로 Launch Kit 제작자의 회고를 바탕으로 한 방법론이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:ea707cd2038184be814b13c587496795#2"
+          ],
+          "text": "같은 테스트를 다시 돌린 뒤 새 시나리오를 추가해 회귀와 과적합을 함께 점검했다."
+        },
+        {
+          "claim_ids": [
+            "f:64a301ce876aa43bd02ae1c89774247c#2",
+            "f:64a301ce876aa43bd02ae1c89774247c#0"
+          ],
+          "text": "스킬에 확인할 작업을 열거하고, 각 작업마다 구체적 yes를 받는 흐름을 넣었다."
+        }
+      ],
+      "interest_fit": 3,
+      "published_at": null,
+      "revision": 1,
+      "score": 92.0,
+      "sources": [
+        {
+          "title": "Testing a launch-planning skill with role-based subagents",
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+        }
+      ],
+      "tags": [
+        "Claude",
+        "스킬",
+        "서브에이전트",
+        "승인"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Launch Kit 스킬 회귀 검증과 승인 규칙",
+      "update_of": null,
+      "verification": "community",
+      "what": [
+        {
+          "claim_ids": [
+            "f:ea707cd2038184be814b13c587496795#0"
+          ],
+          "text": "서브에이전트가 사용자 역할을 맡아 스킬을 시험하는 방식이 소개됐다."
+        },
+        {
+          "claim_ids": [
+            "f:64a301ce876aa43bd02ae1c89774247c#0",
+            "f:64a301ce876aa43bd02ae1c89774247c#2"
+          ],
+          "text": "포괄적 동의 대신 이메일 발송·게시·DNS 변경 같은 작업별 동의를 요구한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:ea707cd2038184be814b13c587496795#1"
+          ],
+          "text": "정적 검토로는 놓치기 쉬운 실패를 대화 시험에서 발견했다고 보고했다."
+        },
+        {
+          "claim_ids": [
+            "f:64a301ce876aa43bd02ae1c89774247c#1"
+          ],
+          "text": "승인 대상 목록을 명시하면 막연한 확인을 구체적 행동 규칙으로 바꿀 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "자동 압축은 수정하지 않으며, 수동 압축만 지시가 비어 있으면 막는다.",
+          "tone": "security",
+          "type": "callout"
         }
       ],
       "card_id": "card_fac1238026b50f73",
@@ -1861,13 +1712,6 @@
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1yeefor/small_precompact_hook_that_stops_an_accidental/"
         },
         {
-          "claim_id": "f:c331ae4da39b6f303ac3a6886432f401#3",
-          "quote": "auto-compact isn't touched",
-          "status": "community_unverified",
-          "text": "자동 압축은 영향을 받지 않는다.",
-          "url": "https://www.reddit.com/r/ClaudeCode/comments/1yeefor/small_precompact_hook_that_stops_an_accidental/"
-        },
-        {
           "claim_id": "f:c331ae4da39b6f303ac3a6886432f401#1",
           "quote": "The whole point for me is to write a handoff file before compacting",
           "status": "community_unverified",
@@ -1876,20 +1720,16 @@
         }
       ],
       "constraints": [
-        "자동 압축은 수정하지 않는다.",
-        "컨텍스트 한계 근처의 동작은 검증되지 않았다."
+        "자동 압축은 영향을 받지 않는다.",
+        "작성자는 컨텍스트 한계에 도달한 경로를 검증하지 않았다."
       ],
       "detail": null,
       "detail_blocks": [
         {
           "items": [
             {
-              "label": "대상",
-              "value": "Claude Code 수동 압축"
-            },
-            {
-              "label": "핵심 조건",
-              "value": "지시 비어 있음"
+              "label": "구성 요소",
+              "value": "PreCompact, manual matcher, custom_instructions"
             },
             {
               "label": "예외 변수",
@@ -1899,18 +1739,18 @@
           "type": "facts"
         },
         {
-          "text": "컨텍스트 한계에 도달한 상태에서의 동작은 작성자가 시험하지 않았다.",
-          "tone": "warn",
+          "text": "작성자는 2.1.337에서 수동 동작을 확인했다고 밝혔다.",
+          "tone": "info",
           "type": "callout"
         }
       ],
       "event_id": "res_d3298564384be9ab",
       "explanation": {
-        "difference": "일반 압축은 기존처럼 진행되지만, 이 방식은 수동 압축에만 지시 존재 여부를 추가로 확인한다. 그래서 무지시 압축만 막고 자동 흐름은 건드리지 않는다.",
-        "how_it_works": "수동 압축 이벤트에서 custom_instructions가 비어 있으면 종료 코드 2를 돌려 보내 차단한다. 예외가 필요한 경우에는 별도 허용 값을 둘 수 있다.",
-        "limits": "작성자 검증은 특정 버전에서의 수동 동작에 한정돼 있고, 컨텍스트 한계 근처의 동작은 확인되지 않았다.",
-        "try_it": "테스트 저장소에서 수동 압축 두 형태를 비교해 보고, 인계 노트를 먼저 적는 흐름으로 맞는지 확인하면 된다.",
-        "what_is": "수동으로 대화를 압축할 때 지시가 비어 있으면 막아 주는 훅이다. 인계 메모 없이 중요한 맥락을 날리는 실수를 줄이려는 용도다."
+        "difference": "자동 압축은 건드리지 않고, 수동 압축만 지시 유무를 검사한다.",
+        "how_it_works": "수동 압축 이벤트에서 지시가 비어 있으면 실행을 거부하도록 설계됐다.",
+        "limits": "작성자는 2.1.337에서 동작을 확인했다고 밝혔지만, 하드 컨텍스트 한계 근처의 동작은 검증하지 않았다.",
+        "try_it": "테스트 세션에서 수동 압축 두 형태를 비교해 차이를 확인하면 된다.",
+        "what_is": "인계 메모 없이 수동으로 대화를 압축하는 실수를 줄이기 위한 훅이다."
       },
       "found_by": [
         {
@@ -1932,20 +1772,19 @@
       "tags": [
         "Claude Code",
         "PreCompact",
-        "manual compact",
-        "context"
+        "compact",
+        "Node.js"
       ],
       "tier": "worth_watching",
-      "title_ko": "Claude Code 수동 압축 지시 없으면 차단",
+      "title_ko": "Claude Code 수동 압축의 무지시 실행 차단",
       "update_of": null,
       "verification": "community",
       "what": [
         {
           "claim_ids": [
-            "f:c331ae4da39b6f303ac3a6886432f401#0",
-            "f:c331ae4da39b6f303ac3a6886432f401#3"
+            "f:c331ae4da39b6f303ac3a6886432f401#0"
           ],
-          "text": "지시가 비어 있는 Claude Code 수동 압축은 차단되고, 자동 압축은 그대로 유지된다."
+          "text": "지시가 비어 있는 Claude Code 수동 압축을 막는 PreCompact 훅이 공개됐다."
         }
       ],
       "why": [
@@ -1953,7 +1792,7 @@
           "claim_ids": [
             "f:c331ae4da39b6f303ac3a6886432f401#1"
           ],
-          "text": "작성자는 압축 전에 인계 문서를 먼저 남기려는 목적에서 이 차단을 적용했다."
+          "text": "사용자는 압축 전에 인계 메모를 먼저 남기고, 보존할 내용을 분명히 적으려는 목적이다."
         }
       ]
     },
@@ -1963,131 +1802,170 @@
         {
           "items": [
             {
-              "label": "승인 대상",
-              "value": "발행, 메일, DNS 변경"
+              "label": "대상",
+              "value": "LocalAI"
+            },
+            {
+              "label": "기능",
+              "value": "파일·일정·웹훅·애드온 이벤트 기반 다단계 워크플로"
+            },
+            {
+              "label": "설정",
+              "value": "Run several steps"
+            },
+            {
+              "label": "확인",
+              "value": "Test this step"
+            },
+            {
+              "label": "승인",
+              "value": "opt-in"
             }
           ],
           "type": "facts"
         },
         {
-          "text": "이 사례는 제작자 보고에 기반한 정성적 검증이다.",
-          "tone": "warn",
-          "type": "callout"
+          "items": [
+            {
+              "body": "Agents → Automations에서 Run several steps를 선택한다.",
+              "code": null,
+              "title": "워크플로 선택"
+            },
+            {
+              "body": "단계의 출력과 다음 단계의 입력을 연결해 흐름을 구성한다.",
+              "code": null,
+              "title": "단계 연결"
+            },
+            {
+              "body": "Test this step으로 샘플 입력을 넣어 각 단계의 동작을 확인한다.",
+              "code": null,
+              "title": "검증"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "items": [
+            "승인 요청을 명시적으로 켰는지 확인한다.",
+            "발송 또는 삭제 단계의 승인 조건을 확인한다.",
+            "내보낸 워크플로 URL에 토큰이 들어 있는지 점검한다."
+          ],
+          "type": "checklist"
         }
       ],
-      "card_id": "card_6b81426b9f6ff596",
-      "category": "에이전트 확장",
+      "card_id": "card_d677bdd50ece941a",
+      "category": "AI 활용 패턴",
       "claims": [
         {
-          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#0",
-          "quote": "needs a specific yes, not a general OK",
-          "status": "community_unverified",
-          "text": "포괄 동의 대신 작업별 동의를 요구했다.",
-          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+          "claim_id": "f:665ca70d78fd1d5675995f0b4c90a81e#0",
+          "quote": "Start multi-step workflows from events",
+          "status": "supported",
+          "text": "LocalAI가 파일, 일정, 웹훅, 애드온 이벤트를 시작점으로 삼는 다단계 에이전트 자동화를 출시했다.",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
         },
         {
-          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#2",
-          "quote": "sending email, publishing, DNS changes",
-          "status": "community_unverified",
-          "text": "명시적으로 확인할 작업을 열거한다.",
-          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
-        },
-        {
-          "claim_id": "f:64a301ce876aa43bd02ae1c89774247c#1",
-          "quote": "Ask-before-acting needs a list",
-          "status": "community_unverified",
-          "text": "제작자는 승인 대상의 명시가 중요하다고 보고했다.",
-          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+          "claim_id": "f:665ca70d78fd1d5675995f0b4c90a81e#1",
+          "quote": "Pass one step's result to the next",
+          "status": "supported",
+          "text": "파일 요약, 분류, 인박스 전달을 한 그래프에서 연결하고 단계 단위로 검사할 수 있다.",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
         }
       ],
       "constraints": [
-        "효과는 제작자의 관찰에 근거한 사례다.",
-        "실제 권한 차단 검증은 확인되지 않았다."
+        "승인 요청은 명시적으로 켜야 한다.",
+        "내보낸 워크플로의 고정 URL에는 토큰이 포함될 수 있다."
       ],
       "detail": null,
       "detail_blocks": [
         {
-          "items": [
-            {
-              "label": "승인 대상",
-              "value": "발행, 메일, DNS 변경"
-            },
-            {
-              "label": "핵심 규칙",
-              "value": "포괄 OK가 아니라 작업별 구체적 동의"
-            }
+          "columns": [
+            "이전",
+            "이후"
           ],
-          "type": "facts"
+          "rows": [
+            [
+              "단일 트리거 중심",
+              "이벤트 시작의 다단계 워크플로"
+            ],
+            [
+              "단계별 단독 검증이 어려움",
+              "단계 단위 검사 가능"
+            ],
+            [
+              "단일 흐름",
+              "조건 분기 포함 가능"
+            ]
+          ],
+          "type": "comparison"
         },
         {
-          "text": "실제 권한 차단이 검증된 사례는 확인되지 않았다.",
-          "tone": "warn",
-          "type": "callout"
+          "body": "워크플로는 수동 실행도 지원하고, 승인 설정을 별도로 켜는 구조다. 공유와 재사용을 할 때는 URL에 포함된 토큰 가능성을 먼저 확인해야 한다.",
+          "title": "운영 포인트",
+          "type": "text"
         }
       ],
-      "event_id": "res_e827efe03c3336a3",
+      "event_id": "res_04c4fc4be01db1b1",
       "explanation": {
-        "difference": "막연한 주의 문구를 행동 단위의 승인 규칙으로 바꿔서, 무엇을 해도 되는지 더 명확하게 만든다.",
-        "how_it_works": "스킬 안에 승인 대상 행동을 열거하고, 사용자의 응답이 해당 행동마다 구체적인 동의인지 확인하도록 만든다.",
-        "limits": "효과는 제작자의 관찰에 근거한 사례다. 실제 권한 차단이 검증된 것은 아니라고 메모되어 있다.",
-        "try_it": "스킬 테스트에서 실제 발행이나 발송 없이, 포괄 동의와 작업별 동의가 다르게 처리되는지 점검할 수 있다.",
-        "what_is": "외부 영향이 있는 작업에 대해, 일반적 허락이 아니라 작업별 확인을 요구하는 스킬 설계 사례다."
+        "difference": "기존의 단일 트리거 중심 자동화에 비해, 여러 단계와 조건 분기를 하나의 워크플로로 묶을 수 있게 됐다.",
+        "how_it_works": "그래프에서 단계별 출력을 다음 단계 입력으로 넘기고, 조건에 따라 경로를 나눌 수 있다. 실행 기록과 단계별 결과를 남겨 흐름을 점검한다.",
+        "limits": "승인은 기본적으로 꺼져 있어 직접 활성화해야 한다. 내보낸 워크플로의 고정 URL에는 토큰이 포함될 수 있어 공유 전에 점검이 필요하다.",
+        "try_it": "테스트 입력을 받는 워크플로에 요약과 인박스 전달 단계를 붙여 본다. 발송이나 삭제가 포함되면 승인 조건이 켜져 있는지 함께 확인한다.",
+        "what_is": "LocalAI가 파일, 일정, 웹훅, 애드온 이벤트를 시작점으로 삼는 다단계 에이전트 자동화를 제공한다. 단일 트리거가 아니라 이벤트 기반 흐름을 여러 단계로 이어 붙이는 기능이다."
       },
       "found_by": [
         {
           "agent": "chatgpt_scheduled",
-          "slot": "B"
+          "slot": "C"
         }
       ],
-      "how": [
-        {
-          "claim_ids": [
-            "f:64a301ce876aa43bd02ae1c89774247c#2"
-          ],
-          "text": "스킬에 승인 대상 행동을 목록으로 적고, 각각에 대해 구체적인 동의를 받도록 구성한다."
-        }
-      ],
-      "interest_fit": 3,
+      "how": [],
+      "interest_fit": 1,
       "published_at": null,
       "revision": 1,
-      "score": 84.0,
+      "score": 47.0,
       "sources": [
         {
-          "title": "Testing a launch-planning skill with role-based subagents",
-          "url": "https://www.reddit.com/r/ClaudeCode/comments/1ydh5oi/built_a_launchplanning_skill_with_claude_code/"
+          "title": "LocalAI v5.2.0",
+          "url": "https://github.com/mudler/LocalAI/releases/tag/v5.2.0"
         }
       ],
       "tags": [
-        "승인",
-        "스킬",
-        "동의",
-        "외부영향"
+        "LocalAI",
+        "워크플로",
+        "자동화",
+        "이벤트",
+        "승인"
       ],
       "tier": "worth_watching",
-      "title_ko": "작업별 승인 규칙을 스킬에 명시",
+      "title_ko": "LocalAI 다단계 이벤트 워크플로",
       "update_of": null,
-      "verification": "community",
+      "verification": "partial",
       "what": [
         {
           "claim_ids": [
-            "f:64a301ce876aa43bd02ae1c89774247c#0",
-            "f:64a301ce876aa43bd02ae1c89774247c#2"
+            "f:665ca70d78fd1d5675995f0b4c90a81e#0"
           ],
-          "text": "포괄 동의 대신 발행, 메일, DNS 변경처럼 작업별 동의를 요구하도록 스킬 규칙을 바꿨다."
+          "text": "LocalAI가 파일·일정·웹훅·애드온 이벤트에서 시작하는 다단계 에이전트 자동화를 출시했다."
         }
       ],
       "why": [
         {
           "claim_ids": [
-            "f:64a301ce876aa43bd02ae1c89774247c#1"
+            "f:665ca70d78fd1d5675995f0b4c90a81e#1"
           ],
-          "text": "외부에 영향을 주는 작업이 한 번에 승인된 것으로 오해되는 상황을 줄이려는 목적이다."
+          "text": "파일 요약·분류·인박스 전달을 한 그래프에 묶고, 각 단계를 따로 검사할 수 있게 됐다."
         }
       ]
     },
     {
       "actively_exploited": false,
-      "blocks": [],
+      "blocks": [
+        {
+          "text": "원문 확인된 핵심은 ESLint가 전면 Rust 재작성 대신 기존 JavaScript 기반을 유지하려는 점이다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
       "card_id": "card_462f40cd91cd5e24",
       "category": "기타",
       "claims": [
@@ -2097,21 +1975,41 @@
           "status": "supported",
           "text": "ESLint에는 전임 메인테이너가 없었다고 밝힌다.",
           "url": "https://github.com/eslint/eslint/discussions/21626"
+        },
+        {
+          "claim_id": "f:4e1714c2aba510ca1bab1562b0d36870#1",
+          "quote": "Switching to Rust would mean alienating a large portion of the existing team and contributor base.",
+          "status": "supported",
+          "text": "Rust 전환은 기존 팀·기여자를 소외시킬 수 있다고 본다.",
+          "url": "https://github.com/eslint/eslint/discussions/21626"
         }
       ],
       "constraints": [
-        "단일 메인테이너 글이며 장기 계획은 바뀔 수 있다",
-        "Rust 전환은 기존 팀·기여자를 소외시킬 수 있다"
+        "단일 메인테이너 발언이라 장기 계획은 바뀔 수 있다"
       ],
-      "detail": "AI 정리 · 원문 확인 안 됨 영역에는 메모가 있었지만, 제공된 supported claim이 적어 원문 확인 영역에는 넣을 수 있는 내용이 거의 없습니다. Rust 전환이 기존 팀과 기여자층을 소외시킬 수 있다는 우려는 제시됐습니다.",
-      "detail_blocks": [],
+      "detail": "메모상으로는 성능 최적화와 일부 Rust 도입 이야기가 있지만, 원문 확인된 claim은 메인테이너 부재와 전면 Rust 전환 반대뿐이다. 따라서 blocks에는 확인된 사실만 넣고, 나머지 세부 전략은 원문 확인 전으로 남긴다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "메인테이너 상황",
+              "value": "전임 메인테이너가 없다고 밝혔다."
+            },
+            {
+              "label": "전환 방침",
+              "value": "전면 Rust 재작성은 계획에 없다고 했다."
+            }
+          ],
+          "type": "facts"
+        }
+      ],
       "event_id": "res_1fa0a1ba91d99dd7",
       "explanation": {
-        "difference": "Rust로 갈아타는 방식과 달리, 기존 팀과 기여자 생태계를 유지하는 쪽을 택합니다.",
-        "how_it_works": null,
-        "limits": "제공된 근거는 단일 메인테이너 발언이며, 장기 계획은 바뀔 수 있습니다. Rust 전환이 기존 기여자층을 소외시킬 수 있다는 우려가 있습니다.",
-        "try_it": null,
-        "what_is": "ESLint의 인력·언어 전략에 대한 메인테이너 입장으로, 전면 Rust 재작성보다 기존 JavaScript 기반을 유지하는 방향을 말합니다."
+        "difference": "Rust로 전체를 갈아엎는 접근과 달리, 기존 JS 플러그인·기여자 기반을 유지하려는 점이 차이다.",
+        "how_it_works": "메모 기준으로는 성능 병목을 줄이는 방향을 검토하지만, 원문 확인된 범위에서는 구체적 동작 방식이 확인되지 않았다.",
+        "limits": "현재 확인된 근거는 단일 메인테이너의 발언뿐이라 장기 계획은 바뀔 수 있다. 구체적인 성능 개선 수치도 원문 확인 범위에 없다.",
+        "try_it": "직접 따라 할 설정이나 명령은 확인되지 않았다. 이후 릴리스 노트나 공식 발표에서 실제 반영 여부를 확인하면 된다.",
+        "what_is": "ESLint의 유지보수와 언어 전략에 대한 메인테이너 입장이다. 전면 재작성보다 기존 JavaScript 생태계를 유지하는 방향을 설명한다."
       },
       "found_by": [
         {
@@ -2133,12 +2031,12 @@
       "tags": [
         "ESLint",
         "Rust",
-        "성능개선",
-        "napi-rs",
-        "린터"
+        "성능",
+        "린터",
+        "napi-rs"
       ],
       "tier": "worth_watching",
-      "title_ko": "ESLint, Rust 전면 전환 없이 JS 최적화 유지",
+      "title_ko": "ESLint, 전면 Rust 전환 대신 JS 최적화 유지",
       "update_of": null,
       "verification": "verified",
       "what": [
@@ -2146,10 +2044,17 @@
           "claim_ids": [
             "f:4e1714c2aba510ca1bab1562b0d36870#0"
           ],
-          "text": "ESLint는 전임 메인테이너가 없는 상태라고 밝히며, Rust 전면 재작성 대신 현재 구조를 유지한다."
+          "text": "ESLint는 전임 메인테이너가 없다고 밝혔고, 전면 Rust 재작성 계획도 없다고 설명했다."
         }
       ],
-      "why": []
+      "why": [
+        {
+          "claim_ids": [
+            "f:4e1714c2aba510ca1bab1562b0d36870#1"
+          ],
+          "text": "Rust로 바꾸면 기존 팀과 기여자 기반이 소외될 수 있다는 판단이 전환을 막는 이유로 제시됐다."
+        }
+      ]
     }
   ],
   "coverage": {
@@ -2393,8 +2298,8 @@
       "tag": "mcp security"
     }
   ],
-  "generated_at": "2026-12-06T22:45:12.427562Z",
-  "headline_ko": "에이전트·코딩 도구가 밀집한 변화",
-  "run_id": "4e40505f89214c7a9d7339d819c4c1f4",
+  "generated_at": "2026-12-07T04:29:33.846257Z",
+  "headline_ko": "에이전트 작업·검증 기능이 빠르게 고도화",
+  "run_id": "cf0f09f129774e46bb38363e6c86a382",
   "schema_version": 2
 }

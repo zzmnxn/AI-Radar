@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_e06590cc42d1870a",
+      "date": "2026-12-07",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Pydantic AI MCPToolset 지연 연결과 도구 목록 재사용",
+  "first_seen_on": "2026-12-07",
+  "last_seen_on": "2026-12-07",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/pydantic/pydantic-ai/releases/tag/v2.79.0",
+    "https://github.com/pydantic/pydantic-ai/pull/15520"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:6e409f60a1ff83d0b2fe854800da5c46#0"
+    ],
+    "text": "Pydantic AI의 MCPToolset은 미리 읽은 도구 목록을 받아, 실제 첫 요청이 올 때 MCP 세션을 연다."
+  },
+  "technology_id": "unresolved:card_e06590cc42d1870a"
+}
