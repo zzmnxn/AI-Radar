@@ -67,6 +67,11 @@ def credibility(settings, *, get=safe_get):
         parts = urlsplit(url)
         host = (parts.hostname or "").rstrip(".").removeprefix("www.")
         path = [p for p in parts.path.split("/") if p]
+        # Files and API responses of a repository are judged as that repository.
+        if host == "raw.githubusercontent.com":
+            host, path = "github.com", path[:2]
+        elif host == "api.github.com" and path[:1] == ["repos"]:
+            host, path = "github.com", path[1:3]
         if _listed(host, sites):
             return True
         tests = []

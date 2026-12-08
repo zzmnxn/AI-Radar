@@ -3,6 +3,9 @@ import json
 from radar.http import FetchError, Response
 from radar.research_gate import credibility
 from radar.research_select import ResearchSettings
+from radar.research_slice import _credible
+
+from test_research_verify import claim, event
 
 SETTINGS = ResearchSettings(
     official_sites=["openai.com"],
@@ -82,3 +85,28 @@ def test_user_threads_need_their_own_reaction():
         assert allow(url, stars=1000) is False, url
     url = "https://github.com/openai/codex/issues/1"
     assert allow(url, points=50, hit=url) is True
+
+
+def test_raw_and_api_github_urls_count_as_the_repository():
+    for url in (
+        "https://raw.githubusercontent.com/openai/codex/main/README.md",
+        "https://api.github.com/repos/openai/codex/releases/tags/v1",
+    ):
+        assert allow(url) is True, url
+
+
+def test_what_must_rest_on_a_credible_source_too():
+    official = "https://openai.com/index/x"
+    check = credibility(SETTINGS, get=api())
+
+    def results(*claims):
+        item = event(*claims)
+        item.members[0].finding.original_url = official
+        kept, dropped = _credible([item], check)
+        return len(kept), [reason for _, reason in dropped]
+
+    blog = "https://dev.to/a/post"
+    assert results(claim(url=blog)) == (0, ["not_credible"])
+    # Community talk may support other fields, and one credible `what` is enough.
+    assert results(claim(url=blog), claim(url=official)) == (1, [])
+    assert results(claim(url=official), claim("how", url=blog)) == (1, [])

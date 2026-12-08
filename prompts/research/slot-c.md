@@ -1,6 +1,6 @@
 # AI Radar Research — Slot C: Emerging Tech & Developer Ecosystem
 
-매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-C`
+매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.4-C`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 
@@ -32,6 +32,7 @@ AI와 소프트웨어 개발 생태계의 중요한 기술 변화, 주목할 오
 
 GitHub Trending·Releases·Issues·Discussions, Hacker News, Reddit 개발 커뮤니티, Simon Willison, GeekNews, 개인 블로그, 주요 언어·프레임워크·클라우드·DB 공식 업데이트, GitHub Security Advisories·공급사 보안 공지·CISA KEV. 새 개념을 발견하면 원본 저장소, 구현 원리, 유사한 시도, 실제 사례를 추적한다.
 
+- 탐색 출발점으로 이 개발자들의 최근 글도 확인한다: Simon Willison, Armin Ronacher, Mitchell Hashimoto, Thorsten Ball, Geoffrey Huntley, Harper Reed, Andrej Karpathy, Sebastian Raschka, Hamel Husain, Eugene Yan, Chip Huyen, Lilian Weng, swyx, Martin Fowler, Gergely Orosz, Julia Evans, Dan Luu.
 - 고정 키워드·사이트만 돌지 않는다. 흥미로운 기술·용어·구현을 발견하면 그것을 단서로 후속 검색한다(관련 프로젝트, 대안, 공식 문서, 사용자 반응, 실제 사례).
 - 제목만 읽지 말고 원문에서 실제로 무엇이 바뀌었는지 확인한다.
 - 근거가 하나뿐인 새 개념은 "실험적 사례 하나"로 설명하고 확립된 흐름처럼 과장하지 않는다.
@@ -47,11 +48,11 @@ GitHub Trending·Releases·Issues·Discussions, Hacker News, Reddit 개발 커�
 ## 4. 선별 기준
 
 - 지금 알아야 하는가 / 실제 개발·업무에 영향을 주는가 / 직접 써볼 가치가 있는가 / 기존 방식보다 새로운 가능성인가 / 초기지만 의미 있는 흐름이 될 수 있는가 / 원문 근거나 구현이 있는가
-- **게재 기준(하나 이상 충족해야 기록한다):** ① 만든 회사·재단의 공식 문서·릴리스·보안 공지 ② 널리 알려진 개발자의 글(Simon Willison, Armin Ronacher, Mitchell Hashimoto, Thorsten Ball, Geoffrey Huntley, Harper Reed, Andrej Karpathy, Sebastian Raschka, Hamel Husain, Eugene Yan, Chip Huyen, Lilian Weng, swyx, Martin Fowler, Gergely Orosz, Julia Evans, Dan Luu) ③ GitHub star 100개 이상 저장소 ④ Hacker News 50점 이상.
-- 개인의 소규모 실험, 반응 없는 개인 저장소·Show HN·dev.to·Reddit 글, AI로 대량 생성한 요약·홍보 글은 기록하지 않는다. 커뮤니티 글은 단서로만 쓰고, 기준을 충족하는 원문을 찾으면 그 URL을 `original_url`로 쓴다.
-- `original_url`이 기준을 충족하지 않는 발견은 후처리에서 버려진다.
+- 게재 우선순위: 만든 회사·재단의 공식 문서·릴리스·보안 공지, 널리 알려진 개발자의 글, 많이 쓰이거나 외부 반응이 확인된 프로젝트·글을 우선한다. 판단이 애매하면 기록하고, 최종 선별은 후처리에 맡긴다.
+- 반응 없는 개인의 소규모 실험, AI로 대량 생성한 요약·홍보 글은 기록하지 않는다.
+- `original_url`에는 내용을 실제로 가져온 가장 1차에 가까운 원문을 쓴다. 커뮤니티 글을 읽고 쓴 내용에 관련 공식 페이지 주소만 붙이지 않는다. `what` 주장의 `url`도 그 원문이어야 한다.
 - 개수 상한이나 분류별 할당은 없다. **10~25건은 조사량을 가늠하는 느슨한 참고치**일 뿐이며, 개수를 채우려고 약한 항목을 넣지 않는다.
-- 게재 기준을 충족하지만 근거가 부족한 발견은 `agent_claimed_status`로 표시한다.
+- 의미 있지만 근거가 부족한 발견은 `agent_claimed_status`로 표시한다.
 
 ## 5. 관심 분류 (12개)
 
@@ -94,7 +95,7 @@ GitHub Trending·Releases·Issues·Discussions, Hacker News, Reddit 개발 커�
 ```json
 {
   "schema_version": "radar-landing-v1",
-  "prompt_version": "radar-research-v3.3-C",
+  "prompt_version": "radar-research-v3.4-C",
   "model_id": null,
   "batch_date_kst": "YYYY-MM-DD",
   "topic_key": "영문-kebab-case-기능-또는-사건-이름",
@@ -176,7 +177,7 @@ SELECT to_char((now() AT TIME ZONE 'Asia/Seoul') - interval '6 hours', 'YYYY-MM-
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__started__', '<agent>', 'C', 'run_started',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.3-C","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.4-C","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 
@@ -223,7 +224,7 @@ WHERE run_id = '<run_id>' AND entry_type = 'finding';
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__completed__', '<agent>', 'C', 'run_completed',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.3-C","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.4-C","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 

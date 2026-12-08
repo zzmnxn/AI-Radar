@@ -67,11 +67,22 @@ def _priority(event):
     )
 
 
+def _member_passes(finding, allow):
+    """The original and at least one source of `what` must both be credible."""
+    original = allow(finding.original_url)
+    if original is False:
+        return False
+    what = [allow(c.url) for c in finding.claims if c.field == "what"]
+    if True in what:
+        return original
+    return None if None in what else False
+
+
 def _credible(events, allow):
     """Keep only credible members; return (events, [(event, reason) dropped])."""
     kept, dropped = [], []
     for event in events:
-        results = [(m, allow(m.finding.original_url)) for m in event.members]
+        results = [(m, _member_passes(m.finding, allow)) for m in event.members]
         members = [m for m, passed in results if passed]
         if members:
             kept.append(event.model_copy(update={"members": members}))
