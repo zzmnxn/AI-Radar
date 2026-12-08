@@ -15,7 +15,11 @@ NOW = datetime(2026, 11, 29, 16, 7, tzinfo=timezone.utc)  # 11-30 01:07 KST
 def run(data, now=NOW, **changes):
     load, evaluator, fetch = demo_research(now)
     options = dict(
-        load=load, evaluator=evaluator, fetch=fetch, settings=ResearchSettings()
+        load=load,
+        evaluator=evaluator,
+        fetch=fetch,
+        settings=ResearchSettings(),
+        allow=lambda url: True,
     )
     return run_research(data, now, **options | changes)
 
@@ -190,3 +194,19 @@ def test_run_report_explanation_metrics(tmp_path):
     assert stats["finding_explanation_coverage"] == 1.0
     assert stats["card_explanation_median_chars"] == 13
     assert briefing(tmp_path, manifest).cards[0].explanation.what_is == "로컬 검색"
+
+
+def test_uncredible_events_publish_a_quiet_day_before_any_judging(tmp_path):
+    stats = {}
+    manifest = run(tmp_path, allow=lambda url: False, stats=stats)
+    assert manifest.last_run.outcome == "ok"
+    assert briefing(tmp_path, manifest).cards == []
+    assert stats["rejected"] == {"not_credible": 1}
+
+
+def test_unchecked_sources_fail_instead_of_looking_quiet(tmp_path):
+    manifest = run(tmp_path, allow=lambda url: None)
+    assert (manifest.last_run.outcome, manifest.last_run.failed_stage) == (
+        "failed",
+        "verify",
+    )

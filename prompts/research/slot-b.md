@@ -1,6 +1,6 @@
 # AI Radar Research — Slot B: Community & Real-World Workflows
 
-매일 23:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.2-B`
+매일 23:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-B`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 
@@ -36,7 +36,7 @@ Reddit(r/ClaudeCode, r/ClaudeAI, r/ChatGPTCoding, r/ChatGPT, r/LocalLLaMA 등), 
 - 고정 키워드·사이트만 돌지 않는다. 흥미로운 기술·용어·구현을 발견하면 그것을 단서로 후속 검색한다(관련 프로젝트, 대안, 공식 문서, 사용자 반응, 실제 사례).
 - 제목만 읽지 말고 원문에서 실제로 무엇이 바뀌었는지 확인한다.
 - 글쓴이가 **실제로 구현·사용한 것**과 아이디어 제안을 구분한다.
-- 추천 수나 인기만으로 가치를 판단하지 않는다. 어떤 문제를 어떤 과정으로 해결했는지가 핵심이다.
+- 게재 기준(§4)을 충족한 것 중에서는 추천 수보다 어떤 문제를 어떤 과정으로 해결했는지가 핵심이다.
 - 같은 도구라도 서로 다른 유용한 워크플로면 별도 발견으로 기록한다.
 
 ## 3. 조사 기간 (KST)
@@ -48,9 +48,11 @@ Reddit(r/ClaudeCode, r/ClaudeAI, r/ChatGPTCoding, r/ChatGPT, r/LocalLLaMA 등), 
 ## 4. 선별 기준
 
 - 지금 알아야 하는가 / 실제 개발·업무에 영향을 주는가 / 직접 써볼 가치가 있는가 / 기존 방식보다 새로운 가능성인가 / 초기지만 의미 있는 흐름이 될 수 있는가 / 원문 근거나 구현이 있는가
-- 새로움·유명세·즉시 활용 가능성을 일률적인 통과 조건으로 쓰지 않는다.
+- **게재 기준(하나 이상 충족해야 기록한다):** ① 만든 회사·재단의 공식 문서·릴리스·보안 공지 ② 널리 알려진 개발자의 글(Simon Willison, Armin Ronacher, Mitchell Hashimoto, Thorsten Ball, Geoffrey Huntley, Harper Reed, Andrej Karpathy, Sebastian Raschka, Hamel Husain, Eugene Yan, Chip Huyen, Lilian Weng, swyx, Martin Fowler, Gergely Orosz, Julia Evans, Dan Luu) ③ GitHub star 100개 이상 저장소 ④ Hacker News 50점 이상.
+- 개인의 소규모 실험, 반응 없는 개인 저장소·Show HN·dev.to·Reddit 글, AI로 대량 생성한 요약·홍보 글은 기록하지 않는다. 커뮤니티 글은 단서로만 쓰고, 기준을 충족하는 원문을 찾으면 그 URL을 `original_url`로 쓴다.
+- `original_url`이 기준을 충족하지 않는 발견은 후처리에서 버려진다.
 - 개수 상한이나 분류별 할당은 없다. **10~25건은 조사량을 가늠하는 느슨한 참고치**일 뿐이며, 개수를 채우려고 약한 항목을 넣지 않는다.
-- 근거가 부족하지만 의미 있는 발견은 버리지 말고 `agent_claimed_status`로 표시한다.
+- 게재 기준을 충족하지만 근거가 부족한 발견은 `agent_claimed_status`로 표시한다.
 
 ## 5. 관심 분류 (12개)
 
@@ -93,7 +95,7 @@ Reddit(r/ClaudeCode, r/ClaudeAI, r/ChatGPTCoding, r/ChatGPT, r/LocalLLaMA 등), 
 ```json
 {
   "schema_version": "radar-landing-v1",
-  "prompt_version": "radar-research-v3.2-B",
+  "prompt_version": "radar-research-v3.3-B",
   "model_id": null,
   "batch_date_kst": "YYYY-MM-DD",
   "topic_key": "영문-kebab-case-기능-또는-사건-이름",
@@ -175,7 +177,7 @@ SELECT to_char((now() AT TIME ZONE 'Asia/Seoul') - interval '6 hours', 'YYYY-MM-
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__started__', '<agent>', 'B', 'run_started',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.2-B","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.3-B","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 
@@ -222,7 +224,7 @@ WHERE run_id = '<run_id>' AND entry_type = 'finding';
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__completed__', '<agent>', 'B', 'run_completed',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.2-B","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.3-B","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 

@@ -67,6 +67,21 @@ def _priority(event):
     )
 
 
+def _credible(events, allow):
+    """Keep only credible members; return (events, [(event, reason) dropped])."""
+    kept, dropped = [], []
+    for event in events:
+        results = [(m, allow(m.finding.original_url)) for m in event.members]
+        members = [m for m, passed in results if passed]
+        if members:
+            kept.append(event.model_copy(update={"members": members}))
+        else:
+            unknown = any(passed is None for _, passed in results)
+            reason = "credibility_unchecked" if unknown else "not_credible"
+            dropped.append((event, reason))
+    return kept, dropped
+
+
 def _coverage(batch):
     def runs(rows):
         return [AgentRun(agent=r.agent, slot=r.slot) for r in rows]
@@ -99,6 +114,7 @@ def run_research(
     evaluator,
     fetch,
     settings,
+    allow,
     force=False,
     stats=None,
 ):
@@ -107,10 +123,10 @@ def run_research(
     staging.mkdir(parents=True, exist_ok=True)
     with (staging / "publish.lock").open("a") as lock:
         flock(lock, LOCK_EX)
-        return _run(data, now, load, evaluator, fetch, settings, force, stats)
+        return _run(data, now, load, evaluator, fetch, settings, allow, force, stats)
 
 
-def _run(data, now, load, evaluator, fetch, settings, force, stats):
+def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
     def enter(name):
         stats["stage"] = name
         injection(name)
@@ -191,19 +207,42 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
         observed_ids=sorted(e.event_id for e in events),
     )
 
+    # Before trends and verification: dropped events cost no model calls.
+    fresh, dropped = _credible(fresh, allow)
+    unchecked = sum(reason == "credibility_unchecked" for _, reason in dropped)
+    dropped_ids = {event.event_id for event, _ in dropped}
+    stats["dropped_urls"] = sorted(
+        str(m.finding.original_url) for e, _ in dropped for m in e.members
+    )
+
     emerging = record_research_trends(
         data / "state/research_trends",
         day,
-        events,
+        [e for e in events if e.event_id not in dropped_ids],
         coverage.runs_seen,
         evaluator.concepts,
+        allow,
     )
 
     check = verifier(
         evaluator.judge, now=now, max_fetches=settings.max_fetches, fetch=fetch
     )
     items, records = [], []
-    rejected, failures, deferred = Counter(), Counter(), 0
+    rejected, failures, deferred = (
+        Counter(reason for _, reason in dropped),
+        Counter(),
+        0,
+    )
+    for event, reason in dropped:
+        records.append(
+            dict(
+                event_id=event.event_id,
+                revision=event.revision,
+                entry_keys=[m.entry_key for m in event.members],
+                rejection=reason,
+                urls=[str(m.finding.original_url) for m in event.members],
+            )
+        )
     for index, event in enumerate(fresh):
         enter("verify")
         checked = check(event)
@@ -261,7 +300,7 @@ def _run(data, now, load, evaluator, fetch, settings, force, stats):
     for reason, count in sorted((rejected + failures).items()):
         summary += f" {reason}={count}"
     # Nothing verified is a quiet day; nothing processed because of us is a failure.
-    if not cards and (deferred or failures):
+    if not cards and (deferred or failures or unchecked):
         return finish("failed", "budget" if deferred else "verify", message=summary)
 
     enter("select")

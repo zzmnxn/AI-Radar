@@ -42,7 +42,7 @@ def _reference(event):
     )
 
 
-def record_research_trends(directory, day, events, active_runs, concepts):
+def record_research_trends(directory, day, events, active_runs, concepts, allow=None):
     """Store the day's concepts and return the briefing's emerging list."""
     try:
         found = concepts([(e.event_id, e.members[0].finding.title) for e in events])
@@ -89,5 +89,11 @@ def record_research_trends(directory, day, events, active_runs, concepts):
                         sources.update(
                             (i, past.refs[i]) for i in row.event_ids if i in past.refs
                         )
-        result.sources.extend(sources[key] for key in sorted(sources))
-    return results
+        result.sources.extend(
+            sources[key]
+            for key in sorted(sources)
+            # Older history was stored before the credibility gate.
+            if allow is None or allow(sources[key].url)
+        )
+    # A concept with no credible evidence left is not shown.
+    return [r for r in results if allow is None or r.sources]

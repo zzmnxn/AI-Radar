@@ -40,6 +40,7 @@ from .publish import (
     reset_stage,
     transaction,
 )
+from .research_gate import credibility
 from .research_select import load_research_settings
 from .research_slice import run_research
 from .slice import validate_snapshot
@@ -183,6 +184,8 @@ def _run_command(arguments, data):
                 if arguments.no_llm:
                     load, model, fetch = demo_research(now)
                     settings = load_research_settings(arguments.merge_config)
+                    # The offline preview has no outside reaction to look up.
+                    allow = lambda url: True  # noqa: E731
                 else:
                     required = (
                         *MODEL_SETTINGS.values(),
@@ -204,6 +207,7 @@ def _run_command(arguments, data):
                     )
                     budget_before = evaluator.budget_state()
                     load, model, fetch = _load_research, evaluator, enrich
+                    allow = credibility(settings)
                 manifest = run_research(
                     stage,
                     now,
@@ -211,6 +215,7 @@ def _run_command(arguments, data):
                     evaluator=model,
                     fetch=fetch,
                     settings=settings,
+                    allow=allow,
                     force=arguments.force,
                     stats=stats,
                 )

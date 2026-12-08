@@ -24,6 +24,12 @@ class ResearchSettings(Contract):
     must_know_score: float = Field(default=75, ge=0, le=100)
     allow_partial_why: bool = True
     max_fetches: int = Field(default=200, ge=1)
+    # Credibility gate: a listed source, or this much outside reaction.
+    min_stars: int = Field(default=100, ge=0)
+    min_hn_points: int = Field(default=50, ge=0)
+    official_sites: list[str] = Field(default_factory=list)
+    official_github_owners: list[str] = Field(default_factory=list)
+    trusted_sites: list[str] = Field(default_factory=list)
 
 
 def load_research_settings(directory: Path) -> ResearchSettings:

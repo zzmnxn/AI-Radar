@@ -60,3 +60,21 @@ def test_history_carries_over_days_and_failure_adds_nothing(tmp_path):
 
     later = DAY + timedelta(days=30)
     assert record_research_trends(tmp_path, later, items, 6, broken) == []
+
+
+def test_evidence_links_pass_the_same_credibility_gate(tmp_path):
+    items = events()
+    tagged = other_host(items)
+
+    def concepts(titles):
+        return {e.event_id: ["agent skills"] for e in tagged}
+
+    def only_openai(url):
+        return "openai/" in str(url)
+
+    (found,) = record_research_trends(tmp_path, DAY, items, 6, concepts, only_openai)
+    assert [s.org for s in found.sources] == ["openai"]
+    nothing = record_research_trends(
+        tmp_path, DAY, items, 6, concepts, lambda url: False
+    )
+    assert nothing == []

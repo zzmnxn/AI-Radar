@@ -9,3 +9,97 @@ research:
   must_know_score: 75
   allow_partial_why: true
   max_fetches: 200
+  # Only these originals are published: an official or trusted site, an official
+  # GitHub owner, a repository with min_stars, or a Hacker News story with
+  # min_hn_points. Add a site here when a good source is being dropped.
+  min_stars: 100
+  min_hn_points: 50
+  official_sites:
+    - openai.com
+    - anthropic.com
+    - claude.com
+    - modelcontextprotocol.io
+    - github.blog
+    - blog.github.com
+    - docs.github.com
+    - blog.google
+    - developers.google.com
+    - workspace.google.com
+    - cloud.google.com
+    - ai.google.dev
+    - developers.googleblog.com
+    - antigravity.google
+    - microsoft.com
+    - code.visualstudio.com
+    - aws.amazon.com
+    - cloudflare.com
+    - vercel.com
+    - nextjs.org
+    - docs.nvidia.com
+    - developer.nvidia.com
+    - cursor.com
+    - zed.dev
+    - opencode.ai
+    - jetbrains.com
+    - notion.com
+    - neon.com
+    - tailscale.com
+    - mistral.ai
+    - ai.meta.com
+    - x.ai
+    - deepseek.com
+    - python.org
+    - nodejs.org
+    - go.dev
+    - rust-lang.org
+    - rustfoundation.org
+    - postgresql.org
+    - kubernetes.io
+    - istio.io
+    - pnpm.io
+    - docs.npmjs.com
+    - jenkins.io
+    - docs.gitlab.com
+    - advisories.gitlab.com
+    - access.redhat.com
+    - openwall.com
+    - nvd.nist.gov
+    - cisa.gov
+    - zerodayinitiative.com
+  official_github_owners:
+    - openai
+    - anthropics
+    - modelcontextprotocol
+    - google
+    - google-gemini
+    - google-antigravity
+    - microsoft
+    - github
+    - aws
+    - cloudflare
+    - vercel
+    - NVIDIA
+    - QwenLM
+    - deepseek-ai
+    - meta-llama
+    - mistralai
+  trusted_sites:
+    - simonwillison.net
+    - lucumr.pocoo.org
+    - mitchellh.com
+    - registerspill.thorstenball.com
+    - ghuntley.com
+    - harper.blog
+    - karpathy.github.io
+    - sebastianraschka.com
+    - hamel.dev
+    - eugeneyan.com
+    - huyenchip.com
+    - lilianweng.github.io
+    - latent.space
+    - swyx.io
+    - martinfowler.com
+    - newsletter.pragmaticengineer.com
+    - blog.pragmaticengineer.com
+    - jvns.ca
+    - danluu.com
