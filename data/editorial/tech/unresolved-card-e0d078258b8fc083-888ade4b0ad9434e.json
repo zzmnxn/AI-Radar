@@ -1,13 +1,13 @@
 {
   "articles": [
     {
-      "card_id": "card_490471b3aff9d7de",
+      "card_id": "card_e0d078258b8fc083",
       "date": "2026-12-08",
       "relation": "first_coverage"
     }
   ],
   "canonical_url": null,
-  "display_name": "MCP Inspector 터미널 출력 제어문자 이스케이프 패치",
+  "display_name": "MCP Inspector 서버 제어문자 출력 패치",
   "first_seen_on": "2026-12-08",
   "last_seen_on": "2026-12-08",
   "related": [],
@@ -19,7 +19,7 @@
     "claim_ids": [
       "f:c2241331b421267d7e7baa693f1e1d5a#0"
     ],
-    "text": "MCP Inspector가 CLI·TUI에서 서버가 보낸 제어문자를 이스케이프해 출력이 섞이지 않도록 바꿨다."
+    "text": "MCP Inspector가 CLI·TUI 출력에 섞일 수 있는 서버 제어문자를 이스케이프하도록 수정됐다."
   },
-  "technology_id": "unresolved:card_490471b3aff9d7de"
+  "technology_id": "unresolved:card_e0d078258b8fc083"
 }

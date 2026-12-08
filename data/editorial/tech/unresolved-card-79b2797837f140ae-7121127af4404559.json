@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_79b2797837f140ae",
+      "date": "2026-12-08",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "MCP git 서버, 저장소 설정 실행 취약점 수정",
+  "first_seen_on": "2026-12-08",
+  "last_seen_on": "2026-12-08",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-3r4g-w7c3-fqrx"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:8eefc41719af2cc6bc6439e7b096c4eb#0"
+    ],
+    "text": "mcp-server-git에서 저장소의 gpg.program이 git_merge와 git_branch를 통해 실행되던 문제가 수정됐다."
+  },
+  "technology_id": "unresolved:card_79b2797837f140ae"
+}

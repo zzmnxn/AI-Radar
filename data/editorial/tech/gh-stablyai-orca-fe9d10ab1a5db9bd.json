@@ -6,13 +6,13 @@
       "relation": "first_coverage"
     },
     {
-      "card_id": "card_26878e1a64030fb5",
+      "card_id": "card_ba7c22d8d69909ee",
       "date": "2026-12-08",
       "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/stablyai/orca",
-  "display_name": "Orca, 멀티 저장소 작업공간과 파일 되감기 추가",
+  "display_name": "Orca, 멀티 저장소 워크트리 작업공간 지원",
   "first_seen_on": "2026-11-30",
   "last_seen_on": "2026-12-08",
   "related": [
@@ -22,8 +22,8 @@
         "https://github.com/stablyai/orca",
         "https://orca.dev/"
       ],
-      "relation_id": "identity-192a81e5b856b638",
-      "source_id": "card_26878e1a64030fb5",
+      "relation_id": "identity-6f9a3689be81e801",
+      "source_id": "card_ba7c22d8d69909ee",
       "status": "verified",
       "target_id": "card_bcb8f409a7e1656b",
       "type": "rediscovery"
@@ -33,14 +33,13 @@
   "sources": [
     "https://github.com/stablyai/orca/releases/tag/v1.4.281",
     "https://orca.dev/changelog/1-4-281",
-    "https://github.com/stablyai/orca/releases/tag/v1.4.292",
-    "https://github.com/stablyai/orca/pull/57132"
+    "https://github.com/stablyai/orca/releases/tag/v1.4.292"
   ],
   "summary": {
     "claim_ids": [
       "f:80e0f6fb241b3efeb6d130a890da4cc1#0"
     ],
-    "text": "Orca에서 여러 독립 Git 저장소가 있는 폴더를 한 프로젝트로 등록할 수 있게 됐다."
+    "text": "Orca에서 여러 독립 Git 저장소가 있는 폴더를 하나의 프로젝트로 등록할 수 있다."
   },
   "technology_id": "gh:stablyai/orca"
 }

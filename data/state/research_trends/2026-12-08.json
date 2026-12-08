@@ -1,41 +1,83 @@
 {
-  "active_sources": 3,
+  "active_sources": 6,
   "date": "2026-12-08",
   "refs": {
-    "res_1fbb9f905019a800": {
-      "event_id": "res_1fbb9f905019a800",
-      "org": "elsehow",
+    "res_00e78da30a5a6c71": {
+      "event_id": "res_00e78da30a5a6c71",
+      "org": "anthropics",
       "published_at": null,
-      "title": "cos-kit(Show HN): '비서실장' 에이전트가 하위 에이전트에 위임하고 SQLite FTS5 추가 전용 로그를 기억으로 쓰는 도구 (MIT)",
-      "url": "https://github.com/elsehow/cos-kit"
+      "title": "Claude Code 2.1.339: Remote Control이 기본으로 켜지기 전에 터미널에서 먼저 묻고, 하위 폴더 선택·실시간 출력 보기 추가",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
     },
-    "res_2d1bc89397a22900": {
-      "event_id": "res_2d1bc89397a22900",
-      "org": "weavon",
+    "res_115347a3d87dfe3a": {
+      "event_id": "res_115347a3d87dfe3a",
+      "org": "anthropics",
       "published_at": null,
-      "title": "Weavon의 TeX 설치 없는 내장 PDF 엔진",
-      "url": "https://github.com/weavon/weavon/releases/tag/v0.2.0"
+      "title": "Claude Code 2.1.339 수정: 작업이 저장된 worktree가 삭제되던 문제와 반복 예약 작업의 누락·중복 실행",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
     },
-    "res_3adc71f64375b089": {
-      "event_id": "res_3adc71f64375b089",
-      "org": "stepsecurity.io",
+    "res_13c37cc9ce3457d8": {
+      "event_id": "res_13c37cc9ce3457d8",
+      "org": "anthropics",
       "published_at": null,
-      "title": "가짜 MCP 서버 MIOU 후속: 로더를 담은 저장소 910개가 여전히 공개, MCP 디렉터리 상위에도 노출",
-      "url": "https://www.stepsecurity.io/blog/miou-malicious-mcp-servers-after-disclosure"
+      "title": "Claude Code 2.1.339: /plugin install이 확인 화면 없이 바로 설치되고, 열린 세션이 새 플러그인을 자동 로드",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
     },
-    "res_4107d1d095e6dd16": {
-      "event_id": "res_4107d1d095e6dd16",
-      "org": "emergent.sh",
+    "res_1650433937894241": {
+      "event_id": "res_1650433937894241",
+      "org": "anthropics",
       "published_at": null,
-      "title": "후속: gemini-2.5-pro→3.8 Flash, 2.5-flash→3.5 Flash-Lite 자동 라우팅이 12/1 시행됐다는 근거 추가 (공식 문서 최신본은 직접 확인 못 함)",
-      "url": "https://emergent.sh/news/gemini-2-5-pro-flash-retired-rerouted-gemini"
+      "title": "Claude Code에서 실행 중인 Skill을 백그라운드로 분리",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
     },
-    "res_44c69a6f6ea591b6": {
-      "event_id": "res_44c69a6f6ea591b6",
-      "org": "gist.github.com",
+    "res_2275f71b51ac5373": {
+      "event_id": "res_2275f71b51ac5373",
+      "org": "anthropics",
       "published_at": null,
-      "title": "LLM이 만든 UI의 8가지 냄새와 에이전트 규칙: CLAUDE.md·AGENTS.md에 옮겨 쓸 수 있는 목록",
-      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb"
+      "title": "Claude Code 2.1.339 훅 설정 점검: 회사 프록시+Bash 샌드박스면 HTTP 훅 호스트를 허용 목록에, Windows는 긴 temp 경로도 규칙에",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    "res_26b7ef8acd00b85b": {
+      "event_id": "res_26b7ef8acd00b85b",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "도구 입력을 고치는 훅·mod 주의: auto mode 서버 검사 뒤에 입력이 바뀌면 판정 없이 거부될 수 있음",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    "res_30bd91d43b4563f9": {
+      "event_id": "res_30bd91d43b4563f9",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Inspector 웹 UI에서 이벤트 웹훅 수신과 확인",
+      "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.18.0"
+    },
+    "res_3355a6bfd7dc0777": {
+      "event_id": "res_3355a6bfd7dc0777",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code mods: 모델 호출에 messages·tools·from 옵션 — 대화의 캐시된 앞부분에서 이어 호출",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    "res_43947245041f0051": {
+      "event_id": "res_43947245041f0051",
+      "org": "ibelick",
+      "published_at": null,
+      "title": "ibelick/skills: UI 감사·DESIGN.md 생성·접근성 수정·세션 요약 릴 등 에이전트 스킬 13종 (MIT)",
+      "url": "https://github.com/ibelick/skills"
+    },
+    "res_4b0c5fe8fadc9e91": {
+      "event_id": "res_4b0c5fe8fadc9e91",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca가 여러 Git 저장소에 걸친 워크트리를 한 작업 공간으로 묶음",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.292"
+    },
+    "res_4b3f48ac1dd7f626": {
+      "event_id": "res_4b3f48ac1dd7f626",
+      "org": "vercel-labs",
+      "published_at": null,
+      "title": "Vercel Labs tui가 실행 중인 터미널 앱에 MCP 조작 인터페이스 추가",
+      "url": "https://github.com/vercel-labs/tui/blob/main/CHANGELOG.md#020"
     },
     "res_4f40ca31b7546408": {
       "event_id": "res_4f40ca31b7546408",
@@ -44,89 +86,124 @@
       "title": "Dex가 단계 결과를 저장해 작업을 다음 단계부터 재개",
       "url": "https://github.com/superdurable/dex"
     },
-    "res_6784f1f7e2b5a4a9": {
-      "event_id": "res_6784f1f7e2b5a4a9",
-      "org": "vercel-labs",
+    "res_51f437e6f48ec264": {
+      "event_id": "res_51f437e6f48ec264",
+      "org": "martinfowler.com",
       "published_at": null,
-      "title": "Vercel Labs tui의 TypeScript 터미널 앱 네이티브 빌드",
-      "url": "https://github.com/vercel-labs/tui/blob/main/CHANGELOG.md#020"
+      "title": "Fowler Fragments(12/5): 범용 '소프트웨어 공장'보다 문제 맞춤 하네스 — 중요한 품질을 에이전트가 읽는 피드백으로",
+      "url": "https://martinfowler.com/fragments/2026-12-05.html"
     },
-    "res_703064fa065a3e2d": {
-      "event_id": "res_703064fa065a3e2d",
-      "org": "dev.to",
+    "res_52b06585501eec66": {
+      "event_id": "res_52b06585501eec66",
+      "org": "modelcontextprotocol",
       "published_at": null,
-      "title": "AI 기억을 저장소에 두기: 작업 로그·CHANGELOG·HANDOFF.md와 '여기까지' 한마디로 도는 마무리 스킬",
-      "url": "https://dev.to/aws-builders/keeping-your-ais-memory-in-the-repository-work-logs-and-commits-that-let-work-continue-when-the-2oa8"
+      "title": "MCP Inspector의 서버 제어문자 출력 패치",
+      "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2mr9-588x-f57x"
     },
-    "res_78bc91350f9c585d": {
-      "event_id": "res_78bc91350f9c585d",
-      "org": "dev.to",
+    "res_550b58ed44ce72c8": {
+      "event_id": "res_550b58ed44ce72c8",
+      "org": "cursor.com",
       "published_at": null,
-      "title": "이슈 하나를 구현·리뷰·검증 3세션이 메시지로 넘기는 구성: 기록은 PR에, 되돌리기는 최대 3회, 오류 화면은 여전히 놓침",
-      "url": "https://dev.to/kompiro/my-agent-sessions-now-hand-work-to-each-other-their-checks-still-miss-the-error-paths-karasu-d16"
+      "title": "Cursor Cloud Agents에 Slack·Teams·GitHub에서 동료가 작업 중 개입하는 협업 기능 추가",
+      "url": "https://cursor.com/changelog#multiplayer-agents-everywhere-you-work"
     },
-    "res_795a885b41bef9b2": {
-      "event_id": "res_795a885b41bef9b2",
-      "org": "alt.security",
+    "res_5d8d7c156a5aebec": {
+      "event_id": "res_5d8d7c156a5aebec",
+      "org": "openai",
+      "published_at": "2026-12-04T02:05:00Z",
+      "title": "Codex CLI가 서명된 원격 플러그인의 무결성을 압축 해제 전에 검증",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+    },
+    "res_5f45f6bc854af701": {
+      "event_id": "res_5f45f6bc854af701",
+      "org": "aws",
       "published_at": null,
-      "title": "AWS API MCP Server CVE-2026-115413: 다른 앱용 OAuth 토큰을 받아들임 — 1.6.0 업데이트 후 audience 설정까지 필요",
-      "url": "https://alt.security/blog/mcp-turns-two"
+      "title": "AWS credsd(프리릴리스): 장기 비밀은 데몬이 봉인하고 에이전트에는 단기 자격 증명만 내주는 로컬 데몬 (Apache-2.0)",
+      "url": "https://github.com/aws/credential-daemon"
     },
-    "res_7e6dca3916bf8251": {
-      "event_id": "res_7e6dca3916bf8251",
-      "org": "vercel-labs",
+    "res_72dc96b17697abe3": {
+      "event_id": "res_72dc96b17697abe3",
+      "org": "vercel.com",
       "published_at": null,
-      "title": "Vercel Labs tui가 실행 중인 터미널 앱에 MCP 조작 인터페이스 추가",
-      "url": "https://github.com/vercel-labs/tui/blob/main/CHANGELOG.md#020"
+      "title": "Vercel Observability의 MCP 서버 모니터링(공개 베타): 도구별 호출량·실패 원인·지연·클라이언트를 OpenTelemetry로 확인",
+      "url": "https://vercel.com/changelog/monitor-mcp-servers-in-vercel-observability"
     },
-    "res_82c5fd90555524c4": {
-      "event_id": "res_82c5fd90555524c4",
+    "res_75fb543e790b7c3a": {
+      "event_id": "res_75fb543e790b7c3a",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Copilot Fusion이 작업 단계별 모델·검토 흐름을 선택",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/"
+    },
+    "res_86b36c9f32ba2e16": {
+      "event_id": "res_86b36c9f32ba2e16",
+      "org": "oleksgorpynich.com",
+      "published_at": null,
+      "title": "드론 실험의 하네스 패턴: 모델은 도구만 호출하고 안전 가드·완료 판정기는 바깥에, 비멱등 동작은 재시도 금지",
+      "url": "https://oleksgorpynich.com/blog/claude-drone"
+    },
+    "res_8ef6c7ee4c5281e3": {
+      "event_id": "res_8ef6c7ee4c5281e3",
+      "org": "aws.amazon.com",
+      "published_at": null,
+      "title": "AWS Credential Daemon(credsd) 프리뷰: 평문 ~/.aws 키 대신 로컬 데몬이 에이전트·CLI에 단기 자격 증명 발급 (Apache-2.0)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-credential-daemon/"
+    },
+    "res_94578bc9f1cadd3e": {
+      "event_id": "res_94578bc9f1cadd3e",
+      "org": "developers.notion.com",
+      "published_at": null,
+      "title": "Notion MCP: notion-query-multiple-data-sources 폐기 — notion-query-data-sources의 SQL 모드로 이전",
+      "url": "https://developers.notion.com/page/changelog"
+    },
+    "res_a250c58d4d45f815": {
+      "event_id": "res_a250c58d4d45f815",
       "org": "modelcontextprotocol",
       "published_at": null,
       "title": "MCP 공식 git 서버 mcp-server-git 2026.12.5: 클론한 저장소의 설정만으로 코드가 실행되던 Critical 5건 포함 권고 20건 수정",
       "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
     },
-    "res_a9d4ebd77015770a": {
-      "event_id": "res_a9d4ebd77015770a",
-      "org": "notebookcheck.net",
+    "res_bb47cfc44a52611e": {
+      "event_id": "res_bb47cfc44a52611e",
+      "org": "vercel.com",
       "published_at": null,
-      "title": "Claude Code의 'Claude가 쓰는 피드백 초안'은 기본 켜짐: 토큰 소모·대화 전문 첨부 기본값과 끄는 법",
-      "url": "https://www.notebookcheck.net/Claude-Code-is-spending-your-tokens-writing-bug-reports-about-itself-and-it-s-on-by-default.1470412.0.html"
+      "title": "AI SDK 7.1: 코딩 하네스 어댑터 5종, 지연 로딩 toolSearch, 실행 중 지시 개입(steering), code mode",
+      "url": "https://vercel.com/blog/ai-sdk-7-1"
     },
-    "res_b4582d02c40ac05e": {
-      "event_id": "res_b4582d02c40ac05e",
-      "org": "stablyai",
-      "published_at": null,
-      "title": "Orca가 여러 Git 저장소에 걸친 워크트리를 한 작업 공간으로 묶음",
-      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.292"
+    "res_c4cc2372fc508bfa": {
+      "event_id": "res_c4cc2372fc508bfa",
+      "org": "vercel.com",
+      "published_at": "2026-12-08T00:00:00+09:00",
+      "title": "Vercel Workflow SDK가 여러 실행에 공유되는 내구성 rate limit 실험 기능 추가",
+      "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits"
     },
-    "res_c4142fdde54f2b79": {
-      "event_id": "res_c4142fdde54f2b79",
-      "org": "dev.to",
-      "published_at": null,
-      "title": "PermissionRequest 훅으로 '허용할까요?'에 코드로 답하기: 읽기 전용 git은 자동 허용, rm -rf는 거부",
-      "url": "https://dev.to/viswa_jagadeesan_cdcc69d3/claude-code-permissionrequest-hooks-answer-allow-this-from-your-own-code-31ag"
-    },
-    "res_cadc5848244b1b8f": {
-      "event_id": "res_cadc5848244b1b8f",
-      "org": "hatchery.build",
-      "published_at": null,
-      "title": "에이전트 메모리의 '쓴 교훈': 요약 저장소보다 원본 이벤트 로그를 SQL·FTS5로 검색하게 하는 편이 낫거나 비슷하다는 실험",
-      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
-    },
-    "res_ed5f997336025c3d": {
-      "event_id": "res_ed5f997336025c3d",
-      "org": "langchain.com",
-      "published_at": null,
-      "title": "에이전트 설계 패턴: 티켓 시스템을 명세·장기 상태·비동기 승인·에이전트 간 통신의 공용 층으로 (Harrison Chase)",
-      "url": "https://www.langchain.com/blog/unreasonable-effectiveness-of-ticketing-systems-for-agents"
-    },
-    "res_fd0bfb124bb30e80": {
-      "event_id": "res_fd0bfb124bb30e80",
+    "res_c51eef012d29eee8": {
+      "event_id": "res_c51eef012d29eee8",
       "org": "modelcontextprotocol",
       "published_at": null,
-      "title": "MCP Inspector 웹 UI에서 이벤트 웹훅 수신과 확인",
-      "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.18.0"
+      "title": "MCP 공식 filesystem·fetch·memory·everything 서버도 보안 수정 12건: 2.4.2 / 2026.12.5 / 2.2.3 / 2.4.1로 업데이트",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
+    },
+    "res_d6be3841b0476e27": {
+      "event_id": "res_d6be3841b0476e27",
+      "org": "vercel.com",
+      "published_at": "2026-12-07T00:00:00+09:00",
+      "title": "Vercel screen-relay로 샌드박스 데스크톱을 브라우저·MCP 채팅에 스트리밍",
+      "url": "https://vercel.com/changelog/stream-a-vercel-sandbox-desktop-to-your-browser-or-chat-client"
+    },
+    "res_db996bba41596014": {
+      "event_id": "res_db996bba41596014",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.339: auto mode 내장 안전 검사 종료 예고 경고 — 게이트웨이 사용자와 도구 입력을 고치는 훅은 점검 필요",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.339"
+    },
+    "res_f08fcb7df255c3d8": {
+      "event_id": "res_f08fcb7df255c3d8",
+      "org": "sidharthrajaram",
+      "published_at": null,
+      "title": "walle: 코딩 에이전트가 남긴 worktree·임시 클론·스냅샷을 검토 후 정리하는 macOS 로컬 도구·스킬 (MIT)",
+      "url": "https://github.com/sidharthrajaram/walle"
     },
     "res_fdb134df8a2b70d0": {
       "event_id": "res_fdb134df8a2b70d0",
@@ -134,230 +211,193 @@
       "published_at": null,
       "title": "Bytebase DBHub(DB용 MCP 서버) CVE-2026-136441, CVSS 9.8: SQL 파싱 기반 권한 판단 우회 — 12/5 기준 수정본 미확인",
       "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1067/"
+    },
+    "res_fdb8ba26ca188621": {
+      "event_id": "res_fdb8ba26ca188621",
+      "org": "mitchstares",
+      "published_at": null,
+      "title": "drawio-design: 에이전트가 편집 가능한 draw.io 파일로 아키텍처·ERD 등 52종 다이어그램을 그리는 스킬 (MIT)",
+      "url": "https://github.com/MitchStares/drawio-design"
     }
   },
   "rows": [
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_1fbb9f905019a800",
-        "res_78bc91350f9c585d",
-        "res_ed5f997336025c3d"
+        "res_51f437e6f48ec264",
+        "res_86b36c9f32ba2e16",
+        "res_bb47cfc44a52611e"
       ],
       "events": 3,
       "independent_orgs": 3,
       "kind": "concept",
       "orgs": [
-        "dev.to",
-        "elsehow",
-        "langchain.com"
+        "martinfowler.com",
+        "oleksgorpynich.com",
+        "vercel.com"
       ],
-      "tag": "agent coordination"
+      "tag": "agent harness"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_4107d1d095e6dd16"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "emergent.sh"
-      ],
-      "tag": "automatic routing"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_2d1bc89397a22900"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "weavon"
-      ],
-      "tag": "embedded pdf engine"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_1fbb9f905019a800",
-        "res_703064fa065a3e2d",
-        "res_cadc5848244b1b8f"
+        "res_1650433937894241",
+        "res_43947245041f0051",
+        "res_fdb8ba26ca188621"
       ],
       "events": 3,
       "independent_orgs": 3,
       "kind": "concept",
       "orgs": [
-        "dev.to",
-        "elsehow",
-        "hatchery.build"
+        "anthropics",
+        "ibelick",
+        "mitchstares"
       ],
-      "tag": "event log memory"
+      "tag": "background skills"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_fd0bfb124bb30e80"
+        "res_550b58ed44ce72c8",
+        "res_bb47cfc44a52611e"
       ],
-      "events": 1,
-      "independent_orgs": 1,
+      "events": 2,
+      "independent_orgs": 2,
       "kind": "concept",
       "orgs": [
-        "modelcontextprotocol"
+        "cursor.com",
+        "vercel.com"
       ],
-      "tag": "event webhook"
+      "tag": "collaborative intervention"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_a9d4ebd77015770a"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "notebookcheck.net"
-      ],
-      "tag": "feedback draft"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_6784f1f7e2b5a4a9"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "vercel-labs"
-      ],
-      "tag": "native build"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_795a885b41bef9b2"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "alt.security"
-      ],
-      "tag": "oauth audience"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_c4142fdde54f2b79"
-      ],
-      "events": 1,
-      "independent_orgs": 1,
-      "kind": "concept",
-      "orgs": [
-        "dev.to"
-      ],
-      "tag": "permission request"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_3adc71f64375b089",
-        "res_795a885b41bef9b2",
-        "res_82c5fd90555524c4"
+        "res_2275f71b51ac5373",
+        "res_26b7ef8acd00b85b",
+        "res_db996bba41596014"
       ],
       "events": 3,
-      "independent_orgs": 3,
-      "kind": "concept",
-      "orgs": [
-        "alt.security",
-        "modelcontextprotocol",
-        "stepsecurity.io"
-      ],
-      "tag": "prompt injection"
-    },
-    {
-      "active_sources": 3,
-      "date": "2026-12-08",
-      "event_ids": [
-        "res_b4582d02c40ac05e"
-      ],
-      "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "stablyai"
+        "anthropics"
       ],
-      "tag": "shared workspace"
+      "tag": "hook validation"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
+        "res_5f45f6bc854af701",
+        "res_8ef6c7ee4c5281e3"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "aws",
+        "aws.amazon.com"
+      ],
+      "tag": "local credential daemon"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-08",
+      "event_ids": [
+        "res_30bd91d43b4563f9",
+        "res_52b06585501eec66",
+        "res_72dc96b17697abe3",
+        "res_94578bc9f1cadd3e",
+        "res_a250c58d4d45f815",
+        "res_c51eef012d29eee8",
         "res_fdb134df8a2b70d0"
       ],
-      "events": 1,
-      "independent_orgs": 1,
+      "events": 7,
+      "independent_orgs": 4,
       "kind": "concept",
       "orgs": [
+        "developers.notion.com",
+        "modelcontextprotocol",
+        "vercel.com",
         "zerodayinitiative.com"
       ],
-      "tag": "sql authorization"
+      "tag": "mcp server"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_4f40ca31b7546408"
+        "res_13c37cc9ce3457d8",
+        "res_3355a6bfd7dc0777",
+        "res_5d8d7c156a5aebec"
       ],
-      "events": 1,
-      "independent_orgs": 1,
+      "events": 3,
+      "independent_orgs": 2,
       "kind": "concept",
       "orgs": [
-        "superdurable"
+        "anthropics",
+        "openai"
       ],
-      "tag": "step resume"
+      "tag": "plugin auto loading"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_7e6dca3916bf8251"
+        "res_00e78da30a5a6c71",
+        "res_4b3f48ac1dd7f626",
+        "res_d6be3841b0476e27"
       ],
-      "events": 1,
-      "independent_orgs": 1,
+      "events": 3,
+      "independent_orgs": 3,
       "kind": "concept",
       "orgs": [
-        "vercel-labs"
+        "anthropics",
+        "vercel-labs",
+        "vercel.com"
       ],
-      "tag": "terminal control"
+      "tag": "remote control"
     },
     {
-      "active_sources": 3,
+      "active_sources": 6,
       "date": "2026-12-08",
       "event_ids": [
-        "res_44c69a6f6ea591b6"
+        "res_4f40ca31b7546408",
+        "res_75fb543e790b7c3a",
+        "res_c4cc2372fc508bfa"
       ],
-      "events": 1,
-      "independent_orgs": 1,
+      "events": 3,
+      "independent_orgs": 3,
       "kind": "concept",
       "orgs": [
-        "gist.github.com"
+        "blog.github.com",
+        "superdurable",
+        "vercel.com"
       ],
-      "tag": "ui smell"
+      "tag": "stepwise workflow"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-08",
+      "event_ids": [
+        "res_115347a3d87dfe3a",
+        "res_4b0c5fe8fadc9e91",
+        "res_f08fcb7df255c3d8"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "sidharthrajaram",
+        "stablyai"
+      ],
+      "tag": "worktree management"
     }
   ]
 }

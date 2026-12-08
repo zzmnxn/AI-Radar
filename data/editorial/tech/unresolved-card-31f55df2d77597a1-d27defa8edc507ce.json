@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_31f55df2d77597a1",
+      "date": "2026-12-08",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Undici 공유 캐시 리디렉션 경계 수정",
+  "first_seen_on": "2026-12-08",
+  "last_seen_on": "2026-12-08",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/nodejs/undici/security/advisories/GHSA-v75p-g438-v7rr"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:e5558e58f5021bb23c1701a377ac643e#0"
+    ],
+    "text": "Undici가 공유 캐시에서 리디렉션 체인의 출처를 잘못 검증하던 문제를 수정했다."
+  },
+  "technology_id": "unresolved:card_31f55df2d77597a1"
+}

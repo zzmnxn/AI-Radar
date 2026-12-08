@@ -7,7 +7,7 @@
     }
   ],
   "canonical_url": null,
-  "display_name": "Claude Code /rewind의 복원 한계",
+  "display_name": "Claude Code /rewind, Bash 변경은 못 되돌림",
   "first_seen_on": "2026-12-08",
   "last_seen_on": "2026-12-08",
   "related": [],
@@ -19,7 +19,7 @@
     "claim_ids": [
       "f:c2d2338cf33215f5a12178ef05fc373c#0"
     ],
-    "text": "Bash만 바꾼 파일은 체크포인트에 잡히지 않아 /rewind로도 그대로 남을 수 있다."
+    "text": "Bash 명령만 바꾼 파일은 체크포인트 추적 대상이 아니어서 /rewind로 되돌아가지 않습니다."
   },
   "technology_id": "unresolved:card_3c5f1795e5a733c8"
 }
