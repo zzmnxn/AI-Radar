@@ -91,7 +91,7 @@ GitHub에서는 API 키와 DB 주소를 Actions secret, 나머지를 Actions var
 
 ### 발행 운영
 
-- 예약 실행은 한국 시각 01:07과 04:37입니다. 화면 마감(07:00)보다 앞서 두어 GitHub 예약 지연을 흡수합니다. 이미 발행된 날의 보조 실행은 건너뜁니다.
+- 예약 실행은 한국 시각 05:07과 06:37입니다. 03~04시 수집이 끝난 뒤에 돕니다. GitHub 예약이 늦으면 화면 마감(07:00)을 넘길 수 있습니다. 이미 발행된 날의 보조 실행은 건너뜁니다.
 - 입력: `date`·`force`(같은 날 재발행), `no_llm`(러너 안에서 합성 데이터만 검증, 반영 안 됨), `deploy_only`(생성 없이 마지막 스냅샷 재배포), `fail_stage`(실패 복구 드릴), `rebuild_since`(과거부터 다시 발행), `max_calls`·`budget_usd`(그 실행에만 적용).
 - 실행 요약에서 Generation, Validation, Commit, Deployment를 각각 확인합니다. 상세 로그는 Actions artifact(`out/run-log.json`)에 30일 보관합니다.
 - 발행 도중 종료되면 다음 `run` 또는 `validate-data`가 마지막 커밋 상태로 복구합니다.

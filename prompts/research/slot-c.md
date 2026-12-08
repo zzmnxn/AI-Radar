@@ -1,6 +1,6 @@
 # AI Radar Research — Slot C: Emerging Tech & Developer Ecosystem
 
-매일 00:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-C`
+매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-C`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 

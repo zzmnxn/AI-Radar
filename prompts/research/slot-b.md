@@ -1,6 +1,6 @@
 # AI Radar Research — Slot B: Community & Real-World Workflows
 
-매일 23:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-B`
+매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-B`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 

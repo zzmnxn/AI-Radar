@@ -1,6 +1,6 @@
 # AI Radar Research — Slot A: AI Tools & Coding Agents
 
-매일 22:00 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-A`
+매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.3-A`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 

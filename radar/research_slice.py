@@ -162,7 +162,7 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
         return finish("skipped")
 
     enter("research")
-    # Runs at 22:00, 23:00 and 00:00 write the batch dated the day before publishing.
+    # Runs between 03:00 and 04:00 write the batch dated the day before publishing.
     batch = load(day - timedelta(days=1))
     coverage = _coverage(batch)
     incomplete = len(coverage.incomplete)
