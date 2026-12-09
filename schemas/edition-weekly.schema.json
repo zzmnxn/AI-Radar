@@ -1,0 +1,235 @@
+{
+  "$defs": {
+    "WeeklyDigestV1": {
+      "additionalProperties": false,
+      "properties": {
+        "card_ids": {
+          "items": {
+            "minLength": 1,
+            "pattern": "^[a-zA-Z0-9_./:#-]+$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Card Ids",
+          "type": "array",
+          "uniqueItems": true
+        },
+        "changes": {
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
+        "product": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        }
+      },
+      "required": [
+        "product",
+        "card_ids"
+      ],
+      "title": "WeeklyDigestV1",
+      "type": "object"
+    },
+    "WeeklyPickV1": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "delta_7d": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta 7D"
+        },
+        "hn_points": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hn Points"
+        },
+        "reappear": {
+          "default": false,
+          "title": "Reappear",
+          "type": "boolean"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "stars": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stars"
+        },
+        "suspect": {
+          "default": false,
+          "title": "Suspect",
+          "type": "boolean"
+        },
+        "try_command": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Try Command"
+        }
+      },
+      "required": [
+        "card_id"
+      ],
+      "title": "WeeklyPickV1",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "digest": {
+      "items": {
+        "$ref": "#/$defs/WeeklyDigestV1"
+      },
+      "maxItems": 30,
+      "title": "Digest",
+      "type": "array"
+    },
+    "discussed": {
+      "items": {
+        "$ref": "#/$defs/WeeklyPickV1"
+      },
+      "maxItems": 5,
+      "title": "Discussed",
+      "type": "array"
+    },
+    "fallback": {
+      "title": "Fallback",
+      "type": "boolean"
+    },
+    "fallback_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "price_unknown",
+            "budget",
+            "schema",
+            "input_too_large",
+            "call_failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback Reason"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "range_end": {
+      "format": "date",
+      "title": "Range End",
+      "type": "string"
+    },
+    "range_start": {
+      "format": "date",
+      "title": "Range Start",
+      "type": "string"
+    },
+    "rising": {
+      "items": {
+        "$ref": "#/$defs/WeeklyPickV1"
+      },
+      "maxItems": 5,
+      "title": "Rising",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "edition-weekly-1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "week": {
+      "pattern": "^\\d{4}-W\\d{2}$",
+      "title": "Week",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "week",
+    "range_start",
+    "range_end",
+    "generated_at",
+    "rising",
+    "discussed",
+    "digest",
+    "fallback"
+  ],
+  "title": "EditionWeeklyV1",
+  "type": "object"
+}

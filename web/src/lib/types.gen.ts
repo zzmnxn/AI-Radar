@@ -155,6 +155,19 @@ export type Coverage = {
   "runs_seen": number;
 };
 
+export type EditionWeeklyV1 = {
+  "digest": Array<WeeklyDigestV1>;
+  "discussed": Array<WeeklyPickV1>;
+  "fallback": boolean;
+  "fallback_reason"?: "price_unknown" | "budget" | "schema" | "input_too_large" | "call_failed" | null;
+  "generated_at": string;
+  "range_end": string;
+  "range_start": string;
+  "rising": Array<WeeklyPickV1>;
+  "schema_version": "edition-weekly-1.0";
+  "week": string;
+};
+
 export type EditorialActionV1 = {
   "action": string;
   "card_id": string;
@@ -576,6 +589,24 @@ export type VerificationSummary = {
   "claims": Array<Claim>;
   "level": "verified" | "partial";
   "uncertainty"?: string | null;
+};
+
+export type WeeklyDigestV1 = {
+  "card_ids": Array<string>;
+  "changes"?: Array<string>;
+  "product": string;
+  "summary"?: string | null;
+};
+
+export type WeeklyPickV1 = {
+  "card_id": string;
+  "delta_7d"?: number | null;
+  "hn_points"?: number | null;
+  "reappear"?: boolean;
+  "reason"?: string | null;
+  "stars"?: number | null;
+  "suspect"?: boolean;
+  "try_command"?: string | null;
 };
 
 export type YearIndex = Record<string, IndexEntry>;

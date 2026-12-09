@@ -197,6 +197,50 @@ def research_history_sha256(research: PublishedSnapshot) -> str:
     return sha256(inputs.encode()).hexdigest()
 
 
+WeekKey = Annotated[str, Field(pattern=r"^\d{4}-W\d{2}$")]
+
+
+class WeeklyPickV1(Contract):
+    card_id: EditorialId
+    reason: ShortEditorialText | None = None
+    # Only an install command quoted verbatim in the card's evidence.
+    try_command: ShortEditorialText | None = None
+    reappear: bool = False
+    stars: int | None = Field(default=None, ge=0)
+    delta_7d: int | None = None
+    suspect: bool = False
+    hn_points: int | None = Field(default=None, ge=0)
+
+
+class WeeklyDigestV1(Contract):
+    product: ShortEditorialText
+    card_ids: EditorialIds = Field(min_length=1)
+    changes: list[ShortEditorialText] = Field(default_factory=list)
+    summary: ShortEditorialText | None = None
+
+
+class EditionWeeklyV1(Contract):
+    schema_version: Literal["edition-weekly-1.0"]
+    week: WeekKey
+    range_start: date
+    range_end: date
+    generated_at: AwareDatetime
+    rising: list[WeeklyPickV1] = Field(max_length=5)
+    discussed: list[WeeklyPickV1] = Field(max_length=5)
+    digest: list[WeeklyDigestV1] = Field(max_length=30)
+    fallback: bool
+    fallback_reason: (
+        Literal["price_unknown", "budget", "schema", "input_too_large", "call_failed"]
+        | None
+    ) = None
+
+    def card_ids(self):
+        return [
+            *(pick.card_id for pick in (*self.rising, *self.discussed)),
+            *(key for group in self.digest for key in group.card_ids),
+        ]
+
+
 class LaneEditionStub(BaseModel):
     """Weekly and monthly editions are validated by their own schema (W10, W13)."""
 
@@ -435,7 +479,12 @@ def validate_editorial(
             from .exposure import ExposureV1
 
             _parse(ExposureV1, raw, path)
-        elif path.startswith(("editorial/weekly/", "editorial/monthly/")):
+        elif path.startswith("editorial/weekly/"):
+            weekly = _parse(EditionWeeklyV1, raw, path)
+            if path != f"editorial/weekly/{weekly.week}.json":
+                raise ValueError(f"source_mismatch file={path}")
+            _check_cards(cards, weekly.card_ids(), path)
+        elif path.startswith("editorial/monthly/"):
             _parse(LaneEditionStub, raw, path)
         else:
             feeds[path] = _parse(EditorialFeedV1, raw, path)

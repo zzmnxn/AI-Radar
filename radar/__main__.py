@@ -11,6 +11,7 @@ from .demo import demo_research
 from .discover.github import GitHubSettings, collect_github, snapshot_paths
 from .editorial.build import check_editorial, lane_filter_enabled, publish_editorial
 from .editorial.models import (
+    EditionWeeklyV1,
     EditorialArchiveV1,
     EditorialFeedV1,
     EditorialManifestV1,
@@ -56,6 +57,7 @@ SCHEMAS = {
     "card": Card,
     "editorial-archive": EditorialArchiveV1,
     "editorial-feed": EditorialFeedV1,
+    "edition-weekly": EditionWeeklyV1,
     "editorial-manifest": EditorialManifestV1,
     "editorial-relation": EditorialRelationV1,
     "editorial-tech": EditorialTechV1,
@@ -374,6 +376,11 @@ def main() -> None:
         help="Run Editorial in shadow without publishing",
     )
     run.add_argument(
+        "--publish-lanes",
+        action="store_true",
+        help="Publish the weekly edition when it is due (lanes.enabled only)",
+    )
+    run.add_argument(
         "--publish-agent-feed",
         action="store_true",
         help="Publish the verified live Agent feed for the current Research snapshot",
@@ -446,6 +453,24 @@ def main() -> None:
                 datetime.now(KST),
             )
 
+        if arguments.publish_lanes:
+            from .editorial.weekly import publish_weekly
+
+            if arguments.editorial_shadow or arguments.force:
+                parser.error("--publish-lanes cannot be combined with shadow or force")
+            day = arguments.date or datetime.now(KST).date()
+            try:
+                outcome = publish_weekly(
+                    data,
+                    day,
+                    config=arguments.merge_config,
+                    evaluator_factory=None if arguments.no_llm else editorial_evaluator,
+                    lookup=None if arguments.no_llm else _lookup(),
+                )
+            except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
+                parser.exit(1, f"Weekly edition failed ({type(exc).__name__})\n")
+            print(f"Weekly edition: {outcome}")
+            return
         if arguments.publish_agent_feed:
             from .editorial.curate import publish_agent_feed
 

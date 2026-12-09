@@ -120,6 +120,21 @@ jobs:
           RADAR_INPUT_USD_PER_MILLION: ${{ vars.RADAR_INPUT_USD_PER_MILLION }}
           RADAR_OUTPUT_USD_PER_MILLION: ${{ vars.RADAR_OUTPUT_USD_PER_MILLION }}
         run: python -m radar run --publish-agent-feed
+      - name: Publish lane editions
+        # Weekly edition from stored cards; independent of today's Research outcome.
+        if: >-
+          !cancelled() && !inputs.no_llm && !inputs.deploy_only &&
+          (!inputs.fail_stage || inputs.fail_stage == 'none')
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          RADAR_DAILY_BUDGET_USD: ${{ inputs.budget_usd || vars.RADAR_DAILY_BUDGET_USD }}
+          RADAR_MAX_CALLS: ${{ inputs.max_calls || vars.RADAR_MAX_CALLS }}
+          RADAR_INPUT_USD_PER_MILLION: ${{ vars.RADAR_INPUT_USD_PER_MILLION }}
+          RADAR_OUTPUT_USD_PER_MILLION: ${{ vars.RADAR_OUTPUT_USD_PER_MILLION }}
+        run: python -m radar run --publish-lanes
       - name: Validate snapshot
         id: validate
         if: always()

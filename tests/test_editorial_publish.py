@@ -290,7 +290,19 @@ def test_baseline_publish_keeps_lane_files_and_records_only_today(tmp_path):
     manifest_path = tmp_path / "editorial/manifest.json"
     manifest = json.loads(manifest_path.read_bytes())
     weekly = "editorial/weekly/2026-W49.json"
-    body = json.dumps({"schema_version": "edition-weekly-1.0"}).encode()
+    body = json.dumps(
+        {
+            "schema_version": "edition-weekly-1.0",
+            "week": "2026-W49",
+            "range_start": "2026-11-30",
+            "range_end": "2026-12-06",
+            "generated_at": "2026-12-07T00:00:00Z",
+            "rising": [],
+            "discussed": [],
+            "digest": [],
+            "fallback": True,
+        }
+    ).encode()
     (tmp_path / weekly).parent.mkdir(parents=True)
     (tmp_path / weekly).write_bytes(body)
     manifest["files"][weekly] = sha256(body).hexdigest()
