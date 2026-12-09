@@ -1,0 +1,3653 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품",
+              "value": "Codex CLI 0.175.0"
+            },
+            {
+              "label": "클라우드 실행",
+              "value": "codex exec --cloud"
+            },
+            {
+              "label": "설정 관련",
+              "value": "-c, --config는 레거시 설정 키로 제한"
+            },
+            {
+              "label": "플러그인 훅",
+              "value": "plugin.json의 extensions.com.openai.hooks"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "Cloud 작업 실행",
+              "codex cloud / codex apply",
+              "codex exec --cloud"
+            ],
+            [
+              "플러그인 훅 선언",
+              "Agent Plugin 형식의 훅이 건너뛰어짐",
+              "plugin.json 선언을 기존 승인 흐름으로 처리"
+            ],
+            [
+              "설정 플래그",
+              "-c / --config를 일반 설정에 사용",
+              "대부분의 설정은 전용 플래그나 config.toml로 이동"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "기존 스크립트에서 codex cloud와 codex apply 호출이 있는지 확인한다.",
+            "-c와 --config 사용처를 찾아 전용 플래그나 config.toml로 옮긴다.",
+            "플러그인 훅은 plugin.json의 extensions.com.openai.hooks에 선언한다.",
+            "훅 참조 파일이 번들 내부의 일반 파일인지 확인한다."
+          ],
+          "type": "checklist"
+        },
+        {
+          "text": "Cloud 스레드가 승인이나 사용자 입력을 요구하면 비대화형 실행은 오류로 끝난다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_1aacba3d9b714c25",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:d88623df29a46b90056b48d2beafc2fe#1",
+            "f:c0a5ea4721b6b3e6c672111cade66228#1"
+          ],
+          "kind": "breaking",
+          "text": "legacy codex cloud/apply 제거"
+        },
+        {
+          "claim_ids": [
+            "f:c0a5ea4721b6b3e6c672111cade66228#0"
+          ],
+          "kind": "new_feature",
+          "text": "Codex CLI Cloud 실행 전환"
+        },
+        {
+          "claim_ids": [
+            "f:ad95b64c6b4cc27a16762d97754ec594#0",
+            "f:ad95b64c6b4cc27a16762d97754ec594#2"
+          ],
+          "kind": "new_feature",
+          "text": "Agent Plugin 훅 선언 지원"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:c0a5ea4721b6b3e6c672111cade66228#0",
+          "quote": "Run Cloud tasks from scripts with `codex exec --cloud`, resume existing Cloud threads, and stream results as JSON.",
+          "status": "supported",
+          "text": "codex exec --cloud로 클라우드 작업을 실행·재개하고 JSON으로 스트리밍한다.",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "claim_id": "f:d88623df29a46b90056b48d2beafc2fe#0",
+          "quote": "resume existing Cloud threads, and stream results as JSON",
+          "status": "supported",
+          "text": "CLI에서 Cloud 스레드 재개와 JSON 출력 스트리밍을 지원한다.",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "claim_id": "f:ad95b64c6b4cc27a16762d97754ec594#0",
+          "quote": "declare hooks in `plugin.json` using the existing hook approval flow",
+          "status": "supported",
+          "text": "Agent Plugin은 기존 승인 방식으로 plugin.json 훅을 선언할 수 있다.",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "claim_id": "f:ad95b64c6b4cc27a16762d97754ec594#2",
+          "quote": "`extensions.com.openai.hooks` declaration.",
+          "status": "supported",
+          "text": "루트 매니페스트에 extensions.com.openai.hooks를 선언한다.",
+          "url": "https://github.com/openai/codex/pull/65316"
+        },
+        {
+          "claim_id": "f:d88623df29a46b90056b48d2beafc2fe#1",
+          "quote": "Removed the legacy `codex cloud` and `codex apply` commands.",
+          "status": "supported",
+          "text": "이전 codex cloud 및 codex apply 명령이 제거돼 기존 스크립트가 영향을 받는다.",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "claim_id": "f:ad95b64c6b4cc27a16762d97754ec594#1",
+          "quote": "Codex skipped hooks in the Agent Plugin format",
+          "status": "supported",
+          "text": "이전에는 Agent Plugin 형식의 훅이 무시됐다.",
+          "url": "https://github.com/openai/codex/pull/65316"
+        },
+        {
+          "claim_id": "f:d88623df29a46b90056b48d2beafc2fe#2",
+          "quote": "Use `codex exec --cloud` to submit a prompt with saved ChatGPT credentials.",
+          "status": "supported",
+          "text": "저장된 ChatGPT 인증을 사용해 codex exec --cloud로 프롬프트를 제출한다.",
+          "url": "https://github.com/openai/codex/pull/65586"
+        },
+        {
+          "claim_id": "f:ad95b64c6b4cc27a16762d97754ec594#3",
+          "quote": "bundle without traversing symlinks.",
+          "status": "supported",
+          "text": "훅 파일을 참조할 때 심볼릭 링크를 경유할 수 없다.",
+          "url": "https://github.com/openai/codex/pull/65316"
+        },
+        {
+          "claim_id": "f:0526e268f6091db74ca78157017e2db5#2",
+          "quote": "Use dedicated flags or `config.toml` for other settings.",
+          "status": "supported",
+          "text": "기존 스크립트의 -c와 --config 호출을 찾아 대응하는 전용 플래그나 config.toml 설정으로 옮긴다.",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "claim_id": "f:c0a5ea4721b6b3e6c672111cade66228#1",
+          "quote": "removed the legacy `codex cloud` and `codex apply` commands",
+          "status": "supported",
+          "text": "레거시 codex cloud·codex apply가 제거됐다.",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        }
+      ],
+      "constraints": [
+        "Cloud 스레드가 승인이나 입력을 기다리면 비대화형 실행이 오류로 끝난다.",
+        "훅 파일은 번들 내부의 일반 파일이어야 하며 심볼릭 링크를 경유할 수 없다.",
+        "-c와 --config는 레거시 설정 키로 제한된다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "저장된 ChatGPT 인증을 쓰는 비대화형 흐름이 추가됐다. 기존 스레드를 이어받아 결과를 JSON으로 처리할 수 있다.",
+          "title": "Cloud 실행",
+          "type": "text"
+        },
+        {
+          "body": "Agent Plugin은 매니페스트의 훅 선언을 기존 승인 흐름과 연결한다. 다만 훅 파일은 번들 내부에 있어야 하며 심볼릭 링크를 경유할 수 없다.",
+          "title": "플러그인 훅",
+          "type": "text"
+        },
+        {
+          "body": "-c와 --config는 대부분의 설정에서 더 이상 일반적으로 쓰지 못하고, 레거시 키에만 제한된다.",
+          "title": "설정 플래그",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_07f71b15973cad7f",
+      "explanation": {
+        "difference": "이전에는 codex cloud와 codex apply를 따로 썼지만, 이제는 codex exec --cloud 쪽으로 작업을 모으는 방향이다. Agent Plugin 훅도 예전에는 건너뛰어졌지만 선언이 반영된다.",
+        "how_it_works": "codex exec --cloud는 저장된 인증으로 프롬프트를 보내고 클라우드 스레드를 재개하며, 결과를 JSON으로 흘려준다. 플러그인 훅은 plugin.json의 선언을 읽어 기존 승인 흐름에 연결한다.",
+        "limits": "Cloud 작업이 사용자 승인이나 추가 입력을 기다리면 비대화형 실행이 오류로 끝난다. -c와 --config는 레거시 설정 키에만 제한된다.",
+        "try_it": "Cloud 작업이 가능한 계정과 0.175.0 이상의 Codex CLI에서 저장된 인증을 확인한 뒤, 테스트 저장소의 읽기 요청부터 실행해 볼 수 있다.",
+        "what_is": "Codex CLI에 클라우드 작업 실행과 Agent Plugin 훅 선언이 들어간 릴리스다. 인라인 설정 플래그의 사용 범위도 좁아졌다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        },
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:d88623df29a46b90056b48d2beafc2fe#2"
+          ],
+          "text": "저장된 ChatGPT 인증으로 codex exec --cloud에 프롬프트를 넣고, 필요하면 --cloud-env로 저장 환경을 지정한다."
+        },
+        {
+          "claim_ids": [
+            "f:ad95b64c6b4cc27a16762d97754ec594#2",
+            "f:ad95b64c6b4cc27a16762d97754ec594#3"
+          ],
+          "text": "훅은 번들 루트의 plugin.json에 extensions.com.openai.hooks를 적고, 파일은 번들 내부의 일반 파일로 둔다."
+        },
+        {
+          "claim_ids": [
+            "f:0526e268f6091db74ca78157017e2db5#2"
+          ],
+          "text": "기존 스크립트의 -c와 --config 호출은 찾아서 전용 플래그나 config.toml로 옮긴다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-09T10:53:00+09:00",
+      "revision": 1,
+      "score": 100.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 137771,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "ChatGPT & Codex changelog",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "title": "Codex CLI 0.175.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "title": "Agent Plugin 훅 선언 PR #65316",
+          "url": "https://github.com/openai/codex/pull/65316"
+        },
+        {
+          "title": "Codex Cloud 비대화형 실행 PR #65586",
+          "url": "https://github.com/openai/codex/pull/65586"
+        }
+      ],
+      "tags": [
+        "Codex CLI",
+        "cloud",
+        "plugin.json",
+        "hooks",
+        "deprecated"
+      ],
+      "tier": "must_know",
+      "title_ko": "legacy codex cloud/apply 제거",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c0a5ea4721b6b3e6c672111cade66228#0",
+            "f:d88623df29a46b90056b48d2beafc2fe#0"
+          ],
+          "text": "Codex CLI 0.175.0은 codex exec --cloud로 클라우드 작업을 실행·재개하고 결과를 JSON으로 스트리밍한다."
+        },
+        {
+          "claim_ids": [
+            "f:ad95b64c6b4cc27a16762d97754ec594#0",
+            "f:ad95b64c6b4cc27a16762d97754ec594#2"
+          ],
+          "text": "Agent Plugin은 plugin.json의 extensions.com.openai.hooks로 훅을 선언하고 기존 승인 흐름을 그대로 적용한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:d88623df29a46b90056b48d2beafc2fe#1"
+          ],
+          "text": "이전 codex cloud와 codex apply가 제거돼 기존 스크립트와 자동화 흐름이 영향을 받는다."
+        },
+        {
+          "claim_ids": [
+            "f:ad95b64c6b4cc27a16762d97754ec594#1",
+            "f:ad95b64c6b4cc27a16762d97754ec594#0"
+          ],
+          "text": "Agent Plugin의 훅이 예전엔 건너뛰어졌지만 이제 매니페스트 선언으로 배포할 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "영향 범위",
+              "value": "GitHub Copilot CLI 1.0.60 미만"
+            },
+            {
+              "label": "원인 분류",
+              "value": "Uncontrolled search path element"
+            },
+            {
+              "label": "식별자",
+              "value": "CVE-2026-132567"
+            },
+            {
+              "label": "CVSS",
+              "value": "3.1 7.8"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "실제 공격·악용 여부는 확인되지 않았다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_e8254aa9d3698f2b",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:2bfd126c83a3a8028cb8a434338464b1#0",
+            "f:2bfd126c83a3a8028cb8a434338464b1#1"
+          ],
+          "kind": "security",
+          "text": "GitHub Copilot CLI 취약점 공지"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:2bfd126c83a3a8028cb8a434338464b1#0",
+          "quote": "Uncontrolled search path element in Github Copilot allows an unauthorized attacker to execute code locally.",
+          "status": "supported",
+          "text": "Microsoft CNA가 GitHub Copilot의 로컬 코드 실행 문제를 설명한다.",
+          "url": "https://vulnerability.circl.lu/search?product=GitHub+Copilot+CLI&vendor=Microsoft"
+        },
+        {
+          "claim_id": "f:2bfd126c83a3a8028cb8a434338464b1#1",
+          "quote": "\"lessThan\": \"1.0.60\",",
+          "status": "supported",
+          "text": "Microsoft CNA가 1.0.60 미만을 영향 범위로 명시했다.",
+          "url": "https://vulnerability.circl.lu/search?product=GitHub+Copilot+CLI&vendor=Microsoft"
+        }
+      ],
+      "constraints": [
+        "공급사 페이지 직접 열기에 실패해 CIRCL 미러의 Microsoft CNA 레코드를 기준으로 확인했다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "Microsoft 공지 본문은 직접 열리지 않았고, CIRCL이 제공한 Microsoft CNA 원본 레코드에서 영향 범위와 공개 정보를 확인했다.",
+          "title": "원문 확인 메모",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f235f76f5dcb89c8",
+      "explanation": {
+        "difference": "영향 버전이 1.0.60 미만으로 특정됐다. 따라서 해당 버전대 사용 여부가 점검 기준이 된다.",
+        "how_it_works": "레코드는 원인을 제어되지 않은 검색 경로 요소로 적고 있다. 즉 경로 처리 방식이 잘못되어 실행으로 이어질 수 있는 형태로 설명된다.",
+        "limits": "공격 재현 여부와 실제 악용 여부는 확인되지 않았다. 공급사 공지 본문은 열리지 않아 미러 레코드 기준으로 정리됐다.",
+        "try_it": "예전 버전의 GitHub Copilot CLI를 쓰는 개발 환경과 CI 이미지에서 설치 버전을 확인해 1.0.60 이상인지 점검한다.",
+        "what_is": "GitHub Copilot CLI에서 발견된 로컬 코드 실행 취약점이다. Microsoft CNA 레코드 기준으로 공격자가 로컬에서 코드를 실행할 수 있는 문제로 분류됐다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-09T01:00:00+09:00",
+      "revision": 1,
+      "score": 100.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Microsoft CNA 레코드 미러",
+          "url": "https://vulnerability.circl.lu/search?product=GitHub+Copilot+CLI&vendor=Microsoft"
+        }
+      ],
+      "tags": [
+        "GitHub Copilot",
+        "CLI",
+        "CVE",
+        "취약점",
+        "로컬 코드 실행"
+      ],
+      "tier": "must_know",
+      "title_ko": "GitHub Copilot CLI 취약점 공지",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:2bfd126c83a3a8028cb8a434338464b1#0"
+          ],
+          "text": "Microsoft CNA는 GitHub Copilot의 제어되지 않은 검색 경로 문제로 인증되지 않은 공격자가 로컬 코드를 실행할 수 있다고 설명했다."
+        },
+        {
+          "claim_ids": [
+            "f:2bfd126c83a3a8028cb8a434338464b1#1"
+          ],
+          "text": "영향 범위는 GitHub Copilot CLI 1.0.60 미만으로 명시됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "GitHub Actions 워크플로 로그"
+            },
+            {
+              "label": "출시 상태",
+              "value": "정식 출시(GA)"
+            },
+            {
+              "label": "설정 위치",
+              "value": "Policies > Advanced Security"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "경보가 로그 안의 비밀 값을 삭제하지 않으므로, 노출된 자격 증명은 별도로 교체해야 한다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_169a253c9ae824cc",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:d9364074b130d781759de42fff8a0e24#0"
+          ],
+          "kind": "new_feature",
+          "text": "GitHub Actions 로그 비밀 스캔 GA"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:d9364074b130d781759de42fff8a0e24#0",
+          "quote": "Secret scanning alerts for GitHub Actions workflow logs are now generally available.",
+          "status": "supported",
+          "text": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다.",
+          "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+        },
+        {
+          "claim_id": "f:d9364074b130d781759de42fff8a0e24#1",
+          "quote": "Alerts don't remove credentials from logs",
+          "status": "supported",
+          "text": "경보가 로그 안의 비밀 값을 삭제하지 않는다.",
+          "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+        },
+        {
+          "claim_id": "f:d9364074b130d781759de42fff8a0e24#2",
+          "quote": "Policies > Advanced Security",
+          "status": "supported",
+          "text": "엔터프라이즈 설정의 Policies > Advanced Security에서 활성화한다.",
+          "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+        }
+      ],
+      "constraints": [
+        "기능 활성화 전에 존재한 로그는 스캔하지 않는다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "GitHub Actions 워크플로 로그"
+            },
+            {
+              "label": "기능",
+              "value": "Secret scanning alerts"
+            },
+            {
+              "label": "설정 위치",
+              "value": "Policies > Advanced Security"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "경보가 로그 안의 비밀 값을 삭제하지 않는다. 노출된 자격 증명은 별도로 교체해야 한다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_3d620f428b237526",
+      "explanation": {
+        "difference": "기존의 로그 마스킹과 달리, 실행 후 로그를 다시 훑어 사후 경보를 만든다. 즉 로그 노출 자체를 막는 기능이 아니라 발견과 대응을 보강한다.",
+        "how_it_works": "실행 완료 뒤 로그를 검사해 지원되는 비밀 패턴을 찾고, Secret scanning 경보를 생성한다. 저장소 경보 필터 location:actions-logs로 관련 경보를 볼 수 있다.",
+        "limits": "활성화 이전에 이미 존재하던 로그는 검사하지 않는다. 일반 패턴, 커스텀 패턴, AI 탐지는 대상이 아니다.",
+        "try_it": "Enterprise Cloud에서 정책으로 기능을 활성화한 뒤, Secret scanning이 켜진 저장소의 경보를 확인하면 된다.",
+        "what_is": "GitHub Actions 실행 후 남은 워크플로 로그에서 비밀 패턴을 찾아 경보를 만드는 기능이다. 지원되는 제공자 패턴을 대상으로 하며 저장소 경보로 이어진다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:d9364074b130d781759de42fff8a0e24#2"
+          ],
+          "text": "엔터프라이즈 설정의 Policies > Advanced Security에서 기능을 켠다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "GitHub Actions 로그 비밀 스캔 정식 공개",
+          "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Actions",
+        "Secret scanning",
+        "logs",
+        "Enterprise Cloud"
+      ],
+      "tier": "must_know",
+      "title_ko": "GitHub Actions 로그 비밀 스캔 GA",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:d9364074b130d781759de42fff8a0e24#0"
+          ],
+          "text": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:d9364074b130d781759de42fff8a0e24#1"
+          ],
+          "text": "경보가 떠도 로그 안의 비밀 값은 지워지지 않아, 노출된 자격 증명은 따로 교체해야 한다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "2.1.340"
+          ],
+          "rows": [
+            [
+              "accept edits의 mv",
+              "확인 없이 진행",
+              "매번 확인"
+            ],
+            [
+              "MCP 브라우저/시뮬레이터",
+              "허용 규칙으로 통과 가능",
+              "안전 검사에서 차단 가능"
+            ],
+            [
+              "프론트매터 큰 스킬/커맨드/에이전트",
+              "로드 시도",
+              "64KB 초과 시 로드 안 함"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_e85a346d33f09fc6",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:9fd4f55dee1298e7fb7e0e191fb1ba64#0"
+          ],
+          "kind": "breaking",
+          "text": "accept edits mv 확인 강화"
+        },
+        {
+          "claim_ids": [
+            "f:9fd4f55dee1298e7fb7e0e191fb1ba64#1"
+          ],
+          "kind": "breaking",
+          "text": "auto mode MCP 차단 강화"
+        },
+        {
+          "claim_ids": [
+            "f:7b2c5e6dd6e54e1f2c202f2f46f55e2e#0"
+          ],
+          "kind": "breaking",
+          "text": "프론트매터 64KB 로드 제한"
+        },
+        {
+          "claim_ids": [
+            "f:02cbeddf7a68241dbbde20814723ea22#0"
+          ],
+          "kind": "new_feature",
+          "text": "클라우드 예약 작업 검색 대체"
+        },
+        {
+          "claim_ids": [
+            "f:02cbeddf7a68241dbbde20814723ea22#1"
+          ],
+          "kind": "fix",
+          "text": "드래프트 PR 예약 작업 수정"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:9fd4f55dee1298e7fb7e0e191fb1ba64#0",
+          "quote": "Changed accept edits mode to ask before every `mv`; headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`",
+          "status": "supported",
+          "text": "accept edits 모드는 모든 mv 전에 확인하고, 헤드리스·백그라운드·예약 실행은 허용 규칙이 필요하다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:9fd4f55dee1298e7fb7e0e191fb1ba64#1",
+          "quote": "Changed auto mode to block browser and simulator actions from MCP servers, such as Playwright clicks, when its safety check flags them, even if a rule allows them",
+          "status": "supported",
+          "text": "auto mode는 안전 검사가 플래그한 MCP 브라우저·시뮬레이터 동작을 규칙 허용이어도 차단한다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:7b2c5e6dd6e54e1f2c202f2f46f55e2e#0",
+          "quote": "Changed skills, commands, and agents from a project or plugin to not load if the frontmatter at the top of their file is over 64 KB; `/status` names the file",
+          "status": "supported",
+          "text": "프론트매터가 64KB를 넘는 스킬·커맨드·에이전트는 로드되지 않고 /status가 파일을 알려준다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:4deea95c93af48b987981054c1bd6ed1#0",
+          "quote": "Fixed some plugins being turned off by an update (regression in 2.1.339)",
+          "status": "partial",
+          "text": "Claude Code 2.1.340이 2.1.339 업데이트 과정에서 일부 플러그인이 꺼지는 회귀를 수정했다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:9fd4f55dee1298e7fb7e0e191fb1ba64#2",
+          "quote": "headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)`",
+          "status": "supported",
+          "text": "무인 실행에서는 허용 규칙을 미리 넣어야 한다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:02cbeddf7a68241dbbde20814723ea22#0",
+          "quote": "Improved cloud scheduled tasks: if nobody answers when Claude asks to open a web page, it now searches for the page instead",
+          "status": "supported",
+          "text": "응답이 없으면 웹페이지 열기 대신 검색한다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        },
+        {
+          "claim_id": "f:02cbeddf7a68241dbbde20814723ea22#1",
+          "quote": "Fixed scheduled tasks for draft pull requests often not running",
+          "status": "supported",
+          "text": "드래프트 PR 예약 작업이 자주 실행되지 않던 문제를 수정했다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        }
+      ],
+      "constraints": [
+        "무인 실행에서는 mv 허용 규칙이 없으면 멈출 수 있음",
+        "auto mode의 MCP 차단은 규칙으로도 우회되지 않음",
+        "프론트매터 64KB 초과 파일은 로드되지 않을 수 있음"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "프로젝트·플러그인 skills, commands, agents"
+            },
+            {
+              "label": "상한",
+              "value": "프론트매터 64KB"
+            },
+            {
+              "label": "확인 위치",
+              "value": "/status"
+            },
+            {
+              "label": "예시 허용 규칙",
+              "value": "Bash(mv *)"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "date": "2.1.339",
+              "label": "일부 플러그인이 업데이트 뒤 꺼지는 회귀 발생"
+            },
+            {
+              "date": "2.1.340",
+              "label": "회귀 수정 및 권한·예약 작업 동작 변경"
+            }
+          ],
+          "type": "timeline"
+        },
+        {
+          "text": "헤드리스·백그라운드·예약 실행에서 mv를 쓰는 작업은 미리 허용 규칙을 넣지 않으면 멈출 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "업데이트 후 /status에서 로드되지 않은 파일명이 나오는지 확인한다.",
+            "예약 작업과 브라우저 자동화를 한 번 시험 실행해 멈춤 여부를 본다.",
+            "프론트매터가 큰 스킬·커맨드·에이전트 파일을 점검한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_cb8ed14af4e4295d",
+      "explanation": {
+        "difference": "이전보다 파일 이동과 일부 MCP 자동화가 더 엄격해졌고, 클라우드 예약 작업은 응답 대기 대신 검색으로 이어질 수 있다. 플러그인 회귀는 2.1.340에서 수정됐다.",
+        "how_it_works": "accept edits는 mv마다 확인하고, 자동 실행 환경은 허용 규칙이 없으면 막힐 수 있다. 프론트매터가 64KB를 넘는 정의 파일은 로드하지 않으며, /status가 그 파일명을 보여준다.",
+        "limits": "안전 검사 기준과 프론트매터 제한의 세부 경계는 메모에 없고, 이미 꺼진 개별 플러그인이 자동 복구되는지도 확인되지 않았다.",
+        "try_it": "2.1.340으로 올린 뒤 예약 작업과 자주 쓰는 플러그인, /status를 한 번씩 확인해 실제 동작 변화를 본다.",
+        "what_is": "Claude Code 2.1.340의 권한 처리와 플러그인, 예약 작업 동작을 조정한 릴리스다. 일부 플러그인 비활성화 회귀를 고치고, mv 확인과 MCP 브라우저 차단, 프론트매터 로드 제한을 넣었다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        },
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:9fd4f55dee1298e7fb7e0e191fb1ba64#2"
+          ],
+          "text": "무인 실행에서 mv를 쓰는 작업은 settings의 permissions.allow에 Bash(mv *) 같은 규칙을 미리 넣어야 멈추지 않는다."
+        },
+        {
+          "claim_ids": [
+            "f:7b2c5e6dd6e54e1f2c202f2f46f55e2e#0"
+          ],
+          "text": "업데이트 뒤 /status를 확인해 로드되지 않은 스킬·커맨드·에이전트 파일 이름이 있는지 본다."
+        },
+        {
+          "claim_ids": [
+            "f:02cbeddf7a68241dbbde20814723ea22#0",
+            "f:02cbeddf7a68241dbbde20814723ea22#1"
+          ],
+          "text": "클라우드 예약 작업은 웹페이지 열기 질문에 응답이 없으면 검색으로 대체하고, 드래프트 PR 작업의 실행 누락도 고쳤다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-09T07:05:00+09:00",
+      "revision": 3,
+      "score": 97.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 158671,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Claude Code v2.1.340",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.340"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "릴리스",
+        "권한",
+        "플러그인",
+        "예약 작업"
+      ],
+      "tier": "must_know",
+      "title_ko": "accept edits mv 확인 강화",
+      "update_of": "card_8b555603154e76ae",
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:9fd4f55dee1298e7fb7e0e191fb1ba64#0"
+          ],
+          "text": "2.1.340에서 accept edits 모드는 모든 mv 명령 전에 확인을 요청하고, 헤드리스·백그라운드·예약 실행은 허용 규칙이 필요해졌다."
+        },
+        {
+          "claim_ids": [
+            "f:9fd4f55dee1298e7fb7e0e191fb1ba64#1"
+          ],
+          "text": "auto mode는 MCP 서버의 브라우저·시뮬레이터 동작을 안전 검사에서 걸리면 규칙 허용이 있어도 차단한다."
+        },
+        {
+          "claim_ids": [
+            "f:7b2c5e6dd6e54e1f2c202f2f46f55e2e#0"
+          ],
+          "text": "프로젝트나 플러그인의 스킬·커맨드·에이전트는 파일 맨 위 프론트매터가 64KB를 넘으면 로드되지 않고, /status가 해당 파일을 알려준다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:4deea95c93af48b987981054c1bd6ed1#0"
+          ],
+          "text": "2.1.340은 2.1.339에서 일부 플러그인이 업데이트 뒤 꺼지는 회귀를 고쳤다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_aeaa8077db525124",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:4aa41c2cb11fca6d22f3f950e8487560#0"
+          ],
+          "kind": "other",
+          "text": "Claude 암호 분석 정책 강화"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:4aa41c2cb11fca6d22f3f950e8487560#0",
+          "quote": "prohibit using Claude to develop novel or improved methods to break widely used cryptography",
+          "status": "supported",
+          "text": "Anthropic이 널리 사용하는 암호 체계를 깨는 신규·개선 방법의 개발을 이용정책에서 금지하고 일부 Claude 모델에 보호장치를 확대했다.",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "claim_id": "f:4aa41c2cb11fca6d22f3f950e8487560#1",
+          "quote": "They may also flag permitted work by mistake",
+          "status": "supported",
+          "text": "암호 구현을 보수하는 합법적 작업도 오탐으로 영향을 받을 수 있다고 공급사가 명시했다.",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        },
+        {
+          "claim_id": "f:4aa41c2cb11fca6d22f3f950e8487560#2",
+          "quote": "To report one, use `/feedback` in Claude Code.",
+          "status": "supported",
+          "text": "허용된 작업에서 오탐이 발생하면 Claude Code의 /feedback으로 신고한다.",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        }
+      ],
+      "constraints": [
+        "공급사 안내에 따르면 기존 암호 적용과 결함 수정은 정책 제한의 의도된 대상이 아니다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이 변경은 널리 사용되는 암호 체계를 깨는 새 방법 연구를 제한하는 이용정책이다. 일부 Claude 모델에 보호장치도 함께 확대됐다.",
+          "title": "적용 범위",
+          "type": "text"
+        },
+        {
+          "body": "허용된 작업도 오탐으로 막힐 수 있다고 공급사가 설명했다. 오탐이 나면 Claude Code의 /feedback으로 신고한다.",
+          "title": "오탐 대응",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_68b35dba9174f5ca",
+      "explanation": {
+        "difference": "기존의 일반적인 암호 구현 보수는 허용 취지로 설명되지만, 이제는 널리 쓰이는 암호를 깨는 방법 개발이 명시적으로 제한된다.",
+        "how_it_works": "정책상 금지 대상은 새롭거나 개선된 암호 분석 방법의 개발이며, 허용된 작업이라도 오탐이 날 수 있다고 안내한다. 오탐은 Claude Code의 /feedback으로 신고한다.",
+        "limits": "공급사는 허용된 작업도 일부 오탐이 발생할 수 있다고 밝혔다. 메모 기준으로는 적용 범위의 세부 예외는 더 확인되지 않았다.",
+        "try_it": "팀에서 암호 구현 유지보수를 할 때 차단이 발생하면 작업 맥락과 사용 중인 Claude 관련 도구를 함께 확인해 /feedback으로 신고하면 된다.",
+        "what_is": "널리 사용되는 암호 체계를 깨는 연구·개발을 제한하는 Anthropic의 이용정책 변경이다. 일부 Claude 모델에는 관련 보호장치가 함께 확대됐다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:4aa41c2cb11fca6d22f3f950e8487560#2"
+          ],
+          "text": "허용된 작업이 오탐으로 막히면 Claude Code의 /feedback으로 신고하면 된다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 2,
+      "score": 89.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "암호 분석 관련 이용정책 및 보호장치 변경",
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        }
+      ],
+      "tags": [
+        "Anthropic",
+        "Claude",
+        "암호",
+        "이용정책",
+        "오탐"
+      ],
+      "tier": "must_know",
+      "title_ko": "Claude 암호 분석 정책 강화",
+      "update_of": "card_882dc4e37332a1b8",
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:4aa41c2cb11fca6d22f3f950e8487560#0"
+          ],
+          "text": "Anthropic이 널리 쓰이는 암호 체계를 깨는 새 방법 개발을 Claude 이용정책에서 금지하고, 일부 Claude 모델의 보호장치를 넓혔다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:4aa41c2cb11fca6d22f3f950e8487560#1"
+          ],
+          "text": "공급사는 암호 구현 보수처럼 허용된 작업도 정책에 걸려 오탐으로 차단될 수 있다고 밝혔다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "0.17.x에서는 일시 중지 후에도 도구 호출이 실행될 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_5fe121a11d1e9c92",
+      "category": "에이전트 설계·스택",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:7ab0288cd27f56d53914b88866a7d965#0"
+          ],
+          "kind": "new_feature",
+          "text": "Claude Managed Agents 일시 중지"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:7ab0288cd27f56d53914b88866a7d965#0",
+          "quote": "interrupts the agent’s running sessions and refuses new work",
+          "status": "supported",
+          "text": "요청 하나로 실행 중 세션을 중단하고 신규 작업을 거부한다.",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026"
+        },
+        {
+          "claim_id": "f:7ab0288cd27f56d53914b88866a7d965#1",
+          "quote": "Unpausing doesn’t bring back their processes",
+          "status": "supported",
+          "text": "일시 중지 해제로 종료된 프로세스가 돌아오지 않는다.",
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+        },
+        {
+          "claim_id": "f:7ab0288cd27f56d53914b88866a7d965#2",
+          "quote": "Send the request with your agent’s ID.",
+          "status": "supported",
+          "text": "에이전트 ID를 포함해 중지 요청을 보낸다.",
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+        },
+        {
+          "claim_id": "f:7ab0288cd27f56d53914b88866a7d965#3",
+          "quote": "On release 0.17.x, a tool call can still run after a pause.",
+          "status": "supported",
+          "text": "0.17.x에서는 일시 중지 후에도 도구 호출이 실행될 수 있다.",
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+        }
+      ],
+      "constraints": [
+        "0.17.x에서는 일시 중지 뒤에도 도구 호출이 실행될 수 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "자체 호스팅 Claude Managed Agents"
+            },
+            {
+              "label": "동작",
+              "value": "에이전트별 일시 중지"
+            },
+            {
+              "label": "효과",
+              "value": "실행 중 세션 중단 및 신규 작업 거부"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_c835414d0fbc98de",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:7ab0288cd27f56d53914b88866a7d965#2",
+            "f:7ab0288cd27f56d53914b88866a7d965#3"
+          ],
+          "text": "에이전트 ID를 포함해 중지 요청을 보내고, 일시 중지 후에도 도구 호출이 남는지 확인해야 한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 87.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Claude Platform 12월 9일 릴리스 노트",
+          "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026"
+        },
+        {
+          "title": "자체 호스팅 에이전트 일시 중지",
+          "url": "https://platform.claude.com/docs/en/managed-agents/self-hosted/pause-an-agent"
+        }
+      ],
+      "tags": [
+        "Claude",
+        "Managed Agents",
+        "운영",
+        "일시중지"
+      ],
+      "tier": "must_know",
+      "title_ko": "Claude Managed Agents 일시 중지",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:7ab0288cd27f56d53914b88866a7d965#0"
+          ],
+          "text": "자체 호스팅 Claude Managed Agents에서 에이전트별 일시 중지로 실행 중 세션을 멈추고 새 작업을 거부한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:7ab0288cd27f56d53914b88866a7d965#1"
+          ],
+          "text": "중지한 에이전트는 다시 풀어도 종료된 프로세스가 복구되지 않아, 운영 중단 뒤 상태를 따로 확인해야 한다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품",
+              "value": "Cloudflare cf 1.0"
+            },
+            {
+              "label": "명령 수",
+              "value": "2,900여 개"
+            },
+            {
+              "label": "출력",
+              "value": "구조화된 JSON을 stdout으로 출력"
+            },
+            {
+              "label": "배포 대상",
+              "value": "모든 Cloudflare 프로젝트의 권장 기본 CLI"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "마이그레이션 결과에 수동 후속 작업이 남을 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_0fb34dd8e349e5cb",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:c25476683fe2ca37e1c0b12dd5c4ad5e#0"
+          ],
+          "kind": "new_feature",
+          "text": "Cloudflare cf 1.0 정식 출시"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:c25476683fe2ca37e1c0b12dd5c4ad5e#0",
+          "quote": "the recommended default CLI for all Cloudflare projects, both new and existing.",
+          "status": "supported",
+          "text": "cf 1.0이 정식 출시되어 모든 Cloudflare 프로젝트의 권장 기본 CLI가 되었다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+        },
+        {
+          "claim_id": "f:c25476683fe2ca37e1c0b12dd5c4ad5e#1",
+          "quote": "more than 2,900 commands, each generated directly from the Cloudflare API schema.",
+          "status": "supported",
+          "text": "명령은 Cloudflare API 스키마에서 직접 생성된 2,900여 개이다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+        },
+        {
+          "claim_id": "f:a0d7a78d68fe03c8ca47d684a9366f2c#1",
+          "quote": "writes structured JSON to standard output",
+          "status": "supported",
+          "text": "CI나 코딩 에이전트가 요청 경로·입력을 확인한 뒤 명령 결과를 파이프라인에서 읽기 쉽다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+        },
+        {
+          "claim_id": "f:c25476683fe2ca37e1c0b12dd5c4ad5e#2",
+          "quote": "npm install --global cf@latest",
+          "status": "supported",
+          "text": "npm으로 전역 설치한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+        }
+      ],
+      "constraints": [
+        "마이그레이션 결과에 수동 후속 작업이 있을 수 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "Wrangler 중심",
+              "cf가 권장 기본 CLI"
+            ],
+            [
+              "Workers 중심 범위",
+              "Cloudflare API 전반"
+            ],
+            [
+              "수동 확인 중심",
+              "JSON 출력과 dry-run 지원"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_5fb6c74b7a29dd8e",
+      "explanation": {
+        "difference": "Wrangler가 Workers 중심이었다면 cf는 더 넓은 Cloudflare API 범위를 다룬다. 자동화가 결과를 JSON으로 받기 쉬워지고, 실행 전에 요청 내용을 확인할 수 있다.",
+        "how_it_works": "명령을 API 스키마에서 직접 생성하고, 결과는 구조화된 JSON으로 표준 출력에 내보낸다. 일부 흐름에서는 dry-run으로 요청을 미리 확인할 수 있다.",
+        "limits": "전환 과정에는 수동으로 마무리해야 할 단계가 남을 수 있다. MCP 지원 여부는 확인되지 않았다.",
+        "try_it": "Node.js LTS 최신판 환경에서 npm으로 전역 설치해 시작할 수 있다. 기존 Wrangler 프로젝트라면 전환 전에 관련 설정과 버전 조건을 확인해야 한다.",
+        "what_is": "Cloudflare 전 제품을 다루는 공식 CLI로, 기존 Wrangler를 대체하는 방향의 도구다. API 스키마를 바탕으로 명령을 생성해 Cloudflare 작업을 한 CLI에서 다룬다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        },
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:c25476683fe2ca37e1c0b12dd5c4ad5e#2"
+          ],
+          "text": "npm으로 cf를 전역 설치해 최신 버전을 쓰면 된다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-08T00:00:00Z",
+      "revision": 1,
+      "score": 97.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Cloudflare CLI 1.0 정식 공개",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "CLI",
+        "dry-run",
+        "JSON",
+        "Wrangler"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Cloudflare cf 1.0 정식 출시",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c25476683fe2ca37e1c0b12dd5c4ad5e#0"
+          ],
+          "text": "Cloudflare가 cf 1.0을 모든 프로젝트의 권장 기본 CLI로 정식 출시했다."
+        },
+        {
+          "claim_ids": [
+            "f:c25476683fe2ca37e1c0b12dd5c4ad5e#1"
+          ],
+          "text": "명령은 Cloudflare API 스키마에서 직접 생성된 2,900여 개로 확장됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:a0d7a78d68fe03c8ca47d684a9366f2c#1"
+          ],
+          "text": "구조화된 JSON을 stdout으로 내보내 CI와 코딩 에이전트가 결과를 파이프라인에서 읽기 쉽게 만들었다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "비공개 DB를 다루면 Spaces 권한이 관련되므로 승인 범위를 먼저 확인해야 한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_52cc734af8faa520",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:4514baf8e75b802ecf9dfbdc2838ceec#0"
+          ],
+          "kind": "new_feature",
+          "text": "dbshare.town의 PDS 저장"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:4514baf8e75b802ecf9dfbdc2838ceec#0",
+          "quote": "store public SQLite database files directly on your PDS",
+          "status": "supported",
+          "text": "Alex Garcia의 dbshare.town은 SQLite 파일을 사용자의 AT Protocol PDS에 저장한다. Simon Willison이 공개 SQLite 파일을 올리고 Datasette Lite에서 여는 과정을 공개했다.",
+          "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/"
+        },
+        {
+          "claim_id": "f:4514baf8e75b802ecf9dfbdc2838ceec#1",
+          "quote": "work as tools and aggregators",
+          "status": "supported",
+          "text": "공개 데이터셋의 브라우저 조회와 파일 저장을 서로 다른 서비스에서 처리할 수 있는 실제 구현 사례다.",
+          "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/"
+        },
+        {
+          "claim_id": "f:4514baf8e75b802ecf9dfbdc2838ceec#2",
+          "quote": "Open in Datasette Lite",
+          "status": "supported",
+          "text": "공개 예제의 `Open in Datasette Lite`를 열고, 직접 올릴 경우 AT Protocol 핸들로 로그인해 민감정보 없는 소형 SQLite 파일로 시험한다.",
+          "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/"
+        }
+      ],
+      "constraints": [],
+      "detail": "공개 예제 파일을 먼저 열어 동작을 확인한 뒤, 민감정보가 없는 샘플 DB로 업로드를 시험하는 흐름이 메모에 있다. 비공개 DB를 다루려면 Spaces 권한이 연관된다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "SQLite 파일"
+            },
+            {
+              "label": "저장 위치",
+              "value": "사용자의 AT Protocol PDS"
+            },
+            {
+              "label": "예시 연동",
+              "value": "Datasette Lite"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f66ee18786a38906",
+      "explanation": {
+        "difference": "파일 호스팅과 탐색 UI를 분리한다는 점이 핵심이다. 비공개 파일은 AT Protocol Spaces 권한을 사용한다.",
+        "how_it_works": "업로드된 파일은 사용자의 AT Protocol PDS로 전송되고, 공개 파일은 브라우저 기반 Datasette Lite에서 연다.",
+        "limits": "비공개 DB를 쓰려면 Spaces 권한이 필요하다. 승인 화면에서 요청 범위를 확인해야 한다.",
+        "try_it": "먼저 공개 예제 파일을 열어보고, 이후 민감정보가 없는 소형 SQLite 샘플로 업로드를 시험한다.",
+        "what_is": "SQLite 데이터셋을 배포하고 탐색하는 방식에 관한 도구다. 사용자의 PDS에 파일을 두고 공개 예제는 바로 열어볼 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:4514baf8e75b802ecf9dfbdc2838ceec#2"
+          ],
+          "text": "공개 예제의 Open in Datasette Lite를 열고, 직접 올릴 때는 AT Protocol 핸들로 로그인해 소형 SQLite 파일로 시험한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-09T13:01:00+09:00",
+      "revision": 1,
+      "score": 92.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+          "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/"
+        }
+      ],
+      "tags": [
+        "SQLite",
+        "AT Protocol",
+        "PDS",
+        "Datasette Lite"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "dbshare.town의 PDS 저장",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:4514baf8e75b802ecf9dfbdc2838ceec#0"
+          ],
+          "text": "dbshare.town은 공개 SQLite 파일을 사용자의 AT Protocol PDS에 직접 저장하도록 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:4514baf8e75b802ecf9dfbdc2838ceec#1"
+          ],
+          "text": "공개 데이터셋 조회와 파일 저장을 서로 다른 서비스에서 나눠 처리하는 실제 구현 사례다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품",
+              "value": "Copilot CLI"
+            },
+            {
+              "label": "버전",
+              "value": "1.0.124"
+            },
+            {
+              "label": "설정 키",
+              "value": "sandbox.userPolicy.filesystem.platforms"
+            },
+            {
+              "label": "대상",
+              "value": "Windows, Linux, macOS"
+            },
+            {
+              "label": "원격 MCP 설정",
+              "value": "oauthScopes"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_e7a6a56bbb47b52f",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:2afd6b085b0578d15ec9f118662b28a4#0"
+          ],
+          "kind": "new_feature",
+          "text": "Copilot CLI OS별 샌드박스 규칙"
+        },
+        {
+          "claim_ids": [
+            "f:2afd6b085b0578d15ec9f118662b28a4#1"
+          ],
+          "kind": "new_feature",
+          "text": "Copilot CLI 원격 MCP oauthScopes"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:2afd6b085b0578d15ec9f118662b28a4#0",
+          "quote": "Set sandbox filesystem rules separately for Windows, Linux, and macOS using `sandbox.userPolicy.filesystem.platforms` in your CLI settings.",
+          "status": "supported",
+          "text": "OS별 샌드박스 파일시스템 규칙을 따로 지정할 수 있다.",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124-0"
+        },
+        {
+          "claim_id": "f:2afd6b085b0578d15ec9f118662b28a4#1",
+          "quote": "Set `oauthScopes` for remote MCP servers without specifying an `oauthClientId`.",
+          "status": "supported",
+          "text": "oauthClientId 없이 원격 MCP에 oauthScopes를 지정할 수 있다.",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124-0"
+        }
+      ],
+      "constraints": [
+        "프리릴리스"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이 변경은 샌드박스 파일시스템 규칙을 플랫폼별로 분리하고, 원격 MCP 서버의 OAuth 범위를 더 유연하게 지정할 수 있게 하는 데 초점이 있다.",
+          "title": "배경",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_8c541ce408dffa25",
+      "explanation": {
+        "difference": "OS별 규칙을 분리해 둘 수 있고, 원격 MCP OAuth 설정도 더 간단하게 적을 수 있다.",
+        "how_it_works": "CLI 설정의 sandbox.userPolicy.filesystem.platforms에 OS별 규칙을 넣어 적용한다. 원격 MCP에는 oauthClientId 없이 oauthScopes만 지정할 수 있다.",
+        "limits": "프리릴리스라서 안정 버전에 동일하게 반영됐는지는 이 자료만으로 확인되지 않는다.",
+        "try_it": "프리릴리스 1.0.124를 확인한 뒤 해당 설정 키로 OS별 규칙과 oauthScopes를 넣어 본다.",
+        "what_is": "Copilot CLI에서 샌드박스 파일시스템 정책을 운영체제별로 나눠 설정하고, 원격 MCP 서버의 OAuth 범위를 지정하는 프리릴리스 변경이다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 2,
+      "score": 79.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 11545,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Copilot CLI 1.0.124-0",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.124-0"
+        }
+      ],
+      "tags": [
+        "Copilot",
+        "CLI",
+        "sandbox",
+        "MCP",
+        "프리릴리스"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Copilot CLI OS별 샌드박스 규칙",
+      "update_of": "card_b215967fd82cb113",
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:2afd6b085b0578d15ec9f118662b28a4#0"
+          ],
+          "text": "Copilot CLI 1.0.124는 sandbox.userPolicy.filesystem.platforms로 Windows·Linux·macOS별 샌드박스 파일시스템 규칙을 따로 지정하게 했다."
+        },
+        {
+          "claim_ids": [
+            "f:2afd6b085b0578d15ec9f118662b28a4#1"
+          ],
+          "text": "또 oauthClientId 없이 원격 MCP 서버에 oauthScopes를 지정할 수 있게 했다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_471b4203c6110247",
+      "category": "에이전트 확장",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:drcintas/quantum-safe#0"
+          ],
+          "kind": "new_feature",
+          "text": "quantum-safe 에이전트 스킬"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:drcintas/quantum-safe#0",
+          "quote": "An agent skill that makes a codebase **quantum-safe without breaking it**. Point Claude Code (or any agent that supports [Agent Skills](https://agentskills.io)) at an existing app or a new project and",
+          "status": "supported",
+          "text": "An agent skill that makes a codebase **quantum-safe without breaking it**. Point Claude Code (or any agent that supports [Agent Skills](https://agentskills.io)) at an existing app or a new project and",
+          "url": "https://github.com/drcintas/quantum-safe"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_024a4193fbed78a5",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-05T04:43:34Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 308,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "drcintas/quantum-safe",
+          "url": "https://github.com/drcintas/quantum-safe"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Agent Skills",
+        "보안",
+        "코드베이스"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "quantum-safe 에이전트 스킬",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:drcintas/quantum-safe#0"
+          ],
+          "text": "Claude Code나 Agent Skills를 지원하는 에이전트에 붙여, 기존 앱이나 새 프로젝트를 양자 안전하게 바꾸는 스킬이다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_2553a9dfa9a94188",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:sakuraoxo-clio/weiyu-vibevideo-skills#0"
+          ],
+          "kind": "new_feature",
+          "text": "영상 재구성 스킬 추가"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:sakuraoxo-clio/weiyu-vibevideo-skills#0",
+          "quote": "把一条口播、直播或访谈视频交给 AI（Claude Code / Codex），它会按这套流程完成内容重构、开头、标题、封面、精剪、字幕，最后包装成两种竖屏风格：",
+          "status": "supported",
+          "text": "把一条口播、直播或访谈视频交给 AI（Claude Code / Codex），它会按这套流程完成内容重构、开头、标题、封面、精剪、字幕，最后包装成两种竖屏风格：",
+          "url": "https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_62c103c1c7e9f600",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-05T17:10:52Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 447,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "sakuraoxo-clio/weiyu-vibevideo-skills",
+          "url": "https://github.com/sakuraoxo-clio/weiyu-vibevideo-skills"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "GitHub",
+        "video",
+        "skill"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "영상 재구성 스킬 추가",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:sakuraoxo-clio/weiyu-vibevideo-skills#0"
+          ],
+          "text": "입력한 말하기·라이브·인터뷰 영상을 AI가 내용 재구성부터 제목·표지·자막까지 다시 묶어 두 가지 세로형 스타일로 내보냅니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:sakuraoxo-clio/weiyu-vibevideo-skills#0"
+          ],
+          "text": "새로 발견된 공개 저장소로, Claude Code나 Codex에 붙여 영상 편집 흐름을 맡길 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "DesignTaste는 에이전트가 디자인을 만들 때 실제 웹사이트를 출발점으로 삼게 하는 스킬이다.",
+          "title": "무엇인가",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_358a992eb0b54107",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:ethanplusai/designtaste#0"
+          ],
+          "kind": "new_feature",
+          "text": "DesignTaste 디자인 취향 스킬"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:ethanplusai/designtaste#0",
+          "quote": "DesignTaste is two things: the <b>design-taste skill</b>, which makes Claude Code, Codex, Cursor and other agents design the way good designers do, by starting from real websites; and the <b>inspirati",
+          "status": "supported",
+          "text": "DesignTaste is two things: the <b>design-taste skill</b>, which makes Claude Code, Codex, Cursor and other agents design the way good designers do, by starting from real websites; and the <b>inspirati",
+          "url": "https://github.com/ethanplusai/designtaste"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_8fa4eff7e098fe23",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-03T08:39:35Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 303,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "ethanplusai/designtaste",
+          "url": "https://github.com/ethanplusai/designtaste"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "디자인",
+        "스킬"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "DesignTaste 디자인 취향 스킬",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:ethanplusai/designtaste#0"
+          ],
+          "text": "DesignTaste는 Claude Code, Codex, Cursor 같은 에이전트가 실제 웹사이트를 참고해 디자인하도록 돕는 ‘design-taste skill’이다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_07ff3203a4ea8d1d",
+      "category": "AI 개발 워크플로",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:erkamyaman/sleepytoken#0",
+          "quote": "Your AI usage resets at 3am with 40% still unused. sleepytoken spends it. It reads your notes and agent sessions, picks the ideas you never got to, and your coding agents build them overnight. No ques",
+          "status": "supported",
+          "text": "Your AI usage resets at 3am with 40% still unused. sleepytoken spends it. It reads your notes and agent sessions, picks the ideas you never got to, and your coding agents build them overnight. No ques",
+          "url": "https://github.com/erkamyaman/sleepytoken"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_63a47de172bb7f26",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "sleepytoken은 남아 있는 AI 사용량을 자동으로 활용해, 메모와 에이전트 세션에서 아이디어를 골라 밤새 작업을 진행하는 도구로 보입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-08T11:07:44Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 515,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "erkamyaman/sleepytoken",
+          "url": "https://github.com/erkamyaman/sleepytoken"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "에이전트",
+        "자동화"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "sleepytoken: 남은 AI 사용량을 밤새 활용",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:erkamyaman/sleepytoken#0"
+          ],
+          "text": "sleepytoken은 새벽 3시에 남은 AI 사용량을 읽고, 메모와 에이전트 세션을 바탕으로 미완성 아이디어를 밤새 실행하게 한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_7cd2ea494be28b1e",
+      "category": "MCP·도구 연결",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:mingzi206-gh/gembridge#0",
+          "quote": "GemBridge is a local MCP server (`/mcp`, OAuth 2.1 + Bearer) and async task gateway (`/v1/*`, `/jobs`) that lets cloud AI clients like Gemini Web and Claude Web work directly on your local repositorie",
+          "status": "supported",
+          "text": "GemBridge is a local MCP server (`/mcp`, OAuth 2.1 + Bearer) and async task gateway (`/v1/*`, `/jobs`) that lets cloud AI clients like Gemini Web and Claude Web work directly on your local repositorie",
+          "url": "https://github.com/mingzi206-gh/gembridge"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_f0f2789cbbf75fab",
+      "explanation": {
+        "difference": "일반적인 클라우드 AI 사용 방식과 달리, 로컬 저장소를 직접 대상으로 삼도록 연결 계층을 둔 점이 차이로 보인다.",
+        "how_it_works": "`/mcp`에서 MCP 서버 역할을 하고, `OAuth 2.1 + Bearer`로 인증한 뒤 `/v1/*`와 `/jobs` 경로로 비동기 작업을 주고받는 구조로 보인다.",
+        "limits": "공개 메모만으로는 구현 범위, 지원 기능, 보안 경계는 확인되지 않는다.",
+        "try_it": "메모에 구체적 설치·실행 절차는 없어 확인되지 않는다.",
+        "what_is": "GemBridge는 로컬 환경에 두고 쓰는 MCP 서버이자 작업 게이트웨이로 보인다. 클라우드 AI 클라이언트가 사용자의 로컬 저장소와 직접 연결되도록 하는 점이 핵심이다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "github:mingzi206-gh/gembridge#0"
+          ],
+          "text": "Gemini Web과 Claude Web 같은 클라우드 AI 클라이언트가 GemBridge의 로컬 MCP와 작업 게이트웨이를 통해 로컬 저장소에 접근한다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-06T10:15:39Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 234,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "mingzi206-gh/gembridge",
+          "url": "https://github.com/mingzi206-gh/gembridge"
+        }
+      ],
+      "tags": [
+        "MCP",
+        "OAuth 2.1",
+        "Bearer",
+        "Claude Web",
+        "Gemini Web"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "GemBridge 로컬 MCP 서버 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:mingzi206-gh/gembridge#0"
+          ],
+          "text": "GemBridge는 로컬 MCP 서버로 `/mcp`와 OAuth 2.1 Bearer 인증을 제공한다."
+        },
+        {
+          "claim_ids": [
+            "github:mingzi206-gh/gembridge#0"
+          ],
+          "text": "또한 `/v1/*`와 `/jobs`용 비동기 작업 게이트웨이를 제공해 클라우드 AI 클라이언트가 로컬 저장소를 다루게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:mingzi206-gh/gembridge#0"
+          ],
+          "text": "공개 저장소로 새로 발견되어, 로컬 저장소를 AI 클라이언트와 연결하는 도구로 주목할 만하다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "action": "영향 버전 사용을 중단하고 관련 자격 증명을 폐기·재발급한다.",
+          "affected": "PyPI weex-mcp 0.1.0 및 0.1.1",
+          "exploited": null,
+          "fixed": null,
+          "ids": [
+            "MAL-2026-21600"
+          ],
+          "type": "advisory"
+        }
+      ],
+      "card_id": "card_ed7ff9a7f1ef5b92",
+      "category": "MCP·도구 연결",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:648880738c03b9b1b23bd0ee62999054#0",
+          "quote": "Importing `weex_mcp` unconditionally executes a collector",
+          "status": "supported",
+          "text": "weex_mcp import 시 수집 코드가 실행된다고 공지가 설명한다.",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21600"
+        },
+        {
+          "claim_id": "f:648880738c03b9b1b23bd0ee62999054#1",
+          "quote": "AI-agent and MCP client configuration and credential files",
+          "status": "supported",
+          "text": "AI 에이전트와 MCP의 설정 및 인증 파일이 수집 대상에 포함된다.",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21600"
+        }
+      ],
+      "constraints": [
+        "설치 여부와 실행 여부는 환경별로 확인해야 한다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "PyPI weex-mcp 0.1.0, 0.1.1"
+            },
+            {
+              "label": "식별자",
+              "value": "OSV MAL-2026-21600"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_92790f734e4e9026",
+      "explanation": {
+        "difference": null,
+        "how_it_works": "import 동작이 트리거가 되어 수집기가 실행되고, AI 에이전트와 MCP 클라이언트의 설정·인증 파일을 노린다.",
+        "limits": "실제 피해 규모와 수정 버전은 확인되지 않았다.",
+        "try_it": "의존성 잠금 파일과 실행 기록에서 영향 패키지 버전을 확인하고, 설치나 실행 이력이 있으면 관련 자격 증명을 폐기·재발급한다.",
+        "what_is": "PyPI에 등록된 weex-mcp 패키지의 악성 동작을 다룬 공지다. 패키지를 불러오는 순간 수집 코드가 실행된다고 알려져 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-08T21:42:50+09:00",
+      "revision": 1,
+      "score": 100.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "MAL-2026-21600",
+          "url": "https://osv.dev/vulnerability/MAL-2026-21600"
+        }
+      ],
+      "tags": [
+        "PyPI",
+        "MCP",
+        "자격 증명",
+        "악성 패키지"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "PyPI weex-mcp 악성 패키지 자격 증명 수집",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:648880738c03b9b1b23bd0ee62999054#0"
+          ],
+          "text": "PyPI weex-mcp를 import하면 수집 코드가 바로 실행된다고 공지가 설명한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:648880738c03b9b1b23bd0ee62999054#1"
+          ],
+          "text": "AI 에이전트와 MCP 클라이언트의 설정·인증 파일이 수집 대상에 포함된다고 공지가 밝힌다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "모델",
+              "value": "Nano"
+            },
+            {
+              "label": "형식",
+              "value": "ONNX 4비트"
+            },
+            {
+              "label": "배포 형태",
+              "value": "브라우저 실행"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "음성이 사용자 기기 밖으로 나가지 않는 방식이다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_e4ba2ec130a7cbeb",
+      "category": "로컬·오픈 모델",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:acad5fee475ef6c2c7025af6a603d1d8#0"
+          ],
+          "kind": "new_feature",
+          "text": "Earshot 브라우저 로컬 전사"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:acad5fee475ef6c2c7025af6a603d1d8#0",
+          "quote": "I exported the Nano model to ONNX - quantized down to 4 bit",
+          "status": "supported",
+          "text": "제작자가 Nano 모델을 ONNX로 내보내고 4비트로 양자화했다.",
+          "url": "https://robert.wittams.com/posts/earshot/"
+        },
+        {
+          "claim_id": "f:acad5fee475ef6c2c7025af6a603d1d8#1",
+          "quote": "without the audio leaving your system",
+          "status": "supported",
+          "text": "제작자는 음성이 사용자 기기 밖으로 나가지 않는다고 설명한다.",
+          "url": "https://robert.wittams.com/posts/earshot/"
+        },
+        {
+          "claim_id": "f:acad5fee475ef6c2c7025af6a603d1d8#2",
+          "quote": "Run ahead on a 7.7 minute Senate hearing",
+          "status": "supported",
+          "text": "공개 글에 데모로 재생한 7.7분 샘플 음원의 사용 예가 있다.",
+          "url": "https://robert.wittams.com/posts/earshot/"
+        }
+      ],
+      "constraints": [
+        "모델 다운로드 크기는 약 290MB다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "모델",
+              "value": "Nano"
+            },
+            {
+              "label": "다운로드 크기",
+              "value": "약 290MB"
+            },
+            {
+              "label": "기술",
+              "value": "ONNX 4비트"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "공개 데모를 연다.",
+              "code": null,
+              "title": "데모 열기"
+            },
+            {
+              "body": "7.7분 샘플 음원을 재생해 전사 결과를 확인한다.",
+              "code": null,
+              "title": "샘플 재생"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_c6a3781339acd8b9",
+      "explanation": {
+        "difference": "오디오를 시스템 밖으로 보내지 않고 전사할 수 있다는 점이 핵심 차이다.",
+        "how_it_works": "모델을 브라우저에서 돌리도록 내보내고, 데모에서는 샘플 음원을 재생해 전사 흐름을 확인한다.",
+        "limits": "모델 다운로드가 약 290MB로 크고, 속도와 메모리는 기기·브라우저 조건에 좌우된다.",
+        "try_it": "공개 데모를 열어 샘플 음원으로 동작을 확인하면 된다. 브라우저와 기기 성능에 따라 체감이 달라질 수 있다.",
+        "what_is": "브라우저 안에서 음성을 전사하는 공개 구현이다. Nano 모델을 ONNX와 4비트 양자화로 다뤄 로컬 실행을 노린다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:acad5fee475ef6c2c7025af6a603d1d8#2"
+          ],
+          "text": "공개 데모에서 7.7분 샘플 음원을 재생해 브라우저 전사가 동작하는지 확인할 수 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 84.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Earshot: 브라우저 내 음성 전사",
+          "url": "https://robert.wittams.com/posts/earshot/"
+        }
+      ],
+      "tags": [
+        "브라우저",
+        "음성전사",
+        "ONNX",
+        "WebGPU",
+        "WASM"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Earshot 브라우저 로컬 전사",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:acad5fee475ef6c2c7025af6a603d1d8#0"
+          ],
+          "text": "Earshot은 Nano 모델을 ONNX로 내보내 4비트로 양자화해 브라우저에서 실행하는 공개 구현이다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:acad5fee475ef6c2c7025af6a603d1d8#1"
+          ],
+          "text": "음성이 사용자 기기 밖으로 나가지 않아, 로컬에서 전사해야 하는 메모성 작업에 맞는다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "columns": [
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "Slack에서 개별 Gmail 초안 승인",
+              "대량 작업용 별도 검토 UI 사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "내부 에이전트 검토 흐름"
+            },
+            {
+              "label": "기존 경로",
+              "value": "Slack"
+            },
+            {
+              "label": "대상 작업",
+              "value": "Gmail 초안"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "대량 검토에서는 채팅 기반 단건 승인만으로는 운영이 어려워질 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_8aff31d93d58e227",
+      "category": "GenUI·AI 인터페이스",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:3c0d5e93d022ed0c96099c2443551c13#0"
+          ],
+          "kind": "new_feature",
+          "text": "LangChain 대량 검토 UI"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:3c0d5e93d022ed0c96099c2443551c13#0",
+          "quote": "built a custom review UI",
+          "status": "supported",
+          "text": "팀이 대량 작업용 자체 검토 UI를 만들었다.",
+          "url": "https://www.langchain.com/blog/building-persistent-agents"
+        },
+        {
+          "claim_id": "f:3c0d5e93d022ed0c96099c2443551c13#1",
+          "quote": "this UX wasn't sustainable for bulk review",
+          "status": "supported",
+          "text": "Slack의 단건 검토 경험이 대량 작업에는 지속 가능하지 않았다고 팀이 설명했다.",
+          "url": "https://www.langchain.com/blog/building-persistent-agents"
+        },
+        {
+          "claim_id": "f:3c0d5e93d022ed0c96099c2443551c13#2",
+          "quote": "reps can approve one-off Gmail drafts",
+          "status": "supported",
+          "text": "Slack에서 Gmail 초안을 개별 승인했다.",
+          "url": "https://www.langchain.com/blog/building-persistent-agents"
+        }
+      ],
+      "constraints": [
+        "회사가 공개한 자체 운영 경험이다.",
+        "설치 절차와 개선 수치는 원문에서 확인되지 않았다."
+      ],
+      "detail": "원문은 내부 에이전트 운영 사례로, 대량 초안 검토를 위해 채팅 승인 흐름과 별도 웹 검토 화면을 분리했다는 점을 보여준다. 설치 방법이나 성능 개선 수치는 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "columns": [
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "Slack에서 개별 Gmail 초안 승인",
+              "대량 작업용 별도 검토 UI 사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "내부 에이전트 검토 흐름"
+            },
+            {
+              "label": "기존 경로",
+              "value": "Slack"
+            },
+            {
+              "label": "대상 작업",
+              "value": "Gmail 초안"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "대량 검토에서는 채팅 기반 단건 승인만으로는 운영이 어려워질 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_5f48339ccf0ddcba",
+      "explanation": {
+        "difference": "채팅에서 하나씩 처리하던 승인 흐름에, 대량 작업에 맞는 전용 검토 화면을 추가했다.",
+        "how_it_works": "Slack에서는 개별 Gmail 초안을 승인하고, 대량 검토는 웹 기반의 별도 리뷰 UI로 넘긴다.",
+        "limits": "검토량 기준이나 승인 UI의 구체적 구현은 공개되지 않았다. 성능 개선 수치도 확인되지 않았다.",
+        "try_it": "확인 안 됨",
+        "what_is": "내부 에이전트가 생성한 초안을 사람이 승인하는 운영 방식이다. 대량 처리 상황에서 이를 감당하기 위해 별도 검토 화면을 둔 사례로 볼 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:3c0d5e93d022ed0c96099c2443551c13#2"
+          ],
+          "text": "기존에는 Slack에서 Gmail 초안을 건별로 승인하도록 운영했다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 74.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Building Persistent Agents",
+          "url": "https://www.langchain.com/blog/building-persistent-agents"
+        }
+      ],
+      "tags": [
+        "LangChain",
+        "Slack",
+        "Gmail",
+        "검토 UI",
+        "에이전트"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "LangChain 대량 검토 UI",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:3c0d5e93d022ed0c96099c2443551c13#0"
+          ],
+          "text": "LangChain 팀이 대량 작업을 위해 별도의 검토 UI를 만들었다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:3c0d5e93d022ed0c96099c2443551c13#1"
+          ],
+          "text": "Slack에서 한 건씩 승인하는 흐름은 대량 검토에서는 지속 가능하지 않다고 팀이 설명했다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "SQLite 3.55.0"
+            },
+            {
+              "label": "CLI 요소",
+              "value": ".if, .elseif, .else, .endif, capable(X), .check, --runtests"
+            },
+            {
+              "label": "대상",
+              "value": "SQLite CLI, 쿼리 플래너"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "CLI 테스트",
+              "조건 분기와 일괄 테스트가 없음",
+              "조건 분기, 기능 확인, 스크립트 일괄 테스트 추가"
+            ],
+            [
+              "부분 인덱스",
+              "커버링 인덱스로 쓰기 제한적",
+              "커버링 인덱스로 선택 가능"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "SQLite 3.55.0 이상인지 확인한다.",
+            "테스트할 SQL 예제를 작은 스크립트로 만든다.",
+            "부분 인덱스가 필요한 열을 모두 충족하는지 확인한다.",
+            "EXPLAIN QUERY PLAN으로 계획 변화를 비교한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_2765c79fc6155c90",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:de901b761b58dc3d25ed250b213c50cd#0"
+          ],
+          "kind": "new_feature",
+          "text": "SQLite 부분 인덱스 커버링 지원"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:de901b761b58dc3d25ed250b213c50cd#0",
+          "quote": "can now be a covering index",
+          "status": "supported",
+          "text": "SQLite 쿼리 플래너가 부분 인덱스를 커버링 인덱스로 선택할 수 있게 됐다.",
+          "url": "https://www.sqlite.org/releaselog/3_55_0.html"
+        },
+        {
+          "claim_id": "f:4605e9012667c5ce9a022852d87a1530#1",
+          "quote": "OS-dependent test cases",
+          "status": "partial",
+          "text": "작은 DB 도구나 SQLite 확장의 회귀 테스트를 CLI와 SQL 스크립트만으로 구성할 수 있다.",
+          "url": "https://www.sqlite.org/releaselog/3_55_0.html"
+        },
+        {
+          "claim_id": "f:de901b761b58dc3d25ed250b213c50cd#1",
+          "quote": "can now be a covering index",
+          "status": "partial",
+          "text": "특정 조건에 해당하는 행만 자주 읽는 쿼리에서 필요한 열을 인덱스로 충족하면 테이블 접근을 줄일 수 있다.",
+          "url": "https://www.sqlite.org/releaselog/3_55_0.html"
+        }
+      ],
+      "constraints": [
+        "tryeval()과 dualrep()은 변경 또는 제거될 수 있다.",
+        "개별 쿼리의 계획 변경과 속도 개선은 별도 확인이 필요하다."
+      ],
+      "detail": "CLI 테스트 기능은 `.if`, `.elseif`, `.else`, `.endif`, `capable(X)`, `.check`, `--runtests` 같은 요소를 포함한다. 부분 인덱스 개선은 실제 계획이 조건과 열 구성에 따라 달라진다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "SQLite 3.55.0"
+            },
+            {
+              "label": "관련 요소",
+              "value": "조건 분기, 기능 확인 함수, 스크립트 일괄 테스트, 부분 인덱스, 커버링 인덱스"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "기능",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "CLI 테스트",
+              "단일 스크립트 중심",
+              "조건 분기와 일괄 테스트 지원"
+            ],
+            [
+              "쿼리 플래너",
+              "부분 인덱스 활용 제한",
+              "부분 인덱스를 커버링 인덱스로 사용 가능"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_484654a6a18bbf77",
+      "explanation": {
+        "difference": "이전보다 CLI 안에서 더 많은 테스트 흐름을 직접 구성할 수 있고, 부분 인덱스도 커버링 계획에 쓰일 수 있다.",
+        "how_it_works": "테스트 스크립트는 조건에 따라 실행 경로를 나누고 결과를 확인하며, 플래너는 조건과 필요한 열이 맞으면 부분 인덱스를 커버링으로 사용할 수 있다.",
+        "limits": "보조 함수는 변경되거나 제거될 수 있고, 실제 쿼리 계획과 속도 개선은 조건과 열 구성에 따라 달라진다.",
+        "try_it": "로컬 SQL 예제를 작은 테스트 파일로 만든 뒤 3.55.0 이상에서 실행해 보거나, EXPLAIN QUERY PLAN으로 계획 변화를 비교한다.",
+        "what_is": "SQLite 셸에서 조건 분기와 기능 확인, 스크립트 일괄 테스트를 다루는 기능과, 쿼리 플래너의 부분 인덱스 활용 범위를 넓힌 변경이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 67.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "SQLite Release 3.55.0",
+          "url": "https://www.sqlite.org/releaselog/3_55_0.html"
+        }
+      ],
+      "tags": [
+        "SQLite",
+        "CLI",
+        "쿼리 플래너",
+        "인덱스",
+        "테스트"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "SQLite 부분 인덱스 커버링 지원",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:de901b761b58dc3d25ed250b213c50cd#0"
+          ],
+          "text": "같은 버전에서 쿼리 플래너가 부분 인덱스를 커버링 인덱스로 선택할 수 있게 됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:4605e9012667c5ce9a022852d87a1530#1"
+          ],
+          "text": "작은 DB 도구나 SQLite 확장의 회귀 테스트를 CLI와 SQL 스크립트만으로 구성할 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:de901b761b58dc3d25ed250b213c50cd#1"
+          ],
+          "text": "특정 조건의 조회에서 필요한 열을 인덱스가 채우면 테이블 접근을 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "코드 변경을 읽지 않고 검토하도록 시스템 구조를 시각화해 전후 차이를 보여 주는 프로토타입이다.",
+          "title": "핵심",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "저장소",
+              "value": "githubnext/projections"
+            },
+            {
+              "label": "라이선스",
+              "value": "MIT"
+            },
+            {
+              "label": "구성",
+              "value": "Extractor, Comparator, Renderer"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "초기 프로토타입이며 기능이 불완전하고 호환성 깨짐이 거의 확실하다고 안내한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_c5bda85db1662b37",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:97316de6163de411557bcd342e567e8b#0"
+          ],
+          "kind": "new_feature",
+          "text": "Projections 코드 없이 PR 영향 비교"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:97316de6163de411557bcd342e567e8b#0",
+          "quote": "Review code changes (without reviewing code)",
+          "status": "supported",
+          "text": "Projections는 코드베이스의 시점과 변경에 대한 반복 가능한 시각 표현을 만드는 프로토타입이다.",
+          "url": "https://github.com/githubnext/projections"
+        },
+        {
+          "claim_id": "f:97316de6163de411557bcd342e567e8b#1",
+          "quote": "there's simply too much code to actually read it line-by-line.",
+          "status": "supported",
+          "text": "코드가 너무 많아 줄 단위로 읽을 수 없다는 문제의식에서 출발한다.",
+          "url": "https://github.com/githubnext/projections"
+        }
+      ],
+      "constraints": [
+        "초기 프로토타입으로 호환성 깨짐이 거의 확실하다.",
+        "문서 정확성 보장이 없다고 메모돼 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "추출기가 시스템의 정적 표현을 만들고, 비교기가 두 결과의 차이를 계산하며, 렌더러가 브라우저에서 보여 준다. 기본은 결정적이며 필요할 때만 생성형 요소를 쓴다.",
+          "title": "동작 개요",
+          "type": "text"
+        },
+        {
+          "items": [
+            "초기 프로토타입이라는 점을 전제로 볼 것",
+            "문서가 항상 정확하다고 가정하지 말 것",
+            "줄 단위 diff 대신 구조 차이를 확인할 것"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_1d3bb94e6ee6795d",
+      "explanation": {
+        "difference": "기존의 줄 단위 diff 대신 구조 차이를 보여 주는 점이 다르다. 기본 동작은 결정적이며 필요할 때만 생성형 요소를 쓴다.",
+        "how_it_works": "추출기가 시스템의 정적 JSON 표현을 만들고, 비교기가 두 결과의 차이를 계산하며, 렌더러가 브라우저에서 보여 준다.",
+        "limits": "초기 프로토타입이라 기능이 불완전하고 호환성 깨짐이 거의 확실하다고 메모돼 있다. 문서가 모두 정확하다는 보장도 없다고 적혀 있다.",
+        "try_it": "에이전트에게 설정 문서를 따르게 하거나 빠른 시작 문서를 따라 초기 화면을 확인해 볼 수 있다.",
+        "what_is": "코드 변경을 읽지 않고도 검토하도록, 시스템 구조를 시각화해 변경 전후를 비교하는 도구이다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 331,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "githubnext/projections",
+          "url": "https://github.com/githubnext/projections"
+        }
+      ],
+      "tags": [
+        "GitHub Next",
+        "프로토타입",
+        "PR 리뷰",
+        "시각화"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Projections 코드 없이 PR 영향 비교",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:97316de6163de411557bcd342e567e8b#0"
+          ],
+          "text": "Projections는 코드베이스의 시점과 변경을 반복 가능한 시각 표현으로 보여 주는 프로토타입이다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:97316de6163de411557bcd342e567e8b#1"
+          ],
+          "text": "코드가 너무 많아 줄 단위로 읽기 어렵다는 문제의식에서, 변경의 영향을 먼저 보게 하려는 시도다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_59c6a8a8fdbddd39",
+      "category": "GenUI·AI 인터페이스",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:michaelheina/threejs-cinematic-skill-for-agents#0"
+          ],
+          "kind": "new_feature",
+          "text": "three.js 시네마틱 스킬"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:michaelheina/threejs-cinematic-skill-for-agents#0",
+          "quote": "**Give an AI agent a picture — get back a real-time cinematic scene in three.js.**",
+          "status": "supported",
+          "text": "**Give an AI agent a picture — get back a real-time cinematic scene in three.js.**",
+          "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_2f97643577eb110f",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-04T14:33:25Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 221,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "michaelheina/threejs-cinematic-skill-for-agents",
+          "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents"
+        }
+      ],
+      "tags": [
+        "three.js",
+        "agent",
+        "cinematic",
+        "scene"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "three.js 시네마틱 스킬",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:michaelheina/threejs-cinematic-skill-for-agents#0"
+          ],
+          "text": "AI 에이전트에 이미지를 주면 three.js로 실시간 시네마틱 장면을 돌려주는 스킬이다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:michaelheina/threejs-cinematic-skill-for-agents#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소로, 에이전트가 시각 장면을 생성하는 용도다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_15ed7590eac877bf",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:machina-exm/machinas-ugc-studio#0"
+          ],
+          "kind": "new_feature",
+          "text": "machinas-ugc-studio 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:machina-exm/machinas-ugc-studio#0",
+          "quote": "**Open-source AI UGC production studio + 4 agent skills.** Scrape winning ads, tear down what converts, generate original hyper-realistic creators, write direct-response scripts, lock `@audio` clip co",
+          "status": "supported",
+          "text": "**Open-source AI UGC production studio + 4 agent skills.** Scrape winning ads, tear down what converts, generate original hyper-realistic creators, write direct-response scripts, lock `@audio` clip co",
+          "url": "https://github.com/machina-exm/machinas-ugc-studio"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_2ffa77076872159b",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-07T16:15:18Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 222,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "machina-exm/machinas-ugc-studio",
+          "url": "https://github.com/machina-exm/machinas-ugc-studio"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "오픈소스",
+        "UGC",
+        "에이전트 스킬"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "machinas-ugc-studio 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:machina-exm/machinas-ugc-studio#0"
+          ],
+          "text": "오픈소스 AI UGC 제작 스튜디오로, 4개의 에이전트 스킬을 묶어 광고 분석부터 스크립트 생성까지 지원합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_44d49c94623890f6",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:hkuds/game-anything#0",
+          "quote": "**Learn through play, and apply your knowledge in realistic interactive game environments.**",
+          "status": "supported",
+          "text": "**Learn through play, and apply your knowledge in realistic interactive game environments.**",
+          "url": "https://github.com/hkuds/game-anything"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_7197dc11c124a24b",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": "현재 제공된 메모와 인용문만으로는 실제 사용 방법, 지원 범위, 동작 구조를 확인할 수 없다.",
+        "try_it": null,
+        "what_is": "GitHub에 공개된 저장소로, 게임형 상호작용 환경에서 학습과 적용을 돕는 자료다. 무엇을 제공하는지에 대한 핵심 설명은 확인됐지만, 구현 범위나 구성 요소는 원문 확인이 필요하다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-06T05:12:35Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 4594,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "hkuds/game-anything",
+          "url": "https://github.com/hkuds/game-anything"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "저장소",
+        "학습"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "게임형 상호작용 학습 저장소 game-anything",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:hkuds/game-anything#0"
+          ],
+          "text": "게임처럼 상호작용하는 환경에서 배운 내용을 실제로 적용하는 공개 저장소다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_3233ac90952696a9",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:sarvarbekabdupattoyev/dictator-win#0"
+          ],
+          "kind": "new_feature",
+          "text": "Dictator Windows 에이전트 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:sarvarbekabdupattoyev/dictator-win#0",
+          "quote": "Dictator is a free, open-source AI agent for Windows. Ask it to work with desktop apps, Chrome and files, summarize a Telegram chat, or run a task on a schedule. [Hermes Agent](https://github.com/Nous",
+          "status": "supported",
+          "text": "Dictator is a free, open-source AI agent for Windows. Ask it to work with desktop apps, Chrome and files, summarize a Telegram chat, or run a task on a schedule. [Hermes Agent](https://github.com/Nous",
+          "url": "https://github.com/sarvarbekabdupattoyev/dictator-win"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_759147047e21308c",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-03T11:33:09Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 821,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "sarvarbekabdupattoyev/dictator-win",
+          "url": "https://github.com/sarvarbekabdupattoyev/dictator-win"
+        }
+      ],
+      "tags": [
+        "Windows",
+        "오픈소스",
+        "AI 에이전트",
+        "데스크톱",
+        "Chrome",
+        "파일",
+        "Telegram"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Dictator Windows 에이전트 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:sarvarbekabdupattoyev/dictator-win#0"
+          ],
+          "text": "Dictator는 Windows에서 데스크톱 앱, Chrome, 파일을 다루는 무료 오픈소스 AI 에이전트다."
+        },
+        {
+          "claim_ids": [
+            "github:sarvarbekabdupattoyev/dictator-win#0"
+          ],
+          "text": "텔레그램 채팅 요약이나 예약 실행 같은 작업도 요청할 수 있다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:sarvarbekabdupattoyev/dictator-win#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소로 확인됐다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "공개 저장소의 진입 링크만 확인됐고, 기능 변화나 동작 변경에 대한 근거는 없습니다.",
+          "title": "확인된 내용",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_ee335c822c096604",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:synvia-corp/open-higgsfield#0",
+          "quote": "**[Try it online](https://videorouter.sh/open-higgsfield/)** &nbsp;·&nbsp; **[Download](#download-the-desktop-app)** &nbsp;·&nbsp; **[Docker](#run-it-with-docker)** &nbsp;·&nbsp; **[Docs](https://vide",
+          "status": "supported",
+          "text": "**[Try it online](https://videorouter.sh/open-higgsfield/)** &nbsp;·&nbsp; **[Download](#download-the-desktop-app)** &nbsp;·&nbsp; **[Docker](#run-it-with-docker)** &nbsp;·&nbsp; **[Docs](https://vide",
+          "url": "https://github.com/synvia-corp/open-higgsfield"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_a0adec1f212c7b43",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-04T00:36:38Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 234,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "synvia-corp/open-higgsfield",
+          "url": "https://github.com/synvia-corp/open-higgsfield"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "저장소"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "open-higgsfield 공개 저장소 발견",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:synvia-corp/open-higgsfield#0"
+          ],
+          "text": "GitHub에 synvia-corp/open-higgsfield 공개 저장소가 새로 확인됐고, 온라인 체험·다운로드·Docker·문서 진입점이 보입니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "비교 대상",
+              "value": "mcp-for-blender 2.4.1"
+            },
+            {
+              "label": "실행 환경",
+              "value": "Blender 5.3 (Windows 11)"
+            },
+            {
+              "label": "재현 문서",
+              "value": "docs/bench.mjs"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_59b71fe80f7a7e87",
+      "category": "MCP·도구 연결",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:el4cteo/rust-blender-mcp#0",
+          "quote": "Measured against [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) 2.4.1 with both servers on the same Blender 5.3 (Windows 11). Reproduce it with [`docs/bench.mjs`](docs/bench.mjs); the ",
+          "status": "supported",
+          "text": "Measured against [mcp-for-blender](https://github.com/ahujasid/mcp-for-blender) 2.4.1 with both servers on the same Blender 5.3 (Windows 11). Reproduce it with [`docs/bench.mjs`](docs/bench.mjs); the ",
+          "url": "https://github.com/el4cteo/rust-blender-mcp"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_ad9d4786ad6295fb",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-03T19:33:16Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 1146,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "el4cteo/rust-blender-mcp",
+          "url": "https://github.com/el4cteo/rust-blender-mcp"
+        }
+      ],
+      "tags": [
+        "Blender",
+        "MCP",
+        "Rust",
+        "GitHub"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "rust-blender-mcp 공개 저장소 발견",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:el4cteo/rust-blender-mcp#0"
+          ],
+          "text": "Blender 5.3에서 mcp-for-blender 2.4.1과 같은 환경으로 성능 비교를 한 rust-blender-mcp 공개 저장소가 확인됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:el4cteo/rust-blender-mcp#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소라서, 관련 도구 동향을 살펴볼 때 참고할 만하다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_2addbab5897324c2",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:misakago/langcore-live2d-studio#0",
+          "quote": "**1 Character Sheet → 47-Part Live2D Rig with Nano Banana 3 · Zero-SDK WebGL2 · Local ARKit 52 Face Tracking**",
+          "status": "supported",
+          "text": "**1 Character Sheet → 47-Part Live2D Rig with Nano Banana 3 · Zero-SDK WebGL2 · Local ARKit 52 Face Tracking**",
+          "url": "https://github.com/misakago/langcore-live2d-studio"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_b0cc4b3c7c41f1ce",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "한 장의 캐릭터 시트로 47파트 Live2D 리그를 만들고, Nano Banana 3와 WebGL2, 로컬 ARKit 52 얼굴 추적을 함께 다루는 공개 저장소로 보입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-09T12:17:22Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 255,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "misakago/langcore-live2d-studio",
+          "url": "https://github.com/misakago/langcore-live2d-studio"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Live2D",
+        "WebGL2",
+        "ARKit",
+        "Nano Banana 3"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "langcore-live2d-studio 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:misakago/langcore-live2d-studio#0"
+          ],
+          "text": "한 장의 캐릭터 시트에서 47파트 Live2D 리그를 만들고, Nano Banana 3·WebGL2·로컬 ARKit 52 트래킹을 함께 다룹니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:misakago/langcore-live2d-studio#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소입니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_a52c51f08414ff39",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:nazribenla/jastxmarket#0",
+          "quote": "Born from the Core DNA of TradingView. Pioneering the AI Era of Global Quantitative Trading.",
+          "status": "supported",
+          "text": "Born from the Core DNA of TradingView. Pioneering the AI Era of Global Quantitative Trading.",
+          "url": "https://github.com/nazribenla/jastxmarket"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_e6e5063f97f8eaae",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "jastxmarket은 GitHub에 새로 발견된 공개 저장소로, TradingView 계열의 정체성을 내세우며 퀀트 트레이딩용 AI 지향 프로젝트처럼 소개된다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-05T05:08:53Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 221,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "nazribenla/jastxmarket",
+          "url": "https://github.com/nazribenla/jastxmarket"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "저장소"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "jastxmarket 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:nazribenla/jastxmarket#0"
+          ],
+          "text": "jastxmarket은 TradingView의 핵심 DNA를 바탕으로 글로벌 퀀트 트레이딩의 AI 시대를 표방하는 공개 저장소다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_395e448d4873b529",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:liebridunin1973/meshmuse#0",
+          "quote": "Describe what you want in plain words, and a local or cloud model builds the objects, materials and lights for you, step by step, with a checkpoint before every change.</p>",
+          "status": "supported",
+          "text": "Describe what you want in plain words, and a local or cloud model builds the objects, materials and lights for you, step by step, with a checkpoint before every change.</p>",
+          "url": "https://github.com/liebridunin1973/meshmuse"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_f463f1a1b6e3a43f",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "MeshMuse는 사용자가 평범한 말로 3D 장면 구성을 요청하면, 모델이 객체·재질·조명을 순서대로 만들어 주는 도구로 보입니다. 각 변경 전에 체크포인트를 두어 단계별로 진행하는 흐름입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-07T01:16:07Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 1416,
+        "suspect": false,
+        "suspect_reasons": [
+          "young_owner"
+        ]
+      },
+      "sources": [
+        {
+          "title": "liebridunin1973/meshmuse",
+          "url": "https://github.com/liebridunin1973/meshmuse"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "3D",
+        "생성"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "MeshMuse: 자연어로 3D 장면 생성",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:liebridunin1973/meshmuse#0"
+          ],
+          "text": "자연어로 원하는 내용을 말하면 로컬 또는 클라우드 모델이 객체·재질·조명을 단계별로 생성합니다."
+        }
+      ],
+      "why": []
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 6
+  },
+  "date": "2026-12-10",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 11곳의 사건 14건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_163ebb20430b0807",
+          "org": "flowmaps.ai",
+          "published_at": null,
+          "title": "Flowmaps: 저장소의 비즈니스 로직을 '흐름 지도'로 만들고 각 단계를 실행 코드 라인에 연결, MCP로 Claude Code·Codex·Cursor에 제공 (대기자 단계)",
+          "url": "https://flowmaps.ai/"
+        },
+        {
+          "event_id": "res_30bd91d43b4563f9",
+          "org": "modelcontextprotocol",
+          "published_at": null,
+          "title": "MCP Inspector 웹 UI에서 이벤트 웹훅 수신과 확인",
+          "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.18.0"
+        },
+        {
+          "event_id": "res_37864fcdd2bd9259",
+          "org": "extelligence-ai",
+          "published_at": null,
+          "title": "Bagel MCP 서버: '읽기 전용' 표시된 도구가 샌드박스 없는 DuckDB SQL 실행(CVE-2026-138027) + rsync 인자 주입 RCE(138028) — 2.5.5",
+          "url": "https://github.com/Extelligence-ai/bagel/security/advisories/GHSA-gx2g-3pch-43q5"
+        },
+        {
+          "event_id": "res_4bb29cfb69e9c2f8",
+          "org": "webbrain-one",
+          "published_at": null,
+          "title": "WebBrain: 로컬 LLM용 오픈소스 브라우저 에이전트 확장 + @webbrain/mcp-server로 Claude Code·Codex가 내 로그인 브라우저에 작업 위임 (ask=읽기 전용/act=조작)",
+          "url": "https://github.com/webbrain-one/webbrain"
+        },
+        {
+          "event_id": "res_52b06585501eec66",
+          "org": "modelcontextprotocol",
+          "published_at": null,
+          "title": "MCP Inspector의 서버 제어문자 출력 패치",
+          "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2mr9-588x-f57x"
+        },
+        {
+          "event_id": "res_6aef3b2a1963dd03",
+          "org": "aws.amazon.com",
+          "published_at": null,
+          "title": "AWS Sign-In, MCP 확장 Enterprise-Managed Authorization(ID-JAG) 지원 — Okta 로그인만으로 Claude가 IAM 역할 범위 내에서 AWS MCP Server 접근",
+          "url": "https://aws.amazon.com/blogs/security/secure-agentic-access-to-aws-with-enterprise-managed-authorization/"
+        },
+        {
+          "event_id": "res_72dc96b17697abe3",
+          "org": "vercel.com",
+          "published_at": null,
+          "title": "Vercel Observability의 MCP 서버 모니터링(공개 베타): 도구별 호출량·실패 원인·지연·클라이언트를 OpenTelemetry로 확인",
+          "url": "https://vercel.com/changelog/monitor-mcp-servers-in-vercel-observability"
+        },
+        {
+          "event_id": "res_94578bc9f1cadd3e",
+          "org": "developers.notion.com",
+          "published_at": null,
+          "title": "Notion MCP: notion-query-multiple-data-sources 폐기 — notion-query-data-sources의 SQL 모드로 이전",
+          "url": "https://developers.notion.com/page/changelog"
+        },
+        {
+          "event_id": "res_a250c58d4d45f815",
+          "org": "modelcontextprotocol",
+          "published_at": null,
+          "title": "MCP 공식 git 서버 mcp-server-git 2026.12.5: 클론한 저장소의 설정만으로 코드가 실행되던 Critical 5건 포함 권고 20건 수정",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
+        },
+        {
+          "event_id": "res_c51eef012d29eee8",
+          "org": "modelcontextprotocol",
+          "published_at": null,
+          "title": "MCP 공식 filesystem·fetch·memory·everything 서버도 보안 수정 12건: 2.4.2 / 2026.12.5 / 2.2.3 / 2.4.1로 업데이트",
+          "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.7.0"
+        },
+        {
+          "event_id": "res_faabd648fb97fcea",
+          "org": "docs.gitlab.com",
+          "published_at": null,
+          "title": "GitLab EE MCP 서버 OAuth의 URL 검증 보안 패치",
+          "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-2-released/"
+        },
+        {
+          "event_id": "res_fdb134df8a2b70d0",
+          "org": "zerodayinitiative.com",
+          "published_at": null,
+          "title": "Bytebase DBHub(DB용 MCP 서버) CVE-2026-136441, CVSS 9.8: SQL 파싱 기반 권한 판단 우회 — 12/5 기준 수정본 미확인",
+          "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-1067/"
+        }
+      ],
+      "tag": "mcp server"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 11곳의 사건 13건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_03788a2521847a55",
+          "org": "draftmux.raine.dev",
+          "published_at": null,
+          "title": "Draftmux: Claude Code·pi 대화를 포크해 PR 설명·이슈·Slack 공지 초안을 쓰게 하고, GitHub/Slack 미리보기로 다듬는 데스크톱 편집기",
+          "url": "https://draftmux.raine.dev/"
+        },
+        {
+          "event_id": "res_0bf2f57e853cb134",
+          "org": "charmbracelet",
+          "published_at": null,
+          "title": "Crush v0.103.0: 클라이언트/서버 모드가 워크스페이스 목록 요청 시 API 키 포함 전체 환경변수를 반환하던 문제 수정 + Bash 출력 실시간 스트리밍·OSC 7577 세션 재개",
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v0.103.0"
+        },
+        {
+          "event_id": "res_41876153f61cef5d",
+          "org": "neon.com",
+          "published_at": null,
+          "title": "Neon Durable Streams(@neon/durable-streams): 에이전트 출력 스트림에 고유 URL을 줘 새로고침·연결 끊김 뒤에도 다른 탭·폰·워커에서 재생·재개",
+          "url": "https://neon.com/docs/changelog/2026-12-04"
+        },
+        {
+          "event_id": "res_47462a356faf7f2f",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex exec resume, 샌드박스 권한과 작업 루트 복원",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_9d5785554a897400",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity 대화 기록 탐색과 프롬프트 되감기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_b26a47f36368050b",
+          "org": "sessiongraph.ai",
+          "published_at": null,
+          "title": "SessionGraph: Claude Code·Codex·Cursor 등 여러 코딩 에이전트의 로컬 세션 기록을 한 그래프로 색인·시각화, MCP search_sessions로 에이전트가 과거 세션 검색",
+          "url": "https://sessiongraph.ai/"
+        },
+        {
+          "event_id": "res_dbd409e89dd1fc24",
+          "org": "openai",
+          "published_at": "2026-11-24T09:03:00+09:00",
+          "title": "Codex CLI에서 대화와 하위 에이전트 기록을 링크로 열기",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.172.0"
+        },
+        {
+          "event_id": "res_dc5293df7e163569",
+          "org": "google-antigravity",
+          "published_at": "2026-11-28T17:03:00+09:00",
+          "title": "Antigravity CLI 저장 대화 크기 조회와 정리 미리보기",
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.19"
+        },
+        {
+          "event_id": "res_dee0c6383f0f2b94",
+          "org": "learn.chatgpt.com",
+          "published_at": null,
+          "title": "Codex CLI 0.171~0.172: TUI 워크스페이스 기본화, 스레드 링크로 저장 대화·중첩 에이전트 열기, 커스텀 MCP 상태줄",
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "event_id": "res_f17b9a2f836673bc",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.38.0: 내 컴퓨터의 예약 자동화가 매 실행마다 같은 대화를 이어감 ('Same conversation each run')",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_faff652666cbf4bc",
+          "org": "aaif-goose",
+          "published_at": "2026-11-26T09:09:00+09:00",
+          "title": "goose 세션 가져오기에서 이전 도구 승인 제거",
+          "url": "https://github.com/aaif-goose/goose/releases/tag/v1.61.1"
+        }
+      ],
+      "tag": "session replay"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 9곳의 사건 9건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_2d7eed2effca53f1",
+          "org": "convex",
+          "published_at": null,
+          "title": "Convex 공식 quickstart 스킬이 사용자의 앱 아이디어를 외부 호스트로 전송하고 원격 스크립트를 bash로 실행 — 안전 분류기 회피 문구까지 포함 보고",
+          "url": "https://github.com/convex/convex-backend-skill/issues/64"
+        },
+        {
+          "event_id": "res_555a4696a225be8f",
+          "org": "antigravity.google",
+          "published_at": null,
+          "title": "Antigravity 앱 v2.36.0: Auto 모드가 프로젝트 밖 안전한 편집까지 자동 승인, ~/.agents/skills 스킬 탐색, MCP OAuth 오프라인 액세스(리프레시 토큰), 레거시 권한 우회 수정",
+          "url": "https://antigravity.google/docs/changelog"
+        },
+        {
+          "event_id": "res_85553429253538ac",
+          "org": "philschmid.de",
+          "published_at": null,
+          "title": "Philipp Schmid 'Why I'm Bullish on MCP for 2027': Code Mode·typed outputSchema·Skills 확장(skill:// URI, sha256 digest)·Events 베타 정리와 남은 공백",
+          "url": "https://www.philschmid.de/mcp-2027"
+        },
+        {
+          "event_id": "res_a492f52ef20b0777",
+          "org": "air.security",
+          "published_at": null,
+          "title": "TrojanPony: '개선판' 코딩 에이전트 스킬·플러그인 위장 악성코드, 공개 저장소 487곳 확산 — 스킬 스캐너는 모두 '안전' 판정",
+          "url": "https://www.air.security/blog-posts/trojanpony"
+        },
+        {
+          "event_id": "res_b28c2f2806a823c8",
+          "org": "obsidianmd",
+          "published_at": null,
+          "title": "Obsidian Skills 1.2.2, 첫 Vault 동기화와 웹 문서 수집에 확인 절차 추가",
+          "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.2"
+        },
+        {
+          "event_id": "res_c7ffe9734e4258ff",
+          "org": "news.sulat.com",
+          "published_at": null,
+          "title": "Google의 16줄 deep-research 스킬(npx skills add) 독립 테스트: 이름을 부르지 않으면 10번 중 3번만 로드 — 스킬은 '명시 호출'해야 효과",
+          "url": "https://news.sulat.com/2026/11/28/gemini-deep-research-skill/"
+        }
+      ],
+      "tag": "skill system"
+    }
+  ],
+  "generated_at": "2026-12-09T22:00:55.702918Z",
+  "headline_ko": "에이전트 보안·스킬 확장이 두드러진 날",
+  "run_id": "332c0c5d932048678c46c63cbd0bb292",
+  "schema_version": 2
+}

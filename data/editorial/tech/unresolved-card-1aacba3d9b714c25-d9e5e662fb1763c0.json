@@ -1,0 +1,29 @@
+{
+  "articles": [
+    {
+      "card_id": "card_1aacba3d9b714c25",
+      "date": "2026-12-10",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "legacy codex cloud/apply 제거",
+  "first_seen_on": "2026-12-10",
+  "last_seen_on": "2026-12-10",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://learn.chatgpt.com/docs/changelog",
+    "https://github.com/openai/codex/releases/tag/rust-v0.175.0",
+    "https://github.com/openai/codex/pull/65316",
+    "https://github.com/openai/codex/pull/65586"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:c0a5ea4721b6b3e6c672111cade66228#0",
+      "f:d88623df29a46b90056b48d2beafc2fe#0"
+    ],
+    "text": "Codex CLI 0.175.0은 codex exec --cloud로 클라우드 작업을 실행·재개하고 결과를 JSON으로 스트리밍한다."
+  },
+  "technology_id": "unresolved:card_1aacba3d9b714c25"
+}

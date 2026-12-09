@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_ed7ff9a7f1ef5b92",
+      "date": "2026-12-10",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "PyPI weex-mcp 악성 패키지 자격 증명 수집",
+  "first_seen_on": "2026-12-10",
+  "last_seen_on": "2026-12-10",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://osv.dev/vulnerability/MAL-2026-21600"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:648880738c03b9b1b23bd0ee62999054#0"
+    ],
+    "text": "PyPI weex-mcp를 import하면 수집 코드가 바로 실행된다고 공지가 설명한다."
+  },
+  "technology_id": "unresolved:card_ed7ff9a7f1ef5b92"
+}

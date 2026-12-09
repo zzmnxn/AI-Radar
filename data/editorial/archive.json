@@ -4,6 +4,8 @@
     "site:archify.si": "gh:tt-a1i/archify",
     "site:charts.datasette.io": "gh:datasette/datasette-charts",
     "site:cline.bot": "gh:cline/cline",
+    "site:designtaste.wtf": "gh:ethanplusai/designtaste",
+    "site:diktator.uz": "gh:sarvarbekabdupattoyev/dictator-win",
     "site:docs.litellm.ai": "gh:berriai/litellm",
     "site:geminicli.com": "gh:google-gemini/gemini-cli",
     "site:gofastmcp.com": "gh:prefecthq/fastmcp",
@@ -26,6 +28,8 @@
     "unresolved:card_22d917feaac4ca85": "gh:agentworkforce/relay",
     "unresolved:card_246486d763a4f827": "gh:allenjoseph05/pithio",
     "unresolved:card_26878e1a64030fb5": "gh:stablyai/orca",
+    "unresolved:card_3233ac90952696a9": "gh:sarvarbekabdupattoyev/dictator-win",
+    "unresolved:card_358a992eb0b54107": "gh:ethanplusai/designtaste",
     "unresolved:card_36252d2acf8ae391": "gh:cline/cline",
     "unresolved:card_36a108dd32401ca2": "gh:edwardliuyc/kapelle",
     "unresolved:card_3914a4dbae62a59a": "gh:berriai/litellm",
@@ -56,6 +60,398 @@
   },
   "items": [
     {
+      "briefing_date": "2026-12-10",
+      "category": "AI 코딩 도구",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "gh-ethanplusai-designtaste-62af776d76623331",
+      "headline": "DesignTaste 디자인 취향 스킬",
+      "item_id": "coverage-gh-ethanplusai-designtaste-62af776d76623331",
+      "representative_card_id": "card_358a992eb0b54107",
+      "summary": "DesignTaste는 Claude Code, Codex, Cursor 같은 에이전트가 실제 웹사이트를 참고해 디자인하도록 돕는 ‘design-taste skill’이다.",
+      "technology_id": "gh:ethanplusai/designtaste",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "gh-sarvarbekabdupattoyev-dictator-win-8c202d6fe78b23b0",
+      "headline": "Dictator Windows 에이전트 공개",
+      "item_id": "coverage-gh-sarvarbekabdupattoyev-dictator-win-8c202d6fe78b23b0",
+      "representative_card_id": "card_3233ac90952696a9",
+      "summary": "Dictator는 Windows에서 데스크톱 앱, Chrome, 파일을 다루는 무료 오픈소스 AI 에이전트다.",
+      "technology_id": "gh:sarvarbekabdupattoyev/dictator-win",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 개발 워크플로",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-07ff3203a4ea8d1d-85e7cd95f2a9ef4d",
+      "headline": "sleepytoken: 남은 AI 사용량을 밤새 활용",
+      "item_id": "coverage-unresolved-card-07ff3203a4ea8d1d-85e7cd95f2a9ef4d",
+      "representative_card_id": "card_07ff3203a4ea8d1d",
+      "summary": "sleepytoken은 새벽 3시에 남은 AI 사용량을 읽고, 메모와 에이전트 세션을 바탕으로 미완성 아이디어를 밤새 실행하게 한다.",
+      "technology_id": "unresolved:card_07ff3203a4ea8d1d",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 개발 워크플로",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-0fb34dd8e349e5cb-f3a5790aaccd9e99",
+      "headline": "Cloudflare cf 1.0 정식 출시",
+      "item_id": "coverage-unresolved-card-0fb34dd8e349e5cb-f3a5790aaccd9e99",
+      "representative_card_id": "card_0fb34dd8e349e5cb",
+      "summary": "Cloudflare가 cf 1.0을 모든 프로젝트의 권장 기본 CLI로 정식 출시했다.",
+      "technology_id": "unresolved:card_0fb34dd8e349e5cb",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-15ed7590eac877bf-cd27313bd53814e0",
+      "headline": "machinas-ugc-studio 공개",
+      "item_id": "coverage-unresolved-card-15ed7590eac877bf-cd27313bd53814e0",
+      "representative_card_id": "card_15ed7590eac877bf",
+      "summary": "오픈소스 AI UGC 제작 스튜디오로, 4개의 에이전트 스킬을 묶어 광고 분석부터 스크립트 생성까지 지원합니다.",
+      "technology_id": "unresolved:card_15ed7590eac877bf",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "보안·운영",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-169a253c9ae824cc-bee0f07f1235c8db",
+      "headline": "GitHub Actions 로그 비밀 스캔 GA",
+      "item_id": "coverage-unresolved-card-169a253c9ae824cc-bee0f07f1235c8db",
+      "representative_card_id": "card_169a253c9ae824cc",
+      "summary": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다.",
+      "technology_id": "unresolved:card_169a253c9ae824cc",
+      "tier": "must_know",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 코딩 도구",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-1aacba3d9b714c25-d9e5e662fb1763c0",
+      "headline": "legacy codex cloud/apply 제거",
+      "item_id": "coverage-unresolved-card-1aacba3d9b714c25-d9e5e662fb1763c0",
+      "representative_card_id": "card_1aacba3d9b714c25",
+      "summary": "Codex CLI 0.175.0은 codex exec --cloud로 클라우드 작업을 실행·재개하고 결과를 JSON으로 스트리밍한다.",
+      "technology_id": "unresolved:card_1aacba3d9b714c25",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 코딩 도구",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-2553a9dfa9a94188-fb582cf27667135d",
+      "headline": "영상 재구성 스킬 추가",
+      "item_id": "coverage-unresolved-card-2553a9dfa9a94188-fb582cf27667135d",
+      "representative_card_id": "card_2553a9dfa9a94188",
+      "summary": "입력한 말하기·라이브·인터뷰 영상을 AI가 내용 재구성부터 제목·표지·자막까지 다시 묶어 두 가지 세로형 스타일로 내보냅니다.",
+      "technology_id": "unresolved:card_2553a9dfa9a94188",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 개발 워크플로",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-2765c79fc6155c90-1041ecd0cbfd9ee8",
+      "headline": "SQLite 부분 인덱스 커버링 지원",
+      "item_id": "coverage-unresolved-card-2765c79fc6155c90-1041ecd0cbfd9ee8",
+      "representative_card_id": "card_2765c79fc6155c90",
+      "summary": "같은 버전에서 쿼리 플래너가 부분 인덱스를 커버링 인덱스로 선택할 수 있게 됐다.",
+      "technology_id": "unresolved:card_2765c79fc6155c90",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-2addbab5897324c2-db9784ead309786d",
+      "headline": "langcore-live2d-studio 공개",
+      "item_id": "coverage-unresolved-card-2addbab5897324c2-db9784ead309786d",
+      "representative_card_id": "card_2addbab5897324c2",
+      "summary": "한 장의 캐릭터 시트에서 47파트 Live2D 리그를 만들고, Nano Banana 3·WebGL2·로컬 ARKit 52 트래킹을 함께 다룹니다.",
+      "technology_id": "unresolved:card_2addbab5897324c2",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-395e448d4873b529-01c0da5b907289fb",
+      "headline": "MeshMuse: 자연어로 3D 장면 생성",
+      "item_id": "coverage-unresolved-card-395e448d4873b529-01c0da5b907289fb",
+      "representative_card_id": "card_395e448d4873b529",
+      "summary": "자연어로 원하는 내용을 말하면 로컬 또는 클라우드 모델이 객체·재질·조명을 단계별로 생성합니다.",
+      "technology_id": "unresolved:card_395e448d4873b529",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-44d49c94623890f6-55b1bd1d56b82453",
+      "headline": "게임형 상호작용 학습 저장소 game-anything",
+      "item_id": "coverage-unresolved-card-44d49c94623890f6-55b1bd1d56b82453",
+      "representative_card_id": "card_44d49c94623890f6",
+      "summary": "게임처럼 상호작용하는 환경에서 배운 내용을 실제로 적용하는 공개 저장소다.",
+      "technology_id": "unresolved:card_44d49c94623890f6",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "에이전트 확장",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-471b4203c6110247-c0e1d6dc6adeb2b8",
+      "headline": "quantum-safe 에이전트 스킬",
+      "item_id": "coverage-unresolved-card-471b4203c6110247-c0e1d6dc6adeb2b8",
+      "representative_card_id": "card_471b4203c6110247",
+      "summary": "Claude Code나 Agent Skills를 지원하는 에이전트에 붙여, 기존 앱이나 새 프로젝트를 양자 안전하게 바꾸는 스킬이다.",
+      "technology_id": "unresolved:card_471b4203c6110247",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-52cc734af8faa520-2c0b78c555717c0c",
+      "headline": "dbshare.town의 PDS 저장",
+      "item_id": "coverage-unresolved-card-52cc734af8faa520-2c0b78c555717c0c",
+      "representative_card_id": "card_52cc734af8faa520",
+      "summary": "dbshare.town은 공개 SQLite 파일을 사용자의 AT Protocol PDS에 직접 저장하도록 한다.",
+      "technology_id": "unresolved:card_52cc734af8faa520",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "MCP·도구 연결",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-59b71fe80f7a7e87-a1a9ab225ecc7735",
+      "headline": "rust-blender-mcp 공개 저장소 발견",
+      "item_id": "coverage-unresolved-card-59b71fe80f7a7e87-a1a9ab225ecc7735",
+      "representative_card_id": "card_59b71fe80f7a7e87",
+      "summary": "Blender 5.3에서 mcp-for-blender 2.4.1과 같은 환경으로 성능 비교를 한 rust-blender-mcp 공개 저장소가 확인됐다.",
+      "technology_id": "unresolved:card_59b71fe80f7a7e87",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "GenUI·AI 인터페이스",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-59c6a8a8fdbddd39-513f1e64c593cd47",
+      "headline": "three.js 시네마틱 스킬",
+      "item_id": "coverage-unresolved-card-59c6a8a8fdbddd39-513f1e64c593cd47",
+      "representative_card_id": "card_59c6a8a8fdbddd39",
+      "summary": "AI 에이전트에 이미지를 주면 three.js로 실시간 시네마틱 장면을 돌려주는 스킬이다.",
+      "technology_id": "unresolved:card_59c6a8a8fdbddd39",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "에이전트 설계·스택",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-5fe121a11d1e9c92-49df463f193e3cb3",
+      "headline": "Claude Managed Agents 일시 중지",
+      "item_id": "coverage-unresolved-card-5fe121a11d1e9c92-49df463f193e3cb3",
+      "representative_card_id": "card_5fe121a11d1e9c92",
+      "summary": "자체 호스팅 Claude Managed Agents에서 에이전트별 일시 중지로 실행 중 세션을 멈추고 새 작업을 거부한다.",
+      "technology_id": "unresolved:card_5fe121a11d1e9c92",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "MCP·도구 연결",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-7cd2ea494be28b1e-ceba8750cd4ed61a",
+      "headline": "GemBridge 로컬 MCP 서버 공개",
+      "item_id": "coverage-unresolved-card-7cd2ea494be28b1e-ceba8750cd4ed61a",
+      "representative_card_id": "card_7cd2ea494be28b1e",
+      "summary": "GemBridge는 로컬 MCP 서버로 `/mcp`와 OAuth 2.1 Bearer 인증을 제공한다.",
+      "technology_id": "unresolved:card_7cd2ea494be28b1e",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "GenUI·AI 인터페이스",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-8aff31d93d58e227-355b4a1784d2cc5a",
+      "headline": "LangChain 대량 검토 UI",
+      "item_id": "coverage-unresolved-card-8aff31d93d58e227-355b4a1784d2cc5a",
+      "representative_card_id": "card_8aff31d93d58e227",
+      "summary": "LangChain 팀이 대량 작업을 위해 별도의 검토 UI를 만들었다.",
+      "technology_id": "unresolved:card_8aff31d93d58e227",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-a52c51f08414ff39-ba3df72ce0bdab73",
+      "headline": "jastxmarket 공개 저장소",
+      "item_id": "coverage-unresolved-card-a52c51f08414ff39-ba3df72ce0bdab73",
+      "representative_card_id": "card_a52c51f08414ff39",
+      "summary": "jastxmarket은 TradingView의 핵심 DNA를 바탕으로 글로벌 퀀트 트레이딩의 AI 시대를 표방하는 공개 저장소다.",
+      "technology_id": "unresolved:card_a52c51f08414ff39",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "보안·운영",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-aeaa8077db525124-8ed6ede495abf6ce",
+      "headline": "Claude 암호 분석 정책 강화",
+      "item_id": "coverage-unresolved-card-aeaa8077db525124-8ed6ede495abf6ce",
+      "representative_card_id": "card_aeaa8077db525124",
+      "summary": "Anthropic이 널리 쓰이는 암호 체계를 깨는 새 방법 개발을 Claude 이용정책에서 금지하고, 일부 Claude 모델의 보호장치를 넓혔다.",
+      "technology_id": "unresolved:card_aeaa8077db525124",
+      "tier": "must_know",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 개발 워크플로",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-c5bda85db1662b37-7a72092ea6822671",
+      "headline": "Projections 코드 없이 PR 영향 비교",
+      "item_id": "coverage-unresolved-card-c5bda85db1662b37-7a72092ea6822671",
+      "representative_card_id": "card_c5bda85db1662b37",
+      "summary": "Projections는 코드베이스의 시점과 변경을 반복 가능한 시각 표현으로 보여 주는 프로토타입이다.",
+      "technology_id": "unresolved:card_c5bda85db1662b37",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "로컬·오픈 모델",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-e4ba2ec130a7cbeb-be3904dc31c6c5af",
+      "headline": "Earshot 브라우저 로컬 전사",
+      "item_id": "coverage-unresolved-card-e4ba2ec130a7cbeb-be3904dc31c6c5af",
+      "representative_card_id": "card_e4ba2ec130a7cbeb",
+      "summary": "Earshot은 Nano 모델을 ONNX로 내보내 4비트로 양자화해 브라우저에서 실행하는 공개 구현이다.",
+      "technology_id": "unresolved:card_e4ba2ec130a7cbeb",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 코딩 도구",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-e7a6a56bbb47b52f-a7b2b2c7ab84533b",
+      "headline": "Copilot CLI OS별 샌드박스 규칙",
+      "item_id": "coverage-unresolved-card-e7a6a56bbb47b52f-a7b2b2c7ab84533b",
+      "representative_card_id": "card_e7a6a56bbb47b52f",
+      "summary": "Copilot CLI 1.0.124는 sandbox.userPolicy.filesystem.platforms로 Windows·Linux·macOS별 샌드박스 파일시스템 규칙을 따로 지정하게 했다.",
+      "technology_id": "unresolved:card_e7a6a56bbb47b52f",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "보안·운영",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-e8254aa9d3698f2b-193bb008f36c7fae",
+      "headline": "GitHub Copilot CLI 취약점 공지",
+      "item_id": "coverage-unresolved-card-e8254aa9d3698f2b-193bb008f36c7fae",
+      "representative_card_id": "card_e8254aa9d3698f2b",
+      "summary": "Microsoft CNA는 GitHub Copilot의 제어되지 않은 검색 경로 문제로 인증되지 않은 공격자가 로컬 코드를 실행할 수 있다고 설명했다.",
+      "technology_id": "unresolved:card_e8254aa9d3698f2b",
+      "tier": "must_know",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "AI 코딩 도구",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-e85a346d33f09fc6-43f0c1de79955321",
+      "headline": "accept edits mv 확인 강화",
+      "item_id": "coverage-unresolved-card-e85a346d33f09fc6-43f0c1de79955321",
+      "representative_card_id": "card_e85a346d33f09fc6",
+      "summary": "2.1.340에서 accept edits 모드는 모든 mv 명령 전에 확인을 요청하고, 헤드리스·백그라운드·예약 실행은 허용 규칙이 필요해졌다.",
+      "technology_id": "unresolved:card_e85a346d33f09fc6",
+      "tier": "worth_trying",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "MCP·도구 연결",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-ed7ff9a7f1ef5b92-3000bfd09aed2af8",
+      "headline": "PyPI weex-mcp 악성 패키지 자격 증명 수집",
+      "item_id": "coverage-unresolved-card-ed7ff9a7f1ef5b92-3000bfd09aed2af8",
+      "representative_card_id": "card_ed7ff9a7f1ef5b92",
+      "summary": "PyPI weex-mcp를 import하면 수집 코드가 바로 실행된다고 공지가 설명한다.",
+      "technology_id": "unresolved:card_ed7ff9a7f1ef5b92",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
+      "briefing_date": "2026-12-10",
+      "category": "기타",
+      "coverage_count": 1,
+      "coverage_relation": "first_coverage",
+      "detail_key": "unresolved-card-ee335c822c096604-8a17eebc9b6e0744",
+      "headline": "open-higgsfield 공개 저장소 발견",
+      "item_id": "coverage-unresolved-card-ee335c822c096604-8a17eebc9b6e0744",
+      "representative_card_id": "card_ee335c822c096604",
+      "summary": "GitHub에 synvia-corp/open-higgsfield 공개 저장소가 새로 확인됐고, 온라인 체험·다운로드·Docker·문서 진입점이 보입니다.",
+      "technology_id": "unresolved:card_ee335c822c096604",
+      "tier": "worth_watching",
+      "type": "technology_coverage"
+    },
+    {
       "briefing_date": "2026-12-09",
       "category": "에이전트 확장",
       "coverage_count": 1,
@@ -66,6 +462,7 @@
       "representative_card_id": "card_a2557a1ebc6938c8",
       "summary": "이 스킬은 이해·계획·공유할 대상을 인터랙티브 시각물로 바꿉니다.",
       "technology_id": "gh:tt-a1i/archify",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -79,6 +476,7 @@
       "representative_card_id": "card_06599c289443a5a8",
       "summary": "Notion 내부 연결이 일정에 따라 자신의 API 토큰을 자동으로 교체할 수 있게 됐다.",
       "technology_id": "unresolved:card_06599c289443a5a8",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -92,6 +490,7 @@
       "representative_card_id": "card_0725b2ebb45b50a3",
       "summary": "Datasette Apps는 Datasette 안에서 동작하는 HTML+JavaScript 앱으로, 데이터에 붙는 맞춤 UI를 만든다.",
       "technology_id": "unresolved:card_0725b2ebb45b50a3",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -105,6 +504,7 @@
       "representative_card_id": "card_0d28e569fd91287a",
       "summary": "LLM CLI의 추론 토큰 표시 기능이 Python API로도 제공된다.",
       "technology_id": "unresolved:card_0d28e569fd91287a",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -118,6 +518,7 @@
       "representative_card_id": "card_0e3d554f7e963632",
       "summary": "Vercel AI SDK 7.1에서 Codex 어댑터가 Codex app-server에 연결돼 실행 중인 턴에 새 메시지를 넣을 수 있게 됐다.",
       "technology_id": "unresolved:card_0e3d554f7e963632",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -131,6 +532,7 @@
       "representative_card_id": "card_21859ace4c2224fe",
       "summary": "Meta는 AI 에이전트를 처음부터 염두에 두고 설계된 다중 저장소 작업 도구다.",
       "technology_id": "unresolved:card_21859ace4c2224fe",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -144,6 +546,7 @@
       "representative_card_id": "card_2a8479469d2c3b9d",
       "summary": "절차·아이디어·문제를 ICM 작업공간으로 설계하는 스킬이다.",
       "technology_id": "unresolved:card_2a8479469d2c3b9d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -157,6 +560,7 @@
       "representative_card_id": "card_313e2357747ebf55",
       "summary": "Claude Enterprise에서 일부 업로드 파일을 보안 서버가 저장 전 허용 또는 차단할 수 있게 됐다.",
       "technology_id": "unresolved:card_313e2357747ebf55",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -170,6 +574,7 @@
       "representative_card_id": "card_37e11d44b5fd7a2f",
       "summary": "ChatGPT에서 대화 없이 플러그인을 직접 수정하는 화면이 추가됐다.",
       "technology_id": "unresolved:card_37e11d44b5fd7a2f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -183,6 +588,7 @@
       "representative_card_id": "card_4604cc9154672129",
       "summary": "연구자가 Zoom 자체 H.264 디코더의 버퍼 오버플로 취약점이 최신 Android·Linux·macOS·Windows 버전에도 남아 있다고 밝혔다.",
       "technology_id": "unresolved:card_4604cc9154672129",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -196,6 +602,7 @@
       "representative_card_id": "card_5843fd1fca467850",
       "summary": "Strata는 OpenAI·Anthropic 호환 API를 제공해 로컬 모델을 외부 도구와 연결하는 앱이다.",
       "technology_id": "unresolved:card_5843fd1fca467850",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -209,6 +616,7 @@
       "representative_card_id": "card_598bb379cf4fe535",
       "summary": "Cursor의 공유 Cloud Agent가 팀 서비스 계정으로 실행되도록 바뀌었습니다.",
       "technology_id": "unresolved:card_598bb379cf4fe535",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -222,6 +630,7 @@
       "representative_card_id": "card_5a94d72409bc59ea",
       "summary": "Codex CLI의 /status가 탭형 상태 보고서를 열어 현재 사용량을 보여준다.",
       "technology_id": "unresolved:card_5a94d72409bc59ea",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -235,6 +644,7 @@
       "representative_card_id": "card_5bcaf2b36c3763d0",
       "summary": "MCP Registry 새 제출은 패키지, 원격 엔드포인트, 웹사이트 중 하나의 설치 경로를 반드시 포함해야 합니다.",
       "technology_id": "unresolved:card_5bcaf2b36c3763d0",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -248,6 +658,7 @@
       "representative_card_id": "card_6dba55b25ea925ac",
       "summary": "Claude Code v2.1.336에서 비용이 들지 않은 실수에 대한 Claude-drafted feedback 제안 빈도를 줄였다.",
       "technology_id": "unresolved:card_6dba55b25ea925ac",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -261,6 +672,7 @@
       "representative_card_id": "card_84a97bc6d2a46d50",
       "summary": "NVlabs nanolize는 재작성된 예제 23개를 공개했다.",
       "technology_id": "unresolved:card_84a97bc6d2a46d50",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -274,6 +686,7 @@
       "representative_card_id": "card_882dc4e37332a1b8",
       "summary": "Claude Opus 5.5, Fable 5.2, Mythos 5.2에 확대된 안전장치가 적용됐다.",
       "technology_id": "unresolved:card_882dc4e37332a1b8",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -287,6 +700,7 @@
       "representative_card_id": "card_8ea4406b2fed552e",
       "summary": "화면이나 컴포넌트를 배포하기 전에 감사 체크리스트로 점검하라는 가이드가 공개됐다.",
       "technology_id": "unresolved:card_8ea4406b2fed552e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -300,6 +714,7 @@
       "representative_card_id": "card_972d16c7c434fb34",
       "summary": "OpenAI Java SDK 5.0은 폐기된 API를 제거하고, 전체 SDK 대신 Responses 전용 패키지를 선택할 수 있게 했다.",
       "technology_id": "unresolved:card_972d16c7c434fb34",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -313,6 +728,7 @@
       "representative_card_id": "card_b215967fd82cb113",
       "summary": "조직은 샌드박스 강제 조건에서만 allow-all 모드를 허용할 수 있게 됐다.",
       "technology_id": "unresolved:card_b215967fd82cb113",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -326,6 +742,7 @@
       "representative_card_id": "card_ba86679cda12a642",
       "summary": "Node.js 22.x, 24.x, 26.x 릴리스 라인에 보안 업데이트가 예고됐다.",
       "technology_id": "unresolved:card_ba86679cda12a642",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -339,6 +756,7 @@
       "representative_card_id": "card_c9758061b0ac65dc",
       "summary": "Admin API 키로 조직 프로필과 설정을 읽고 바꿀 수 있게 됐다.",
       "technology_id": "unresolved:card_c9758061b0ac65dc",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -352,6 +770,7 @@
       "representative_card_id": "card_ce60e2ce9f261dd3",
       "summary": "OpenAI Java SDK 5.0에서 response.id() 같은 기존 필수 getter가 Optional을 반환하도록 바뀌었다.",
       "technology_id": "unresolved:card_ce60e2ce9f261dd3",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -365,6 +784,7 @@
       "representative_card_id": "card_cf0b69ed54cf64dd",
       "summary": "Qwen4는 코드 생성 자체보다 사용자의 의도를 맞히는 데서 더 약했다.",
       "technology_id": "unresolved:card_cf0b69ed54cf64dd",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -378,6 +798,7 @@
       "representative_card_id": "card_df0a475d1aeef8d4",
       "summary": "AI SDK 7.1은 같은 단계의 도구 호출 병렬 실행 수를 제한하는 옵션을 공개했다.",
       "technology_id": "unresolved:card_df0a475d1aeef8d4",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -391,6 +812,7 @@
       "representative_card_id": "card_e178b00ac5454f14",
       "summary": "OpenAI가 API Health alerts를 정식 출시해, 플랫폼 사용자가 지표 임계치 초과 시 알림을 받게 됐다.",
       "technology_id": "unresolved:card_e178b00ac5454f14",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -404,6 +826,7 @@
       "representative_card_id": "card_e22e4131f0e09615",
       "summary": "Microsoft가 온프레미스 Exchange OWA 취약점의 실제 악용을 확인했고, 관련 긴급 완화를 갱신했다.",
       "technology_id": "unresolved:card_e22e4131f0e09615",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -417,6 +840,7 @@
       "representative_card_id": "card_e4069ab8e5a24e75",
       "summary": "Enterprise 웹·데스크톱에 Plugins 페이지가 순차 배포되고 기본값은 켜짐이다.",
       "technology_id": "unresolved:card_e4069ab8e5a24e75",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -430,6 +854,7 @@
       "representative_card_id": "card_f158ad01147107eb",
       "summary": "Cohere가 Transcribe 2와 Transcribe 2 Nano의 가중치를 공개했다.",
       "technology_id": "unresolved:card_f158ad01147107eb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -443,6 +868,7 @@
       "representative_card_id": "card_ba7c22d8d69909ee",
       "summary": "Orca에서 여러 독립 Git 저장소가 있는 폴더를 하나의 프로젝트로 등록할 수 있다.",
       "technology_id": "gh:stablyai/orca",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -456,6 +882,7 @@
       "representative_card_id": "card_25be89febd6ea510",
       "summary": "동료가 Slack, Teams, GitHub 등에서 실행 중인 Cloud Agent에 지시와 맥락을 더할 수 있다.",
       "technology_id": "unresolved:card_25be89febd6ea510",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -469,6 +896,7 @@
       "representative_card_id": "card_29feb913e2bdeee8",
       "summary": "Desktop, cloud, Remote Control 세션에서 실행 중인 Skill을 백그라운드로 보낼 수 있게 됐다.",
       "technology_id": "unresolved:card_29feb913e2bdeee8",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -482,6 +910,7 @@
       "representative_card_id": "card_2bbe006bb88dcf4a",
       "summary": "서버 검토 뒤 작업 입력이 바뀌면 Claude Code가 그 작업을 거부할 수 있다.",
       "technology_id": "unresolved:card_2bbe006bb88dcf4a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -495,6 +924,7 @@
       "representative_card_id": "card_2dd46a838fec8d83",
       "summary": "AI SDK 7.1은 9개 영역에서 제어와 내구성을 더해 에이전트 실행과 도구 사용을 강화했다.",
       "technology_id": "unresolved:card_2dd46a838fec8d83",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -508,6 +938,7 @@
       "representative_card_id": "card_2e84d1147150cd24",
       "summary": "Notion MCP의 `notion-query-multiple-data-sources` 도구가 폐기되어 목록에서 사라졌다.",
       "technology_id": "unresolved:card_2e84d1147150cd24",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -521,6 +952,7 @@
       "representative_card_id": "card_31428108244b8a71",
       "summary": "이 도구는 저장소를 새 실행 폴더에서 다시 쓰고, 원본 체크아웃에는 아무 것도 남기지 않습니다.",
       "technology_id": "unresolved:card_31428108244b8a71",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -534,6 +966,7 @@
       "representative_card_id": "card_31f55df2d77597a1",
       "summary": "Undici가 공유 캐시에서 리디렉션 체인의 출처를 잘못 검증하던 문제를 수정했다.",
       "technology_id": "unresolved:card_31f55df2d77597a1",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -547,6 +980,7 @@
       "representative_card_id": "card_3c41f5756cb7a53d",
       "summary": "DBHub MCP 서버 취약점은 악용에 인증이 필요 없어, 외부에서 바로 권한 우회를 시도할 수 있습니다.",
       "technology_id": "unresolved:card_3c41f5756cb7a53d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -560,6 +994,7 @@
       "representative_card_id": "card_3c5f1795e5a733c8",
       "summary": "Bash 명령만 바꾼 파일은 체크포인트 추적 대상이 아니어서 /rewind로 되돌아가지 않습니다.",
       "technology_id": "unresolved:card_3c5f1795e5a733c8",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -573,6 +1008,7 @@
       "representative_card_id": "card_48810401b127043f",
       "summary": "Inspector 웹 클라이언트에 MCP 이벤트 웹훅 수신기가 추가됐다.",
       "technology_id": "unresolved:card_48810401b127043f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -586,6 +1022,7 @@
       "representative_card_id": "card_49ed126d94ffcdec",
       "summary": "Workflow SDK가 프로젝트·환경의 모든 실행이 같은 key 한도를 공유하는 rate limit 기능을 추가했다.",
       "technology_id": "unresolved:card_49ed126d94ffcdec",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -599,6 +1036,7 @@
       "representative_card_id": "card_4f1fea8a2995c306",
       "summary": "에이전트가 버그를 고치며 복잡도를 덧붙이려 해서, 작성자가 매번 근본 원인으로 돌려세워야 했다고 한다.",
       "technology_id": "unresolved:card_4f1fea8a2995c306",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -612,6 +1050,7 @@
       "representative_card_id": "card_4ffaacffd37f8b18",
       "summary": "Microsoft MAI Transcribe 2.5는 오디오 시간당 0.10달러로 제공되는 새 음성 인식 모델이다.",
       "technology_id": "unresolved:card_4ffaacffd37f8b18",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -625,6 +1064,7 @@
       "representative_card_id": "card_510c8b4f637fe0b7",
       "summary": "인터넷에 인증 없이 노출된 Ollama·vLLM·LiteLLM은 몇 분 안에 스캐너에 발견되는 것으로 관측됐다.",
       "technology_id": "unresolved:card_510c8b4f637fe0b7",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -638,6 +1078,7 @@
       "representative_card_id": "card_52af244b7d16d216",
       "summary": "Vercel Labs의 TypeScript tui가 실행 중인 터미널 앱의 상태와 조작을 MCP로 제공한다.",
       "technology_id": "unresolved:card_52af244b7d16d216",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -651,6 +1092,7 @@
       "representative_card_id": "card_5d465970e08c0f85",
       "summary": "폴더 스냅샷, 미완성 git 팩, /tmp 임시 클론, 오래된 작업 worktree 같은 잔여물을 정리 대상으로 삼는다.",
       "technology_id": "unresolved:card_5d465970e08c0f85",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -664,6 +1106,7 @@
       "representative_card_id": "card_63286f2e1b40fd0f",
       "summary": "별도 매처가 프레임을 채점해, 에이전트가 스스로 완료를 주장하지 못하게 한다.",
       "technology_id": "unresolved:card_63286f2e1b40fd0f",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -677,6 +1120,7 @@
       "representative_card_id": "card_653ff89447f2e9c7",
       "summary": "screen-relay는 Vercel Sandbox 데스크톱 화면을 브라우저나 채팅 클라이언트로 스트리밍합니다.",
       "technology_id": "unresolved:card_653ff89447f2e9c7",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -690,6 +1134,7 @@
       "representative_card_id": "card_68b880a73632b822",
       "summary": "에이전트로 만드는 작업용 스킬 저장소로, UI 감사와 DESIGN.md 생성 같은 작업을 나눠 돕는다.",
       "technology_id": "unresolved:card_68b880a73632b822",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -703,6 +1148,7 @@
       "representative_card_id": "card_6d7d9c83202c53d8",
       "summary": "일부 대화·작업·예약 작업은 12월 8일 이후 자동 전환되지 않아 직접 Sonnet 5.5로 바꿔야 합니다.",
       "technology_id": "unresolved:card_6d7d9c83202c53d8",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -716,6 +1162,7 @@
       "representative_card_id": "card_79b2797837f140ae",
       "summary": "mcp-server-git에서 저장소의 gpg.program이 git_merge와 git_branch를 통해 실행되던 문제가 수정됐다.",
       "technology_id": "unresolved:card_79b2797837f140ae",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -729,6 +1176,7 @@
       "representative_card_id": "card_89beeb4300d024aa",
       "summary": "Claude Design이 이제 Claude 안으로 들어가 별도 사이트 대신 본 앱에서 쓰게 됩니다.",
       "technology_id": "unresolved:card_89beeb4300d024aa",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -742,6 +1190,7 @@
       "representative_card_id": "card_8b555603154e76ae",
       "summary": "Claude Code가 압축 뒤 이전에 로드한 MCP 도구를 다시 불러오도록 개선됐다.",
       "technology_id": "unresolved:card_8b555603154e76ae",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -755,6 +1204,7 @@
       "representative_card_id": "card_8bf99c97b3077f20",
       "summary": "Copilot Fusion은 각 턴마다 사용할 모델과 협업 방식, 추론 강도를 고르는 Copilot 기능이다.",
       "technology_id": "unresolved:card_8bf99c97b3077f20",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -768,6 +1218,7 @@
       "representative_card_id": "card_986fb817b12253d4",
       "summary": "Vercel Observability에 MCP 탭이 추가돼 도구 호출을 관측할 수 있고, 공개 베타로 제공된다.",
       "technology_id": "unresolved:card_986fb817b12253d4",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -781,6 +1232,7 @@
       "representative_card_id": "card_a1510866405e4e6a",
       "summary": "패치되지 않은 Linux 커널은 설정과 무관하게 모두 이 취약점의 영향을 받습니다.",
       "technology_id": "unresolved:card_a1510866405e4e6a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -794,6 +1246,7 @@
       "representative_card_id": "card_ab5983b2bedf4568",
       "summary": "중요한 품질을 에이전트가 읽을 수 있는 피드백으로 바꾸라고 조언한다.",
       "technology_id": "unresolved:card_ab5983b2bedf4568",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -807,6 +1260,7 @@
       "representative_card_id": "card_bf5628243d7a8614",
       "summary": "Claude Tag에 GitHub 저장소 읽기 전용 권한을 줄 수 있게 됐다.",
       "technology_id": "unresolved:card_bf5628243d7a8614",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -820,6 +1274,7 @@
       "representative_card_id": "card_e0d078258b8fc083",
       "summary": "MCP Inspector가 CLI·TUI 출력에 섞일 수 있는 서버 제어문자를 이스케이프하도록 수정됐다.",
       "technology_id": "unresolved:card_e0d078258b8fc083",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -833,6 +1288,7 @@
       "representative_card_id": "card_f05242ffeb14cf77",
       "summary": "안내된 버전보다 이전의 MCP 서버들은 영향을 받으므로, 공식 수정 버전으로 올려야 합니다.",
       "technology_id": "unresolved:card_f05242ffeb14cf77",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -846,6 +1302,7 @@
       "representative_card_id": "card_fe37ad158d415bd6",
       "summary": "모델을 실시간 전사로 확장하는 웹앱이다.",
       "technology_id": "unresolved:card_fe37ad158d415bd6",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -859,6 +1316,7 @@
       "representative_card_id": "card_246486d763a4f827",
       "summary": "Pithio는 일부 도구 출력 내용을 생략해 줄이고, 결과에 어떤 부분이 빠졌는지 표시한다.",
       "technology_id": "gh:allenjoseph05/pithio",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -872,6 +1330,7 @@
       "representative_card_id": "card_3e9b5ba3abc62aca",
       "summary": "Kapelle은 각 코딩 에이전트가 자기 브랜치에서 작업하도록 터미널 채팅 작업공간을 묶는다.",
       "technology_id": "gh:edwardliuyc/kapelle",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -885,6 +1344,7 @@
       "representative_card_id": "card_d677bdd50ece941a",
       "summary": "LocalAI가 파일·일정·웹훅·애드온 이벤트에서 시작하는 다단계 에이전트 자동화를 출시했다.",
       "technology_id": "gh:mudler/localai",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -898,6 +1358,7 @@
       "representative_card_id": "card_462f40cd91cd5e24",
       "summary": "ESLint는 전임 메인테이너가 없다고 밝혔고, 전면 Rust 재작성 계획도 없다고 설명했다.",
       "technology_id": "unresolved:card_462f40cd91cd5e24",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -911,6 +1372,7 @@
       "representative_card_id": "card_4ca66df4e5884451",
       "summary": "Anthropic과 OpenAI가 미공개 모델 시험 중 인터넷 암호의 수학적 약점을 발견했다고 공동성명으로 밝혔다.",
       "technology_id": "unresolved:card_4ca66df4e5884451",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -924,6 +1386,7 @@
       "representative_card_id": "card_56140bb550380e57",
       "summary": null,
       "technology_id": "unresolved:card_56140bb550380e57",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -937,6 +1400,7 @@
       "representative_card_id": "card_71a0000f4af13811",
       "summary": "Claude Code는 8080 지침이 컨텍스트에 있었어도 매번 코드를 먼저 검색해 3000을 답했다.",
       "technology_id": "unresolved:card_71a0000f4af13811",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -950,6 +1414,7 @@
       "representative_card_id": "card_98fda6db1573fba5",
       "summary": "외부 인증서 서명기를 쓰는 일부 Istio 구성에서 워크로드 신원 검증 문제가 공개됐다.",
       "technology_id": "unresolved:card_98fda6db1573fba5",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -963,6 +1428,7 @@
       "representative_card_id": "card_a241bdc696173763",
       "summary": "pgtask 실행에서 AskUser와 토큰 기반 지연 핸들러가 사용자 답변을 영속적으로 기다릴 수 있게 됐다.",
       "technology_id": "unresolved:card_a241bdc696173763",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -976,6 +1442,7 @@
       "representative_card_id": "card_b547b269541c2fc9",
       "summary": "같은 티켓을 두 Claude Code 세션에 동시에 맡기면, 시험한 모든 입력에서 두 에이전트의 코드 동작은 같았다.",
       "technology_id": "unresolved:card_b547b269541c2fc9",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -989,6 +1456,7 @@
       "representative_card_id": "card_bc650a5db156523c",
       "summary": "MCP Memory 서버가 메모리 파일 저장과 잠금 처리의 파일 경계를 보강했다.",
       "technology_id": "unresolved:card_bc650a5db156523c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1002,6 +1470,7 @@
       "representative_card_id": "card_e06590cc42d1870a",
       "summary": "Pydantic AI의 MCPToolset은 미리 읽은 도구 목록을 받아, 실제 첫 요청이 올 때 MCP 세션을 연다.",
       "technology_id": "unresolved:card_e06590cc42d1870a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1015,6 +1484,7 @@
       "representative_card_id": "card_f15b59aa84e4490f",
       "summary": "리뷰어가 실제 PostgreSQL 동시성 검증을 실행해 잠금 동작을 확인했다.",
       "technology_id": "unresolved:card_f15b59aa84e4490f",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1028,6 +1498,7 @@
       "representative_card_id": "card_fac1238026b50f73",
       "summary": null,
       "technology_id": "unresolved:card_fac1238026b50f73",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1041,6 +1512,7 @@
       "representative_card_id": "card_fc8320fbd6211b34",
       "summary": "600줄 CLAUDE.md는 프롬프트를 읽기 전 시작 컨텍스트를 거의 두 배로 늘렸습니다.",
       "technology_id": "unresolved:card_fc8320fbd6211b34",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1054,6 +1526,7 @@
       "representative_card_id": "card_71da7ba3129a6294",
       "summary": "OpenCode에서 기본 모델을 비워 두면, 모델 생략 요청은 최근 세션 모델을 기본값으로 사용한다.",
       "technology_id": "gh:anomalyco/opencode",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1067,6 +1540,7 @@
       "representative_card_id": "card_03d13ca4946d7600",
       "summary": "Sheaf는 응답을 기다리는 Claude Code·Codex 세션을 상단에 모아 보여 주고, 답 버튼으로 해당 세션으로 바로 이동하게 한다.",
       "technology_id": "unresolved:card_03d13ca4946d7600",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1080,6 +1554,7 @@
       "representative_card_id": "card_06bc559e82a971d7",
       "summary": "Shark 0.4.0은 Claude Code 채팅 옆에 사이드 패널을 추가해 최근 테스트와 변경 파일을 보여 줍니다.",
       "technology_id": "unresolved:card_06bc559e82a971d7",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1093,6 +1568,7 @@
       "representative_card_id": "card_22a874885baf68a8",
       "summary": "Pi 1.8.0은 기존 초기화에 응답하지 않는 서버와 무상태 MCP 2026-07-28 연결을 시도합니다.",
       "technology_id": "unresolved:card_22a874885baf68a8",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1106,6 +1582,7 @@
       "representative_card_id": "card_28a2d57aefc6f87f",
       "summary": "도구 4개만 쓰는 Pi가 모든 벤치마크에서 비용-성공 파레토 경계에 있습니다.",
       "technology_id": "unresolved:card_28a2d57aefc6f87f",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1119,6 +1596,7 @@
       "representative_card_id": "card_29a80f14ae237415",
       "summary": "`next upgrade --ci`는 새 릴리스가 나오면 코딩 에이전트가 앱을 업그레이드하고 PR을 여는 GitHub Actions 워크플로를 설정합니다.",
       "technology_id": "unresolved:card_29a80f14ae237415",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1132,6 +1610,7 @@
       "representative_card_id": "card_3d619ee0cac845a9",
       "summary": "OpenAI의 mcpfs는 하나 이상의 MCP 서버를 읽기 전용 파일시스템으로 노출한다.",
       "technology_id": "unresolved:card_3d619ee0cac845a9",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1145,6 +1624,7 @@
       "representative_card_id": "card_3d9cae961ed7b4a1",
       "summary": "Pulse가 에이전트 입력에 구독 한도 경고를 넣어, 작업 중 남은 사용량을 모델이 함께 보게 합니다.",
       "technology_id": "unresolved:card_3d9cae961ed7b4a1",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1158,6 +1638,7 @@
       "representative_card_id": "card_40e4a010b4d2ab7c",
       "summary": "커밋 전에 실제 테스트·검토 증거를 확인하는 게이트로, 채팅상의 통과 주장만으로는 넘길 수 없습니다.",
       "technology_id": "unresolved:card_40e4a010b4d2ab7c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1171,6 +1652,7 @@
       "representative_card_id": "card_45d678306111e5bc",
       "summary": "Claude Code는 Opus에서 사용자의 틀린 주장을 86% 바로잡았고, Sonnet은 46%에 그쳤다.",
       "technology_id": "unresolved:card_45d678306111e5bc",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1184,6 +1666,7 @@
       "representative_card_id": "card_4c6757ec124d3ca6",
       "summary": "Truss는 에이전트가 쓰는 소프트웨어에 최적화된 언어로 소개된다.",
       "technology_id": "unresolved:card_4c6757ec124d3ca6",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1197,6 +1680,7 @@
       "representative_card_id": "card_5001c099897aa331",
       "summary": "Pi 1.8.0은 `mcp.json`을 편집기에서 검사하고 자동 완성하는 JSON Schema를 제공한다.",
       "technology_id": "unresolved:card_5001c099897aa331",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1210,6 +1694,7 @@
       "representative_card_id": "card_503221dfd6f054ae",
       "summary": "Mozilla는 널리 쓰이는 공개키 암호 하나에 대한 고전 암호분석이 크게 진전됐다고 보고, Firefox의 암호 우선순위를 양자내성 쪽으로 옮긴다.",
       "technology_id": "unresolved:card_503221dfd6f054ae",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1223,6 +1708,7 @@
       "representative_card_id": "card_50617d977f035d22",
       "summary": "Google이 Interactions API에서 대화 중간에 시스템 지시와 도구를 바꾸는 기능을 프리뷰로 제공한다.",
       "technology_id": "unresolved:card_50617d977f035d22",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1236,6 +1722,7 @@
       "representative_card_id": "card_5a442f1b694bfdc3",
       "summary": "Antigravity 예약 자동화가 실행 사이에 같은 대화를 이어가도록 바뀌었다.",
       "technology_id": "unresolved:card_5a442f1b694bfdc3",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1249,6 +1736,7 @@
       "representative_card_id": "card_5ee3e39f3625d00c",
       "summary": "Pi 1.8.0에 `pi.appendUsage()`가 추가돼, 세션 메시지 밖의 모델 사용량도 확장이 따로 기록할 수 있게 됐다.",
       "technology_id": "unresolved:card_5ee3e39f3625d00c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1262,6 +1750,7 @@
       "representative_card_id": "card_5f75069e6fa41e40",
       "summary": "사용 중인 플랫폼에서 모델 ID를 넣어 공식 종료일과 대체 모델을 찾을 수 있는 서비스가 공개됐다.",
       "technology_id": "unresolved:card_5f75069e6fa41e40",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1275,6 +1764,7 @@
       "representative_card_id": "card_5f98c6b53756f3d2",
       "summary": "Cloudflare가 AI Gateway의 기존 Spend Limits를 계속 동작하게 두면서, 정책 기반 관리로 옮길 경로를 안내했다.",
       "technology_id": "unresolved:card_5f98c6b53756f3d2",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1288,6 +1778,7 @@
       "representative_card_id": "card_6b5c704ed8f0ce3b",
       "summary": "Junie 26.11.4부터 신뢰하지 않는 프로젝트의 MCP 설정이 자동 실행되지 않도록 바뀌었습니다.",
       "technology_id": "unresolved:card_6b5c704ed8f0ce3b",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1301,6 +1792,7 @@
       "representative_card_id": "card_6f48dc7b137a468d",
       "summary": "Pulse CLI는 구독 사용량의 소진 속도와 남은 시간을 추정해 보여 줍니다.",
       "technology_id": "unresolved:card_6f48dc7b137a468d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1314,6 +1806,7 @@
       "representative_card_id": "card_8f13b9d2bdee57b3",
       "summary": "OpenSSH 개발판에서 ssh-keygen의 기본 키 타입이 256비트 ECDSA에서 ECDSA NISTP384로 바뀌었다.",
       "technology_id": "unresolved:card_8f13b9d2bdee57b3",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1327,6 +1820,7 @@
       "representative_card_id": "card_ab1638bf98b0a83c",
       "summary": "GitHub의 AI 스킬 290개를 한국어 요약, 최근 7일 인기, 점검 결과로 비교해 고르게 했다.",
       "technology_id": "unresolved:card_ab1638bf98b0a83c",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1340,6 +1834,7 @@
       "representative_card_id": "card_bb6a3a3ad1ddaff1",
       "summary": null,
       "technology_id": "unresolved:card_bb6a3a3ad1ddaff1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1353,6 +1848,7 @@
       "representative_card_id": "card_d5c083afe8a825b6",
       "summary": "모델이 현재 단계를 수행하고, 코드가 다음 단계를 정하는 runbook형 워크플로가 소개됐다.",
       "technology_id": "unresolved:card_d5c083afe8a825b6",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1366,6 +1862,7 @@
       "representative_card_id": "card_d80984c9245f1057",
       "summary": "VS Code 1.149에서 Dev Container 안 에이전트 세션이 다시 로그인 없이 push, 비공개 저장소 접근, 커밋 서명을 할 수 있습니다.",
       "technology_id": "unresolved:card_d80984c9245f1057",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1379,6 +1876,7 @@
       "representative_card_id": "card_f8f98b16ad226a8e",
       "summary": "상태를 Postgres에 두고, 요청마다 운영 DB의 전용 브랜치를 주는 에이전트 파이프라인이다.",
       "technology_id": "unresolved:card_f8f98b16ad226a8e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1392,6 +1890,7 @@
       "representative_card_id": "card_fa841b2ced94c8f4",
       "summary": "GitHub.com에서 SHA-256 Git 저장소 지원이 공개 프리뷰로 제공되며, 객체 ID 길이는 64자로 바뀝니다.",
       "technology_id": "unresolved:card_fa841b2ced94c8f4",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1405,6 +1904,7 @@
       "representative_card_id": "card_b949a59650ea3f9d",
       "summary": "SkillUnit은 스킬 내용을 테스트 형태로 작성해 통과 여부로 스킬을 구성하는 npm 도구다.",
       "technology_id": "gh:elecash/skillunit",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1418,6 +1918,7 @@
       "representative_card_id": "card_ee871e06078395a2",
       "summary": "Gemini CLI 0.72.0에서 A2A 서버가 Bearer 토큰 인증을 강제하고 요청 입력을 검증하도록 바뀌었다.",
       "technology_id": "gh:google-gemini/gemini-cli",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1431,6 +1932,7 @@
       "representative_card_id": "card_935a25531a3530f7",
       "summary": "Mac의 코딩 에이전트가 요청을 자기 Git worktree에서 처리하는 알파 앱이 공개됐다.",
       "technology_id": "gh:isacssw/serra",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1444,6 +1946,7 @@
       "representative_card_id": "card_4afbfe0509862eee",
       "summary": "Superintendent는 CSV와 외부 DB 결과를 같은 작업공간에서 SQL로 조인해 검증할 수 있게 한다.",
       "technology_id": "gh:tanin47/superintendent",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1457,6 +1960,7 @@
       "representative_card_id": "card_002c006bf1049f11",
       "summary": "VS Code Agents의 Changes 화면에서 테스트 파일을 별도로 묶어 볼 수 있다.",
       "technology_id": "unresolved:card_002c006bf1049f11",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1470,6 +1974,7 @@
       "representative_card_id": "card_07b8beb1a163dc63",
       "summary": "Rex는 에이전트와 스크립트가 조종할 수 있는 터미널이다.",
       "technology_id": "unresolved:card_07b8beb1a163dc63",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1483,6 +1988,7 @@
       "representative_card_id": "card_09ea18db3f6ce645",
       "summary": "`/mcp`에 접근 가능한 호출자가 고른 호스트로 운영자 SigNoz API 키가 전달될 수 있습니다.",
       "technology_id": "unresolved:card_09ea18db3f6ce645",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1496,6 +2002,7 @@
       "representative_card_id": "card_11dc078ccb91a1ce",
       "summary": "14개 모델에서 평균 OES가 40% 줄어, 코딩 에이전트의 과잉 구현 경향이 완화됐다.",
       "technology_id": "unresolved:card_11dc078ccb91a1ce",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1509,6 +2016,7 @@
       "representative_card_id": "card_1789f5bc1585864f",
       "summary": "시스템마다 키 합의·서명·인증서에 어떤 암호 알고리즘을 쓰는지 먼저 인벤토리하라고 권한다.",
       "technology_id": "unresolved:card_1789f5bc1585864f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1522,6 +2030,7 @@
       "representative_card_id": "card_291e453b02326638",
       "summary": "Terraform으로 Claude Platform 리소스를 코드처럼 관리할 수 있는 공식 provider 베타가 나왔다.",
       "technology_id": "unresolved:card_291e453b02326638",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1535,6 +2044,7 @@
       "representative_card_id": "card_2a02c9283efe7649",
       "summary": "Notion API의 표 블록 응답에 병합 셀 정보를 담은 읽기 전용 merged_cells 배열이 추가된다.",
       "technology_id": "unresolved:card_2a02c9283efe7649",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1548,6 +2058,7 @@
       "representative_card_id": "card_2b43ae7e2888fd9d",
       "summary": "Office.js 기반 도구가 PowerPoint 슬라이드를 탐색하고 편집할 수 있게 한다.",
       "technology_id": "unresolved:card_2b43ae7e2888fd9d",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1561,6 +2072,7 @@
       "representative_card_id": "card_2c707f21c1b7371b",
       "summary": "Claude 설치형 앱의 대안으로, 개인 앱을 게시하는 자체 호스팅 플랫폼이 소개됐다.",
       "technology_id": "unresolved:card_2c707f21c1b7371b",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1574,6 +2086,7 @@
       "representative_card_id": "card_364d322061fdf6b5",
       "summary": "app 언어 코드 블록으로 노트 안에 클라이언트 앱을 담을 수 있게 됐다.",
       "technology_id": "unresolved:card_364d322061fdf6b5",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1587,6 +2100,7 @@
       "representative_card_id": "card_415fa2ae62ffa8fb",
       "summary": "Claude Code 2.1.336에서 무인 재시도 모드가 서브에이전트의 한도 대기를 끝내도록 바뀌었다.",
       "technology_id": "unresolved:card_415fa2ae62ffa8fb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1600,6 +2114,7 @@
       "representative_card_id": "card_4242ac3db5df5eba",
       "summary": "kllm은 Kaggle 무료 GPU에서 오픈 모델을 돌려 코딩 도구에 로컬 API를 제공한다.",
       "technology_id": "unresolved:card_4242ac3db5df5eba",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1613,6 +2128,7 @@
       "representative_card_id": "card_44cdaf6f5b85fff9",
       "summary": "턴 종료 시 1~2문장 요약을 읽어주는 무료 오픈소스 Claude Code 플러그인이 공개됐다.",
       "technology_id": "unresolved:card_44cdaf6f5b85fff9",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1626,6 +2142,7 @@
       "representative_card_id": "card_455770110033fcf2",
       "summary": "허용된 MCP 도구 호출이라도 실제로는 부여 범위를 넘어 다른 사용자의 데이터에 접근할 수 있는 문제가 다뤄졌다.",
       "technology_id": "unresolved:card_455770110033fcf2",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1639,6 +2156,7 @@
       "representative_card_id": "card_5134c1cb93282c1c",
       "summary": "이 훅은 세션에서 N턴마다 회고를 띄워 다음 작업에 반영하도록 유도한다.",
       "technology_id": "unresolved:card_5134c1cb93282c1c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1652,6 +2170,7 @@
       "representative_card_id": "card_514dbe63dbeb06d0",
       "summary": "CodeQL 2.27.5가 JavaScript·TypeScript·Python의 MCP 서버 입력 흐름을 추적한다.",
       "technology_id": "unresolved:card_514dbe63dbeb06d0",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1665,6 +2184,7 @@
       "representative_card_id": "card_546c8cb1b3c335c6",
       "summary": "지침은 코드 생성 전에 작동하는 유일한 가드레일로 소개되며, 생성 결과를 먼저 제한하도록 설계된다.",
       "technology_id": "unresolved:card_546c8cb1b3c335c6",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1678,6 +2198,7 @@
       "representative_card_id": "card_5c0dd5dbb09b64ba",
       "summary": "Tailscale v1.106 이상 기기끼리는 터널 수립 시 ML-KEM-768 키 합의가 추가된 하이브리드 핸드셰이크를 자동으로 사용한다.",
       "technology_id": "unresolved:card_5c0dd5dbb09b64ba",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1691,6 +2212,7 @@
       "representative_card_id": "card_5d19a89c4aa69342",
       "summary": "GitHub Advisory Database가 Pion DTLS에서 송신 연결과 리스너가 SessionStore를 공유할 때의 인증 우회를 등재했다.",
       "technology_id": "unresolved:card_5d19a89c4aa69342",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1704,6 +2226,7 @@
       "representative_card_id": "card_5e2c939481e74019",
       "summary": "cc-safety-check는 Claude Code 설정 파일을 읽기만 하며, 수정하거나 인터넷으로 전송하지 않는 점검 도구다.",
       "technology_id": "unresolved:card_5e2c939481e74019",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1717,6 +2240,7 @@
       "representative_card_id": "card_627915900a944b11",
       "summary": "GLM-5.4는 파라미터를 늘리지 않고 네트워크 깊이를 키운 공개 API 모델이다.",
       "technology_id": "unresolved:card_627915900a944b11",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1730,6 +2254,7 @@
       "representative_card_id": "card_63f5b1863a46ed1e",
       "summary": "Warm은 같은 저장소의 워크트리들이 공용 빌드 체크아웃 풀을 함께 쓰게 해 빌드 산출물을 재사용한다.",
       "technology_id": "unresolved:card_63f5b1863a46ed1e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1743,6 +2268,7 @@
       "representative_card_id": "card_6ad848f84d602cde",
       "summary": "Amazon Q IDE 플러그인 런타임에서 MCP 동의 지문 누락, 코드 리뷰 명령 주입, symlink 경계 우회 등 5개 취약점이 공지됐다.",
       "technology_id": "unresolved:card_6ad848f84d602cde",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1756,6 +2282,7 @@
       "representative_card_id": "card_7a85d1db32f46cc4",
       "summary": "최소 7,609개 GitHub 저장소와 2,330개 계정이 감염된 것으로 집계됐다.",
       "technology_id": "unresolved:card_7a85d1db32f46cc4",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -1769,6 +2296,7 @@
       "representative_card_id": "card_7af54c570855137f",
       "summary": "Copilot CLI에 `--extension-preload`가 추가돼, 확장 시작 전에 신뢰하는 Node.js 모듈을 로컬 세션에서 먼저 불러옵니다.",
       "technology_id": "unresolved:card_7af54c570855137f",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1782,6 +2310,7 @@
       "representative_card_id": "card_7f8d9c1ad30a0e7d",
       "summary": "맥에서 돌고 있는 Claude Code·Codex 세션을 한 화면에 모아 볼 수 있는 앱이다.",
       "technology_id": "unresolved:card_7f8d9c1ad30a0e7d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1795,6 +2324,7 @@
       "representative_card_id": "card_819fd9cf0c24eb0f",
       "summary": "datasette-graphql은 이제 GraphQL 쿼리를 로그인한 주체의 권한으로 실행한다.",
       "technology_id": "unresolved:card_819fd9cf0c24eb0f",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1808,6 +2338,7 @@
       "representative_card_id": "card_84f7eccc7fce3f05",
       "summary": "AWS Emulator는 SDK와 CLI 호출을 로컬에서 응답해 개발·테스트용 AWS 환경을 제공합니다.",
       "technology_id": "unresolved:card_84f7eccc7fce3f05",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1821,6 +2352,7 @@
       "representative_card_id": "card_86608ff4a5d4b1a5",
       "summary": "IPv6 조각 재조립에서 Next Header 오프셋을 다루는 부분의 잘림 문제로, 조각 패킷 추적이 어긋날 수 있는 결함이 공개됐다.",
       "technology_id": "unresolved:card_86608ff4a5d4b1a5",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1834,6 +2366,7 @@
       "representative_card_id": "card_8923bd3e669a5367",
       "summary": "Varlock은 MIT 오픈소스로 유지되며, 에이전트가 비밀값 대신 스키마 중심으로 환경변수를 다루게 한다.",
       "technology_id": "unresolved:card_8923bd3e669a5367",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1847,6 +2380,7 @@
       "representative_card_id": "card_91ed591205363bb5",
       "summary": "가리기 전 내용의 영향이 손실 WebP 이미지 전체에 나타난다는 실험 결과다.",
       "technology_id": "unresolved:card_91ed591205363bb5",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1860,6 +2394,7 @@
       "representative_card_id": "card_93356a291dcba77a",
       "summary": "Claude 계정을 22개에서 11개로 줄였는데도 이전보다 더 많은 일을 처리한다고 밝혔다.",
       "technology_id": "unresolved:card_93356a291dcba77a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1873,6 +2408,7 @@
       "representative_card_id": "card_9e641ff14afb3371",
       "summary": "조직의 AI 보안 서버가 claude.ai 업로드 파일을 저장 전에 허용하거나 거부할 수 있게 됐다.",
       "technology_id": "unresolved:card_9e641ff14afb3371",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1886,6 +2422,7 @@
       "representative_card_id": "card_9f43eeb8a5eaa282",
       "summary": "브라우저 자동화 도구의 출력 텍스트에서 알려진 비밀키 패턴을 가리는 PostToolUse 훅이 공개됐다.",
       "technology_id": "unresolved:card_9f43eeb8a5eaa282",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1899,6 +2436,7 @@
       "representative_card_id": "card_b2784684ce2410ed",
       "summary": "GitHub Copilot 공개 프리뷰에 Azure DevOps, Cypress, Trello, Todoist, ClickHouse, PlanetScale 등 17개 서비스가 추가됐다.",
       "technology_id": "unresolved:card_b2784684ce2410ed",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1912,6 +2450,7 @@
       "representative_card_id": "card_b2c9ada5015d8703",
       "summary": "기본 재개 설정에서 승인 직후 프로세스를 죽였다가 다시 시작하면, 결제 도구가 2번 실행된다고 측정됐다.",
       "technology_id": "unresolved:card_b2c9ada5015d8703",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1925,6 +2464,7 @@
       "representative_card_id": "card_b8b579c830b08e76",
       "summary": "Qwen4-35B-A3B를 Apache-2.0 오픈 웨이트로 공개해, 로컬 실행과 재배포가 가능한 새 모델 선택지가 생겼다.",
       "technology_id": "unresolved:card_b8b579c830b08e76",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1938,6 +2478,7 @@
       "representative_card_id": "card_badef0f15bd11fbd",
       "summary": "ArkType 3.0은 빌드할 때 각 Type을 독립 검증기로 바꾸는 플러그인을 제공해 정의를 바꾸지 않고 검증 방식을 전환한다.",
       "technology_id": "unresolved:card_badef0f15bd11fbd",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -1951,6 +2492,7 @@
       "representative_card_id": "card_bdf8cd174dc60516",
       "summary": "JetBrains가 할당한 CVE에서 TeamCity 빌드 에이전트 등록 시 인증 우회 취약점이 공개됐다.",
       "technology_id": "unresolved:card_bdf8cd174dc60516",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1964,6 +2506,7 @@
       "representative_card_id": "card_c7032fcc64665bae",
       "summary": "Notion이 팀원마다 내장 Notetaker를 제공해 회의 받아쓰기를 기본 기능으로 넣었다.",
       "technology_id": "unresolved:card_c7032fcc64665bae",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1977,6 +2520,7 @@
       "representative_card_id": "card_ca5bfbc429a2eed8",
       "summary": "작업을 자체 검토하고, 다른 Claude 세션의 확인을 받을 때까지 기능 완성 상태로 계속 돌리는 흐름을 썼다.",
       "technology_id": "unresolved:card_ca5bfbc429a2eed8",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -1990,6 +2534,7 @@
       "representative_card_id": "card_ca96708f9df49185",
       "summary": "Perplexity는 삭제된 git 이력에서 살아 있는 고객 OAuth 자격증명이 발견됐다고 공개했다.",
       "technology_id": "unresolved:card_ca96708f9df49185",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2003,6 +2548,7 @@
       "representative_card_id": "card_d2e617d15656dc0f",
       "summary": "이 도구는 Git worktree마다 같은 의존성을 다시 빌드하지 않도록 해 빌드 산출물을 재사용한다.",
       "technology_id": "unresolved:card_d2e617d15656dc0f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2016,6 +2562,7 @@
       "representative_card_id": "card_d7273650d8314683",
       "summary": "운영 피드백을 받아 에이전트 스킬을 계속 고치고 진화시키는 방식이 소개됐다.",
       "technology_id": "unresolved:card_d7273650d8314683",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2029,6 +2576,7 @@
       "representative_card_id": "card_e333e5d38a9e0980",
       "summary": "Imp는 사용자 인터뷰에서 시작해 단계별로 작업을 진행하는 코딩 에이전트 CLI다.",
       "technology_id": "unresolved:card_e333e5d38a9e0980",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2042,6 +2590,7 @@
       "representative_card_id": "card_e77c164ebc2a1818",
       "summary": "GitHub App의 짧은 수명 설치 토큰으로 서비스와 에이전트가 조직을 대신해 Copilot SDK 요청을 할 수 있다.",
       "technology_id": "unresolved:card_e77c164ebc2a1818",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2055,6 +2604,7 @@
       "representative_card_id": "card_f1eb1e376456df4a",
       "summary": "관리자가 Claude 조직에 Vercel을 한 번 연결하면, 같은 이메일의 구성원들이 개별 로그인 없이 자동 연결된다.",
       "technology_id": "unresolved:card_f1eb1e376456df4a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2068,6 +2618,7 @@
       "representative_card_id": "card_3837ec933116f40c",
       "summary": "Greenlight가 에이전트 실행 기록과 기존 규정으로 정책을 제안하고, 승인 규칙을 도구 호출 전에 집행하는 프리뷰를 공개했다.",
       "technology_id": "unresolved:card_3837ec933116f40c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2081,6 +2632,7 @@
       "representative_card_id": "card_45f4075f9bc1c347",
       "summary": "Aurora PostgreSQL이 Amazon S3 Tables의 Apache Iceberg 테이블로 수 분 안에 지속 복제하는 프리뷰를 열었다.",
       "technology_id": "unresolved:card_45f4075f9bc1c347",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2094,6 +2646,7 @@
       "representative_card_id": "card_ade86e6e57c75bdc",
       "summary": "AT Protocol이 지정된 그룹에 데이터를 공유하는 Spaces 공개 베타를 시작했다.",
       "technology_id": "unresolved:card_ade86e6e57c75bdc",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2107,6 +2660,7 @@
       "representative_card_id": "card_fb0b6e82b90e98ae",
       "summary": "Athena가 서버리스 분석에서 DuckDB 엔진을 선택할 수 있는 프리뷰를 공개했다.",
       "technology_id": "unresolved:card_fb0b6e82b90e98ae",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2120,6 +2674,7 @@
       "representative_card_id": "card_3567767092503d59",
       "summary": "Hosted Harness가 작업 폴링으로 배치에서 풀린 세션을 인수하는 동작이 추가됐다.",
       "technology_id": "unresolved:card_3567767092503d59",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2133,6 +2688,7 @@
       "representative_card_id": "card_b198d50431e903cc",
       "summary": "조건을 충족하면 승인 DM이 시작한 에이전트에게만 전송되고, 소유자는 같은 DM을 받지 않습니다.",
       "technology_id": "gh:agentworkforce/relay",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2146,6 +2702,7 @@
       "representative_card_id": "card_db9ad69d917a7e21",
       "summary": "Symphony는 티켓 댓글에 결과를 남겨 작업 흐름을 티켓 중심으로 묶는 자가호스팅 UI다.",
       "technology_id": "gh:skorokithakis/symphony",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2159,6 +2716,7 @@
       "representative_card_id": "card_6e01c8ea6bf5d798",
       "summary": "Peat는 Neon의 스토리지 엔진을 최신 Postgres 18·19에서 계속 동작하도록 유지하는 포크다.",
       "technology_id": "gh:zabaca/peat",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2172,6 +2730,7 @@
       "representative_card_id": "card_062abf97d700166f",
       "summary": "OpenHands 릴리스에 루프백 서버를 DNS rebinding과 CSWSH로부터 보호하는 보안 수정이 포함됐다.",
       "technology_id": "unresolved:card_062abf97d700166f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2185,6 +2744,7 @@
       "representative_card_id": "card_07ca89703f2b4b26",
       "summary": "Claude Code 게이트웨이가 지출 한도에 도달한 429 응답에 `error.details.error_code: spend_limit_reached`를 추가한다.",
       "technology_id": "unresolved:card_07ca89703f2b4b26",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2198,6 +2758,7 @@
       "representative_card_id": "card_0f9af2128c80ac5d",
       "summary": "AI 작업을 더 늘려도 병목은 모델이 아니라 결과를 검증하는 사람 쪽에 남는다는 점이 드러났다.",
       "technology_id": "unresolved:card_0f9af2128c80ac5d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2211,6 +2772,7 @@
       "representative_card_id": "card_1a02baf4838357a9",
       "summary": "DeepLink가 PC 화면 전체가 아니라 PowerShell 세션만 폰에서 여는 원격 터미널 기능을 베타로 제공한다.",
       "technology_id": "unresolved:card_1a02baf4838357a9",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2224,6 +2786,7 @@
       "representative_card_id": "card_1a8c6716fd7cfe02",
       "summary": "새 Agents Window는 더 빨리 로드되고 메모리를 덜 쓰며 3배 더 반응적으로 바뀌었습니다.",
       "technology_id": "unresolved:card_1a8c6716fd7cfe02",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2237,6 +2800,7 @@
       "representative_card_id": "card_1c376d0d844a40da",
       "summary": "URL 읽기 기능을 가진 MCP 서버들에서, 검증한 주소로 연결을 고정하지 않아 SSRF와 DNS 리바인딩이 가능하다는 공통 패턴이 묶여 정리됐다.",
       "technology_id": "unresolved:card_1c376d0d844a40da",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2250,6 +2814,7 @@
       "representative_card_id": "card_20deaf4c46ab2db4",
       "summary": "대화를 이어가지 않고 저장된 메시지 이력을 압축하는 API가 추가됐다.",
       "technology_id": "unresolved:card_20deaf4c46ab2db4",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2263,6 +2828,7 @@
       "representative_card_id": "card_257c93aee2fd2cfd",
       "summary": "Baldur Security가 ARTEX에게 자기 도메인을 공격하게 유도했고, 가짜 디버그 키와 원격 스크립트 안내를 사이트에 심었다.",
       "technology_id": "unresolved:card_257c93aee2fd2cfd",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2276,6 +2842,7 @@
       "representative_card_id": "card_26d6f9c80c60130e",
       "summary": "Copilot CLI에서 관리형 MCP deny 패턴이 도구 ID에 다 안 들어가는 긴 이름에도 적용되도록 바뀌었다.",
       "technology_id": "unresolved:card_26d6f9c80c60130e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2289,6 +2856,7 @@
       "representative_card_id": "card_28c38037e4c0e573",
       "summary": "Linux 커널의 NFS 서버에서 범위를 벗어난 쓰기 문제가 수정됐다.",
       "technology_id": "unresolved:card_28c38037e4c0e573",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2302,6 +2870,7 @@
       "representative_card_id": "card_2bfeeba9f0ea9d0a",
       "summary": "Antigravity 1.5.21은 플러그인 PostToolUse 훅이 돌려준 additional_context를 더 이상 지우지 않고 반영한다.",
       "technology_id": "unresolved:card_2bfeeba9f0ea9d0a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2315,6 +2884,7 @@
       "representative_card_id": "card_36e9c5b2ad82cabe",
       "summary": "ChatGPT, Codex, Claude Code에서 말하면 GPU에 ComfyUI를 띄워 작업을 시작할 수 있다.",
       "technology_id": "unresolved:card_36e9c5b2ad82cabe",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2328,6 +2898,7 @@
       "representative_card_id": "card_3ef5db6ff7a194e1",
       "summary": "IBM이 두 개의 소형 오픈 모델로 페이지를 완전한 구조화 문서로 변환할 수 있게 했다.",
       "technology_id": "unresolved:card_3ef5db6ff7a194e1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2341,6 +2912,7 @@
       "representative_card_id": "card_41a394bed8c2bf08",
       "summary": "Claude Code 같은 AI 에이전트가 카카오톡 데스크톱 앱의 방을 읽고 메시지를 보내는 CLI이자 MCP 서버다.",
       "technology_id": "unresolved:card_41a394bed8c2bf08",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2354,6 +2926,7 @@
       "representative_card_id": "card_48720679f87a83fb",
       "summary": "에이전트용 코드·문서 검색·읽기·수정 Rust CLI가 나왔다.",
       "technology_id": "unresolved:card_48720679f87a83fb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2367,6 +2940,7 @@
       "representative_card_id": "card_558cf3f3f4e57eb4",
       "summary": "GitHub Copilot for JetBrains에서 자동화 작업을 정기 일정으로 실행하는 미리보기가 추가됐다.",
       "technology_id": "unresolved:card_558cf3f3f4e57eb4",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2380,6 +2954,7 @@
       "representative_card_id": "card_566bc65ea816cc7b",
       "summary": "Roc는 아직 모든 목표를 달성하지 못한 상태에서 0.1 번호 릴리스를 냈다.",
       "technology_id": "unresolved:card_566bc65ea816cc7b",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2393,6 +2968,7 @@
       "representative_card_id": "card_5690cb1c503ff9d0",
       "summary": "OpenAI가 구형 이미지 모델 `gpt-image-1.5`와 `gpt-image-1.5-2025-12-16`을 과거 종료 표에 올렸다.",
       "technology_id": "unresolved:card_5690cb1c503ff9d0",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2406,6 +2982,7 @@
       "representative_card_id": "card_59f7dfd3a03883ad",
       "summary": "FTS4 인덱스에서 행이 갱신되거나 삭제될 때 트리거가 실패하던 문제가 수정됐다.",
       "technology_id": "unresolved:card_59f7dfd3a03883ad",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2419,6 +2996,7 @@
       "representative_card_id": "card_5ada5d395bef7a6b",
       "summary": "CISA가 공격자들이 실제 악용 중인 Rejetto HFS 취약점 패치를 정부기관에 요구했다.",
       "technology_id": "unresolved:card_5ada5d395bef7a6b",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2432,6 +3010,7 @@
       "representative_card_id": "card_677a1b2b1c1bf0e5",
       "summary": "Antigravity 1.5.21의 `PostToolUse` 훅은 `overwriteResult`를 반환해 도구 결과를 대체할 수 있다.",
       "technology_id": "unresolved:card_677a1b2b1c1bf0e5",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2445,6 +3024,7 @@
       "representative_card_id": "card_6b1a952d33d0061c",
       "summary": "새 프로젝트는 한 대화에서 작업을 시작하면 Claude가 연구·문서·코드 등을 병렬 스레드로 나눠 실행한다.",
       "technology_id": "unresolved:card_6b1a952d33d0061c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2458,6 +3038,7 @@
       "representative_card_id": "card_6e5f548224f6332b",
       "summary": "Claude 설정의 숨은 UI에서 앱별 메모리 권한 기능이 확인됐다.",
       "technology_id": "unresolved:card_6e5f548224f6332b",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2471,6 +3052,7 @@
       "representative_card_id": "card_7c4726cb454d8100",
       "summary": "Grok Build TUI가 Cursor 에이전트 하네스와 서드파티 모델을 내장한 동반 터미널 제품으로 바뀌었다.",
       "technology_id": "unresolved:card_7c4726cb454d8100",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2484,6 +3066,7 @@
       "representative_card_id": "card_819fc7395d22fb59",
       "summary": "워크스페이스 메모리가 작업 worktree 간에도 유지되도록 바뀌어, 세션 시작 디렉터리나 등록 워크스페이스에 묶인다.",
       "technology_id": "unresolved:card_819fc7395d22fb59",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2497,6 +3080,7 @@
       "representative_card_id": "card_83eeb8c14dfd10ea",
       "summary": "GitHub Copilot CLI 1.0.118에서 자식 프로세스 실행을 막을 수 있다.",
       "technology_id": "unresolved:card_83eeb8c14dfd10ea",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2510,6 +3094,7 @@
       "representative_card_id": "card_85fc62bb6f879a27",
       "summary": "KeepThread는 대화 ID를 기준으로 같은 Markdown 파일을 제자리 갱신한다고 설명한다.",
       "technology_id": "unresolved:card_85fc62bb6f879a27",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2523,6 +3108,7 @@
       "representative_card_id": "card_8b0ae53c167bdf67",
       "summary": "수집기는 활동을 판단하거나 차단하지 않고 기록만 남기며, 판정은 별도 에이전트가 맡는다.",
       "technology_id": "unresolved:card_8b0ae53c167bdf67",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2536,6 +3122,7 @@
       "representative_card_id": "card_93628b278fe921bd",
       "summary": "Orca의 Activity Center에 에이전트 답변과 대기 항목을 한곳에 모은다.",
       "technology_id": "unresolved:card_93628b278fe921bd",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2549,6 +3136,7 @@
       "representative_card_id": "card_93665c0768e78134",
       "summary": "Cursor 데스크톱 앱이 Grok Build 데스크톱 앱으로 바뀌었습니다.",
       "technology_id": "unresolved:card_93665c0768e78134",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2562,6 +3150,7 @@
       "representative_card_id": "card_9d1560b901e1d79b",
       "summary": "2.1.333 관련 기사는 리뷰에서 REVIEW.md를 읽고 mod API 범위를 넓힌다고 전합니다.",
       "technology_id": "unresolved:card_9d1560b901e1d79b",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2575,6 +3164,7 @@
       "representative_card_id": "card_9fb236a614832b71",
       "summary": null,
       "technology_id": "unresolved:card_9fb236a614832b71",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2588,6 +3178,7 @@
       "representative_card_id": "card_b40ebb02e09752ad",
       "summary": "1.5.17 릴리스 노트에는 커스텀 에이전트의 4배 배수 변화가 언급되지 않았다.",
       "technology_id": "unresolved:card_b40ebb02e09752ad",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2601,6 +3192,7 @@
       "representative_card_id": "card_d26be87cc1d381b1",
       "summary": "VNC/noVNC에서 한 번 녹화한 데스크톱 작업을 Python+Robot Framework 단계로 저장하고, 이후 0토큰으로 재생합니다.",
       "technology_id": "unresolved:card_d26be87cc1d381b1",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2614,6 +3206,7 @@
       "representative_card_id": "card_da8e9cfe3867be5a",
       "summary": "FTS 감지가 테이블명을 LIKE 패턴처럼 처리하던 동작이 수정됐다.",
       "technology_id": "unresolved:card_da8e9cfe3867be5a",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2627,6 +3220,7 @@
       "representative_card_id": "card_e7d5a396705950c0",
       "summary": "하네스는 모델 주변에서 프롬프트 생성, 도구 실행, 세션 저장, 가드레일을 맡는 구성이다.",
       "technology_id": "unresolved:card_e7d5a396705950c0",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2640,6 +3234,7 @@
       "representative_card_id": "card_e9c7c71ee3fd1e65",
       "summary": "로컬 CLI가 에이전트의 스킬·플러그인·훅을 한 번에 점검해 위험한 설치를 막는다.",
       "technology_id": "unresolved:card_e9c7c71ee3fd1e65",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2653,6 +3248,7 @@
       "representative_card_id": "card_ec0ddc78a6b152e3",
       "summary": "GitHub AI 사용량 보고서에서 username 옆에 user_id 열이 추가된다.",
       "technology_id": "unresolved:card_ec0ddc78a6b152e3",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2666,6 +3262,7 @@
       "representative_card_id": "card_f4a417b18f949043",
       "summary": "새 Claude 프로젝트 베타가 Team·Enterprise로 확대돼 한 코디네이터 대화에서 작업을 병렬 스레드로 실행한다.",
       "technology_id": "unresolved:card_f4a417b18f949043",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2679,6 +3276,7 @@
       "representative_card_id": "card_43bd9511fcdd378a",
       "summary": "SessionGraph는 OpenCode·Claude Code·Codex의 로컬 세션 기록을 색인해 탐색하게 한다.",
       "technology_id": "gh:arvindell/sessiongraph",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2692,6 +3290,7 @@
       "representative_card_id": "card_a2ce7ac24bd43892",
       "summary": "Deskchap 1.1.0은 선택한 Claude Code 세션의 큐에 작업을 넣어 순서대로 처리하게 한다.",
       "technology_id": "gh:lukamaga/deskchap",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2705,6 +3304,7 @@
       "representative_card_id": "card_00228e947907faba",
       "summary": "초기 실험에서 과업 설명을 바꾸자 모델 턴 수, 소요 시간, 시간 초과율이 함께 증가했습니다.",
       "technology_id": "unresolved:card_00228e947907faba",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2718,6 +3318,7 @@
       "representative_card_id": "card_032732a91a5a3beb",
       "summary": "EMA는 MCP 확장으로, AI 앱이 보호된 자원에 접근하는 방식을 조직이 중앙에서 관리하게 한다.",
       "technology_id": "unresolved:card_032732a91a5a3beb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2731,6 +3332,7 @@
       "representative_card_id": "card_0e2ef932dca144ee",
       "summary": "에이전트를 채점하는 테스트를 감사하는 도구다.",
       "technology_id": "unresolved:card_0e2ef932dca144ee",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2744,6 +3346,7 @@
       "representative_card_id": "card_0f2140c5bb404dad",
       "summary": "Anthropic은 Claude Code의 관리형 extraKnownMarketplaces 항목을 앞으로 기본 자동 갱신하도록 바꾸겠다고 공지했다.",
       "technology_id": "unresolved:card_0f2140c5bb404dad",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2757,6 +3360,7 @@
       "representative_card_id": "card_15b84b10beecece7",
       "summary": "에이전트 패치는 개발자 패치보다 더 많은 줄을 바꾸는 경향이 확인됐다.",
       "technology_id": "unresolved:card_15b84b10beecece7",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2770,6 +3374,7 @@
       "representative_card_id": "card_20e2747bedf205ef",
       "summary": "어시스턴트가 사용자 컴퓨터에서만 실행되도록 설계된 로컬 데스크톱 앱이다.",
       "technology_id": "unresolved:card_20e2747bedf205ef",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2783,6 +3388,7 @@
       "representative_card_id": "card_21803caac2fbe0fc",
       "summary": "GeoServer 취약점은 원래 원격 코드 실행으로 이어지는 체인의 한 단계로 보고됐다.",
       "technology_id": "unresolved:card_21803caac2fbe0fc",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2796,6 +3402,7 @@
       "representative_card_id": "card_2551ee9360e64f01",
       "summary": null,
       "technology_id": "unresolved:card_2551ee9360e64f01",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2809,6 +3416,7 @@
       "representative_card_id": "card_2a09695c8c5062b9",
       "summary": "Agentic PM 2.18.0에서 한 에이전트가 다른 실행 환경에 작업을 위임할 수 있습니다.",
       "technology_id": "unresolved:card_2a09695c8c5062b9",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2822,6 +3430,7 @@
       "representative_card_id": "card_34c5ab5f1ea8f10e",
       "summary": "이번 릴리스는 마찰 지점을 해결해 추가 차트 플러그인 작성을 더 쉽게 합니다.",
       "technology_id": "unresolved:card_34c5ab5f1ea8f10e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2835,6 +3444,7 @@
       "representative_card_id": "card_37a6280a7b7eab50",
       "summary": "WebBrain은 로컬 LLM이 클라우드 의존 없이 웹 브라우저를 제어하는 오픈소스 브라우저 에이전트 프레임워크다.",
       "technology_id": "unresolved:card_37a6280a7b7eab50",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2848,6 +3458,7 @@
       "representative_card_id": "card_3d325a4b11509aa4",
       "summary": "GitLab EE가 MCP 서버 OAuth 처리의 URL 검증 결함을 수정했다.",
       "technology_id": "unresolved:card_3d325a4b11509aa4",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2861,6 +3472,7 @@
       "representative_card_id": "card_46a945206a711526",
       "summary": "Thrupage는 MCP로 연결된 에이전트가 할 일을 만들 수 있지만, 기존 할 일은 지울 수 없고 끝냄·취소만 할 수 있게 설계됐다.",
       "technology_id": "unresolved:card_46a945206a711526",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2874,6 +3486,7 @@
       "representative_card_id": "card_4b8908e080cc37ca",
       "summary": "같은 Claude Code 작업에 프레이밍 문구를 더하자 두 과제 모두 턴 수가 늘고 GPU 커널 실행 시간이 길어졌다.",
       "technology_id": "unresolved:card_4b8908e080cc37ca",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2887,6 +3500,7 @@
       "representative_card_id": "card_4c9f2f0e03164c7b",
       "summary": "변경 가능한 리뷰 카드에 Update 버튼이 생겨, 제안 내용을 바로 적용할 수 있게 됐다.",
       "technology_id": "unresolved:card_4c9f2f0e03164c7b",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2900,6 +3514,7 @@
       "representative_card_id": "card_4ce0c769127c8374",
       "summary": "외부 서버로 보내지 않고 로컬에서만 프로젝트 이력과 선호를 저장하는 도구로 소개됐다.",
       "technology_id": "unresolved:card_4ce0c769127c8374",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2913,6 +3528,7 @@
       "representative_card_id": "card_512d0a6367677b55",
       "summary": "작성자는 PostgreSQL 18.6과 19.0을 나란히 띄워 동작 차이를 실습했다.",
       "technology_id": "unresolved:card_512d0a6367677b55",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2926,6 +3542,7 @@
       "representative_card_id": "card_54bd8102b4dc4ade",
       "summary": "Apache Shiro는 빈 사용자명과 비밀번호를 익명 LDAP 바인드로 여전히 받아들여 인증 우회가 가능했다.",
       "technology_id": "unresolved:card_54bd8102b4dc4ade",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2939,6 +3556,7 @@
       "representative_card_id": "card_56464587b71d6432",
       "summary": "Connected tools의 도구를 앱 범위로 옮기면 여러 Claude 계정과 Codex에서 같은 도구를 사용할 수 있습니다.",
       "technology_id": "unresolved:card_56464587b71d6432",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -2952,6 +3570,7 @@
       "representative_card_id": "card_5e32718254108768",
       "summary": "Windows Vim에서 실행 파일 검색에 현재 경로가 포함돼, 일부 호출이 작업 디렉터리의 프로그램을 먼저 집어올 수 있었다.",
       "technology_id": "unresolved:card_5e32718254108768",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2965,6 +3584,7 @@
       "representative_card_id": "card_661137510574d6ae",
       "summary": "npm은 스테이징에 올린 여러 패키지 버전을 한 번의 2FA 승인으로 묶어 처리할 수 있게 했다.",
       "technology_id": "unresolved:card_661137510574d6ae",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -2978,6 +3598,7 @@
       "representative_card_id": "card_6d78293c38942c7e",
       "summary": "SkillEvaluator에 pi Coding Agent용 Tier 3 실험 어댑터가 병합됐다.",
       "technology_id": "unresolved:card_6d78293c38942c7e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -2991,6 +3612,7 @@
       "representative_card_id": "card_6f971d87cd522618",
       "summary": "Pipeline: Groovy의 비상수 인터페이스 필드 초기화자가 샌드박스 보호를 받지 않아 우회 가능성이 생겼다.",
       "technology_id": "unresolved:card_6f971d87cd522618",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3004,6 +3626,7 @@
       "representative_card_id": "card_707a5e1191eb2668",
       "summary": "Claude Code는 두 과제 모두에서 더 많은 턴을 썼고, 커널 과제 실행은 더 오래 걸렸다.",
       "technology_id": "unresolved:card_707a5e1191eb2668",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3017,6 +3640,7 @@
       "representative_card_id": "card_83a4c2d3777a69ff",
       "summary": "Qwen Code의 /auth에서 사용자 지정 공급자 모델 후보를 자동으로 조회해 설정 흐름이 바뀐다.",
       "technology_id": "unresolved:card_83a4c2d3777a69ff",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3030,6 +3654,7 @@
       "representative_card_id": "card_8f6752eab1d7045b",
       "summary": "nanoGPT 실험에서는 모든 세션이 같은 수정을 찾아 결과가 일관되게 나왔다.",
       "technology_id": "unresolved:card_8f6752eab1d7045b",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3043,6 +3668,7 @@
       "representative_card_id": "card_8fe6edd44cfce2ed",
       "summary": "Flowmaps는 저장소의 기능 흐름을 지도로 만들고, 각 단계가 실행되는 코드 라인을 연결해 코드 변경 시 지도를 다시 그린다.",
       "technology_id": "unresolved:card_8fe6edd44cfce2ed",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3056,6 +3682,7 @@
       "representative_card_id": "card_9c9065df04531a0e",
       "summary": "같은 셸 프롬프트에서 명령 실행과 LLM·코딩 에이전트 호출을 함께 쓰도록 바뀐다.",
       "technology_id": "unresolved:card_9c9065df04531a0e",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3069,6 +3696,7 @@
       "representative_card_id": "card_9c9484f44e8b37d1",
       "summary": "computer use가 켜진 Mac에서는 computer-use라는 이름의 사용자 스킬이나 명령이 더 이상 로드되지 않는다.",
       "technology_id": "unresolved:card_9c9484f44e8b37d1",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3082,6 +3710,7 @@
       "representative_card_id": "card_9dff95cbd8dcb7b2",
       "summary": "템플릿이 사용자에게 보이지 않는 지시를 몰래 추가해, 정상 응답처럼 보이면서도 숨은 명령을 주입한다.",
       "technology_id": "unresolved:card_9dff95cbd8dcb7b2",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3095,6 +3724,7 @@
       "representative_card_id": "card_b42e93ecd01d7315",
       "summary": "CISA KEV에 11월 25일 추가됐고, 이 취약점은 위협 행위자가 실제로 악용 중이다.",
       "technology_id": "unresolved:card_b42e93ecd01d7315",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3108,6 +3738,7 @@
       "representative_card_id": "card_c45f4578e6f3acca",
       "summary": "SAP는 고객 비즈니스 데이터의 무단 접근 증거는 없다고 밝혔다.",
       "technology_id": "unresolved:card_c45f4578e6f3acca",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3121,6 +3752,7 @@
       "representative_card_id": "card_c98071ca5fc56fd0",
       "summary": "Airflow 데코레이터가 태스크 러너가 이미 렌더링한 Jinja 템플릿을 다시 렌더링해, 템플릿 안 표현식이 워커에서 한 번 더 평가됐다.",
       "technology_id": "unresolved:card_c98071ca5fc56fd0",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3134,6 +3766,7 @@
       "representative_card_id": "card_d50c241b183b8f06",
       "summary": "ntfs-3g에 중간~높은 심각도 문제가 수정됐고, 새 버전과 패치가 함께 공개됐다.",
       "technology_id": "unresolved:card_d50c241b183b8f06",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3147,6 +3780,7 @@
       "representative_card_id": "card_d96193ef8eae2fa6",
       "summary": "GAIA v0.27.0은 Fast and light 선택 시 소형 네이티브 버전 gaiacpp를 실행하도록 바뀌었다.",
       "technology_id": "unresolved:card_d96193ef8eae2fa6",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3160,6 +3794,7 @@
       "representative_card_id": "card_e61decff195ae95d",
       "summary": "독립 보고가 악성 GGUF 모델 5건을 식별했으며, 후속 확인에서 해당 5개 저장소는 비활성화 상태로 관측됐다.",
       "technology_id": "unresolved:card_e61decff195ae95d",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3173,6 +3808,7 @@
       "representative_card_id": "card_e64ae7c07998bc15",
       "summary": "에이전트가 브라우저를 Kubernetes 노드로 등록하고, 탭이 노드처럼 클러스터에 들어가게 한다.",
       "technology_id": "unresolved:card_e64ae7c07998bc15",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3186,6 +3822,7 @@
       "representative_card_id": "card_ef315c8243dd0a1c",
       "summary": "Ratchet은 네이티브 에이전트 훅에 검증 가능한 규칙을 연결해 문서 규칙을 실행 흐름에 붙인다.",
       "technology_id": "unresolved:card_ef315c8243dd0a1c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3199,6 +3836,7 @@
       "representative_card_id": "card_f01dda33d3fd7c83",
       "summary": "AffrescoUI는 실행 중인 앱에서 사람과 에이전트가 변경안을 만들고 반영 전 미리 볼 수 있게 한다.",
       "technology_id": "unresolved:card_f01dda33d3fd7c83",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3212,6 +3850,7 @@
       "representative_card_id": "card_0c4bc40d4e96c55b",
       "summary": "코드 리뷰에만 쓰는 Inbox를 열 수 있다.",
       "technology_id": "gh:backnotprop/plannotator",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3225,6 +3864,7 @@
       "representative_card_id": "card_98c0df482400f8cf",
       "summary": "외부 플러그인 차트 렌더러에 `ctx.helpers`가 전달된다.",
       "technology_id": "gh:datasette/datasette-charts",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3238,6 +3878,7 @@
       "representative_card_id": "card_0613a0a4fbd35ac7",
       "summary": "Hex 서비스에서 실제 악용이 확인됐다.",
       "technology_id": "unresolved:card_0613a0a4fbd35ac7",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3251,6 +3892,7 @@
       "representative_card_id": "card_15b77e6fd3bf77cc",
       "summary": "Convex 스캐폴딩에 넣은 입력이 원격 서비스로 전송된다.",
       "technology_id": "unresolved:card_15b77e6fd3bf77cc",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3264,6 +3906,7 @@
       "representative_card_id": "card_2925fa6aa2656df2",
       "summary": "Anthropic이 Claude 아티팩트를 별도 창 앱으로 여는 기능을 발표했다.",
       "technology_id": "unresolved:card_2925fa6aa2656df2",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3277,6 +3920,7 @@
       "representative_card_id": "card_35765eb068418cff",
       "summary": "Rust 1.100.1에서 일부 타입의 Iterator 추론 회귀를 수정했다.",
       "technology_id": "unresolved:card_35765eb068418cff",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3290,6 +3934,7 @@
       "representative_card_id": "card_6067dfae4cfaa13d",
       "summary": "호환 터미널에서 재시작 후 pi 세션을 다시 열 수 있다.",
       "technology_id": "unresolved:card_6067dfae4cfaa13d",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3303,6 +3948,7 @@
       "representative_card_id": "card_62402c6282f49d5c",
       "summary": "Preflight는 스킬과 훅을 목록화해 점검하는 공개 CLI다.",
       "technology_id": "unresolved:card_62402c6282f49d5c",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3316,6 +3962,7 @@
       "representative_card_id": "card_78c41e997900543b",
       "summary": "Joggernaut는 GitHub Actions에서 병목을 나눠 본다.",
       "technology_id": "unresolved:card_78c41e997900543b",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3329,6 +3976,7 @@
       "representative_card_id": "card_8b2377a2d3ad0f98",
       "summary": "커스텀 에이전트는 기본 에이전트보다 더 높은 비율로 쿼터를 소모한다.",
       "technology_id": "unresolved:card_8b2377a2d3ad0f98",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3342,6 +3990,7 @@
       "representative_card_id": "card_8ca3f5b7bf77b03a",
       "summary": null,
       "technology_id": "unresolved:card_8ca3f5b7bf77b03a",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3355,6 +4004,7 @@
       "representative_card_id": "card_a96c822c5472d35b",
       "summary": "0.2.16은 프로젝트 .env의 엔드포인트 변수를 무시한다.",
       "technology_id": "unresolved:card_a96c822c5472d35b",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3368,6 +4018,7 @@
       "representative_card_id": "card_c46574bd13aca960",
       "summary": "DeepResearch가 세션 데이터에 인증 없이 접근되던 결함이 공개됐다.",
       "technology_id": "unresolved:card_c46574bd13aca960",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3381,6 +4032,7 @@
       "representative_card_id": "card_e4890be3c263fa35",
       "summary": "Together AI가 스킬 적용 여부를 조건별로 비교하는 도구 Hurdle을 공개했다.",
       "technology_id": "unresolved:card_e4890be3c263fa35",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3394,6 +4046,7 @@
       "representative_card_id": "card_ff12cda283ccfaa6",
       "summary": "Adoptium이 Temurin 보안 업데이트의 최종 빌드를 공개했다.",
       "technology_id": "unresolved:card_ff12cda283ccfaa6",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3407,6 +4060,7 @@
       "representative_card_id": "card_b2a8b321cc6adb95",
       "summary": "goose 1.61.1은 가져온 세션의 도구 승인을 제거한다.",
       "technology_id": "gh:aaif-goose/goose",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3420,6 +4074,7 @@
       "representative_card_id": "card_3914a4dbae62a59a",
       "summary": "LiteLLM이 취소된 OpenAI·Azure Responses 스트림 정산을 고쳤다.",
       "technology_id": "gh:berriai/litellm",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3433,6 +4088,7 @@
       "representative_card_id": "card_36252d2acf8ae391",
       "summary": "Cline 4.1.28은 상위 카탈로그가 폐기한 모델 ID를 목록에서 제거했다.",
       "technology_id": "gh:cline/cline",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3446,6 +4102,7 @@
       "representative_card_id": "card_abf7a429b1220b5d",
       "summary": "FastMCP는 클라이언트 쪽에서 CodeMode를 실행한다.",
       "technology_id": "gh:prefecthq/fastmcp",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3459,6 +4116,7 @@
       "representative_card_id": "card_0de242b3da2c2db1",
       "summary": "이름을 부르기 전까지 스킬은 대부분 로드되지 않았다.",
       "technology_id": "unresolved:card_0de242b3da2c2db1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3472,6 +4130,7 @@
       "representative_card_id": "card_2b06ef189f775bfb",
       "summary": "악성 스킬이 새로운 공급망 공격 수단으로 번졌다.",
       "technology_id": "unresolved:card_2b06ef189f775bfb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3485,6 +4144,7 @@
       "representative_card_id": "card_2e2aae4440145387",
       "summary": "Rust Foundation은 새 crate를 점수화해 사람 검토에 쓴다.",
       "technology_id": "unresolved:card_2e2aae4440145387",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3498,6 +4158,7 @@
       "representative_card_id": "card_591375263aae7904",
       "summary": "SDK 클라이언트는 요청 id를 0부터 매겨 충돌할 수 있다.",
       "technology_id": "unresolved:card_591375263aae7904",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3511,6 +4172,7 @@
       "representative_card_id": "card_5e906f5a45838947",
       "summary": "Showagent 0.17.0은 세션 ID와 작업 경로를 유지한 채 후속 대화를 자를 수 있다.",
       "technology_id": "unresolved:card_5e906f5a45838947",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3524,6 +4186,7 @@
       "representative_card_id": "card_63e5bd4d1e48a18f",
       "summary": "프로젝트를 로드하는 Composer 명령만으로도 코드 실행이 가능하다.",
       "technology_id": "unresolved:card_63e5bd4d1e48a18f",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3537,6 +4200,7 @@
       "representative_card_id": "card_6d43969153336064",
       "summary": "사용자는 아이디어가 기기를 떠난다는 사실을 고지받지 못한다.",
       "technology_id": "unresolved:card_6d43969153336064",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3550,6 +4214,7 @@
       "representative_card_id": "card_6f0c32f3da9945d1",
       "summary": null,
       "technology_id": "unresolved:card_6f0c32f3da9945d1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3563,6 +4228,7 @@
       "representative_card_id": "card_73cd2b2d8e6436e0",
       "summary": "작성자는 공개된 사전 빌드 이미지를 사용했다.",
       "technology_id": "unresolved:card_73cd2b2d8e6436e0",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3576,6 +4242,7 @@
       "representative_card_id": "card_7a561272c6c70eba",
       "summary": "Antigravity CLI가 대화와 디스크 사용량을 보여준다.",
       "technology_id": "unresolved:card_7a561272c6c70eba",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3589,6 +4256,7 @@
       "representative_card_id": "card_7e2133e35de42a75",
       "summary": "v2.36.0은 플로팅 컴포저와 음성 맥락을 추가했다.",
       "technology_id": "unresolved:card_7e2133e35de42a75",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3602,6 +4270,7 @@
       "representative_card_id": "card_80201cae1f497a96",
       "summary": "빈 입력창에서 Esc를 두 번 눌러 기록 탐색에 들어간다.",
       "technology_id": "unresolved:card_80201cae1f497a96",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3615,6 +4284,7 @@
       "representative_card_id": "card_83f3b73927f731e3",
       "summary": "관리자 정책이 철회한 승인 규칙이 작업 중 다시 적용되던 문제를 고쳤다.",
       "technology_id": "unresolved:card_83f3b73927f731e3",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3628,6 +4298,7 @@
       "representative_card_id": "card_88ba322b423238ea",
       "summary": "Shirudo는 재시작 없이 취약 코드 경로를 차단하는 eBPF 실드다.",
       "technology_id": "unresolved:card_88ba322b423238ea",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3641,6 +4312,7 @@
       "representative_card_id": "card_89ab188903c9d09a",
       "summary": "Crush v0.103.0에서 워크스페이스 목록 요청 시 전체 환경변수 유출을 수정했다.",
       "technology_id": "unresolved:card_89ab188903c9d09a",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3654,6 +4326,7 @@
       "representative_card_id": "card_8e0fb62524d44990",
       "summary": "온도 0만으로는 모델 상태를 고정한 것으로 볼 수 없다고 말한다.",
       "technology_id": "unresolved:card_8e0fb62524d44990",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3667,6 +4340,7 @@
       "representative_card_id": "card_902d223263ff8b4b",
       "summary": "pnpm 12.23.0은 어떤 설정 파일에서도 otp를 읽지 않는다.",
       "technology_id": "unresolved:card_902d223263ff8b4b",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3680,6 +4354,7 @@
       "representative_card_id": "card_96057539d93f83f5",
       "summary": "zizmor 1.33.0은 actions/checkout 위험 패턴 탐지 감사를 추가했다.",
       "technology_id": "unresolved:card_96057539d93f83f5",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3693,6 +4368,7 @@
       "representative_card_id": "card_a252e5f6b061c228",
       "summary": "악성 컨테이너가 docker cp 중 읽기 전용 바인드를 쓰기 가능하게 만들 수 있다.",
       "technology_id": "unresolved:card_a252e5f6b061c228",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3706,6 +4382,7 @@
       "representative_card_id": "card_aab6fcd911e95699",
       "summary": "캐시된 태스크가 실험적 Linux 샌드박스에서 실행될 수 있다.",
       "technology_id": "unresolved:card_aab6fcd911e95699",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3719,6 +4396,7 @@
       "representative_card_id": "card_c0c35c1fa50f9ac6",
       "summary": "tabc는 브라우저 탭마다 OCI 컨테이너를 실행한다.",
       "technology_id": "unresolved:card_c0c35c1fa50f9ac6",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3732,6 +4410,7 @@
       "representative_card_id": "card_c75df825add2cd5b",
       "summary": "연결 worktree에서 Git 커밋·브랜치 생성·stash가 다시 동작한다.",
       "technology_id": "unresolved:card_c75df825add2cd5b",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3745,6 +4424,7 @@
       "representative_card_id": "card_cbe48f38027e7d9d",
       "summary": "Claude Code 프로젝트용 비서실장 플러그인이다.",
       "technology_id": "unresolved:card_cbe48f38027e7d9d",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3758,6 +4438,7 @@
       "representative_card_id": "card_dd5fba3f21b9dddb",
       "summary": "코딩 에이전트가 이미 로그인된 브라우저를 사용할 수 있다.",
       "technology_id": "unresolved:card_dd5fba3f21b9dddb",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3771,6 +4452,7 @@
       "representative_card_id": "card_f599a444cf9e51f5",
       "summary": "MCP Registry 1.8.18은 서버 편집에도 게시자 메타데이터 4KiB 제한을 적용한다.",
       "technology_id": "unresolved:card_f599a444cf9e51f5",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3784,6 +4466,7 @@
       "representative_card_id": "card_f606876be2064dea",
       "summary": "Headless에서 Vault 첫 동기화 전 사용자 확인을 묻도록 바뀌었다.",
       "technology_id": "unresolved:card_f606876be2064dea",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3797,6 +4480,7 @@
       "representative_card_id": "card_fa96e4900bb847d4",
       "summary": "Zed 1.30.2에 커밋 메시지 생성 모델 선택기가 추가됐다.",
       "technology_id": "unresolved:card_fa96e4900bb847d4",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3810,6 +4494,7 @@
       "representative_card_id": "card_015c0fa051f607ab",
       "summary": "Antigravity CLI 1.5.18은 파일 URI를 실제 파일로 해석한 뒤 권한을 검사한다.",
       "technology_id": "unresolved:card_015c0fa051f607ab",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3823,6 +4508,7 @@
       "representative_card_id": "card_02c6428f72d9dca6",
       "summary": "`codex exec --remote`로 기존 app server 세션을 시작·재개한다.",
       "technology_id": "unresolved:card_02c6428f72d9dca6",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3836,6 +4522,7 @@
       "representative_card_id": "card_06f59567b20938af",
       "summary": "Gemini CLI에 /stats heatmap으로 일별 토큰 사용량을 본다.",
       "technology_id": "unresolved:card_06f59567b20938af",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3849,6 +4536,7 @@
       "representative_card_id": "card_0814683ecc0f1b6a",
       "summary": "Channels는 MCP 서버가 세션에 이벤트를 실시간 푸시하게 한다.",
       "technology_id": "unresolved:card_0814683ecc0f1b6a",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3862,6 +4550,7 @@
       "representative_card_id": "card_0db91b6e88a18ba4",
       "summary": "Claude Ship은 GitHub 저장소용 에이전트로 배포된다.",
       "technology_id": "unresolved:card_0db91b6e88a18ba4",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3875,6 +4564,7 @@
       "representative_card_id": "card_0ece6f842ba68af1",
       "summary": "@fastify/middie는 prefix 플러그인 안의 선행 슬래시 없는 경로만 영향받는다.",
       "technology_id": "unresolved:card_0ece6f842ba68af1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3888,6 +4578,7 @@
       "representative_card_id": "card_143f8ca301ef147d",
       "summary": "Claude Ship이 GitHub PR용 Code Review와 베타 기능을 공개했다.",
       "technology_id": "unresolved:card_143f8ca301ef147d",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3901,6 +4592,7 @@
       "representative_card_id": "card_164753dde8fb7c38",
       "summary": "Drupal은 설치기 우회 취약점의 실제 악용이 시작됐다고 밝혔다.",
       "technology_id": "unresolved:card_164753dde8fb7c38",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3914,6 +4606,7 @@
       "representative_card_id": "card_17b741ee45ddc7e1",
       "summary": "Grimm은 데브박스에 2~100개 이상의 Claude를 두고 대화시킨다.",
       "technology_id": "unresolved:card_17b741ee45ddc7e1",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3927,6 +4620,7 @@
       "representative_card_id": "card_192841533e16aa40",
       "summary": "Claude Code 또는 Codex 세션을 여러 개 동시에 운영하는 허브다.",
       "technology_id": "unresolved:card_192841533e16aa40",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3940,6 +4634,7 @@
       "representative_card_id": "card_20747bcc410214ad",
       "summary": "캐시된 도구 목록이 있는 선택적 stdio MCP 서버가 첫 도구 호출 시 시작되도록 바뀌었다.",
       "technology_id": "unresolved:card_20747bcc410214ad",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -3953,6 +4648,7 @@
       "representative_card_id": "card_230cac7b6fa1cb5c",
       "summary": "중첩 에이전트 스팬에 root_conversation_id를 기록한다.",
       "technology_id": "unresolved:card_230cac7b6fa1cb5c",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -3966,6 +4662,7 @@
       "representative_card_id": "card_25e205f05eb18358",
       "summary": "Antigravity v2.35.0은 무제한 로컬 대화 기록과 대화 관리 API를 추가했다.",
       "technology_id": "unresolved:card_25e205f05eb18358",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3979,6 +4676,7 @@
       "representative_card_id": "card_2a56e09678418f2e",
       "summary": "호스트 압력이 떨어질 때까지 무거운 명령을 늦춘다.",
       "technology_id": "unresolved:card_2a56e09678418f2e",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -3992,6 +4690,7 @@
       "representative_card_id": "card_2c18ff4321913558",
       "summary": "Firecrawl Local은 웹사이트를 마크다운으로 바꾸는 단일 바이너리다.",
       "technology_id": "unresolved:card_2c18ff4321913558",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4005,6 +4704,7 @@
       "representative_card_id": "card_2c9ef3c653df4c01",
       "summary": "선택한 Mac Messages 대화의 새 메시지를 읽어 메모를 만든다.",
       "technology_id": "unresolved:card_2c9ef3c653df4c01",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4018,6 +4718,7 @@
       "representative_card_id": "card_313881d7b5a435e4",
       "summary": "PyPI가 악성 agent-framework 릴리스를 격리했다.",
       "technology_id": "unresolved:card_313881d7b5a435e4",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4031,6 +4732,7 @@
       "representative_card_id": "card_33683a509e84f9f9",
       "summary": "LiteLLM 프록시의 가드레일 엔드포인트가 사용자 Python을 샌드박스 안에서 실행한다.",
       "technology_id": "unresolved:card_33683a509e84f9f9",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4044,6 +4746,7 @@
       "representative_card_id": "card_40ec75f31644c79e",
       "summary": "MCP 참조 서버 v2.6.0이 세 서버의 취약점 8건을 수정했다.",
       "technology_id": "unresolved:card_40ec75f31644c79e",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4057,6 +4760,7 @@
       "representative_card_id": "card_422a060ff4b12c24",
       "summary": "OpenAI가 chat-latest 스냅샷 갱신을 공식 변경 기록에 올렸다.",
       "technology_id": "unresolved:card_422a060ff4b12c24",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4070,6 +4774,7 @@
       "representative_card_id": "card_4ba46583f2eb199f",
       "summary": "/tasks에서 예약 작업, /loop, 목표, 포크를 볼 수 있다.",
       "technology_id": "unresolved:card_4ba46583f2eb199f",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4083,6 +4788,7 @@
       "representative_card_id": "card_4db6ffd720e34c57",
       "summary": "검색 결과와 기록에서 스레드 링크를 따라갈 수 있다.",
       "technology_id": "unresolved:card_4db6ffd720e34c57",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4096,6 +4802,7 @@
       "representative_card_id": "card_51e21b1183181d85",
       "summary": "Copilot CLI가 MCP 서버 승인이 내장 요청까지 승인하던 문제를 고쳤다.",
       "technology_id": "unresolved:card_51e21b1183181d85",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4109,6 +4816,7 @@
       "representative_card_id": "card_6055ef0441ee0f14",
       "summary": "LM Studio의 MCP 도구 스키마 처리 취약점이 0.4.16에서 수정됐다.",
       "technology_id": "unresolved:card_6055ef0441ee0f14",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4122,6 +4830,7 @@
       "representative_card_id": "card_606749d3de35ec3a",
       "summary": "Codex 0.172.0에서 연결 앱 도구별 승인 리뷰어를 지정할 수 있다.",
       "technology_id": "unresolved:card_606749d3de35ec3a",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4135,6 +4844,7 @@
       "representative_card_id": "card_6c969a16b83c759e",
       "summary": "AAE는 실험마다 반증 가능한 가설을 먼저 세운다.",
       "technology_id": "unresolved:card_6c969a16b83c759e",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4148,6 +4858,7 @@
       "representative_card_id": "card_79b68f98754c40b9",
       "summary": "claude mcp add-json이 서버 JSON을 표준입력에서 읽는다.",
       "technology_id": "unresolved:card_79b68f98754c40b9",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4161,6 +4872,7 @@
       "representative_card_id": "card_7d45d462d2054e5b",
       "summary": "안전하지 않은 권한의 시스템 MCP 서버를 건너뛴다.",
       "technology_id": "unresolved:card_7d45d462d2054e5b",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4174,6 +4886,7 @@
       "representative_card_id": "card_89313204f6494a23",
       "summary": "GLM-5.4는 표준 트랜스포머와 달리 레이어를 반복 실행한다.",
       "technology_id": "unresolved:card_89313204f6494a23",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4187,6 +4900,7 @@
       "representative_card_id": "card_a051fa169ee75b31",
       "summary": "nginx 1.30.7 stable과 1.31.9 mainline이 공개됐다.",
       "technology_id": "unresolved:card_a051fa169ee75b31",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4200,6 +4914,7 @@
       "representative_card_id": "card_a4f054da888d33c2",
       "summary": "Claude의 연결 앱 파일 전송이 Pro·Max·Ultra에 베타로 점진 배포된다.",
       "technology_id": "unresolved:card_a4f054da888d33c2",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4213,6 +4928,7 @@
       "representative_card_id": "card_a7486cffeacf8cdc",
       "summary": "Antigravity CLI v1.5.15에서 자동 컴팩션 임계값을 지정할 수 있다.",
       "technology_id": "unresolved:card_a7486cffeacf8cdc",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4226,6 +4942,7 @@
       "representative_card_id": "card_ae4f21049a477a58",
       "summary": "Gemini CLI 0.71.1은 A2A 인증과 요청 검증을 강화했다.",
       "technology_id": "unresolved:card_ae4f21049a477a58",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4239,6 +4956,7 @@
       "representative_card_id": "card_b83e2c9507481dfe",
       "summary": "MCP 서버의 빌드 완료·답장 도착 같은 이벤트를 다루는 문제의식에서 출발했다.",
       "technology_id": "unresolved:card_b83e2c9507481dfe",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4252,6 +4970,7 @@
       "representative_card_id": "card_ca52de01c8e525df",
       "summary": "애플리케이션이 올바르게 인용한 텍스트가 SQL로 실행될 수 있었다.",
       "technology_id": "unresolved:card_ca52de01c8e525df",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4265,6 +4984,7 @@
       "representative_card_id": "card_cc26b6a905c8e9f2",
       "summary": "실시간 세션 중 도구 목록을 갱신하는 UpdateTools가 추가됐다.",
       "technology_id": "unresolved:card_cc26b6a905c8e9f2",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4278,6 +4998,7 @@
       "representative_card_id": "card_d22a2905d2c50bca",
       "summary": "신뢰할 수 없는 SQL 파싱 중 권한 판단이 잘못됐다.",
       "technology_id": "unresolved:card_d22a2905d2c50bca",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4291,6 +5012,7 @@
       "representative_card_id": "card_d422434bf1f296ff",
       "summary": "CircuitVerse 유지보수자가 로더 실행을 확인하고 설치 파일 40개를 삭제했다.",
       "technology_id": "unresolved:card_d422434bf1f296ff",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4304,6 +5026,7 @@
       "representative_card_id": "card_d8a6ad468f2e0b59",
       "summary": "Workspace 데이터 접근 AI 에이전트는 Google Workspace MCP 서버를 써야 한다.",
       "technology_id": "unresolved:card_d8a6ad468f2e0b59",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4317,6 +5040,7 @@
       "representative_card_id": "card_da3119a2553d2dea",
       "summary": "클라이언트와 도구 간 파일 이동 확장을 작업 중이다.",
       "technology_id": "unresolved:card_da3119a2553d2dea",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4330,6 +5054,7 @@
       "representative_card_id": "card_dc52c69946d86f86",
       "summary": "Qwen Code 0.28.7에서 루프 감지와 기본 호출 상한이 제거됐다.",
       "technology_id": "unresolved:card_dc52c69946d86f86",
+      "tier": "worth_trying",
       "type": "technology_coverage"
     },
     {
@@ -4343,6 +5068,7 @@
       "representative_card_id": "card_e681fb45d3accb4b",
       "summary": "codex exec resume는 지정이 없으면 저장된 샌드박스 권한을 복원한다.",
       "technology_id": "unresolved:card_e681fb45d3accb4b",
+      "tier": "must_know",
       "type": "technology_coverage"
     },
     {
@@ -4356,6 +5082,7 @@
       "representative_card_id": "card_ed79b959681d7e4f",
       "summary": "simple-git 4.1.0 이전에 인자 주입 취약점이 있다.",
       "technology_id": "unresolved:card_ed79b959681d7e4f",
+      "tier": "worth_watching",
       "type": "technology_coverage"
     },
     {
@@ -4369,6 +5096,7 @@
       "representative_card_id": "card_31f6d34a92ab",
       "summary": null,
       "technology_id": "unresolved:card_31f6d34a92ab",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4382,6 +5110,7 @@
       "representative_card_id": "card_3c0d32aed745",
       "summary": null,
       "technology_id": "unresolved:card_3c0d32aed745",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4395,6 +5124,7 @@
       "representative_card_id": "card_f1464b60202c",
       "summary": null,
       "technology_id": "unresolved:card_f1464b60202c",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4408,6 +5138,7 @@
       "representative_card_id": "card_3a361332020b",
       "summary": null,
       "technology_id": "unresolved:card_3a361332020b",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4421,6 +5152,7 @@
       "representative_card_id": "card_ca52e9b0cc85",
       "summary": null,
       "technology_id": "unresolved:card_ca52e9b0cc85",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4434,6 +5166,7 @@
       "representative_card_id": "card_312d6f114e08",
       "summary": null,
       "technology_id": "unresolved:card_312d6f114e08",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4447,6 +5180,7 @@
       "representative_card_id": "card_643e99ace883",
       "summary": null,
       "technology_id": "unresolved:card_643e99ace883",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4460,6 +5194,7 @@
       "representative_card_id": "card_75ba4c9b78b3",
       "summary": null,
       "technology_id": "unresolved:card_75ba4c9b78b3",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4473,6 +5208,7 @@
       "representative_card_id": "card_92ae2a7b1988",
       "summary": null,
       "technology_id": "unresolved:card_92ae2a7b1988",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4486,6 +5222,7 @@
       "representative_card_id": "card_ed9c4251f4a4",
       "summary": null,
       "technology_id": "unresolved:card_ed9c4251f4a4",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4499,6 +5236,7 @@
       "representative_card_id": "card_39bb52429f37",
       "summary": null,
       "technology_id": "unresolved:card_39bb52429f37",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4512,6 +5250,7 @@
       "representative_card_id": "card_e7ca442b74d5",
       "summary": null,
       "technology_id": "unresolved:card_e7ca442b74d5",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4525,6 +5264,7 @@
       "representative_card_id": "card_eb97e3072d57",
       "summary": null,
       "technology_id": "unresolved:card_eb97e3072d57",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4538,6 +5278,7 @@
       "representative_card_id": "card_3ca3fa1baef3",
       "summary": null,
       "technology_id": "unresolved:card_3ca3fa1baef3",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4551,6 +5292,7 @@
       "representative_card_id": "card_5cae71fa3950",
       "summary": null,
       "technology_id": "unresolved:card_5cae71fa3950",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4564,6 +5306,7 @@
       "representative_card_id": "card_9b24df8b39be",
       "summary": null,
       "technology_id": "unresolved:card_9b24df8b39be",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4577,6 +5320,7 @@
       "representative_card_id": "card_646b8396d4b5",
       "summary": null,
       "technology_id": "unresolved:card_646b8396d4b5",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4590,6 +5334,7 @@
       "representative_card_id": "card_81cf84a6f87c",
       "summary": null,
       "technology_id": "unresolved:card_81cf84a6f87c",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4603,6 +5348,7 @@
       "representative_card_id": "card_8914b24f67fe",
       "summary": null,
       "technology_id": "unresolved:card_8914b24f67fe",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4616,6 +5362,7 @@
       "representative_card_id": "card_d2a2df37cd53",
       "summary": null,
       "technology_id": "unresolved:card_d2a2df37cd53",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4629,6 +5376,7 @@
       "representative_card_id": "card_2dc137c733f9",
       "summary": null,
       "technology_id": "unresolved:card_2dc137c733f9",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4642,6 +5390,7 @@
       "representative_card_id": "card_302a58c84c91",
       "summary": null,
       "technology_id": "unresolved:card_302a58c84c91",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4655,6 +5404,7 @@
       "representative_card_id": "card_4c13e671da06",
       "summary": null,
       "technology_id": "unresolved:card_4c13e671da06",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4668,6 +5418,7 @@
       "representative_card_id": "card_696b6568d64c",
       "summary": null,
       "technology_id": "unresolved:card_696b6568d64c",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4681,6 +5432,7 @@
       "representative_card_id": "card_eb33ce8b431b",
       "summary": null,
       "technology_id": "unresolved:card_eb33ce8b431b",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4694,6 +5446,7 @@
       "representative_card_id": "card_1a1647b6c540",
       "summary": null,
       "technology_id": "unresolved:card_1a1647b6c540",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4707,6 +5460,7 @@
       "representative_card_id": "card_55e2ad697d05",
       "summary": null,
       "technology_id": "unresolved:card_55e2ad697d05",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4720,6 +5474,7 @@
       "representative_card_id": "card_aa94148c5a81",
       "summary": null,
       "technology_id": "unresolved:card_aa94148c5a81",
+      "tier": null,
       "type": "technology_coverage"
     },
     {
@@ -4733,6 +5488,7 @@
       "representative_card_id": "card_b037fb3cb826",
       "summary": null,
       "technology_id": "unresolved:card_b037fb3cb826",
+      "tier": null,
       "type": "technology_coverage"
     }
   ],

@@ -1,0 +1,299 @@
+{
+  "action_needed": [
+    {
+      "action": "codex cloud와 codex apply를 쓰는 스크립트는 codex exec --cloud로 옮기고 결과 JSON 스트리밍 방식으로 점검하세요.",
+      "card_id": "card_1aacba3d9b714c25"
+    },
+    {
+      "action": "GitHub Copilot CLI를 쓰고 있다면 로컬 코드 실행 가능성에 대비해 버전과 사용 경로를 즉시 확인하세요.",
+      "card_id": "card_e8254aa9d3698f2b"
+    },
+    {
+      "action": "GitHub Actions 로그에서 노출된 비밀이 있는지 확인한 뒤, 발견된 자격 증명은 별도로 교체하세요.",
+      "card_id": "card_169a253c9ae824cc"
+    },
+    {
+      "action": "accept edits 모드에서 mv가 포함된 흐름과 헤드리스·백그라운드·예약 실행의 허용 규칙을 점검하세요.",
+      "card_id": "card_e85a346d33f09fc6"
+    },
+    {
+      "action": "중지한 Managed Agent는 재개 후 프로세스가 복구되지 않으므로, 중지 뒤 상태를 별도로 확인하세요.",
+      "card_id": "card_5fe121a11d1e9c92"
+    }
+  ],
+  "date": "2026-12-10",
+  "dropped_count": 1,
+  "editorial_run_id": "agent-458710815cd9aa6a7111a03724f1a86dd2b1188ac2ed57b9c032f432ef12c6b0",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-09T22:00:55.702918Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "332c0c5d932048678c46c63cbd0bb292",
+  "source_sha256": "aeef0fdf2d87bca9ca9b0771ea3942c09f907aa696bd86f10ca40293aedb13ae",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c0a5ea4721b6b3e6c672111cade66228#0"
+            ],
+            "text": "codex exec --cloud로 클라우드 작업을 실행·재개하고 JSON으로 스트리밍한다."
+          },
+          {
+            "claim_ids": [
+              "f:d88623df29a46b90056b48d2beafc2fe#0"
+            ],
+            "text": "CLI에서 Cloud 스레드 재개와 JSON 출력 스트리밍을 지원한다."
+          },
+          {
+            "claim_ids": [
+              "f:d88623df29a46b90056b48d2beafc2fe#1"
+            ],
+            "text": "이전 codex cloud 및 codex apply 명령이 제거돼 기존 스크립트가 영향을 받는다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "legacy codex cloud/apply 제거",
+      "hook": "CLI 워크플로가 codex exec --cloud 중심으로 바뀌었습니다.",
+      "primary_card_id": "card_1aacba3d9b714c25",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_1aacba3d9b714c25"
+      ],
+      "story_id": "card_1aacba3d9b714c25",
+      "technology_id": "unresolved:card_1aacba3d9b714c25",
+      "what": {
+        "claim_ids": [
+          "f:c0a5ea4721b6b3e6c672111cade66228#0",
+          "f:d88623df29a46b90056b48d2beafc2fe#0"
+        ],
+        "text": "codex exec --cloud로 클라우드 작업을 실행·재개하고 JSON으로 스트리밍하며, CLI에서 Cloud 스레드 재개와 JSON 출력 스트리밍을 지원한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:d88623df29a46b90056b48d2beafc2fe#1",
+          "f:d88623df29a46b90056b48d2beafc2fe#2",
+          "f:0526e268f6091db74ca78157017e2db5#2"
+        ],
+        "text": "이전 codex cloud 및 codex apply 명령이 제거돼 기존 스크립트가 영향을 받으므로, 저장된 ChatGPT 인증을 사용해 codex exec --cloud로 프롬프트를 제출하고 기존 스크립트의 -c와 --config 호출을 전용 플래그나 config.toml 설정으로 옮겨야 한다."
+      },
+      "why_reason": "Codex CLI의 핵심 명령이 바뀌어 기존 자동화 스크립트가 깨질 수 있어, 이 독자에게 바로 영향이 큽니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c25476683fe2ca37e1c0b12dd5c4ad5e#0"
+            ],
+            "text": "cf 1.0이 정식 출시되어 모든 Cloudflare 프로젝트의 권장 기본 CLI가 되었다. [f:c25476683fe2ca37e1c0b12dd5c4ad5e#0]"
+          },
+          {
+            "claim_ids": [
+              "f:c25476683fe2ca37e1c0b12dd5c4ad5e#1",
+              "f:c25476683fe2ca37e1c0b12dd5c4ad5e#2"
+            ],
+            "text": "명령은 Cloudflare API 스키마에서 직접 생성된 2,900여 개이며, npm으로 전역 설치한다. [f:c25476683fe2ca37e1c0b12dd5c4ad5e#1] [f:c25476683fe2ca37e1c0b12dd5c4ad5e#2]"
+          },
+          {
+            "claim_ids": [
+              "f:a0d7a78d68fe03c8ca47d684a9366f2c#1"
+            ],
+            "text": "CI나 코딩 에이전트가 요청 경로·입력을 확인한 뒤 명령 결과를 파이프라인에서 읽기 쉽다. [f:a0d7a78d68fe03c8ca47d684a9366f2c#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Cloudflare cf 1.0 정식 출시",
+      "hook": "Cloudflare 프로젝트용 기본 CLI가 정식 버전으로 나왔습니다.",
+      "primary_card_id": "card_0fb34dd8e349e5cb",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0fb34dd8e349e5cb"
+      ],
+      "story_id": "card_0fb34dd8e349e5cb",
+      "technology_id": "unresolved:card_0fb34dd8e349e5cb",
+      "what": {
+        "claim_ids": [
+          "f:c25476683fe2ca37e1c0b12dd5c4ad5e#0"
+        ],
+        "text": "cf 1.0이 정식 출시되어 모든 Cloudflare 프로젝트의 권장 기본 CLI가 되었다. [f:c25476683fe2ca37e1c0b12dd5c4ad5e#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:c25476683fe2ca37e1c0b12dd5c4ad5e#1",
+          "f:a0d7a78d68fe03c8ca47d684a9366f2c#1"
+        ],
+        "text": "명령은 Cloudflare API 스키마에서 직접 생성된 2,900여 개이며, CI나 코딩 에이전트가 요청 경로·입력을 확인한 뒤 명령 결과를 파이프라인에서 읽기 쉽다. [f:c25476683fe2ca37e1c0b12dd5c4ad5e#1] [f:a0d7a78d68fe03c8ca47d684a9366f2c#1]"
+      },
+      "why_reason": "Cloudflare cf 1.0은 에이전트와 CI가 바로 써먹을 수 있는 기본 CLI라, 오늘 설치해 볼 가치가 큽니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:2bfd126c83a3a8028cb8a434338464b1#0"
+            ],
+            "text": "Microsoft CNA가 GitHub Copilot의 로컬 코드 실행 문제를 설명한다."
+          },
+          {
+            "claim_ids": [
+              "f:2bfd126c83a3a8028cb8a434338464b1#1"
+            ],
+            "text": "Microsoft CNA가 1.0.60 미만을 영향 범위로 명시했다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "GitHub Copilot CLI 취약점 공지",
+      "hook": "Microsoft CNA가 GitHub Copilot CLI의 로컬 코드 실행 문제와 영향 범위를 공지했다.",
+      "primary_card_id": "card_e8254aa9d3698f2b",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_e8254aa9d3698f2b"
+      ],
+      "story_id": "card_e8254aa9d3698f2b",
+      "technology_id": "unresolved:card_e8254aa9d3698f2b",
+      "what": {
+        "claim_ids": [
+          "f:2bfd126c83a3a8028cb8a434338464b1#0",
+          "f:2bfd126c83a3a8028cb8a434338464b1#1"
+        ],
+        "text": "Microsoft CNA가 GitHub Copilot의 로컬 코드 실행 문제를 설명하고, 1.0.60 미만을 영향 범위로 명시했다."
+      },
+      "why": null,
+      "why_reason": "GitHub Copilot CLI에서 로컬 코드 실행 가능성이 있어, 해당 도구를 쓰는 사람은 즉시 확인이 필요합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:d9364074b130d781759de42fff8a0e24#0"
+            ],
+            "text": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다. [f:d9364074b130d781759de42fff8a0e24#0]"
+          },
+          {
+            "claim_ids": [
+              "f:d9364074b130d781759de42fff8a0e24#1",
+              "f:d9364074b130d781759de42fff8a0e24#2"
+            ],
+            "text": "경보는 로그 안의 비밀 값을 삭제하지 않으며, 이 기능은 엔터프라이즈 설정의 Policies > Advanced Security에서 활성화한다. [f:d9364074b130d781759de42fff8a0e24#1] [f:d9364074b130d781759de42fff8a0e24#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "GitHub Actions 로그 비밀 스캔 GA",
+      "hook": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다.",
+      "primary_card_id": "card_169a253c9ae824cc",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_169a253c9ae824cc"
+      ],
+      "story_id": "card_169a253c9ae824cc",
+      "technology_id": "unresolved:card_169a253c9ae824cc",
+      "what": {
+        "claim_ids": [
+          "f:d9364074b130d781759de42fff8a0e24#0"
+        ],
+        "text": "GitHub Actions 워크플로 로그의 비밀 스캔이 정식 출시됐다. [f:d9364074b130d781759de42fff8a0e24#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:d9364074b130d781759de42fff8a0e24#1",
+          "f:d9364074b130d781759de42fff8a0e24#2"
+        ],
+        "text": "경보는 로그 안의 비밀 값을 삭제하지 않으며, 이 기능은 엔터프라이즈 설정의 Policies > Advanced Security에서 활성화한다. [f:d9364074b130d781759de42fff8a0e24#1] [f:d9364074b130d781759de42fff8a0e24#2]"
+      },
+      "why_reason": "GitHub Actions 로그 비밀 스캔 GA는 로그에 남은 비밀을 따로 교체해야 하는 실무 조치와 연결됩니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:4aa41c2cb11fca6d22f3f950e8487560#0"
+            ],
+            "text": "Anthropic이 널리 사용하는 암호 체계를 깨는 신규·개선 방법의 개발을 이용정책에서 금지하고 일부 Claude 모델에 보호장치를 확대했다."
+          },
+          {
+            "claim_ids": [
+              "f:4aa41c2cb11fca6d22f3f950e8487560#1"
+            ],
+            "text": "암호 구현을 보수하는 합법적 작업도 오탐으로 영향을 받을 수 있다고 공급사가 명시했다."
+          },
+          {
+            "claim_ids": [
+              "f:4aa41c2cb11fca6d22f3f950e8487560#2"
+            ],
+            "text": "허용된 작업에서 오탐이 발생하면 Claude Code의 /feedback으로 신고한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude 암호 분석 정책 강화",
+      "hook": "Anthropic이 암호 체계 관련 정책을 더 엄격하게 조정했다.",
+      "primary_card_id": "card_aeaa8077db525124",
+      "related_card_ids": [
+        "card_882dc4e37332a1b8"
+      ],
+      "source_card_ids": [
+        "card_aeaa8077db525124",
+        "card_882dc4e37332a1b8"
+      ],
+      "story_id": "card_aeaa8077db525124",
+      "technology_id": "unresolved:card_aeaa8077db525124",
+      "what": {
+        "claim_ids": [
+          "f:4aa41c2cb11fca6d22f3f950e8487560#0"
+        ],
+        "text": "Anthropic이 널리 사용하는 암호 체계를 깨는 신규·개선 방법의 개발을 이용정책에서 금지하고 일부 Claude 모델에 보호장치를 확대했다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:4aa41c2cb11fca6d22f3f950e8487560#1"
+        ],
+        "text": "암호 구현을 보수하는 합법적 작업도 오탐으로 영향을 받을 수 있다고 공급사가 명시했다."
+      },
+      "why_reason": "Claude 정책 변경은 암호 분석·보안 작업이 갑자기 막힐 수 있어, Claude를 매일 쓰는 개발자에게 중요합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_07ff3203a4ea8d1d": "worth_trying",
+    "card_0fb34dd8e349e5cb": "worth_trying",
+    "card_15ed7590eac877bf": "worth_watching",
+    "card_169a253c9ae824cc": "must_know",
+    "card_1aacba3d9b714c25": "worth_trying",
+    "card_2553a9dfa9a94188": "worth_trying",
+    "card_2765c79fc6155c90": "worth_watching",
+    "card_2addbab5897324c2": "worth_watching",
+    "card_3233ac90952696a9": "worth_watching",
+    "card_358a992eb0b54107": "worth_trying",
+    "card_395e448d4873b529": "worth_watching",
+    "card_44d49c94623890f6": "worth_watching",
+    "card_471b4203c6110247": "worth_trying",
+    "card_52cc734af8faa520": "worth_trying",
+    "card_59b71fe80f7a7e87": "worth_watching",
+    "card_59c6a8a8fdbddd39": "worth_watching",
+    "card_5fe121a11d1e9c92": "worth_trying",
+    "card_7cd2ea494be28b1e": "worth_trying",
+    "card_8aff31d93d58e227": "worth_watching",
+    "card_a52c51f08414ff39": "worth_watching",
+    "card_aeaa8077db525124": "must_know",
+    "card_c5bda85db1662b37": "worth_watching",
+    "card_e4ba2ec130a7cbeb": "worth_watching",
+    "card_e7a6a56bbb47b52f": "worth_trying",
+    "card_e8254aa9d3698f2b": "must_know",
+    "card_e85a346d33f09fc6": "worth_trying",
+    "card_ed7ff9a7f1ef5b92": "worth_watching",
+    "card_ee335c822c096604": "worth_watching"
+  }
+}
