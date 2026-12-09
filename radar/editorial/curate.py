@@ -14,7 +14,7 @@ from pydantic import Field, ValidationError
 
 from ..models import Contract, ResearchCard, Tier
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
-from ..research_select import SECURITY, ResearchSettings, _tier
+from ..research_select import SECURITY, _tier, load_research_settings
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
 from .build import _briefings, _today_cards, check_editorial
@@ -67,7 +67,11 @@ class ChiefFailure(ValueError):
         super().__init__(f"Chief failed: {code}")
 
 
-def _chief_result(selection, candidates):
+def _chief_result(selection, candidates, settings=None):
+    if settings is None:
+        settings = load_research_settings(
+            Path(__file__).resolve().parents[2] / "config"
+        )
     cards = {card.card_id: card for card in candidates}
     tiers = {key: card.tier for key, card in cards.items()}
     picks, actions, overrides = {}, [], []
@@ -85,7 +89,7 @@ def _chief_result(selection, candidates):
         proposed = tier = entry.tier
         if tier == "must_know":
             if card.category == SECURITY:
-                tier = _tier(card, card.score, ResearchSettings())
+                tier = _tier(card, card.score, settings)
             if tier == "must_know" and card.verification == "partial":
                 tier = "worth_trying"
         if tier != proposed:
@@ -595,6 +599,7 @@ def publish_agent_feed(
                 "price_unknown": "price_unknown",
                 "budget": "budget",
                 "schema_error": "schema",
+                "input_too_large": "input_too_large",
                 "schema_invalid": "schema",
             }.get(exc.code, "call_failed")
             print(f"chief_failed {reason}", file=sys.stderr)

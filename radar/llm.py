@@ -34,6 +34,7 @@ Failure = Literal[
     "fetch_transient",
     "fetch_permanent",
     "schema_error",
+    "input_too_large",
     "price_unknown",
 ]
 Support = Literal["supported", "partial", "unsupported", "nei"]

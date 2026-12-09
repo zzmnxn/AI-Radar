@@ -252,6 +252,16 @@ def test_github_failure_does_not_block_run(tmp_path):
     assert briefing(tmp_path, manifest).coverage.runs_expected == 6
 
 
+def test_unexpected_github_error_does_not_block_run(tmp_path):
+    def odd(*_):
+        raise TypeError("odd payload")
+
+    stats = {}
+    manifest = run(tmp_path, discover=odd, stats=stats)
+    assert manifest.last_run.outcome == "ok"
+    assert stats["github_discovery"]["errors"] == ["unavailable"]
+
+
 def test_discovery_excluded_from_coverage(tmp_path):
     from radar.discover.github import DiscoveryResult
     from radar.models import GitHubSignals

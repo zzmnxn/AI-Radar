@@ -323,7 +323,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-09</span>
-    <span>마지막 반영: 오늘 편집장 입력이 넘치면 공식 점수가 낮은 카드부터 제외</span>
+    <span>마지막 반영: 편집장 입력 초과를 별도 실패 유형으로 기록, GitHub 조회의 모든 예외를 실행 실패로 보지 않음</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -511,7 +511,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>실행일 기준 최근 7일에 생성되었고 별 50개 이상인 공개 저장소를 검색한다. 고정 목록, 당일 예약 수집 출처, 최근 30일에 발견한 저장소, 발행 카드의 저장소 중 최대 500개를 감시한다. GitHub 토큰이 있으면 GraphQL로 최대 50개씩 별 수를 조회한다. REST 검색은 실행당 기본 20회이며 토큰 없이는 최대 9회다.</p>
     <p>성공한 별 수를 Research 트랜잭션의 <code>state/stars/YYYY-MM-DD.json</code>에 기록한다. 7일 전 관측을 우선하고 없으면 지난 7일 내 가장 오래된 값과 경과 일수를 기록한다. 과거 관측이 없으면 현재 별 수만 기록한다. 90일보다 오래된 파일은 월말 값을 제외하고 정리한다.</p>
     <p>이미 브리핑이나 당일 수집에 있는 저장소는 새 후보를 만들지 않는다. 나머지는 별 증가량 순으로 최대 15개까지 README 근거를 확인해 <code>code_discover/D</code> 후보로 넘긴다. 의심 지표가 두 개 이상이면 신호로 표시한다. 기존 검증기가 README 인용을 재검증한다. 예약 커버리지는 그대로 6개 실행 기준이다.</p>
-    <p>호출 제한이나 오류가 발생하면 성공한 관측을 유지하고 <code>github_discovery</code>를 실행 기록에 남긴다. Research가 실패해도 확보한 스냅샷을 보존한다. 미리보기와 과거 날짜 재실행에는 GitHub를 조회하지 않는다.</p>
+    <p>호출 제한이나 오류가 발생하면 성공한 관측을 유지하고 <code>github_discovery</code>를 실행 기록에 남긴다. 조회 중 어떤 예외가 나도 Research 실행은 멈추지 않고 <code>errors: ["unavailable"]</code>만 남긴다. Research가 실패해도 확보한 스냅샷을 보존한다. 미리보기와 과거 날짜 재실행에는 GitHub를 조회하지 않는다.</p>
   </article>
   <article class="module">
     <h3>브리핑 v2 형식과 GenUI 블록</h3>
@@ -597,7 +597,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>일일 Actions는 Research 처리 후 <code>run --publish-agent-feed</code>로 검증된 편집본을 Today에 발행한다. 편집 단계 실패 시 Research 배포는 계속하며, 합성 미리보기·재배포에서는 편집 호출을 건너뛴다.</p>
     <p class="files"><code>radar/editorial/curate.py</code> · <code>radar/editorial/sdk.py</code> · <code>prompts/editorial/</code> · <code>radar/__main__.py</code> · <code>tests/fixtures/editorial/recorded/</code></p>
     <p><code>python -m radar run --editorial-shadow --recorded-editorial 파일</code>은 발행된 Research와 Editorial을 검증한 뒤 녹화된 Curator 순위와 Editor 응답을 읽는다. 최대 다섯 장의 후보를 확인하고, 확인된 Claim ID가 맞지 않거나 구조·카드 참조가 잘못된 스토리를 제외한다. 제외한 수만큼 다음 후보를 한 번만 확인한다. 비교는 원본 카드의 <code>update_of</code> 쌍에서 이전과 이번 근거를 각각 확인한다.</p>
-    <p>녹화 파일 없이 실행하면 오늘 편집장이 후보 전체의 등급을 판단하고 최대 10개에 순위와 선정 이유를 붙인다. Editor 작업은 확인된 근거와 기술 ID가 있는 카드로 제한한다. 편집장은 제목·점수·등급 외에 <code>what</code>·<code>why</code> 첫 문장, 출처 도메인, 신뢰 여부, star·Hacker News 점수, 찾은 에이전트 수를 받고, 입력이 12,000토큰을 넘으면 <code>why</code>를 빼고 <code>what</code>을 80자로 줄이며, 그래도 넘으면 공식 점수가 낮은 카드부터 입력에서 뺀다. 빠진 카드는 Research 잠정 등급을 유지하고 뺀 수는 실행 보고의 <code>chief_trimmed</code>에 남긴다. <code>prompts/editorial/curator.md</code>의 독자 취향과 순서(써볼 새 도구와 독자 도구의 조치할 문제를 앞에, 다른 제품의 보안 문제는 제외)로 직접 판단하며 종류별 개수나 최소 개수는 없다. 화면에는 최대 5장을 싣고 선정 이유와 조치 문구를 AI 판단으로 표시한다. 일부만 검증된 카드는 꼭 알아야 할 등급을 받을 수 없으며 보안 카드는 기존 승격 조건을 적용한다. 편집장 실패 시 기준선과 Research를 유지하고 피드에 실패 유형을 기록한다. 편집장 등급은 피드와 통합 아카이브에 반영한다. Editor는 후보와 관련 카드의 공개 Claim으로 스토리를 작성한다. 모델·SDK 버전·프롬프트·출력 계약·입력 이력이 실행 지문에 들어간다. SDK 추적은 꺼져 있다. 실시간 실행은 <code>out/editorial-shadow/YYYY-MM-DD.live-progress.json</code>에 완료한 응답을 남기고, 예산·요청 제한·시간 초과 등으로 재시도할 때 완료한 호출을 재사용한다.</p>
+    <p>녹화 파일 없이 실행하면 오늘 편집장이 후보 전체의 등급을 판단하고 최대 10개에 순위와 선정 이유를 붙인다. Editor 작업은 확인된 근거와 기술 ID가 있는 카드로 제한한다. 편집장은 제목·점수·등급 외에 <code>what</code>·<code>why</code> 첫 문장, 출처 도메인, 신뢰 여부, star·Hacker News 점수, 찾은 에이전트 수를 받고, 입력이 12,000토큰을 넘으면 <code>why</code>를 빼고 <code>what</code>을 80자로 줄이며, 그래도 넘으면 공식 점수가 낮은 카드부터 입력에서 뺀다. 빠진 카드는 Research 잠정 등급을 유지하고 뺀 수는 실행 보고의 <code>chief_trimmed</code>에 남긴다. <code>prompts/editorial/curator.md</code>의 독자 취향과 순서(써볼 새 도구와 독자 도구의 조치할 문제를 앞에, 다른 제품의 보안 문제는 제외)로 직접 판단하며 종류별 개수나 최소 개수는 없다. 화면에는 최대 5장을 싣고 선정 이유와 조치 문구를 AI 판단으로 표시한다. 일부만 검증된 카드는 꼭 알아야 할 등급을 받을 수 없으며 보안 카드는 기존 승격 조건을 적용한다. 편집장 실패 시 기준선과 Research를 유지하고 피드에 실패 유형(<code>price_unknown</code>·<code>budget</code>·<code>schema</code>·<code>input_too_large</code>·<code>call_failed</code>)을 기록한다. 입력이 12,000토큰 상한을 넘어 호출하지 못하면 <code>input_too_large</code>이고 화면에 "편집장 입력 초과"로 표시한다. 편집장 등급은 피드와 통합 아카이브에 반영한다. Editor는 후보와 관련 카드의 공개 Claim으로 스토리를 작성한다. 모델·SDK 버전·프롬프트·출력 계약·입력 이력이 실행 지문에 들어간다. SDK 추적은 꺼져 있다. 실시간 실행은 <code>out/editorial-shadow/YYYY-MM-DD.live-progress.json</code>에 완료한 응답을 남기고, 예산·요청 제한·시간 초과 등으로 재시도할 때 완료한 호출을 재사용한다.</p>
     <p>실시간 호출은 Research와 같은 KST 예산 장부를 사용한다. 호출 전에 비용과 횟수를 예약한다. 오늘 편집장과 Editor는 합쳐서 하루 7회까지 호출한다. 출력 토큰 상한은 편집장 4,000토큰, Editor 1,600토큰이다. 예산 장부는 주간 호출 3회와 월간 호출 2회의 상한도 지원한다. 사용량을 받으면 호출 모델의 실제 토큰으로 정산한다.</p>
     <p>결과와 제외 사유는 <code>out/editorial-shadow/YYYY-MM-DD.json</code>에 쓴다. 원본 이력, 공개 Editorial 매니페스트, 녹화 응답이 같으면 기존 결과를 재사용한다. 녹화 모드의 모델 호출은 0회이며, 공개 데이터와 Pages 빌드에는 shadow 출력이 들어가지 않는다.</p>
   </article>

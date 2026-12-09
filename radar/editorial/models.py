@@ -170,7 +170,8 @@ class EditorialFeedV1(Contract):
     action_needed: list[EditorialActionV1] | None = None
     fallback: bool | None = None
     fallback_reason: (
-        Literal["price_unknown", "budget", "schema", "call_failed"] | None
+        Literal["price_unknown", "budget", "schema", "input_too_large", "call_failed"]
+        | None
     ) = None
 
     @field_validator("stories")

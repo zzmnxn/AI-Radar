@@ -117,6 +117,7 @@ const fallbackReasons = {
   price_unknown: "모델 단가 누락",
   budget: "예산 또는 호출 상한 도달",
   schema: "편집 결과 형식 오류",
+  input_too_large: "편집장 입력 초과",
   call_failed: "편집장 호출 실패",
 };
 

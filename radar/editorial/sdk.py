@@ -132,7 +132,7 @@ def call_agent(evaluator, role, instructions, payload, output_type, *, lane="dai
     require_sdk()
     input_tokens = _input_tokens(instructions, payload)
     if input_tokens > EDITORIAL_MAX_INPUT_TOKENS:
-        evaluator.last_failure = "schema_error"
+        evaluator.last_failure = "input_too_large"
         evaluator.last_error = f"input_too_large:{input_tokens}"
         return None
     model = evaluator.config.model_for("chief" if role == "curator" else role)

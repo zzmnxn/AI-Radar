@@ -395,3 +395,73 @@ def test_archive_uses_chief_tiers(shadow, monkeypatch):
         item for item in items if item["representative_card_id"] in feed["tiers"]
     ]
     assert updated and all(item["tier"] == "worth_trying" for item in updated)
+
+
+def test_chief_security_recheck_uses_given_settings(shadow, monkeypatch):
+    from radar.editorial import curate
+    from radar.editorial.curate import ChiefDaily, _chief_result
+    from radar.models import load_briefing
+    from radar.research_select import ResearchSettings
+
+    data, _, _ = shadow
+    card = load_briefing((data / "briefings/2026-12-01.json").read_bytes()).cards[0]
+    card = card.model_copy(update={"category": "보안·운영", "verification": "verified"})
+    seen = []
+
+    def spy(card, score, settings):
+        seen.append(settings)
+        return "worth_watching"
+
+    monkeypatch.setattr(curate, "_tier", spy)
+    selection = ChiefDaily.model_validate(
+        {
+            "tiers": [{"card_id": card.card_id, "tier": "must_know"}],
+            "ranked": [],
+            "action_needed": [],
+        }
+    )
+    custom = ResearchSettings(must_know_score=42)
+    _chief_result(selection, [card], settings=custom)
+    _chief_result(selection, [card])
+    assert seen[0] is custom
+    assert seen[1].must_know_score == 75  # loaded from config/pipeline.yaml
+
+
+def test_chief_input_too_large_publishes_distinct_reason(shadow, monkeypatch):
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.curate import publish_agent_feed
+
+    data, _, destination = shadow
+    evaluator = SimpleNamespace(
+        config=SimpleNamespace(model_for=lambda _: "test-model"),
+        budget_state=lambda: SimpleNamespace(calls=0, estimated_usd=0),
+        last_failure=None,
+        last_error=None,
+    )
+
+    def too_large(evaluator, *_, **__):
+        evaluator.last_failure = "input_too_large"
+
+    monkeypatch.setattr(sdk, "call_agent", too_large)
+    assert (
+        publish_agent_feed(data, destination, None, lambda: evaluator)
+        == "baseline_retained"
+    )
+    feed = json.loads((data / "editorial/feeds/2026-12-01.json").read_bytes())
+    assert feed["fallback"] and feed["fallback_reason"] == "input_too_large"
+
+
+def test_call_agent_flags_oversized_input(monkeypatch):
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+
+    monkeypatch.setattr(sdk, "require_sdk", lambda: None)
+    monkeypatch.setattr(
+        sdk, "_input_tokens", lambda *_: sdk.EDITORIAL_MAX_INPUT_TOKENS + 1
+    )
+    evaluator = SimpleNamespace(last_failure=None, last_error=None)
+    assert sdk.call_agent(evaluator, "chief", "x", {}, dict) is None
+    assert evaluator.last_failure == "input_too_large"

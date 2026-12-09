@@ -230,7 +230,7 @@ export type EditorialFeedV1 = {
   "dropped_count": number;
   "editorial_run_id": string;
   "fallback"?: boolean | null;
-  "fallback_reason"?: "price_unknown" | "budget" | "schema" | "call_failed" | null;
+  "fallback_reason"?: "price_unknown" | "budget" | "schema" | "input_too_large" | "call_failed" | null;
   "generated_at": string;
   "schema_version": "editorial-1.0";
   "source_run_id": string;

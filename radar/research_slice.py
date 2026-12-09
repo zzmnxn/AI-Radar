@@ -11,7 +11,6 @@ from zoneinfo import ZoneInfo
 
 from .assemble import briefing_path
 from .discover.github import repo_key
-from .http import FetchError
 from .models import (
     AgentRun,
     BriefingV2,
@@ -200,7 +199,7 @@ def run_research(
 def _with_discovery(data, day, now, batch, published, discover, stats):
     try:
         result = discover(data, day, batch, published)
-    except (FetchError, ValueError, OSError):
+    except Exception:  # GitHub failure, even an odd payload, never blocks the run.
         stats["github_discovery"] = {"rate_limited": False, "errors": ["unavailable"]}
         return batch
     stats["github_discovery"] = {
