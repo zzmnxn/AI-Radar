@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -27,6 +27,17 @@ test("Vite includes verified Editorial data and excludes a damaged sidecar as a 
     function status() {
       return JSON.parse(readFileSync(join(out, "data/editorial-status.json"), "utf8")).status;
     }
+    const lane = {
+      "editorial/exposure.json": { schema_version: "exposure-1.0", items: {} },
+      "editorial/weekly/2026-W48.json": { schema_version: "edition-weekly-1.0", week: "2026-W48" },
+    };
+    for (const [path, payload] of Object.entries(lane)) {
+      const bytes = JSON.stringify(payload);
+      mkdirSync(join(dir, path, ".."), { recursive: true });
+      writeFileSync(join(dir, path), bytes);
+      editorial.files[path] = createHash("sha256").update(bytes).digest("hex");
+    }
+    writeFileSync(join(dir, "editorial/manifest.json"), JSON.stringify(editorial));
     build();
     assert.equal(status(), "ok");
     for (const path of Object.keys(editorial.files)) assert.ok(existsSync(join(out, "data", path)));

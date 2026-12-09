@@ -8,7 +8,9 @@ const base = process.env.VITE_BASE || "/";
 const location = process.env.RADAR_DATA || fileURLToPath(new URL("../data", import.meta.url));
 
 const feedPath = (day) => `editorial/feeds/${day}.json`;
-const editorialPaths = /^editorial\/(archive\.json|feeds\/\d{4}-\d{2}-\d{2}\.json|tech\/[a-z0-9]+(?:-[a-z0-9]+)*\.json)$/;
+// Keep in sync with PUBLIC_PATH in radar/editorial/models.py.
+const editorialPaths = new RegExp("^editorial/(archive\\.json|exposure\\.json|feeds/\\d{4}-\\d{2}-\\d{2}\\.json"
+  + "|tech/[a-z0-9]+(?:-[a-z0-9]+)*\\.json|weekly/\\d{4}-W\\d{2}\\.json|monthly/\\d{4}-\\d{2}\\.json)$");
 const digest = (contents) => createHash("sha256").update(contents).digest("hex");
 
 function addEditorial(files, research) {
@@ -63,6 +65,16 @@ function addEditorial(files, research) {
           if (payload.schema_version !== "editorial-archive-1.0" || !Array.isArray(payload.items)) {
             throw new Error("Invalid Editorial archive");
           }
+        } else if (path === "editorial/exposure.json") {
+          if (payload.schema_version !== "exposure-1.0" || typeof payload.items !== "object") {
+            throw new Error("Invalid Editorial exposure");
+          }
+        } else if (path.startsWith("editorial/weekly/")) {
+          if (payload.schema_version !== "edition-weekly-1.0" || path !== `editorial/weekly/${payload.week}.json`) {
+            throw new Error("Invalid weekly edition");
+          }
+        } else if (path.startsWith("editorial/monthly/")) {
+          if (typeof payload.schema_version !== "string") throw new Error("Invalid monthly edition");
         } else if (payload.schema_version !== "editorial-tech-1.0" || !Array.isArray(payload.articles)) {
           throw new Error("Invalid Editorial detail");
         }
