@@ -68,14 +68,27 @@ def _priority(event):
 
 
 def _member_passes(finding, allow):
-    """The original and at least one source of `what` must both be credible."""
+    """The original and one source of `what` must both survive the gate.
+
+    A finding without a `what` claim is left to verification, which names it.
+    """
     original = allow(finding.original_url)
-    if original is False:
-        return False
+    if original is False or original is None:
+        return original
     what = [allow(c.url) for c in finding.claims if c.field == "what"]
-    if True in what:
+    if not what or any(what):
         return original
     return None if None in what else False
+
+
+def _capped(events, allow):
+    """Event ids that only one agent found and no trusted original backs."""
+    return {
+        e.event_id
+        for e in events
+        if len(e.agents) < 2
+        and not any(_member_passes(m.finding, allow) is True for m in e.members)
+    }
 
 
 def _credible(events, allow):
@@ -279,7 +292,12 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
         )
         records.append(
             dict(
-                error=getattr(evaluator, "last_error", None) if failed else None,
+                error=(
+                    getattr(evaluator, "last_error", None)
+                    or getattr(evaluator, "last_failure", None)
+                )
+                if failed
+                else None,
                 event_id=event.event_id,
                 revision=event.revision,
                 entry_keys=[m.entry_key for m in event.members],
@@ -315,7 +333,7 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
         return finish("failed", "budget" if deferred else "verify", message=summary)
 
     enter("select")
-    selected = select_cards(items, shown, settings)
+    selected = select_cards(items, shown, settings, _capped(fresh, allow))
     stats["selected"] = len(selected)
     if selected:
         stats["card_explanation_median_chars"] = median(

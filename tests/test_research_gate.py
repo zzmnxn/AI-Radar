@@ -1,7 +1,7 @@
 import json
 
 from radar.http import FetchError, Response
-from radar.research_gate import credibility
+from radar.research_gate import UNLISTED, credibility
 from radar.research_select import ResearchSettings
 from radar.research_slice import _credible
 
@@ -11,6 +11,8 @@ SETTINGS = ResearchSettings(
     official_sites=["openai.com"],
     official_github_owners=["OpenAI"],
     trusted_sites=["simonwillison.net"],
+    personal_sites=["dev.to", "github.io", "gist.github.com"],
+    reprint_sites=["windowsforum.com"],
 )
 
 
@@ -46,9 +48,49 @@ def test_listed_sources_pass_without_a_lookup():
     assert calls == []
 
 
-def test_lookalike_and_user_forum_hosts_are_not_listed():
-    assert allow("https://evilopenai.com/x") is False
-    assert allow("https://community.openai.com/t/1") is False
+def test_unlisted_sites_are_kept_apart_from_rejected_ones():
+    for url in (
+        "https://evilopenai.com/x",
+        "https://community.openai.com/t/1",
+        "https://dbeaver.com/news",
+    ):
+        assert allow(url) == UNLISTED, url
+    for url in (
+        "https://dev.to/a/b",
+        "https://someone.github.io/post",
+        "https://gist.github.com/a/b",
+        "https://windowsforum.com/news/x",
+    ):
+        assert allow(url) is False, url
+
+
+def test_government_sites_pass():
+    for url in ("https://www.cyber.gc.ca/en/x", "https://www.ic3.gov/PSA"):
+        assert allow(url) is True, url
+
+
+def test_merged_pull_request_of_a_credible_repository_passes():
+    def get(url, **_):
+        if "/pulls/" in url:
+            body = {"merged_at": "2026-12-01T00:00:00Z" if url.endswith("/1") else None}
+        elif "api.github.com" in url:
+            body = {"stargazers_count": 500}
+        else:
+            body = {"hits": []}
+        return Response(url, 200, {}, json.dumps(body).encode(), ())
+
+    check = credibility(SETTINGS, get=get)
+    assert check("https://github.com/someone/tool/pull/1") is True
+    assert check("https://github.com/someone/tool/pull/2") is False
+
+
+def test_reaction_reports_stars_and_points():
+    check = credibility(
+        SETTINGS, get=api(stars=7, points=3, hit="https://github.com/a/b")
+    )
+    assert check.reaction("https://github.com/a/b") == {"stars": 7, "hn_points": 3}
+    # A release of a big project is not news about the project's popularity.
+    assert "stars" not in check.reaction("https://github.com/a/b/releases/tag/v1")
 
 
 def test_star_boundary():
@@ -110,3 +152,11 @@ def test_what_must_rest_on_a_credible_source_too():
     # Community talk may support other fields, and one credible `what` is enough.
     assert results(claim(url=blog), claim(url=official)) == (1, [])
     assert results(claim(url=official), claim("how", url=blog)) == (1, [])
+
+
+def test_a_finding_without_a_what_claim_is_left_to_verification():
+    check = credibility(SETTINGS, get=api())
+    item = event(claim("how", url="https://openai.com/index/x"))
+    item.members[0].finding.original_url = "https://openai.com/index/x"
+    kept, dropped = _credible([item], check)
+    assert (len(kept), dropped) == (1, [])

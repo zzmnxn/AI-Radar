@@ -112,6 +112,7 @@ jobs:
           !inputs.no_llm && !inputs.deploy_only && (!inputs.fail_stage || inputs.fail_stage == 'none')
         continue-on-error: true
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           RADAR_MODEL: ${{ vars.RADAR_MODEL }}
           RADAR_DAILY_BUDGET_USD: ${{ inputs.budget_usd || vars.RADAR_DAILY_BUDGET_USD }}

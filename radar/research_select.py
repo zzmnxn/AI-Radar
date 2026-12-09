@@ -30,6 +30,9 @@ class ResearchSettings(Contract):
     official_sites: list[str] = Field(default_factory=list)
     official_github_owners: list[str] = Field(default_factory=list)
     trusted_sites: list[str] = Field(default_factory=list)
+    # Rejected unless Hacker News reacted: anyone can post, or it only reprints.
+    personal_sites: list[str] = Field(default_factory=list)
+    reprint_sites: list[str] = Field(default_factory=list)
 
 
 def load_research_settings(directory: Path) -> ResearchSettings:
@@ -68,13 +71,16 @@ def _tier(card, score, settings):
         return "must_know" if card.actively_exploited or fit == 3 else "worth_watching"
     if fit <= 1 or card.tier == "worth_watching":
         return "worth_watching"
-    if fit == 3 and score >= settings.must_know_score:
+    if card.tier == "must_know" and fit == 3 and score >= settings.must_know_score:
         return "must_know"
     return "worth_trying"
 
 
-def select_cards(items, shown, settings: ResearchSettings):
-    """`items` are (CheckedEvent, card or None); `shown` are recent shown rows."""
+def select_cards(items, shown, settings: ResearchSettings, capped=frozenset()):
+    """`items` are (CheckedEvent, card or None); `shown` are recent shown rows.
+
+    `capped` event ids rest on unlisted sources only and stay worth_watching.
+    """
     seen = {(row["event_id"], row["revision"]) for row in shown}
     previous = {}
     for row in sorted(shown, key=lambda row: (row["revision"], row["date"])):
@@ -93,7 +99,9 @@ def select_cards(items, shown, settings: ResearchSettings):
         card = card.model_copy(
             update={
                 "score": score,
-                "tier": _tier(card, score, settings),
+                "tier": "worth_watching"
+                if card.event_id in capped
+                else _tier(card, score, settings),
                 "update_of": prior["card_id"] if prior else None,
             }
         )

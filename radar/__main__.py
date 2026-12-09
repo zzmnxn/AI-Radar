@@ -308,6 +308,11 @@ def _run_command(arguments, data):
     return manifest
 
 
+def _lookup():
+    """The same source check the pipeline uses, for the curator's inputs."""
+    return credibility(load_research_settings(Path(__file__).parents[1] / "config"))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="python -m radar")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -430,6 +435,7 @@ def main() -> None:
                     Path("out/editorial-shadow"),
                     arguments.date,
                     editorial_evaluator,
+                    lookup=_lookup(),
                 )
             except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
                 parser.exit(
@@ -453,7 +459,7 @@ def main() -> None:
                 else:
                     evaluator = editorial_evaluator()
                     path, reused = run_live_shadow(
-                        data, evaluator, destination, arguments.date
+                        data, evaluator, destination, arguments.date, lookup=_lookup()
                     )
             except (OSError, StageFailure, ValueError) as exc:
                 parser.exit(1, f"Editorial shadow failed ({type(exc).__name__})\n")

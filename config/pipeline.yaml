@@ -9,9 +9,9 @@ research:
   must_know_score: 75
   allow_partial_why: true
   max_fetches: 200
-  # Only these originals are published: an official or trusted site, an official
-  # GitHub owner, a repository with min_stars, or a Hacker News story with
-  # min_hn_points. Add a site here when a good source is being dropped.
+  # Trusted: an official or trusted site, a government site, an official GitHub
+  # owner, a repository with min_stars, or a Hacker News story with
+  # min_hn_points. Anything else not rejected below is published but ranked down.
   min_stars: 100
   min_hn_points: 50
   official_sites:
@@ -83,6 +83,29 @@ research:
     - deepseek-ai
     - meta-llama
     - mistralai
+  # Rejected unless the same URL reached min_hn_points.
+  personal_sites:
+    - dev.to
+    - zenn.dev
+    - medium.com
+    - substack.com
+    - github.io
+    - bearblog.dev
+    - hashnode.dev
+    - velog.io
+    - tistory.com
+    - qiita.com
+    - gist.github.com
+    - reddit.com
+    - news.hada.io
+  reprint_sites:
+    - windowsforum.com
+    - securityonline.info
+    - letsdatascience.com
+    - strix.ai
+    - notebookcheck.net
+    - emergent.sh
+    - hackernoon.com
   trusted_sites:
     - simonwillison.net
     - lucumr.pocoo.org

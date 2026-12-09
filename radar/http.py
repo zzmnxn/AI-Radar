@@ -6,7 +6,8 @@ from dataclasses import dataclass
 from urllib.parse import urljoin, urlsplit
 
 FEED_BYTES = 5 * 1024 * 1024
-ARTICLE_BYTES = 2 * 1024 * 1024
+# Long changelog pages run past 5 MB; only the first 60,000 characters are read.
+ARTICLE_BYTES = 8 * 1024 * 1024
 CONTENT_TYPES = frozenset(
     {
         "application/rss+xml",

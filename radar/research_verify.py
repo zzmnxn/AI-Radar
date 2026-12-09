@@ -126,7 +126,11 @@ def _verify(event, judge, sources):
     failed = False
     for start in range(0, len(pending), JUDGE_BATCH):
         batch = pending[start : start + JUDGE_BATCH]
-        answers = judge([row for _, row in batch])
+        # A failed call would drop a good event, so ask once more.
+        for _ in range(2):
+            answers = judge([row for _, row in batch])
+            if answers is not None and len(answers) == len(batch):
+                break
         if answers is None or len(answers) != len(batch):
             failed = True
             answers = ["nei"] * len(batch)

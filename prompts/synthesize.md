@@ -8,7 +8,7 @@
 - explanation은 members의 detailed_explanation(구조화된 칸 또는 이전 자유 서술), technical_details, source_summaries를 종합한다. what_is(이게 뭔가), how_it_works(동작 방식), difference(기존·대안과 차이), try_it(써보는 법), limits(한계)를 각각 한국어 1~2문장, 약 120자로 쓴다. 메모에 근거가 없거나 "확인 안 됨"인 칸은 null, 다섯 칸 모두 비면 explanation은 null이다. HTML, 마크다운 링크, 실행 명령은 넣지 않는다.
 - detail_blocks는 상세 내용을 긴 글 대신 성격별 컴포넌트로 담는다. 내용에 맞는 것만 골라 최대 6개: 달라진 점은 comparison(이전·이후), 동작 순서는 steps, 버전·설정 키·대상 같은 식별 정보는 facts, 날짜별 변화는 timeline, 확인할 조건은 checklist, 위험은 callout 또는 advisory, 표로 나눌 수 없는 배경은 text(소제목과 2~3문장). 명령어와 code는 넣지 않는다. 같은 내용을 두 컴포넌트에 반복하지 않는다.
 - detail은 컴포넌트에 담지 못한 배경이 있을 때만 2~3문장으로 쓰고 없으면 null이다. 메모에 없는 사실을 지어내지 않는다. 메모의 활용 제안, 작업 과정 설명, 독자의 프로젝트 이야기는 옮기지 않는다. constraints는 주의할 조건을 최대 4개 쓰고, detail_blocks에 이미 담았으면 비운다.
-- title_ko는 40자 이내. tier는 지금 알아야 하면 must_know, 직접 써볼 만하면 worth_trying, 지켜볼 것이면 worth_watching.
+- title_ko는 40자 이내. tier는 조치가 필요하거나(보안, 폐기, 동작 변경) 작업 방식을 바로 바꿀 새 도구·기능이면 must_know, 직접 써볼 만하면 worth_trying, 지켜볼 것이면 worth_watching. 자잘한 버그 수정, 화면 문구 변화, 기업 요금제 전용 기능은 must_know가 아니다.
 - blocks는 문장보다 구조가 읽기 쉬울 때만 최대 4개. claims에 있는 내용만 담는다. 명령·설정 값은 how를 뒷받침하는 claim의 quote에 있는 것만 쓴다. HTML, 마크다운, 링크를 넣지 않는다.
 - 본문을 반복하거나 근거에 없는 권고를 추가하려고 블록을 만들지 않는다. 순서가 중요한 절차는 steps, 확인할 항목은 checklist, 같은 기준의 차이는 comparison, 날짜별 변화는 timeline, 짧은 주의는 callout을 쓴다. 보안 advisory의 ids에는 CVE처럼 실제 공개 식별자만 넣고 claim id는 넣지 않는다. 해당 내용이나 식별자가 없으면 만들지 않는다.
 

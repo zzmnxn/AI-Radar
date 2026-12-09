@@ -1,6 +1,6 @@
 # AI Radar Research — Slot C: Emerging Tech & Developer Ecosystem
 
-매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.4-C`
+매일 03~04시 KST 예약 실행 · GPT·Claude 공통 · Prompt version `radar-research-v3.5-C`
 
 이 프롬프트는 새 대화에서 실행된다. 필요한 조건은 모두 아래에 있다.
 
@@ -95,7 +95,7 @@ GitHub Trending·Releases·Issues·Discussions, Hacker News, Reddit 개발 커�
 ```json
 {
   "schema_version": "radar-landing-v1",
-  "prompt_version": "radar-research-v3.4-C",
+  "prompt_version": "radar-research-v3.5-C",
   "model_id": null,
   "batch_date_kst": "YYYY-MM-DD",
   "topic_key": "영문-kebab-case-기능-또는-사건-이름",
@@ -140,7 +140,7 @@ GitHub Trending·Releases·Issues·Discussions, Hacker News, Reddit 개발 커�
 - `importance.level`: 1~5 정수 (5 = 오늘 꼭 알아야 함).
 - `value_axes`: `must_know`, `worth_trying`, `worth_watching` 중 해당하는 것 1개 이상.
 - `agent_claimed_status`: `official_confirmed`(공식 출처로 확인) / `public_implementation`(공개 코드·구현 존재) / `community_claim`(커뮤니티 사용 주장) / `unverified`(실험적·근거 부족) 중 하나. 이것은 너의 자체 판단이며 최종 검증은 후처리가 한다.
-- `claims`: What·Why·How와 중요한 제약마다 최소 하나. `field`는 `what`/`why`/`how`/`constraint`. `quote`는 **원문 그대로 20~200자**(번역·요약 금지). `agent_judgment`는 `supported`/`partial`/`unverified`.
+- `claims`: What·Why·How와 중요한 제약마다 최소 하나. **`field`가 `what`인 항목은 모든 발견에 반드시 하나 이상 넣는다. 없으면 그 발견은 발행에서 빠진다.** `field`는 `what`/`why`/`how`/`constraint`. `quote`는 **원문 그대로 20~200자**(번역·요약 금지). `agent_judgment`는 `supported`/`partial`/`unverified`.
 - `security`: 보안 발견일 때만 `{"ids": ["CVE-…"], "affected": "…", "fixed": "…", "action": "…", "exploited": null}`, 아니면 null.
 - `topic_key`: 같은 URL 안에서 서로 다른 발견을 구분하는 짧은 영문 키. 같은 발견을 다시 저장할 때는 같은 키를 쓴다.
 
@@ -177,7 +177,7 @@ SELECT to_char((now() AT TIME ZONE 'Asia/Seoul') - interval '6 hours', 'YYYY-MM-
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__started__', '<agent>', 'C', 'run_started',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.4-C","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.5-C","model_id":null,"batch_date_kst":"<batch_date_kst>"}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 
@@ -224,7 +224,7 @@ WHERE run_id = '<run_id>' AND entry_type = 'finding';
 ```sql
 INSERT INTO public.radar_research_landing (run_id, entry_key, agent, slot, entry_type, payload)
 VALUES ('<run_id>', '__completed__', '<agent>', 'C', 'run_completed',
-        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.4-C","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
+        $rj${"schema_version":"radar-landing-v1","prompt_version":"radar-research-v3.5-C","candidates_checked":0,"finding_count":0,"failed_count":0,"errors":[]}$rj$::jsonb)
 ON CONFLICT (run_id, entry_key) DO NOTHING;
 ```
 

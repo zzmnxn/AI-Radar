@@ -107,3 +107,19 @@ def test_rejected_events_have_no_card():
 def test_settings_load_from_the_shared_pipeline_file():
     config = Path(__file__).parent.parent / "config"
     assert load_research_settings(config).max_fetches == 200
+
+
+def test_must_know_also_needs_the_synthesizer_to_say_so():
+    assert tiers(item("e", interest_fit=3, level=5, tier="worth_trying")) == {
+        "e": "worth_trying"
+    }
+
+
+def test_unlisted_events_stay_on_the_watch_list():
+    cards = select_cards(
+        [item("e", interest_fit=3, level=5, tier="must_know")],
+        [],
+        SETTINGS,
+        capped={"e"},
+    )
+    assert [c.tier for c in cards] == ["worth_watching"]

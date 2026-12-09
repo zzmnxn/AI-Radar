@@ -321,8 +321,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">GPT·Claude 예약 리서치가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-12-08</span>
-    <span>마지막 반영: 게재 기준을 what 근거 URL에도 적용, 수집 프롬프트 v3.4</span>
+    <span>최종 갱신 2026-12-09</span>
+    <span>마지막 반영: 게재 기준 세 갈래(신뢰·목록 밖·탈락), Curator가 내용·반응·취향으로 Today 선정, 수집 프롬프트 v3.5</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -498,7 +498,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module">
     <h3>예약 리서치와 랜딩 읽기</h3>
     <p class="files"><code>prompts/research/slot-a.md</code> · <code>slot-b.md</code> · <code>slot-c.md</code> · <code>radar/research.py</code></p>
-    <p>GPT·Claude 예약 실행이 슬롯 A·B·C를 03~04시(KST)에 돌려 발견을 <code>radar_research_landing</code>에 INSERT한다. 프롬프트 v3.1은 완료 기록을 마지막 SQL로, <code>original_url</code>을 가장 구체적인 원문으로, 한 릴리스의 여러 기능을 별도 발견으로 쓰게 한다. v3.4는 공식 원문·알려진 개발자의 글·반응이 확인된 것을 우선하게 하되 숫자 기준은 적지 않고, <code>original_url</code>과 <code>what</code> 근거를 실제 읽은 원문으로 쓰게 한다.</p>
+    <p>GPT·Claude 예약 실행이 슬롯 A·B·C를 03~04시(KST)에 돌려 발견을 <code>radar_research_landing</code>에 INSERT한다. 프롬프트 v3.1은 완료 기록을 마지막 SQL로, <code>original_url</code>을 가장 구체적인 원문으로, 한 릴리스의 여러 기능을 별도 발견으로 쓰게 한다. v3.5는 모든 발견에 <code>what</code> 근거를 요구한다. v3.4부터는 공식 원문·알려진 개발자의 글·반응이 확인된 것을 우선하게 하되 숫자 기준은 적지 않고, <code>original_url</code>과 <code>what</code> 근거를 실제 읽은 원문으로 쓰게 한다.</p>
     <p>수집 프롬프트 v3.2의 <code>detailed_explanation</code>은 무엇인지·동작 방식·차이·써보는 법·한계의 다섯 칸이다. 칸마다 1~2문장을 작성하고 출처에서 파악할 수 없으면 “확인 안 됨”으로 적는다. 랜딩 읽기는 기존 자유 서술 문자열도 받는다.</p>
     <p><code>load_batch(db, batch_date)</code>는 <code>run_id</code>의 묶음 날짜로 행을 읽는다. 기대 실행은 6개(2 에이전트 × 3 슬롯)다. 완료 마커를 믿지 않고 읽는 시점의 발견 행을 모두 쓰며, 마커의 <code>finding_count</code>와 실제 수의 차이·마커 뒤에 들어온 행을 경고로 남긴다. 완료 마커가 없는 실행은 <code>incomplete</code>다.</p>
     <p>형식이 틀린 행(필수 필드 누락, http(s)가 아닌 URL, 다른 <code>schema_version</code>)은 <code>entry_key</code>와 사유를 <code>rejected</code>에 남기고 나머지를 계속 처리한다. 모르는 키는 무시한다. 인용은 200자에서 자르고 표시하며, 인용이 없는 주장도 받는다.</p>
@@ -520,14 +520,15 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module" id="m-gate">
     <h3>게재 기준</h3>
     <p class="files"><code>radar/research_gate.py</code> (<code>credibility</code>) · <code>radar/research_slice.py</code> (<code>_credible</code>) · <code>config/pipeline.yaml</code> (<code>research:</code>)</p>
-    <p>사건을 묶은 직후, 개념 집계와 재검증 전에 발견마다 <code>original_url</code>과 <code>what</code> 주장 URL을 본다. 둘 다 기준을 통과해야 하며 <code>what</code> 주장은 하나만 통과하면 된다. 에이전트가 적은 <code>agent_claimed_status</code>는 보지 않는다. <code>raw.githubusercontent.com</code>·<code>api.github.com/repos</code> 주소는 해당 저장소로 본다. 다음 중 하나면 통과한다: <code>official_sites</code>·<code>trusted_sites</code>의 도메인(<code>community.</code>·<code>forum.</code> 같은 사용자 게시판 제외), <code>official_github_owners</code>의 저장소, <code>github.com/advisories</code>, star 100개 이상 저장소, 같은 URL의 Hacker News 글 50점 이상.</p>
-    <p>저장소의 <code>issues</code>·<code>discussions</code>·<code>pull</code>은 누구나 쓸 수 있어 소유자·star로는 통과하지 않고 Hacker News 반응만 본다.</p>
-    <p>사건에서는 통과한 발견만 남기고, 하나도 없으면 <code>not_credible</code>로 버린다. star·HN 조회가 실패해 판단하지 못하면 <code>credibility_unchecked</code>다. 버린 URL은 <code>state/research/</code>에 남는다. 모두 걸러지면 "주목할 변화 적음"으로 발행하고, 조회 실패가 섞여 카드가 0건이면 발행하지 않고 <code>failed · verify</code>로 둔다. <code>--no-llm</code> 미리보기는 이 단계를 모두 통과시킨다.</p>
+    <p>사건을 묶은 직후, 개념 집계와 재검증 전에 발견마다 <code>original_url</code>과 <code>what</code> 주장 URL을 <b>신뢰 · 목록 밖 · 탈락</b>으로 나눈다. 에이전트가 적은 <code>agent_claimed_status</code>는 보지 않는다. <code>raw.githubusercontent.com</code>·<code>api.github.com/repos</code> 주소는 해당 저장소로 본다.</p>
+    <p><b>신뢰</b>: <code>official_sites</code>·<code>trusted_sites</code>의 도메인, 정부 도메인(<code>.gov</code>·<code>.gc.ca</code>·<code>.go.kr</code>·<code>.gov.uk</code>), <code>official_github_owners</code>의 저장소, <code>github.com/advisories</code>, star 100개 이상 저장소, 그런 저장소의 병합된 PR, 같은 URL의 Hacker News 글 50점 이상.</p>
+    <p><b>탈락</b>(Hacker News 반응이 없을 때): 그 밖의 GitHub 주소(작은 저장소, <code>issues</code>·<code>discussions</code>, 병합 안 된 PR), <code>personal_sites</code>(누구나 올리는 곳), <code>reprint_sites</code>(재탕 사이트), Hacker News 글 자체. <b>목록 밖</b>: 나머지 전부. <code>community.</code>·<code>forum.</code> 같은 게시판은 목록의 도메인이어도 목록 밖이다.</p>
+    <p><code>original_url</code>이 탈락이 아니고 <code>what</code> 주장 URL 중 하나가 탈락이 아니면 발견이 남는다. <code>what</code> 주장이 없는 발견은 여기서 버리지 않고 재검증에서 <code>what_unsupported</code>가 된다. 사건에 남은 발견이 없으면 <code>not_credible</code>, 조회 실패로 판단하지 못하면 <code>credibility_unchecked</code>다. 신뢰 원문이 없고 한 에이전트만 찾은 사건은 등급이 <code>worth_watching</code>에 머문다. 버린 URL은 <code>state/research/</code>에 남는다. 모두 걸러지면 "주목할 변화 적음"으로 발행하고, 조회 실패가 섞여 카드가 0건이면 발행하지 않고 <code>failed · verify</code>로 둔다. <code>--no-llm</code> 미리보기는 이 단계를 모두 통과시킨다.</p>
   </article>
   <article class="module" id="m-reverify">
     <h3>근거 재검증</h3>
     <p class="files"><code>radar/research_verify.py</code> · <code>radar/enrich.py</code> · <code>prompts/judge.md</code></p>
-    <p>사건에 속한 모든 주장을 원문으로 다시 확인한다. 고유 URL마다 한 번만 가져오고(본문은 메모리에만 둔다), 실행당 fetch 상한을 넘은 URL은 <code>unfetched</code>다. 단계는 원문 획득 → 인용 존재 → 숫자 일치 → judge 의미 판정(10건씩)이다. 인용이 없거나 20자 미만이거나 원문에 없으면 <code>unsupported</code>, 숫자가 다르면 <code>partial</code>이다.</p>
+    <p>사건에 속한 모든 주장을 원문으로 다시 확인한다. 고유 URL마다 한 번만 가져오고(본문은 메모리에만 둔다), 실행당 fetch 상한을 넘은 URL은 <code>unfetched</code>다. 단계는 원문 획득 → 인용 존재 → 숫자 일치 → judge 의미 판정(10건씩, 실패하면 1회 재시도)이다. 원문은 8MB까지 받고 앞의 6만 자를 읽는다. 인용이 없거나 20자 미만이거나 원문에 없으면 <code>unsupported</code>, 숫자가 다르면 <code>partial</code>이다.</p>
     <p><code>what</code> 주장 중 하나 이상이 <code>supported</code>여야 사건이 남는다. 나머지가 모두 <code>supported</code>면 <code>verified</code>, 아니면 <code>partial</code>이다. <code>reddit.com</code>·<code>redd.it</code> 주장은 가져오지 않고 <code>community_unverified</code>로 두며, <code>what</code>이 전부 이것이면 <code>community</code> 사건으로 남긴다. 제외 사유는 <code>what_unsupported</code> 또는 <code>judge_failed</code>다.</p>
   </article>
   <article class="module" id="m-synth">
@@ -543,7 +544,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>선별과 등급</h3>
     <p class="files"><code>radar/research_select.py</code> · <code>config/pipeline.yaml</code> (<code>research:</code>) (<code>ResearchSettings</code>)</p>
     <p>점수는 취향 적합도(0~3)×20이 중심이고, 가장 높은 <code>importance.level</code>×8, 두 에이전트 합의 +10, 공식 확인 +5, 검증 <code>partial</code> −10을 더해 0~100으로 자른다. 40점 미만은 뺀다(<code>community</code>와 실제 악용 카드는 예외). 취향 적합도와 실제 악용 여부는 합성 단계에서 판정한다.</p>
-    <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. <code>must_know</code>는 적합도 3이면서 75점 이상일 때다. 적합도 1 이하이거나 합성이 <code>worth_watching</code>으로 본 것은 지켜볼 것, 나머지는 써볼 것이다. <code>보안·운영</code>은 독자의 도구(적합도 3)이거나 실제 악용이 확인되면 <code>must_know</code>, 아니면 지켜볼 것이다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
+    <p>이미 보여준 사건·revision은 빼고, 더 높은 revision은 <code>update_of</code>를 달아 다시 보여준다. <code>must_know</code>는 합성이 <code>must_know</code>로 보고 적합도 3이면서 75점 이상일 때다. 적합도 1 이하이거나 합성이 <code>worth_watching</code>으로 본 것은 지켜볼 것, 나머지는 써볼 것이다. <code>보안·운영</code>은 독자의 도구(적합도 3)이거나 실제 악용이 확인되면 <code>must_know</code>, 아니면 지켜볼 것이다. 정렬은 등급, 점수 순이고 개수·출처별 상한은 없다.</p>
   </article>
   <article class="module" id="m-publish">
     <h3>헤드라인과 발행</h3>
@@ -583,7 +584,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>일일 Actions는 Research 처리 후 <code>run --publish-agent-feed</code>로 검증된 편집본을 Today에 발행한다. 편집 단계 실패 시 Research 배포는 계속하며, 합성 미리보기·재배포에서는 편집 호출을 건너뛴다.</p>
     <p class="files"><code>radar/editorial/curate.py</code> · <code>radar/editorial/sdk.py</code> · <code>prompts/editorial/</code> · <code>radar/__main__.py</code> · <code>tests/fixtures/editorial/recorded/</code></p>
     <p><code>python -m radar run --editorial-shadow --recorded-editorial 파일</code>은 발행된 Research와 Editorial을 검증한 뒤 녹화된 Curator 순위와 Editor 응답을 읽는다. 최대 다섯 장의 후보를 확인하고, 확인된 Claim ID가 맞지 않거나 구조·카드 참조가 잘못된 스토리를 제외한다. 제외한 수만큼 다음 후보를 한 번만 확인한다. 비교는 원본 카드의 <code>update_of</code> 쌍에서 이전과 이번 근거를 각각 확인한다.</p>
-    <p>녹화 파일 없이 실행하면 Curator가 확인된 근거와 기술 ID가 있는 후보를 고른다. Editor는 후보와 관련 카드의 공개 Claim으로 스토리를 작성한다. 모델·SDK 버전·프롬프트·출력 계약·입력 이력이 실행 지문에 들어간다. SDK 추적은 꺼져 있다. 실시간 실행은 <code>out/editorial-shadow/YYYY-MM-DD.live-progress.json</code>에 완료한 응답을 남기고, 예산·요청 제한·시간 초과 등으로 재시도할 때 완료한 호출을 재사용한다.</p>
+    <p>녹화 파일 없이 실행하면 Curator가 확인된 근거와 기술 ID가 있는 후보를 고른다. Curator는 제목·점수·등급 외에 <code>what</code>·<code>why</code> 첫 문장, 출처 도메인, 신뢰 여부, star·Hacker News 점수, 찾은 에이전트 수를 받고, 입력이 12,000토큰을 넘으면 문장을 줄인다. <code>prompts/editorial/curator.md</code>의 독자 취향과 순서(써볼 새 도구와 독자 도구의 조치할 문제를 앞에, 다른 제품의 보안 문제는 제외)로 직접 판단하며 종류별 개수나 최소 개수는 없다. 화면에는 앞의 5개까지 쓰고 고른 이유는 실행 로그에만 남긴다. Editor는 후보와 관련 카드의 공개 Claim으로 스토리를 작성한다. 모델·SDK 버전·프롬프트·출력 계약·입력 이력이 실행 지문에 들어간다. SDK 추적은 꺼져 있다. 실시간 실행은 <code>out/editorial-shadow/YYYY-MM-DD.live-progress.json</code>에 완료한 응답을 남기고, 예산·요청 제한·시간 초과 등으로 재시도할 때 완료한 호출을 재사용한다.</p>
     <p>실시간 호출은 Research와 같은 KST 예산 장부를 사용한다. 호출 전에 비용과 횟수를 예약하며 Editorial은 하루 총 7회까지 허용한다. 사용량을 받으면 실제 토큰으로 정산한다.</p>
     <p>결과와 제외 사유는 <code>out/editorial-shadow/YYYY-MM-DD.json</code>에 쓴다. 원본 이력, 공개 Editorial 매니페스트, 녹화 응답이 같으면 기존 결과를 재사용한다. 녹화 모드의 모델 호출은 0회이며, 공개 데이터와 Pages 빌드에는 shadow 출력이 들어가지 않는다.</p>
   </article>
@@ -614,7 +615,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>20:07, 21:37 UTC (KST 05:07, 06:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
       <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>적합도×20, level×8, 합의 +10, 공식 +5, partial −10, 최저 40, must_know 75, why partial 허용, 원문 fetch 200</td></tr>
-      <tr><td>게재 기준</td><td><code>config/pipeline.yaml</code> <code>research:</code> · <code>prompts/research/</code></td><td>star 100, HN 50점, 공식 사이트·GitHub 소유자·신뢰 필자 목록</td></tr>
+      <tr><td>게재 기준</td><td><code>config/pipeline.yaml</code> <code>research:</code> · <code>prompts/research/</code></td><td>star 100, HN 50점, 공식 사이트·GitHub 소유자·신뢰 필자 목록, 개인 게시 사이트·재탕 사이트 목록</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
       <tr><td>Discord 카드뉴스 알림</td><td><code>DISCORD_WEBHOOK_URL</code> 시크릿, <code>radar/discord.py</code>, <code>daily.yml</code></td><td>Today 최대 5건 + 배포 링크, 미설정 시 건너뜀</td></tr>

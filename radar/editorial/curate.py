@@ -1,14 +1,16 @@
 """Run Curator and Editor against a verified snapshot in isolated shadow output."""
 
 import json
+import sys
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from fcntl import LOCK_EX, flock
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 from shutil import copyfile
 
-from pydantic import ValidationError
+from pydantic import Field, ValidationError
 
 from ..models import Contract, ResearchCard
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
@@ -32,6 +34,8 @@ RETRYABLE = {"budget", "api_error", "rate_limited", "timeout"}
 
 class CuratorSelection(Contract):
     ranked_card_ids: EditorialIds
+    # One short line per pick, in the same order; shown in the run log only.
+    reasons: list[str] = Field(default_factory=list, max_length=20)
 
 
 class RecordedResponses(Contract):
@@ -45,6 +49,49 @@ class EditorStories(Contract):
 
 def _supported(card):
     return {claim.claim_id for claim in card.claims if claim.status == "supported"}
+
+
+def _first(sentences, limit):
+    return sentences[0].text[:limit] if sentences else ""
+
+
+def _candidates(cards, lookup):
+    """What the curator judges from: the content, the source and the reaction."""
+    rows = []
+    for card in cards:
+        row = card.model_dump(
+            mode="json",
+            include={
+                "card_id",
+                "title_ko",
+                "tier",
+                "score",
+                "interest_fit",
+                "category",
+                "verification",
+            },
+        )
+        url = str(card.sources[0].url) if card.sources else ""
+        row.update(
+            what=_first(card.what, 150),
+            why=_first(card.why, 100),
+            source=urlsplit(url).netloc,
+            agents=len({found.agent for found in card.found_by}),
+        )
+        if lookup and url:
+            row.update(trusted=lookup(url) is True, **lookup.reaction(url))
+        rows.append(row)
+    return rows
+
+
+def _fit_input(candidates, instructions, count, limit):
+    """Shorten the longest fields until the curator call fits its input limit."""
+    for name, size in (("why", 0), ("what", 80), ("what", 0)):
+        if count(instructions, {"candidates": candidates}) <= limit:
+            break
+        for row in candidates:
+            row[name] = row[name][:size]
+    return candidates
 
 
 def _story_error(story, card, cards, technology):
@@ -82,15 +129,26 @@ def run_recorded_shadow(
     return _run_shadow(data, output, day, recorded=recorded)
 
 
-def run_live_shadow(data: Path, evaluator, output: Path, day: date | None = None):
+def run_live_shadow(
+    data: Path, evaluator, output: Path, day: date | None = None, *, lookup=None
+):
     staging = data / ".staging"
     staging.mkdir(parents=True, exist_ok=True)
     with (staging / "publish.lock").open("a") as lock:
         flock(lock, LOCK_EX)
-        return _run_shadow(data, output, day, evaluator=evaluator)
+        return _run_shadow(data, output, day, evaluator=evaluator, lookup=lookup)
 
 
-def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_report=True):
+def _run_shadow(
+    data,
+    output,
+    day,
+    *,
+    recorded=None,
+    evaluator=None,
+    reuse_report=True,
+    lookup=None,
+):
     if output.resolve().is_relative_to(data.resolve()):
         raise ValueError("shadow output must be outside public data")
     research = validate_snapshot(data).published
@@ -109,7 +167,12 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_repor
         raw = recorded.read_bytes()
         version = REPLAY_VERSION
     else:
-        from .sdk import EDITORIAL_SDK_VERSION, call_agent
+        from .sdk import (
+            EDITORIAL_MAX_INPUT_TOKENS,
+            EDITORIAL_SDK_VERSION,
+            _input_tokens,
+            call_agent,
+        )
 
         prompts = Path(__file__).resolve().parents[2] / "prompts/editorial"
         curator = (prompts / "curator.md").read_text()
@@ -195,22 +258,19 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_repor
         responses = RecordedResponses.model_validate_json(raw)
         ranked = responses.curator.ranked_card_ids
     else:
-        candidates = [
-            card.model_dump(
-                mode="json",
-                include={
-                    "card_id",
-                    "title_ko",
-                    "tier",
-                    "score",
-                    "interest_fit",
-                    "category",
-                    "verification",
-                },
-            )
-            for card in today
-            if card.card_id in technologies and _supported(card)
+        eligible = [
+            card for card in today if card.card_id in technologies and _supported(card)
         ]
+        candidates = (
+            []
+            if "curator" in progress
+            else _fit_input(
+                _candidates(eligible, lookup),
+                curator,
+                _input_tokens,
+                EDITORIAL_MAX_INPUT_TOKENS,
+            )
+        )
         if "curator" in progress:
             selection = CuratorSelection.model_validate(progress["curator"])
         elif candidates:
@@ -229,10 +289,12 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_repor
             checkpoint()
             raise ValueError(f"Curator failed: {code}")
         ranked = selection.ranked_card_ids
-        if set(ranked) - {card["card_id"] for card in candidates}:
+        if set(ranked) - {card.card_id for card in eligible}:
             progress["curator_error"] = "schema_invalid"
             checkpoint()
             raise ValueError("Curator selected an ineligible card")
+        for key, reason in zip(ranked, selection.reasons):
+            print(f"curator pick {key}: {reason[:200]}", file=sys.stderr)
         progress.pop("curator_error", None)
         progress["curator"] = selection.model_dump(mode="json")
         checkpoint()
@@ -391,7 +453,7 @@ def _run_shadow(data, output, day, *, recorded=None, evaluator=None, reuse_repor
     return path, False
 
 
-def publish_agent_feed(data, output, day, evaluator_factory):
+def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
     """Promote a verified live result under the Editorial publication lock."""
     with transaction(data, editorial=True) as stage:
         research = validate_snapshot(data).published
@@ -409,6 +471,7 @@ def publish_agent_feed(data, output, day, evaluator_factory):
             research.date,
             evaluator=evaluator_factory(),
             reuse_report=False,
+            lookup=lookup,
         )
         result = json.loads(path.read_bytes())
         feed = EditorialFeedV1.model_validate(result["feed"])
