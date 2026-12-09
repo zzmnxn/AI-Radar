@@ -181,3 +181,25 @@ def test_card_without_explanation_still_valid():
     card = build(checked(claim()), answer())
     payload = card.model_dump(mode="json", exclude={"explanation"})
     assert type(card).model_validate(payload).explanation is None
+
+
+def test_lane_assignment_uses_slots_and_daily_overrides():
+    cases = [
+        (["A"], {}, "daily"),
+        (["B"], {}, "weekly"),
+        (["C", "D"], {}, "weekly"),
+        (["B", "A"], {}, "daily"),
+        (["D"], {"category": "보안·운영"}, "daily"),
+        (["B"], {"change_kind": "deprecation"}, "daily"),
+        (["C"], {"change_kind": "breaking"}, "daily"),
+        (["D"], {"change_kind": "new_feature", "interest_fit": 3}, "daily"),
+        (["C"], {"interest_fit": 3}, "weekly"),
+    ]
+    result = checked(claim())
+    original = result.event.members[0]
+    for slots, changes, expected in cases:
+        result.event.members = [
+            original.model_copy(update={"slot": slot}) for slot in slots
+        ]
+        card = build(result, answer(**changes))
+        assert card.lane == expected, (slots, changes)

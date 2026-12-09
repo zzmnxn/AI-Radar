@@ -374,6 +374,14 @@ export type FactsBlock = {
   "type": "facts";
 };
 
+export type GitHubSignals = {
+  "delta_7d"?: number | null;
+  "delta_days"?: number | null;
+  "stars": number;
+  "suspect"?: boolean;
+  "suspect_reasons"?: Array<string>;
+};
+
 export type IndexEntry = {
   "card_count": number;
   "categories": Array<string>;
@@ -444,9 +452,11 @@ export type ResearchCard = {
   "found_by": Array<AgentRun>;
   "how": Array<CitedSentence>;
   "interest_fit"?: number | null;
+  "lane"?: "daily" | "weekly";
   "published_at"?: string | null;
   "revision": number;
   "score": number;
+  "signals"?: GitHubSignals | null;
   "sources": Array<ResearchSource>;
   "tags": Array<string>;
   "tier": "must_know" | "worth_trying" | "worth_watching";

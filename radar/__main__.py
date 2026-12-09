@@ -2,12 +2,14 @@ import argparse
 import os
 import sys
 from datetime import date, datetime, time, timedelta, timezone
+from functools import partial
 from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from .demo import demo_research
-from .editorial.build import check_editorial, publish_editorial
+from .discover.github import GitHubSettings, collect_github, snapshot_paths
+from .editorial.build import check_editorial, lane_filter_enabled, publish_editorial
 from .editorial.models import (
     EditorialArchiveV1,
     EditorialFeedV1,
@@ -16,6 +18,7 @@ from .editorial.models import (
     EditorialTechV1,
 )
 from .enrich import enrich
+from .http import safe_get
 from .llm import ModelConfig, OpenAIEvaluator
 from .models import (
     AnalysisRecord,
@@ -181,6 +184,7 @@ def _run_command(arguments, data):
         else:
             try:
                 stats["stage"] = "research"
+                discover = None
                 if arguments.no_llm:
                     load, model, fetch = demo_research(now)
                     settings = load_research_settings(arguments.merge_config)
@@ -208,6 +212,21 @@ def _run_command(arguments, data):
                     budget_before = evaluator.budget_state()
                     load, model, fetch = _load_research, evaluator, enrich
                     allow = credibility(settings)
+                    if day == started.astimezone(KST).date():
+                        try:
+                            github = GitHubSettings.from_pipeline(
+                                arguments.merge_config
+                            )
+                        except (ValueError, OSError):
+                            stats["github_discovery"] = {"errors": ["invalid_config"]}
+                        else:
+                            if github.enabled:
+                                discover = partial(
+                                    collect_github,
+                                    settings=github,
+                                    fetch=safe_get,
+                                    token=os.environ.get("GITHUB_TOKEN"),
+                                )
                 manifest = run_research(
                     stage,
                     now,
@@ -218,6 +237,7 @@ def _run_command(arguments, data):
                     allow=allow,
                     force=arguments.force,
                     stats=stats,
+                    discover=discover,
                 )
                 if manifest.last_run.outcome == "ok":
                     stats["stage"] = "prune"
@@ -233,7 +253,15 @@ def _run_command(arguments, data):
                     stats["stage"] = "publish"
                     validate_snapshot(stage, references=True)
             except Exception as exc:
+                stars = {
+                    file: file.read_bytes()
+                    for file in snapshot_paths(stage, day)
+                    if file.is_file()
+                }
                 reset_stage(data, stage)
+                for file, content in stars.items():
+                    file.parent.mkdir(parents=True, exist_ok=True)
+                    file.write_bytes(content)
                 stage_name = stats.get("stage", "research")
                 message = (
                     str(exc)
@@ -436,6 +464,7 @@ def main() -> None:
                     arguments.date,
                     editorial_evaluator,
                     lookup=_lookup(),
+                    filter_lanes=lane_filter_enabled(arguments.merge_config),
                 )
             except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
                 parser.exit(
@@ -459,7 +488,12 @@ def main() -> None:
                 else:
                     evaluator = editorial_evaluator()
                     path, reused = run_live_shadow(
-                        data, evaluator, destination, arguments.date, lookup=_lookup()
+                        data,
+                        evaluator,
+                        destination,
+                        arguments.date,
+                        lookup=_lookup(),
+                        filter_lanes=lane_filter_enabled(arguments.merge_config),
                     )
             except (OSError, StageFailure, ValueError) as exc:
                 parser.exit(1, f"Editorial shadow failed ({type(exc).__name__})\n")

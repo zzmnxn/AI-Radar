@@ -461,6 +461,59 @@
       "title": "FactsBlock",
       "type": "object"
     },
+    "GitHubSignals": {
+      "additionalProperties": false,
+      "properties": {
+        "delta_7d": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta 7D"
+        },
+        "delta_days": {
+          "anyOf": [
+            {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Days"
+        },
+        "stars": {
+          "minimum": 0,
+          "title": "Stars",
+          "type": "integer"
+        },
+        "suspect": {
+          "default": false,
+          "title": "Suspect",
+          "type": "boolean"
+        },
+        "suspect_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Suspect Reasons",
+          "type": "array"
+        }
+      },
+      "required": [
+        "stars"
+      ],
+      "title": "GitHubSignals",
+      "type": "object"
+    },
     "ResearchCard": {
       "additionalProperties": false,
       "properties": {
@@ -664,6 +717,15 @@
           "default": null,
           "title": "Interest Fit"
         },
+        "lane": {
+          "default": "daily",
+          "enum": [
+            "daily",
+            "weekly"
+          ],
+          "title": "Lane",
+          "type": "string"
+        },
         "published_at": {
           "anyOf": [
             {
@@ -687,6 +749,17 @@
           "minimum": 0,
           "title": "Score",
           "type": "number"
+        },
+        "signals": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GitHubSignals"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "sources": {
           "items": {

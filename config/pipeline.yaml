@@ -132,3 +132,27 @@ models:
   editor: null
 prices: {}
 editorial_caps: {daily: 7, weekly: 3, monthly: 2}
+
+discovery:
+  github:
+    enabled: true
+    queries:
+      - topic:claude-code
+      - topic:mcp
+      - topic:model-context-protocol
+      - topic:codex
+      - topic:agent-skills
+      - topic:claude-skills
+      - topic:cursor-rules
+      - topic:ai-agents
+      - '"agent harness" in:name,description'
+      - '"developer agent" in:name,description'
+    fixed_repos: []
+    min_new_stars: 50
+    max_watch: 500
+    max_findings: 15
+    max_search_calls: 20
+
+# Keep Today coverage until the first weekly edition can be published.
+lanes:
+  enabled: false

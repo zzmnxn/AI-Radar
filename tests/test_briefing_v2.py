@@ -120,3 +120,7 @@ def test_v1_still_loads():
         "emerging": [],
     }
     assert isinstance(load_briefing(json.dumps(v1)), Briefing)
+
+
+def test_old_card_defaults_daily():
+    assert ResearchCard.model_validate(card()).lane == "daily"

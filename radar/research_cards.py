@@ -2,6 +2,7 @@
 
 from datetime import datetime
 from hashlib import sha256
+from typing import Literal
 
 from pydantic import Field
 
@@ -17,6 +18,7 @@ from .models import (
     ResearchSource,
     Tier,
 )
+from .research_select import SECURITY
 from .research_verify import CheckedEvent, claim_refs
 
 SOURCE_TEXT_CHARS = 1500
@@ -37,6 +39,7 @@ class SynthCard(Contract):
     detail_blocks: list[Block] = Field(max_length=6)
     interest_fit: int = Field(ge=0, le=3)
     actively_exploited: bool
+    change_kind: Literal["deprecation", "breaking", "new_feature"] | None = None
 
 
 def _usable(checked):
@@ -146,6 +149,18 @@ def _sources(event, claims):
     return [ResearchSource(url=u, title=str(titles.get(u) or u)) for u in urls]
 
 
+def _lane(answer, members, community):
+    if answer.category == SECURITY:
+        return "daily"
+    if not community and (
+        answer.change_kind in {"deprecation", "breaking"}
+        or (answer.change_kind == "new_feature" and answer.interest_fit == 3)
+    ):
+        return "daily"
+    slots = {member.slot for member in members}
+    return "weekly" if slots and slots <= {"B", "C", "D"} else "daily"
+
+
 def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
     """Return a card, or None when synthesis fails or no what sentence survives."""
     if checked.rejection:
@@ -194,6 +209,10 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         constraints=answer.constraints,
         sources=_sources(event, claims),
         found_by=[AgentRun(agent=a, slot=s) for a, s in found_by],
+        lane=_lane(answer, event.members, community),
+        signals=next(
+            (m.finding.signals for m in event.members if m.finding.signals), None
+        ),
         claims=claims,
         verification=checked.verification,
         interest_fit=answer.interest_fit,

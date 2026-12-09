@@ -210,3 +210,120 @@ def test_unchecked_sources_fail_instead_of_looking_quiet(tmp_path):
         "failed",
         "verify",
     )
+
+
+def test_snapshot_written_on_quiet_day(tmp_path):
+    import json
+    from functools import partial
+
+    from radar.discover.github import GitHubSettings, collect_github
+    from radar.http import Response
+
+    def github(url, **_):
+        return Response(
+            url,
+            200,
+            {},
+            b'{"items":[{"full_name":"acme/tool","stargazers_count":60}],"total_count":1}',
+        )
+
+    discover = partial(
+        collect_github,
+        settings=GitHubSettings(queries=["topic:mcp"], max_findings=0),
+        fetch=github,
+        token=None,
+    )
+    manifest = run(tmp_path, load=lambda day: parse_batch([], day), discover=discover)
+    assert manifest.last_run.outcome == "failed"
+    path = tmp_path / "state/stars/2026-11-30.json"
+    assert json.loads(path.read_bytes()) == {"acme/tool": 60}
+
+
+def test_github_failure_does_not_block_run(tmp_path):
+    from radar.http import FetchError
+
+    def unavailable(*_):
+        raise FetchError("timeout")
+
+    stats = {}
+    manifest = run(tmp_path, discover=unavailable, stats=stats)
+    assert manifest.last_run.outcome == "ok"
+    assert stats["github_discovery"]["errors"] == ["unavailable"]
+    assert briefing(tmp_path, manifest).coverage.runs_expected == 6
+
+
+def test_discovery_excluded_from_coverage(tmp_path):
+    from radar.discover.github import DiscoveryResult
+    from radar.models import GitHubSignals
+
+    stats = {}
+
+    def discover(data, day, batch, published):
+        # Reuse the demo's verifiable source to exercise the normal card path.
+        [row, *_] = batch.findings
+        finding = row.finding.model_copy(update={"signals": GitHubSignals(stars=70)})
+        batch.findings.clear()
+        return DiscoveryResult(findings=[finding])
+
+    manifest = run(tmp_path, discover=discover, stats=stats)
+    edition = briefing(tmp_path, manifest)
+    assert edition.coverage.runs_expected == 6
+    assert any(
+        row.agent == "code_discover" and row.slot == "D"
+        for card in edition.cards
+        for row in card.found_by
+    )
+    assert any(card.signals and card.signals.stars == 70 for card in edition.cards)
+
+
+def test_lane_filter_keeps_weekly_card_in_research_until_weekly_publication(tmp_path):
+    import json
+    from shutil import copyfile
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.build import lane_filter_enabled, publish_editorial
+    from radar.editorial.curate import run_live_shadow
+
+    load, _, _ = demo_research(NOW)
+    config = tmp_path / "config"
+    config.mkdir()
+    pipeline = config / "pipeline.yaml"
+    copyfile("config/merge_overrides.yaml", config / "merge_overrides.yaml")
+
+    def weekly_batch(day):
+        batch = load(day)
+        batch.findings[0].slot = "B"
+        return batch
+
+    for enabled in (False, True):
+        pipeline.write_text(f"lanes: {{enabled: {str(enabled).lower()}}}\n")
+        data = tmp_path / ("filtered" if enabled else "all")
+        manifest = run(data, load=weekly_batch)
+        [card] = briefing(data, manifest).cards
+        assert card.lane == "weekly"
+        day, run_id = manifest.published.date, manifest.published.run_id
+        assert publish_editorial(data, day, run_id, preview=True, config=config) == "ok"
+        path = data / f"editorial/feeds/{day}.json"
+        feed = json.loads(path.read_bytes())
+        assert (card.card_id in feed["tiers"]) is not enabled
+        assert bool(feed["stories"]) is not enabled
+
+        if enabled:
+            # A filtered-out card must not reach the live chief.
+            from unittest.mock import patch
+
+            evaluator = SimpleNamespace(
+                config=SimpleNamespace(model_for=lambda _: "fixture"),
+                budget_state=lambda: SimpleNamespace(calls=0, estimated_usd=0),
+            )
+            with patch.object(
+                sdk, "call_agent", side_effect=AssertionError("unexpected model call")
+            ):
+                report, _ = run_live_shadow(
+                    data,
+                    evaluator,
+                    tmp_path / "shadow",
+                    filter_lanes=lane_filter_enabled(config),
+                )
+            assert json.loads(report.read_bytes())["feed"]["tiers"] == {}

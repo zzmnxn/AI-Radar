@@ -4,6 +4,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import TypeAdapter
 
+from .discover.github import SNAPSHOT_RETENTION
 from .models import AnalysisRecord, Contract, EventRecord
 from .storage import write_json_atomic, write_jsonl_atomic
 
@@ -68,4 +69,16 @@ def prune(data, day, *, protected_events=()):
         for path in (data / "state" / name).glob("????-??-??.json")
     ):
         if date.fromisoformat(path.stem) < oldest:
+            path.unlink()
+
+    star_cutoff = day - timedelta(days=SNAPSHOT_RETENTION)
+    for path in (data / "state/stars").glob("????-??-??.json"):
+        try:
+            snapshot_day = date.fromisoformat(path.stem)
+        except ValueError:
+            continue
+        if (
+            snapshot_day < star_cutoff
+            and snapshot_day.day != monthrange(snapshot_day.year, snapshot_day.month)[1]
+        ):
             path.unlink()

@@ -17,7 +17,7 @@ from ..publish import EDITORIAL_MANIFEST, injection, transaction
 from ..research_select import SECURITY, ResearchSettings, _tier
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
-from .build import _briefings, check_editorial
+from .build import _briefings, _today_cards, check_editorial
 from .models import (
     ARCHIVE_PATH,
     MANIFEST_PATH,
@@ -146,6 +146,8 @@ def _candidates(cards, lookup):
         )
         if lookup and url:
             row.update(trusted=lookup(url) is True, **lookup.reaction(url))
+        if card.signals:
+            row.update(card.signals.model_dump(exclude_none=True))
         rows.append(row)
     return rows
 
@@ -196,13 +198,26 @@ def run_recorded_shadow(
 
 
 def run_live_shadow(
-    data: Path, evaluator, output: Path, day: date | None = None, *, lookup=None
+    data: Path,
+    evaluator,
+    output: Path,
+    day: date | None = None,
+    *,
+    lookup=None,
+    filter_lanes=False,
 ):
     staging = data / ".staging"
     staging.mkdir(parents=True, exist_ok=True)
     with (staging / "publish.lock").open("a") as lock:
         flock(lock, LOCK_EX)
-        return _run_shadow(data, output, day, evaluator=evaluator, lookup=lookup)
+        return _run_shadow(
+            data,
+            output,
+            day,
+            evaluator=evaluator,
+            lookup=lookup,
+            filter_lanes=filter_lanes,
+        )
 
 
 def _run_shadow(
@@ -214,6 +229,7 @@ def _run_shadow(
     evaluator=None,
     reuse_report=True,
     lookup=None,
+    filter_lanes=False,
 ):
     if output.resolve().is_relative_to(data.resolve()):
         raise ValueError("shadow output must be outside public data")
@@ -249,6 +265,7 @@ def _run_shadow(
                 editor,
                 evaluator.config.model_for("chief"),
                 evaluator.config.model_for("editor"),
+                filter_lanes,
                 ChiefDaily.model_json_schema(),
                 EditorStories.model_json_schema(),
             ]
@@ -290,7 +307,7 @@ def _run_shadow(
     stories, dropped = [], []
     seen_events, seen_stories = set(), set()
 
-    today = [card for card in latest.cards if isinstance(card, ResearchCard)]
+    today = _today_cards(latest, filter_lanes)
     before = evaluator.budget_state() if evaluator else None
     progress_path = output / f"{day}.live-progress.json"
     progress = {
@@ -525,7 +542,9 @@ def _run_shadow(
     return path, False
 
 
-def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
+def publish_agent_feed(
+    data, output, day, evaluator_factory, *, lookup=None, filter_lanes=False
+):
     """Promote a verified live result under the Editorial publication lock."""
     with transaction(data, editorial=True) as stage:
         research = validate_snapshot(data).published
@@ -547,6 +566,7 @@ def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
                 evaluator=evaluator_factory(),
                 reuse_report=False,
                 lookup=lookup,
+                filter_lanes=filter_lanes,
             )
         except ChiefFailure as exc:
             reason = {

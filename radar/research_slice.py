@@ -8,6 +8,8 @@ from uuid import uuid4
 from zoneinfo import ZoneInfo
 
 from .assemble import briefing_path
+from .discover.github import repo_key
+from .http import FetchError
 from .models import (
     AgentRun,
     BriefingV2,
@@ -19,6 +21,7 @@ from .models import (
     load_briefing,
 )
 from .publish import injection
+from .research import CODE_DISCOVER, BatchFinding, parse_batch
 from .research_cards import build_card
 from .research_events import group_events
 from .research_select import select_cards
@@ -67,11 +70,14 @@ def _priority(event):
     )
 
 
-def _member_passes(finding, allow):
+def _member_passes(member, allow):
     """The original and one source of `what` must both survive the gate.
 
     A finding without a `what` claim is left to verification, which names it.
     """
+    if member.agent == CODE_DISCOVER and member.finding.signals is not None:
+        return True  # Discovery already checks public visibility, stars and README.
+    finding = member.finding
     original = allow(finding.original_url)
     if original is False or original is None:
         return original
@@ -87,7 +93,7 @@ def _capped(events, allow):
         e.event_id
         for e in events
         if len(e.agents) < 2
-        and not any(_member_passes(m.finding, allow) is True for m in e.members)
+        and not any(_member_passes(m, allow) is True for m in e.members)
     }
 
 
@@ -95,7 +101,7 @@ def _credible(events, allow):
     """Keep only credible members; return (events, [(event, reason) dropped])."""
     kept, dropped = [], []
     for event in events:
-        results = [(m, _member_passes(m.finding, allow)) for m in event.members]
+        results = [(m, _member_passes(m, allow)) for m in event.members]
         members = [m for m, passed in results if passed]
         if members:
             kept.append(event.model_copy(update={"members": members}))
@@ -141,16 +147,50 @@ def run_research(
     allow,
     force=False,
     stats=None,
+    discover=None,
 ):
     stats = {} if stats is None else stats
     staging = data / ".staging"
     staging.mkdir(parents=True, exist_ok=True)
     with (staging / "publish.lock").open("a") as lock:
         flock(lock, LOCK_EX)
-        return _run(data, now, load, evaluator, fetch, settings, allow, force, stats)
+        return _run(
+            data, now, load, evaluator, fetch, settings, allow, force, stats, discover
+        )
 
 
-def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
+def _with_discovery(data, day, now, batch, published, discover, stats):
+    try:
+        result = discover(data, day, batch, published)
+    except (FetchError, ValueError, OSError):
+        stats["github_discovery"] = {"rate_limited": False, "errors": ["unavailable"]}
+        return batch
+    stats["github_discovery"] = {
+        "rate_limited": result.rate_limited,
+        "errors": result.errors,
+        "observations": len(result.snapshot),
+        "candidates": len(result.findings),
+    }
+    for row in batch.findings:
+        urls = (row.finding.original_url, *(claim.url for claim in row.finding.claims))
+        for url in urls:
+            if signal := result.signals.get(repo_key(url)):
+                row.finding.signals = signal
+                break
+    findings = [
+        BatchFinding(
+            entry_key=f"github:{repo_key(finding.original_url)}",
+            agent=CODE_DISCOVER,
+            slot="D",
+            received_at=now,
+            finding=finding,
+        )
+        for finding in result.findings
+    ]
+    return batch.model_copy(update={"findings": [*batch.findings, *findings]})
+
+
+def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, discover):
     def enter(name):
         stats["stage"] = name
         injection(name)
@@ -185,9 +225,19 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats):
     if published and (published.date > day or (published.date == day and not force)):
         return finish("skipped")
 
-    enter("research")
-    # Runs between 03:00 and 04:00 write the batch dated the day before publishing.
-    batch = load(day - timedelta(days=1))
+    batch_day = day - timedelta(days=1)
+    try:
+        enter("research")
+        # Runs between 03:00 and 04:00 write the batch dated the day before publishing.
+        batch = load(batch_day)
+    except Exception:
+        if discover:
+            _with_discovery(
+                data, day, now, parse_batch([], batch_day), published, discover, stats
+            )
+        raise
+    if discover:
+        batch = _with_discovery(data, day, now, batch, published, discover, stats)
     coverage = _coverage(batch)
     incomplete = len(coverage.incomplete)
     counts = SourceCounts(

@@ -89,7 +89,17 @@ def _connect(addresses):
     raise last_error
 
 
-def _exchange(method, url, addresses, read_body, max_bytes, accept, github_token=None):
+def _exchange(
+    method,
+    url,
+    addresses,
+    read_body,
+    max_bytes,
+    accept,
+    github_token=None,
+    *,
+    payload=None,
+):
     parts = urlsplit(url)
     host = parts.hostname.encode("idna").decode("ascii")
     connection = http.client.HTTPConnection(
@@ -121,7 +131,9 @@ def _exchange(method, url, addresses, read_body, max_bytes, accept, github_token
             headers["X-GitHub-Api-Version"] = "2026-03-10"
         if github_token:
             headers["Authorization"] = f"Bearer {github_token}"
-        connection.request(method, target, headers=headers)
+        if payload is not None:
+            headers["Content-Type"] = "application/json"
+        connection.request(method, target, body=payload, headers=headers)
         with connection.getresponse() as response:
             headers = {name.lower(): value for name, value in response.getheaders()}
             body = None
@@ -195,3 +207,23 @@ def check_link(url):
     if result.status in {403, 405, 501}:
         result = safe_request("GET", url, read_body=False)
     return 200 <= result.status < 300
+
+
+def github_graphql(payload: bytes, token: str) -> Response:
+    """Send a GraphQL query only to GitHub's fixed endpoint, without redirects."""
+    url = "https://api.github.com/graphql"
+    try:
+        return _exchange(
+            "POST",
+            url,
+            _addresses(url),
+            True,
+            FEED_BYTES,
+            {"application/json"},
+            token,
+            payload=payload,
+        )
+    except TimeoutError as exc:
+        raise FetchError("timeout") from exc
+    except (OSError, ValueError, http.client.HTTPException) as exc:
+        raise FetchError("http_error") from exc

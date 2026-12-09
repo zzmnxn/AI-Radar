@@ -438,6 +438,14 @@ class ResearchExplanation(Contract):
     limits: Body | None = None
 
 
+class GitHubSignals(Contract):
+    stars: Count
+    delta_7d: int | None = None
+    delta_days: Annotated[int, Field(ge=1, le=7)] | None = None
+    suspect: bool = False
+    suspect_reasons: list[str] = Field(default_factory=list)
+
+
 class ResearchCard(Contract):
     card_id: str
     event_id: str
@@ -455,6 +463,8 @@ class ResearchCard(Contract):
     constraints: list[str] = Field(default_factory=list)
     sources: list[ResearchSource] = Field(min_length=1)
     found_by: list[AgentRun] = Field(min_length=1)
+    lane: Literal["daily", "weekly"] = "daily"
+    signals: GitHubSignals | None = None
     claims: list[CardClaim] = Field(min_length=1)
     verification: Literal["verified", "partial", "community"]
     # How well the news fits the reader's taste (0-3); None before it was judged.

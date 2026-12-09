@@ -112,3 +112,25 @@ def test_transport_rejects_unsupported_or_oversized_bodies(
         )
         with pytest.raises(FetchError, match=error):
             safe_get("http://93.184.215.14/", max_bytes=8)
+
+
+def test_github_graphql_does_not_follow_redirects(monkeypatch):
+    from radar.http import github_graphql
+
+    sent = []
+    monkeypatch.setattr("radar.http._addresses", lambda url: [object()])
+
+    def exchange(method, url, *args, payload):
+        sent.append((method, url, args[-1], payload))
+        return Response(url, 307, {"location": "https://example.com/redirect"}, None)
+
+    monkeypatch.setattr("radar.http._exchange", exchange)
+    assert github_graphql(b'{"query":"{viewer{login}}"}', "test-token").status == 307
+    assert sent == [
+        (
+            "POST",
+            "https://api.github.com/graphql",
+            "test-token",
+            b'{"query":"{viewer{login}}"}',
+        )
+    ]

@@ -7,7 +7,9 @@ from hashlib import sha256
 from pathlib import Path
 from uuid import uuid4
 
-from ..models import MARKUP, BriefingV2, ResearchCard, load_briefing
+import yaml
+
+from ..models import MARKUP, ResearchCard, load_briefing
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
@@ -173,12 +175,27 @@ def _details(stage, briefings, identity, tiers):
     write_json_atomic(stage / ARCHIVE_PATH, archive.model_dump(mode="json"))
 
 
-def _stories(briefing, identity):
-    if not isinstance(briefing, BriefingV2):
-        return []
+def lane_filter_enabled(config):
+    try:
+        raw = (config / "pipeline.yaml").read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return False
+    document = yaml.safe_load(raw) or {}
+    return (document.get("lanes") or {}).get("enabled") is True
+
+
+def _today_cards(briefing, filter_lanes):
+    return [
+        card
+        for card in briefing.cards
+        if isinstance(card, ResearchCard) and (not filter_lanes or card.lane == "daily")
+    ]
+
+
+def _stories(cards, identity):
     stories, seen = [], set()
     for card in sorted(
-        briefing.cards, key=lambda card: (TIERS[card.tier], -card.score, card.card_id)
+        cards, key=lambda card: (TIERS[card.tier], -card.score, card.card_id)
     ):
         if card.event_id in seen or (what := _text(card.what)) is None:
             continue
@@ -268,7 +285,7 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
         _details(
             stage, briefings, identity, _carry_prior_feeds(data, stage, research, day)
         )
-        latest = briefings[-1]
+        today = _today_cards(briefings[-1], lane_filter_enabled(config))
         now = datetime.now(timezone.utc)
         source = f"briefings/{day}.json"
         source_fields = dict(
@@ -280,14 +297,10 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
             schema_version="editorial-1.0",
             date=day,
             generated_at=now,
-            stories=_stories(latest, identity),
+            stories=_stories(today, identity),
             dropped_count=0,
             fallback=True,
-            tiers={
-                card.card_id: card.tier
-                for card in latest.cards
-                if isinstance(card, ResearchCard)
-            },
+            tiers={card.card_id: card.tier for card in today},
             **source_fields,
         )
         write_json_atomic(

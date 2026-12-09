@@ -17,9 +17,11 @@ from pydantic import (
     model_validator,
 )
 
-from .models import ResearchExplanation
+from .models import GitHubSignals, ResearchExplanation
 
-AGENTS = ("chatgpt_scheduled", "claude_scheduled")
+SCHEDULED_AGENTS = ("chatgpt_scheduled", "claude_scheduled")
+CODE_DISCOVER = "code_discover"
+AGENTS = (*SCHEDULED_AGENTS, CODE_DISCOVER)
 SLOTS = ("A", "B", "C")
 COLUMNS = (
     "run_id",
@@ -85,6 +87,8 @@ class ResearchFinding(BaseModel):
     tags: Strings = Field(default_factory=list)
     sources: Annotated[list[dict], List_] = Field(default_factory=list)
     security: dict | None = None
+    signals: GitHubSignals | None = None
+    lane_hint: Literal["weekly"] | None = None
 
 
 class BatchFinding(BaseModel):
@@ -135,7 +139,7 @@ def _reason(error):
 
 
 def parse_batch(rows, batch_date):
-    runs = {(a, s): RunStatus(agent=a, slot=s) for a in AGENTS for s in SLOTS}
+    runs = {(a, s): RunStatus(agent=a, slot=s) for a in SCHEDULED_AGENTS for s in SLOTS}
     findings, rejected, warnings, completed_at = [], [], [], {}
     rows = sorted(rows, key=lambda r: r["received_at"])
     for row in rows:
@@ -161,7 +165,15 @@ def parse_batch(rows, batch_date):
             if key in completed_at and row["received_at"] > completed_at[key]:
                 status.late_rows += 1
             try:
-                finding = ResearchFinding.model_validate(row["payload"])
+                # Discovery signals are measured locally. Scheduled rows cannot supply them.
+                value = row["payload"]
+                if isinstance(value, dict):
+                    value = {
+                        key: item
+                        for key, item in value.items()
+                        if key not in {"signals", "lane_hint"}
+                    }
+                finding = ResearchFinding.model_validate(value)
             except ValidationError as error:
                 rejected.append(
                     RejectedRow(entry_key=row["entry_key"], reason=_reason(error))
