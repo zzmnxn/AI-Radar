@@ -1,0 +1,349 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-09",
+  "refs": {
+    "res_1650433937894241": {
+      "event_id": "res_1650433937894241",
+      "org": "vercel.com",
+      "published_at": null,
+      "title": "Vercel AI SDK 7.1의 Codex 어댑터에서 진행 중 요청에 지시 추가",
+      "url": "https://vercel.com/blog/ai-sdk-7-1#codex-steering"
+    },
+    "res_176739893a3ca665": {
+      "event_id": "res_176739893a3ca665",
+      "org": "developers.openai.com",
+      "published_at": null,
+      "title": "OpenAI Admin API: 조직의 API 키 생성 허용 여부와 서비스 티어를 API·Terraform으로 관리",
+      "url": "https://developers.openai.com/api/docs/changelog"
+    },
+    "res_2169cc04aa6ef19d": {
+      "event_id": "res_2169cc04aa6ef19d",
+      "org": "platform.claude.com",
+      "published_at": null,
+      "title": "Claude Managed Agents가 에이전트 자체 신원으로 OAuth MCP에 접속",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-8-2026"
+    },
+    "res_4b0c5fe8fadc9e91": {
+      "event_id": "res_4b0c5fe8fadc9e91",
+      "org": "gitkb",
+      "published_at": null,
+      "title": "meta(Show HN, Rust, MIT): 여러 저장소를 묶어 명령을 일괄 실행하고 worktree 세트로 병렬 작업, 에이전트용 MCP·스킬 제공",
+      "url": "https://github.com/gitkb/meta"
+    },
+    "res_4b3f48ac1dd7f626": {
+      "event_id": "res_4b3f48ac1dd7f626",
+      "org": "google-antigravity",
+      "published_at": null,
+      "title": "Antigravity ACP 기본 단일 프로세스 모드에서 HTTP MCP 지원",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.26"
+    },
+    "res_4d12d43b82653a7c": {
+      "event_id": "res_4d12d43b82653a7c",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Enterprise에 Plugins 페이지 배포 — 'Plugins and skills'가 꺼진 조직은 Desktop에서 동기화 플러그인 차단",
+      "url": "https://claude.com/changelog/plugins-page-on-enterprise-plans"
+    },
+    "res_550b58ed44ce72c8": {
+      "event_id": "res_550b58ed44ce72c8",
+      "org": "cursor.com",
+      "published_at": null,
+      "title": "Cursor 공유 Cloud Agent의 팀 서비스 계정과 개인 스킬 적용 변경",
+      "url": "https://cursor.com/changelog/multiplayer-slack"
+    },
+    "res_6073a89495e5349a": {
+      "event_id": "res_6073a89495e5349a",
+      "org": "openai",
+      "published_at": null,
+      "title": "OpenAI Java SDK 5.0에서 응답 필수 필드의 getter가 Optional 반환",
+      "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0"
+    },
+    "res_68b35dba9174f5ca": {
+      "event_id": "res_68b35dba9174f5ca",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude 사용 정책·사이버 안전장치 확대: 널리 쓰는 암호를 깨는 방법 개발 금지, Opus 5.5·Fable 5.2·Mythos 5.2에 적용",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    "res_75fb543e790b7c3a": {
+      "event_id": "res_75fb543e790b7c3a",
+      "org": "help.openai.com",
+      "published_at": null,
+      "title": "ChatGPT Dot에 전용 이메일 주소와 전달 메일 작업 접수 추가",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#email-your-dot"
+    },
+    "res_77f9903837931908": {
+      "event_id": "res_77f9903837931908",
+      "org": "openai",
+      "published_at": null,
+      "title": "OpenAI Java SDK 5.0에 Responses 전용 패키지 추가",
+      "url": "https://github.com/openai/openai-java/releases/tag/v5.0.0"
+    },
+    "res_8c541ce408dffa25": {
+      "event_id": "res_8c541ce408dffa25",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.122: 조직이 allow-all 모드를 샌드박스 강제 상태에서만 허용 가능, 정책 갱신 실패 시 차단 유지",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.122"
+    },
+    "res_a8a34234dd3f3737": {
+      "event_id": "res_a8a34234dd3f3737",
+      "org": "gfire-sigs",
+      "published_at": null,
+      "title": "gvx(Show HN, Apache-2.0): gVisor를 macOS·Windows로 옮겨 권한 없이 Linux 컨테이너를 실행하는 샌드박스",
+      "url": "https://github.com/gfire-sigs/gvx"
+    },
+    "res_bb47cfc44a52611e": {
+      "event_id": "res_bb47cfc44a52611e",
+      "org": "vercel.com",
+      "published_at": null,
+      "title": "Vercel AI SDK 7.1이 같은 단계의 도구 호출 병렬도를 제어",
+      "url": "https://vercel.com/blog/ai-sdk-7-1#tool-call-concurrency"
+    },
+    "res_cdd7ef0cd96af098": {
+      "event_id": "res_cdd7ef0cd96af098",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Registry 등록·전체 수정 시 설치 경로 필수",
+      "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.23"
+    },
+    "res_d3298564384be9ab": {
+      "event_id": "res_d3298564384be9ab",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code가 열린 세션을 포크할 때 /loop가 두 번 실행되던 문제 수정",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+    },
+    "res_f4b98fb92ddedc74": {
+      "event_id": "res_f4b98fb92ddedc74",
+      "org": "help.openai.com",
+      "published_at": null,
+      "title": "ChatGPT에서 대화 없이 플러그인 스킬과 참조 파일 편집",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes#edit-plugins-directly-in-chatgpt"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_4b0c5fe8fadc9e91"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "gitkb"
+      ],
+      "tag": "batch command execution"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_75fb543e790b7c3a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "help.openai.com"
+      ],
+      "tag": "email task intake"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_4b3f48ac1dd7f626"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity"
+      ],
+      "tag": "http mcp"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_2169cc04aa6ef19d"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "platform.claude.com"
+      ],
+      "tag": "managed agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_bb47cfc44a52611e"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "vercel.com"
+      ],
+      "tag": "parallel tool calls"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_4d12d43b82653a7c",
+        "res_f4b98fb92ddedc74"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "help.openai.com"
+      ],
+      "tag": "plugin skills"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_176739893a3ca665",
+        "res_68b35dba9174f5ca",
+        "res_8c541ce408dffa25"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "developers.openai.com",
+        "github"
+      ],
+      "tag": "policy controls"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_f4b98fb92ddedc74"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "help.openai.com"
+      ],
+      "tag": "reference file editing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_cdd7ef0cd96af098"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "registry install path"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_1650433937894241"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "vercel.com"
+      ],
+      "tag": "request injection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_6073a89495e5349a",
+        "res_77f9903837931908"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "responses package"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_8c541ce408dffa25",
+        "res_a8a34234dd3f3737"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "gfire-sigs",
+        "github"
+      ],
+      "tag": "sandbox enforcement"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_d3298564384be9ab"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "session forking"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_4d12d43b82653a7c",
+        "res_550b58ed44ce72c8"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "cursor.com"
+      ],
+      "tag": "skill application"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-09",
+      "event_ids": [
+        "res_550b58ed44ce72c8"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "cursor.com"
+      ],
+      "tag": "team service accounts"
+    }
+  ]
+}

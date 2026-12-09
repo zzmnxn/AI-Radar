@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_ce60e2ce9f261dd3",
+      "date": "2026-12-09",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "OpenAI Java SDK 5.0, 필수 getter Optional화",
+  "first_seen_on": "2026-12-09",
+  "last_seen_on": "2026-12-09",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/openai/openai-java/releases/tag/v5.0.0",
+    "https://github.com/openai/openai-java/blob/v5.0.0/docs/v5-migration/README.md"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:882dcfc5c366f56cddafbaf0d2a6c601#0"
+    ],
+    "text": "OpenAI Java SDK 5.0에서 response.id() 같은 기존 필수 getter가 Optional을 반환하도록 바뀌었다."
+  },
+  "technology_id": "unresolved:card_ce60e2ce9f261dd3"
+}
