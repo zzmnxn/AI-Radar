@@ -11,6 +11,8 @@ from typing import Annotated, Literal
 from pydantic import (
     AfterValidator,
     AwareDatetime,
+    BaseModel,
+    ConfigDict,
     Field,
     HttpUrl,
     field_validator,
@@ -30,9 +32,13 @@ from ..models import (
 
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 DAY = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
-PUBLIC_PATH = rf"^editorial/(archive\.json|feeds/{DAY}\.json|tech/{SLUG}\.json)$"
+PUBLIC_PATH = (
+    rf"^editorial/(archive\.json|exposure\.json|feeds/{DAY}\.json|tech/{SLUG}\.json"
+    r"|weekly/\d{4}-W\d{2}\.json|monthly/\d{4}-\d{2}\.json)$"
+)
 ARCHIVE_PATH = "editorial/archive.json"
 MANIFEST_PATH = "editorial/manifest.json"
+EXPOSURE_PATH = "editorial/exposure.json"
 
 EditorialId = Annotated[str, Field(min_length=1, pattern=r"^[a-zA-Z0-9_./:#-]+$")]
 TechnologyId = Annotated[
@@ -189,6 +195,13 @@ def research_history_sha256(research: PublishedSnapshot) -> str:
         if path.startswith("briefings/")
     )
     return sha256(inputs.encode()).hexdigest()
+
+
+class LaneEditionStub(BaseModel):
+    """Weekly and monthly editions are validated by their own schema (W10, W13)."""
+
+    model_config = ConfigDict(extra="allow")
+    schema_version: str
 
 
 class EditorialManifestV1(Contract):
@@ -418,6 +431,12 @@ def validate_editorial(
             archive = _parse(EditorialArchiveV1, raw, path)
         elif path.startswith("editorial/tech/"):
             details[Path(path).stem] = _parse(EditorialTechV1, raw, path)
+        elif path == EXPOSURE_PATH:
+            from .exposure import ExposureV1
+
+            _parse(ExposureV1, raw, path)
+        elif path.startswith(("editorial/weekly/", "editorial/monthly/")):
+            _parse(LaneEditionStub, raw, path)
         else:
             feeds[path] = _parse(EditorialFeedV1, raw, path)
 

@@ -17,6 +17,7 @@ from ..publish import EDITORIAL_MANIFEST, injection, transaction
 from ..research_select import SECURITY, _tier, load_research_settings
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
+from . import exposure
 from .build import _briefings, _today_cards, check_editorial
 from .models import (
     ARCHIVE_PATH,
@@ -636,6 +637,21 @@ def publish_agent_feed(
                     item.tier = feed.tiers[item.representative_card_id]
             write_json_atomic(archive_path, archive.model_dump(mode="json"))
             files[ARCHIVE_PATH] = sha256(archive_path.read_bytes()).hexdigest()
+        if outcome == "ok":
+            today = {
+                card.card_id: card
+                for card in _briefings(data, research)[-1].cards
+                if isinstance(card, ResearchCard)
+            }
+            exposure.carry_forward(data, stage, previous.files)
+            ledger = exposure.record(
+                exposure.load(stage),
+                lane="daily",
+                edition=feed.date.isoformat(),
+                day=feed.date,
+                items=exposure.daily_items(feed, today),
+            )
+            files[exposure.EXPOSURE_PATH] = exposure.write(stage, ledger)
         manifest = previous.model_copy(
             update={
                 "editorial_run_id": run_id,

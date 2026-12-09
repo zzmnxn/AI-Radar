@@ -395,6 +395,14 @@ def test_archive_uses_chief_tiers(shadow, monkeypatch):
         item for item in items if item["representative_card_id"] in feed["tiers"]
     ]
     assert updated and all(item["tier"] == "worth_trying" for item in updated)
+    ledger = json.loads((data / "editorial/exposure.json").read_bytes())["items"]
+    today = [
+        entry
+        for entries in ledger.values()
+        for entry in entries
+        if entry["edition"] == feed["date"] and entry["section"] == "today"
+    ]
+    assert len(today) == len(feed["stories"])
 
 
 def test_chief_security_recheck_uses_given_settings(shadow, monkeypatch):

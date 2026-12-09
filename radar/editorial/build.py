@@ -13,6 +13,7 @@ from ..models import MARKUP, ResearchCard, load_briefing
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
+from . import exposure
 from .identity import build_identity_index, load_identity_overrides
 from .models import (
     ARCHIVE_PATH,
@@ -253,6 +254,27 @@ def _carry_prior_feeds(data, stage, research, day):
     return tiers
 
 
+def _carry_lane_files(data, stage, feed, cards):
+    """Keep weekly, monthly and exposure files and record today's shown items."""
+    try:
+        previous = EditorialManifestV1.model_validate_json(
+            (data / EDITORIAL_MANIFEST).read_bytes()
+        )
+    except (ValueError, OSError):
+        files = {}
+    else:
+        files = previous.files
+    exposure.carry_forward(data, stage, files)
+    ledger = exposure.record(
+        exposure.load(stage),
+        lane="daily",
+        edition=feed.date.isoformat(),
+        day=feed.date,
+        items=exposure.daily_items(feed, cards),
+    )
+    exposure.write(stage, ledger)
+
+
 def publish_editorial(data, day, research_run_id, *, preview, config):
     with transaction(data, editorial=True) as stage:
         research = validate_snapshot(data).published
@@ -306,6 +328,7 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
         write_json_atomic(
             stage / f"editorial/feeds/{day}.json", feed.model_dump(mode="json")
         )
+        _carry_lane_files(data, stage, feed, {card.card_id: card for card in today})
         manifest = EditorialManifestV1(
             schema_version="editorial-manifest-1.0",
             published_date=day,

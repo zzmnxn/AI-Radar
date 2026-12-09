@@ -281,3 +281,40 @@ def test_baseline_feed_marks_fallback_and_survives_next_run(tmp_path):
     assert key in manifest["files"]
     assert manifest["published_date"] == "2026-12-08"
     assert cli(tmp_path, "validate-data", "--strict").returncode == 0
+
+
+def test_baseline_publish_keeps_lane_files_and_records_only_today(tmp_path):
+    from hashlib import sha256
+
+    assert cli(tmp_path, "run", "--no-llm", "--date", "2026-12-07").returncode == 0
+    manifest_path = tmp_path / "editorial/manifest.json"
+    manifest = json.loads(manifest_path.read_bytes())
+    weekly = "editorial/weekly/2026-W49.json"
+    body = json.dumps({"schema_version": "edition-weekly-1.0"}).encode()
+    (tmp_path / weekly).parent.mkdir(parents=True)
+    (tmp_path / weekly).write_bytes(body)
+    manifest["files"][weekly] = sha256(body).hexdigest()
+    manifest_path.write_text(json.dumps(manifest))
+    assert cli(tmp_path, "validate-data", "--strict").returncode == 0
+
+    assert cli(tmp_path, "run", "--no-llm", "--date", "2026-12-08").returncode == 0
+    manifest = json.loads(manifest_path.read_bytes())
+    assert (tmp_path / weekly).read_bytes() == body and weekly in manifest["files"]
+    assert "editorial/exposure.json" in manifest["files"]
+    ledger = json.loads((tmp_path / "editorial/exposure.json").read_bytes())
+    editions = {
+        (entry["edition"], entry["section"])
+        for entries in ledger["items"].values()
+        for entry in entries
+    }
+    assert ("2026-12-07", "today") in editions  # carried across the next run
+    for day in ("2026-12-07", "2026-12-08"):
+        feed = json.loads((tmp_path / f"editorial/feeds/{day}.json").read_bytes())
+        shown = [
+            entry
+            for entries in ledger["items"].values()
+            for entry in entries
+            if entry["edition"] == day and entry["section"] == "today"
+        ]
+        assert len(shown) == len(feed["stories"])  # the rest list is not recorded
+    assert cli(tmp_path, "validate-data", "--strict").returncode == 0
