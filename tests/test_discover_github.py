@@ -195,3 +195,17 @@ def test_large_search_window_is_split_within_request_cap():
         "2026-12-02..2026-12-05",
         "2026-12-06..2026-12-09",
     ]
+
+
+def test_readme_paragraph_skips_language_switch_and_html():
+    from radar.discover.github import _readme_paragraph
+
+    readme = (
+        "English · [简体中文](README_zh.md)\n\n"
+        "**English** | [O'zbekcha](README.uz.md) | [Русский](README.ru.md)\n\n"
+        'alt="logo for the project, shown at the top of the page" width=200\n\n'
+        "A local tool that lets coding agents share one terminal session safely.\n"
+    )
+    assert _readme_paragraph(readme) == (
+        "A local tool that lets coding agents share one terminal session safely."
+    )

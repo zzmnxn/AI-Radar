@@ -139,6 +139,11 @@ def _readme_paragraph(readme):
             )
         ]
         paragraph = " ".join(" ".join(lines).split())
+        # Language switchers and HTML attributes are layout, not a description.
+        if re.search(r"\]\([^)]*readme[^)]*\)", paragraph, re.I) or re.search(
+            r"\b(?:alt|src|width|height)=", paragraph
+        ):
+            continue
         if len(paragraph) >= 20:
             return paragraph[:200]
     return None
