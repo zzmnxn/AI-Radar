@@ -514,6 +514,42 @@
       "title": "GitHubSignals",
       "type": "object"
     },
+    "ReleaseChange": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Claim Ids",
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "new_feature",
+            "fix",
+            "breaking",
+            "security",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "claim_ids",
+        "kind"
+      ],
+      "title": "ReleaseChange",
+      "type": "object"
+    },
     "ResearchCard": {
       "additionalProperties": false,
       "properties": {
@@ -596,6 +632,13 @@
           "title": "Category",
           "type": "string"
         },
+        "changes": {
+          "items": {
+            "$ref": "#/$defs/ReleaseChange"
+          },
+          "title": "Changes",
+          "type": "array"
+        },
         "claims": {
           "items": {
             "$ref": "#/$defs/CardClaim"
@@ -672,6 +715,11 @@
           "maxItems": 6,
           "title": "Detail Blocks",
           "type": "array"
+        },
+        "digest_only": {
+          "default": false,
+          "title": "Digest Only",
+          "type": "boolean"
         },
         "event_id": {
           "title": "Event Id",

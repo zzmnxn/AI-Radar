@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Blocks } from "./blocks/blocks";
 import { Explanation, issueNumber, Text } from "./briefing";
 import type { DeckStory } from "./lib/stories";
-import type { CardClaim, EditorialFeedV1, EditorialStoryV1, ResearchCard } from "./lib/types.gen";
+import type { CardClaim, EditorialFeedV1, EditorialStoryV1, LastRun, ResearchCard } from "./lib/types.gen";
 
 export type TodayStory = DeckStory & {
   actions?: ReactNode;
@@ -119,6 +119,15 @@ const fallbackReasons = {
   schema: "편집 결과 형식 오류",
   call_failed: "편집장 호출 실패",
 };
+
+export function PromptDriftNotice({ run }: { run: LastRun }) {
+  const count = run.prompt_drift?.length ?? 0;
+  if (!count) return null;
+  return <p className="notice" role="status">
+    <strong>예약 프롬프트 버전 확인 필요 · {count}개 작업</strong>
+    <time dateTime={run.date}>{run.date} 발행 실행</time>
+  </p>;
+}
 
 export function EditorialNotes({ feed, cards }: { feed: EditorialFeedV1 | null; cards: ResearchCard[] }) {
   if (!feed) return null;

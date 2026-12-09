@@ -46,6 +46,13 @@
           "title": "Outcome",
           "type": "string"
         },
+        "prompt_drift": {
+          "items": {
+            "$ref": "#/$defs/PromptDrift"
+          },
+          "title": "Prompt Drift",
+          "type": "array"
+        },
         "run_id": {
           "title": "Run Id",
           "type": "string"
@@ -68,6 +75,50 @@
         "sources"
       ],
       "title": "LastRun",
+      "type": "object"
+    },
+    "PromptDrift": {
+      "additionalProperties": false,
+      "properties": {
+        "agent": {
+          "title": "Agent",
+          "type": "string"
+        },
+        "expected": {
+          "title": "Expected",
+          "type": "string"
+        },
+        "seen": {
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Seen",
+          "type": "array"
+        },
+        "slot": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "title": "Slot",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agent",
+        "slot",
+        "seen",
+        "expected"
+      ],
+      "title": "PromptDrift",
       "type": "object"
     },
     "PublishedSnapshot": {

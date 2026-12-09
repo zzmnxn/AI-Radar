@@ -412,6 +412,10 @@ class CitedSentence(Contract):
     claim_ids: list[str] = Field(min_length=1)
 
 
+class ReleaseChange(CitedSentence):
+    kind: Literal["new_feature", "fix", "breaking", "security", "other"]
+
+
 class CardClaim(Contract):
     claim_id: str
     text: str
@@ -464,6 +468,8 @@ class ResearchCard(Contract):
     sources: list[ResearchSource] = Field(min_length=1)
     found_by: list[AgentRun] = Field(min_length=1)
     lane: Literal["daily", "weekly"] = "daily"
+    changes: list[ReleaseChange] = Field(default_factory=list)
+    digest_only: bool = False
     signals: GitHubSignals | None = None
     claims: list[CardClaim] = Field(min_length=1)
     verification: Literal["verified", "partial", "community"]
@@ -479,7 +485,7 @@ class ResearchCard(Contract):
     @model_validator(mode="after")
     def sentences_cite_known_claims(self):
         known = {claim.claim_id for claim in self.claims}
-        for sentence in (*self.what, *self.why, *self.how):
+        for sentence in (*self.what, *self.why, *self.how, *self.changes):
             if not known.issuperset(sentence.claim_ids):
                 raise ValueError("A sentence cites an unknown claim")
         return self
@@ -539,6 +545,13 @@ class SourceCounts(Contract):
     failed: Count
 
 
+class PromptDrift(Contract):
+    agent: str
+    slot: Literal["A", "B", "C"]
+    seen: list[str | None]
+    expected: str
+
+
 class LastRun(Contract):
     run_id: str
     date: date
@@ -548,6 +561,7 @@ class LastRun(Contract):
     failed_stage: str | None = None
     message: str | None = None
     sources: SourceCounts
+    prompt_drift: list[PromptDrift] = Field(default_factory=list)
 
 
 class Manifest(Contract):

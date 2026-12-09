@@ -1,6 +1,7 @@
-"""Group research findings into events: URL rules first, then one model call."""
+"""Premerge research findings by identity before asking the model to match events."""
 
 from hashlib import sha256
+from urllib.parse import urlsplit
 
 from pydantic import Field
 
@@ -30,41 +31,54 @@ class ResearchEvent(Contract):
         return sorted({m.agent for m in self.members})
 
 
+PRODUCT_KEYS = {"github_release", "arxiv"}
+
+
 def url_key(url):
-    """The merge key of a specific document, or None for a repository-wide page.
+    """A release, normalized document, or repository identity.
 
     A CHANGELOG file or release list carries many unrelated changes.
     """
     url = canonical_url(url)
     key = external_key(url)
     if key:
-        return None if key[0] == "github_repo" else str(key)
+        return key
     parts = url.split("?")[0].rstrip("/")
     if "github.com/" in parts or "githubusercontent.com/" in parts:
         if parts.endswith("/releases") or parts.lower().endswith("changelog.md"):
             return None
-    return url
+    return "url", url
 
 
-def _rule_groups(findings):
+def _repo_scope(url):
+    parts = urlsplit(str(url))
+    segments = parts.path.strip("/").split("/")
+    if (
+        parts.hostname in {"github.com", "raw.githubusercontent.com"}
+        and len(segments) >= 2
+    ):
+        return "/".join(segments[:2]).lower()
+    return None
+
+
+def _rule_groups(keys):
     groups = {}
-    for index, item in enumerate(findings):
-        key = url_key(item.finding.original_url)
+    for index, key in enumerate(keys):
         groups.setdefault(key or f"#{index}", []).append(index)
     return list(groups.values())
 
 
 def _listing(findings, rule_groups):
-    group_of = {i: n for n, group in enumerate(rule_groups, 1) for i in group}
     return [
         {
-            "number": index + 1,
-            "title": item.finding.title[:120],
-            "what": item.finding.what.split(". ")[0][:200],
-            "url": str(item.finding.original_url),
-            "url_group": group_of[index],
+            "number": group[0] + 1,
+            "url": str(findings[group[0]].finding.original_url),
+            "findings": [
+                {"title": item.title[:120], "what": item.what.split(". ")[0][:200]}
+                for item in (findings[index].finding for index in group)
+            ],
         }
-        for index, item in enumerate(findings)
+        for group in rule_groups
     ]
 
 
@@ -77,7 +91,10 @@ def _event_id(members):
 
 def group_events(findings: list[BatchFinding], cluster, *, recent=()):
     """Return (events, fallback). `cluster(listing, recent)` returns None on failure."""
-    rule_groups = _rule_groups(findings)
+    urls = [item.finding.original_url for item in findings]
+    keys = [url_key(url) for url in urls]
+    rule_groups = _rule_groups(keys)
+    by_number = {group[0] + 1: group for group in rule_groups}
     answer = cluster(_listing(findings, rule_groups), list(recent)) if findings else []
     fallback = answer is None
     known = {row["event_id"]: row["revision"] for row in recent}
@@ -87,20 +104,32 @@ def group_events(findings: list[BatchFinding], cluster, *, recent=()):
         used = set(range(len(findings)))
     else:
         for entry in answer:
-            indexes = [
-                n - 1
+            groups = [
+                by_number[n]
                 for n in dict.fromkeys(entry.finding_numbers)
-                if 1 <= n <= len(findings) and n - 1 not in used
+                if n in by_number and by_number[n][0] not in used
             ]
-            if not indexes:
+            if not groups:
+                continue
+            indexes = [index for group in groups for index in group]
+            # Only product identities block a model group: another release, paper or
+            # repository. Different documents about one change may still merge.
+            identities = {
+                keys[index]
+                for index in indexes
+                if keys[index] is not None and keys[index][0] in PRODUCT_KEYS
+            }
+            repos = {repo for index in indexes if (repo := _repo_scope(urls[index]))}
+            used.update(indexes)
+            if len(identities) > 1 or len(repos) > 1:
+                grouped.extend((group, None, False) for group in groups)
                 continue
             prior = entry.matches_event_id
             if prior not in known or prior in matched:
                 prior = None
             matched.add(prior)
-            used.update(indexes)
             grouped.append((indexes, prior, entry.has_new_information))
-    grouped += [([i], None, False) for i in range(len(findings)) if i not in used]
+    grouped += [(group, None, False) for group in rule_groups if group[0] not in used]
     events = []
     for indexes, prior, updated in grouped:
         members = [findings[i] for i in indexes]

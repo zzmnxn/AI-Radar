@@ -1,8 +1,10 @@
 """Publish one briefing from the previous night's scheduled research."""
 
-from collections import Counter
+import re
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
 from fcntl import LOCK_EX, flock
+from pathlib import Path
 from statistics import median
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -21,7 +23,7 @@ from .models import (
     load_briefing,
 )
 from .publish import injection
-from .research import CODE_DISCOVER, BatchFinding, parse_batch
+from .research import CODE_DISCOVER, SCHEDULED_AGENTS, SLOTS, BatchFinding, parse_batch
 from .research_cards import build_card
 from .research_events import group_events
 from .research_select import select_cards
@@ -35,6 +37,7 @@ KST = ZoneInfo("Asia/Seoul")
 RECENT_DAYS = 7
 RECENT_CARDS = 150
 QUIET = "주목할 변화 적음"
+SLOT_PROMPTS = Path(__file__).resolve().parents[1] / "prompts" / "research"
 
 
 def recent_events(data, day, published):
@@ -124,6 +127,41 @@ def _coverage(batch):
         incomplete=runs(r for r in batch.runs if r.incomplete),
         rejected_rows=len(batch.rejected),
     )
+
+
+def _prompt_drift(batch, warnings):
+    seen = defaultdict(set)
+    for row in batch.findings:
+        if row.agent in SCHEDULED_AGENTS and row.slot in SLOTS:
+            version = row.finding.prompt_version
+            seen[row.agent, row.slot].add(
+                version if version and version.strip() else None
+            )
+
+    expected = {}
+    for slot in sorted({slot for _, slot in seen}):
+        try:
+            text = (SLOT_PROMPTS / f"slot-{slot.lower()}.md").read_text(
+                encoding="utf-8"
+            )
+        except (OSError, UnicodeError):
+            text = ""
+        match = re.search(r"(?m)^[^\n]*\bPrompt version `([^`\s]+)`[ \t]*$", text)
+        if match:
+            expected[slot] = match[1]
+        else:
+            warnings.append(f"slot {slot}: canonical prompt version unavailable")
+
+    return [
+        {
+            "agent": agent,
+            "slot": slot,
+            "seen": sorted(versions, key=lambda version: version or ""),
+            "expected": expected[slot],
+        }
+        for (agent, slot), versions in sorted(seen.items())
+        if slot in expected and versions != {expected[slot]}
+    ]
 
 
 def _explanation_sections(explanation):
@@ -217,6 +255,7 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, disco
                 failed_stage=stage,
                 message=message,
                 sources=counts,
+                prompt_drift=stats.get("prompt_drift", []),
             ),
         )
         write_json_atomic(path, manifest.model_dump(mode="json"))
@@ -236,6 +275,9 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, disco
                 data, day, now, parse_batch([], batch_day), published, discover, stats
             )
         raise
+    warnings = list(batch.warnings)
+    stats["warnings"] = warnings
+    stats["prompt_drift"] = _prompt_drift(batch, warnings)
     if discover:
         batch = _with_discovery(data, day, now, batch, published, discover, stats)
     coverage = _coverage(batch)
@@ -250,7 +292,6 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, disco
         findings=len(batch.findings),
         rejected_rows=len(batch.rejected),
         runs_seen=coverage.runs_seen,
-        warnings=batch.warnings,
         finding_explanation_coverage=sum(
             len(_explanation_sections(row.finding.detailed_explanation)) >= 3
             for row in batch.findings

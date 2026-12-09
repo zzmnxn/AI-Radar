@@ -13,6 +13,7 @@ from .models import (
     Category,
     CitedSentence,
     Contract,
+    ReleaseChange,
     ResearchCard,
     ResearchExplanation,
     ResearchSource,
@@ -22,6 +23,7 @@ from .research_select import SECURITY
 from .research_verify import CheckedEvent, claim_refs
 
 SOURCE_TEXT_CHARS = 1500
+CHANGE_PRIORITY = {"security": 0, "breaking": 1, "new_feature": 2, "fix": 3, "other": 3}
 
 
 class SynthCard(Contract):
@@ -40,6 +42,7 @@ class SynthCard(Contract):
     interest_fit: int = Field(ge=0, le=3)
     actively_exploited: bool
     change_kind: Literal["deprecation", "breaking", "new_feature"] | None = None
+    changes: list[ReleaseChange] = Field(default_factory=list)
 
 
 def _usable(checked):
@@ -149,12 +152,15 @@ def _sources(event, claims):
     return [ResearchSource(url=u, title=str(titles.get(u) or u)) for u in urls]
 
 
-def _lane(answer, members, community):
-    if answer.category == SECURITY:
+def _lane(answer, members, community, kinds):
+    if answer.category == SECURITY or kinds & {"security", "breaking"}:
         return "daily"
     if not community and (
         answer.change_kind in {"deprecation", "breaking"}
-        or (answer.change_kind == "new_feature" and answer.interest_fit == 3)
+        or (
+            ("new_feature" in kinds or answer.change_kind == "new_feature")
+            and answer.interest_fit == 3
+        )
     ):
         return "daily"
     slots = {member.slot for member in members}
@@ -178,7 +184,22 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         answer.why, usable, strict | ({"partial"} if allow_partial_why else set())
     )
     how = _keep(answer.how, usable, strict)
-    cited = dict.fromkeys(ref for s in (*what, *why, *how) for ref in s.claim_ids)
+    changes = sorted(
+        _keep(answer.changes, usable, {"supported"}),
+        key=lambda change: CHANGE_PRIORITY[change.kind],
+    )
+    kinds = {change.kind for change in changes}
+    # Security fixes and deprecations stay daily even when listed as plain fixes.
+    digest_only = (
+        bool(kinds)
+        and kinds <= {"fix", "other"}
+        and answer.category != SECURITY
+        and not answer.actively_exploited
+        and answer.change_kind not in {"deprecation", "breaking"}
+    )
+    cited = dict.fromkeys(
+        ref for s in (*what, *why, *how, *changes) for ref in s.claim_ids
+    )
     claims = [
         CardClaim(
             claim_id=ref,
@@ -196,7 +217,7 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         card_id=f"card_{card_id}",
         event_id=event.event_id,
         revision=event.revision,
-        title_ko=answer.title_ko,
+        title_ko=changes[0].text if changes else answer.title_ko,
         category=answer.category,
         tags=answer.tags,
         tier="worth_watching" if community else answer.tier,
@@ -209,7 +230,11 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         constraints=answer.constraints,
         sources=_sources(event, claims),
         found_by=[AgentRun(agent=a, slot=s) for a, s in found_by],
-        lane=_lane(answer, event.members, community),
+        lane="weekly"
+        if digest_only
+        else _lane(answer, event.members, community, kinds),
+        changes=changes,
+        digest_only=digest_only,
         signals=next(
             (m.finding.signals for m in event.members if m.finding.signals), None
         ),

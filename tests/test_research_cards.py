@@ -179,8 +179,13 @@ def test_synthesize_schema_has_optional_explanation():
 
 def test_card_without_explanation_still_valid():
     card = build(checked(claim()), answer())
-    payload = card.model_dump(mode="json", exclude={"explanation"})
-    assert type(card).model_validate(payload).explanation is None
+    payload = card.model_dump(
+        mode="json", exclude={"explanation", "changes", "digest_only"}
+    )
+    legacy = type(card).model_validate(payload)
+    assert (
+        legacy.explanation is None and legacy.changes == [] and not legacy.digest_only
+    )
 
 
 def test_lane_assignment_uses_slots_and_daily_overrides():
@@ -203,3 +208,32 @@ def test_lane_assignment_uses_slots_and_daily_overrides():
         ]
         card = build(result, answer(**changes))
         assert card.lane == expected, (slots, changes)
+
+
+def test_release_changes_listed():
+    result = checked(claim(), claim())
+    response = answer(
+        changes=[
+            dict(sentence("기능 추가", "f:1#0"), kind="new_feature"),
+            dict(sentence("보안 수정", "f:1#1"), kind="security"),
+            dict(sentence("미검증 변경", "missing"), kind="breaking"),
+        ]
+    )
+    card = build(result, response)
+    assert [change.kind for change in card.changes] == ["security", "new_feature"]
+    assert card.title_ko == "보안 수정"
+    assert card.lane == "daily" and not card.digest_only
+    assert {claim.claim_id for claim in card.claims} == {"f:1#0", "f:1#1"}
+
+
+def test_fix_only_release_goes_weekly():
+    response = answer(changes=[dict(sentence("오류 수정", "f:1#0"), kind="fix")])
+    card = build(checked(claim()), response)
+    assert card.lane == "weekly" and card.digest_only
+
+
+def test_fix_only_security_or_deprecation_stays_daily():
+    fix = [dict(sentence("취약점 수정", "f:1#0"), kind="fix")]
+    for extra in ({"category": "보안·운영"}, {"change_kind": "deprecation"}):
+        card = build(checked(claim()), answer(changes=fix, **extra))
+        assert card.lane == "daily" and not card.digest_only, extra

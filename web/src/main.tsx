@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { EditorialNotes, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { EditorialNotes, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
@@ -106,6 +106,7 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
         <strong>{status === "failed" ? "오늘 브리핑 생성 실패" : "오늘 브리핑 미발행"}</strong>
         <span>마지막 성공 {success}</span>
       </p>}
+      <PromptDriftNotice run={manifest.last_run} />
       {waiting ? <TodayLoading date={published?.date} />
         : hasPager ? <>
           <EditorialNotes feed={feed} cards={briefing.cards} />

@@ -327,3 +327,74 @@ def test_lane_filter_keeps_weekly_card_in_research_until_weekly_publication(tmp_
                     filter_lanes=lane_filter_enabled(config),
                 )
             assert json.loads(report.read_bytes())["feed"]["tiers"] == {}
+
+
+def test_prompt_drift_reported_for_mixed_versions(tmp_path):
+    load, _, _ = demo_research(NOW)
+
+    def mixed(day):
+        batch = load(day)
+        row = batch.findings[0]
+        row.finding.prompt_version = "radar-research-v3.5-A"
+        current = row.model_copy(deep=True)
+        current.entry_key = "f:current-version"
+        current.finding.prompt_version = "radar-research-v3.6-A"
+        batch.findings.append(current)
+        return batch
+
+    manifest = run(tmp_path, load=mixed)
+    [drift] = manifest.last_run.prompt_drift
+    assert drift.model_dump() == {
+        "agent": "claude_scheduled",
+        "slot": "A",
+        "seen": ["radar-research-v3.5-A", "radar-research-v3.6-A"],
+        "expected": "radar-research-v3.6-A",
+    }
+
+
+def test_prompt_version_missing_reported_without_blocking_publication(tmp_path):
+    manifest = run(tmp_path)
+    assert manifest.last_run.outcome == "ok"
+    assert briefing(tmp_path, manifest).cards
+    [drift] = validate_snapshot(tmp_path).last_run.prompt_drift
+    assert drift.seen == [None]
+
+
+def test_prompt_drift_ignores_current_versions_and_code_discovery(tmp_path):
+    load, _, _ = demo_research(NOW)
+
+    def current(day):
+        batch = load(day)
+        row = batch.findings[0]
+        row.finding.prompt_version = "radar-research-v3.6-A"
+        discovered = row.model_copy(deep=True)
+        discovered.entry_key = "f:discovered"
+        discovered.agent = "code_discover"
+        discovered.slot = "D"
+        discovered.finding.prompt_version = None
+        batch.findings.append(discovered)
+        return batch
+
+    assert run(tmp_path, load=current).last_run.prompt_drift == []
+
+
+def test_prompt_drift_reads_canonical_header_and_survives_missing_file(
+    tmp_path, monkeypatch
+):
+    from radar import research_slice
+
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    monkeypatch.setattr(research_slice, "SLOT_PROMPTS", prompts)
+    path = prompts / "slot-a.md"
+    path.write_text("# Slot A\n\nPrompt version `local-v7-A`\n")
+
+    manifest = run(tmp_path / "has-prompt")
+    assert manifest.last_run.prompt_drift[0].expected == "local-v7-A"
+
+    stats = {}
+    path.unlink()
+    manifest = run(tmp_path / "missing-prompt", stats=stats)
+    assert manifest.last_run.outcome == "ok"
+    assert manifest.last_run.prompt_drift == []
+    assert "slot A: canonical prompt version unavailable" in stats["warnings"]

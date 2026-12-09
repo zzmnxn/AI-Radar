@@ -40,4 +40,6 @@ interest_fit은 아래 독자의 취향에 얼마나 맞는지다. 소식이 일
 
 change_kind는 what에 인용한 supported claim이 폐기·지원 종료를 명시하면 deprecation, 호환성을 깨는 변경이면 breaking, 새 기능 추가면 new_feature다. 여러 유형이면 이 순서대로 하나를 선택한다. 해당하는 근거가 없으면 null이다.
 
+릴리스의 변경은 changes에 각각 {text, kind, claim_ids}로 쓴다. text는 카드 제목으로도 쓸 수 있는 제품명 포함 40자 이내의 한국어 문구다. kind는 security(보안), breaking(호환성 파손), new_feature(새 기능), fix(버그 수정), other(기타) 중 하나다. 변경마다 뒷받침하는 supported claim의 id를 넣는다. 릴리스가 아니거나 뒷받침하는 근거가 없으면 빈 배열이다.
+
 actively_exploited는 supported claim이 실제 공격·악용이 일어났다고 명시할 때만 true다. 취약점 공개나 가능성만으로는 false다.

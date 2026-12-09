@@ -7,7 +7,7 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let TodayStories: any, EditorialNotes: any;
+let TodayStories: any, EditorialNotes: any, PromptDriftNotice: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 let buildFallbackStories: any, buildFeedStories: any;
@@ -19,7 +19,7 @@ before(async () => {
   });
   ({ Explore } = await server.ssrLoadModule("/src/explore-page.tsx"));
   ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
-  ({ TodayStories, EditorialNotes } = await server.ssrLoadModule("/src/today-stories.tsx"));
+  ({ TodayStories, EditorialNotes, PromptDriftNotice } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
@@ -313,4 +313,12 @@ test("Editorial notes label actions and explain automatic ordering", () => {
   assert.match(action, /조치 필요 · AI 판단/);
   assert.match(action, /설정을 확인하세요/);
   assert.match(html(EditorialNotes, { feed: { fallback: true, fallback_reason: "budget" }, cards }), /자동 순서 · 예산 또는 호출 상한 도달/);
+});
+
+test("Today warns about prompt drift and accepts manifests without the field", () => {
+  const run = { date: "2026-12-09" };
+  assert.equal(html(PromptDriftNotice, { run }), "");
+  assert.equal(html(PromptDriftNotice, { run: { ...run, prompt_drift: [] } }), "");
+  const prompt_drift = [{ agent: "claude_scheduled", slot: "A", seen: [null], expected: "radar-research-v3.6-A" }];
+  assert.match(html(PromptDriftNotice, { run: { ...run, prompt_drift } }), /role="status".*예약 프롬프트 버전 확인 필요 · 1개 작업/);
 });

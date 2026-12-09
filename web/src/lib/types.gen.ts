@@ -397,6 +397,7 @@ export type LastRun = {
   "finished_at": string;
   "message"?: string | null;
   "outcome": "ok" | "failed" | "skipped";
+  "prompt_drift"?: Array<PromptDrift>;
   "run_id": string;
   "sources": SourceCounts;
   "started_at": string;
@@ -408,6 +409,13 @@ export type Manifest = {
   "last_success_at"?: string | null;
   "published"?: PublishedSnapshot | null;
   "schema_version"?: "1.0.0";
+};
+
+export type PromptDrift = {
+  "agent": string;
+  "expected": string;
+  "seen": Array<string | null>;
+  "slot": "A" | "B" | "C";
 };
 
 export type PublishedSnapshot = {
@@ -438,15 +446,23 @@ export type RawMetrics = {
   "hn_points"?: number | null;
 };
 
+export type ReleaseChange = {
+  "claim_ids": Array<string>;
+  "kind": "new_feature" | "fix" | "breaking" | "security" | "other";
+  "text": string;
+};
+
 export type ResearchCard = {
   "actively_exploited"?: boolean;
   "blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
   "card_id": string;
   "category": "AI 코딩 도구" | "에이전트 확장" | "MCP·도구 연결" | "에이전트 설계·스택" | "컨텍스트·메모리" | "GenUI·AI 인터페이스" | "AI 개발 워크플로" | "새 모델·API" | "로컬·오픈 모델" | "새 AI 서비스" | "에이전트 작업 환경" | "AI 활용 패턴" | "보안·운영" | "기타";
+  "changes"?: Array<ReleaseChange>;
   "claims": Array<CardClaim>;
   "constraints"?: Array<string>;
   "detail"?: string | null;
   "detail_blocks"?: Array<StepsBlock | CodeBlock | ComparisonBlock | ChecklistBlock | CalloutBlock | AdvisoryBlock | TimelineBlock | FactsBlock | TextBlock>;
+  "digest_only"?: boolean;
   "event_id": string;
   "explanation"?: ResearchExplanation | null;
   "found_by": Array<AgentRun>;

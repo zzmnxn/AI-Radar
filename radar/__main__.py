@@ -174,6 +174,7 @@ def _run_command(arguments, data):
                     failed_stage=failed_stage,
                     message=message,
                     sources=SourceCounts(active=0, complete=0, partial=0, failed=0),
+                    prompt_drift=stats.get("prompt_drift", []),
                 ),
             )
 
