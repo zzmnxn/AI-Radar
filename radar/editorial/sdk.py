@@ -8,6 +8,7 @@ from ..llm import BYTES_PER_TOKEN, ModelError, _structured_schema
 EDITORIAL_SDK_VERSION = "0.26.2"
 EDITORIAL_MAX_INPUT_TOKENS = 12_000
 EDITORIAL_MAX_OUTPUT_TOKENS = 1_600
+CHIEF_MAX_OUTPUT_TOKENS = 4_000
 EDITORIAL_TIMEOUT_SECONDS = 60.0
 
 
@@ -85,7 +86,9 @@ def _editorial_output_schema(output_type):
     return EditorialOutputSchema(output_type)
 
 
-def _run_sdk(evaluator, role, instructions, payload, output_type, *, model):
+def _run_sdk(
+    evaluator, role, instructions, payload, output_type, *, model, max_output_tokens
+):
     """Run one stateless, no-tool Agents SDK invocation.
 
     This small seam is intentionally replaceable in offline tests.  It prevents
@@ -102,7 +105,7 @@ def _run_sdk(evaluator, role, instructions, payload, output_type, *, model):
                 model=model,
                 output_type=_editorial_output_schema(output_type),
                 model_settings=ModelSettings(
-                    max_tokens=EDITORIAL_MAX_OUTPUT_TOKENS,
+                    max_tokens=max_output_tokens,
                     timeout=EDITORIAL_TIMEOUT_SECONDS,
                     store=False,
                 ),
@@ -133,9 +136,12 @@ def call_agent(evaluator, role, instructions, payload, output_type, *, lane="dai
         evaluator.last_error = f"input_too_large:{input_tokens}"
         return None
     model = evaluator.config.model_for("chief" if role == "curator" else role)
+    max_output_tokens = (
+        EDITORIAL_MAX_OUTPUT_TOKENS if role == "editor" else CHIEF_MAX_OUTPUT_TOKENS
+    )
     try:
         reservation = evaluator.reserve_editorial(
-            input_tokens, EDITORIAL_MAX_OUTPUT_TOKENS, lane=lane, model=model
+            input_tokens, max_output_tokens, lane=lane, model=model
         )
     except ModelError:
         return None
@@ -147,7 +153,13 @@ def call_agent(evaluator, role, instructions, payload, output_type, *, lane="dai
     input_used = output_used = None
     try:
         result = _run_sdk(
-            evaluator, role, instructions, payload, output_type, model=model
+            evaluator,
+            role,
+            instructions,
+            payload,
+            output_type,
+            model=model,
+            max_output_tokens=max_output_tokens,
         )
         input_used, output_used = _usage(result)
         if getattr(result, "final_output", None) in (None, ""):

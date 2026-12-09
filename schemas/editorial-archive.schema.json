@@ -78,6 +78,23 @@
           "title": "Technology Id",
           "type": "string"
         },
+        "tier": {
+          "anyOf": [
+            {
+              "enum": [
+                "must_know",
+                "worth_trying",
+                "worth_watching"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tier"
+        },
         "type": {
           "const": "technology_coverage",
           "title": "Type",

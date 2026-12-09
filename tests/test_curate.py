@@ -8,6 +8,19 @@ from test_editorial_fixtures import FIXTURE
 from radar.editorial.curate import run_recorded_shadow
 
 
+def _chief_answer(output_type, recorded):
+    return output_type.model_validate(
+        {
+            "tiers": [],
+            "ranked": [
+                {"card_id": key, "reason": "직접 써볼 만한 도구"}
+                for key in recorded["ranked_card_ids"]
+            ],
+            "action_needed": [],
+        }
+    )
+
+
 @pytest.fixture
 def shadow(tmp_path):
     data = tmp_path / "data"
@@ -168,7 +181,7 @@ def test_live_shadow_reuses_validated_feed_without_calls(
         if role == "curator":
             ids = {row["card_id"] for row in payload["candidates"]}
             assert ids.issuperset(answers["curator"]["ranked_card_ids"])
-            return output_type.model_validate(answers["curator"])
+            return _chief_answer(output_type, answers["curator"])
         if retry_timeout and len(calls) == 2:
             evaluator.last_failure = "timeout"
             return None
@@ -193,6 +206,8 @@ def test_live_shadow_reuses_validated_feed_without_calls(
         assert report["estimated_usd"] == "0.04"
         assert not report["retryable"]
     assert len(report["feed"]["stories"]) == 2
+    assert all(story["why_source"] == "chief" for story in report["feed"]["stories"])
+    assert all(story["why_reason"] for story in report["feed"]["stories"])
     assert run_live_shadow(data, evaluator, destination) == (path, True)
     assert calls == ["curator", "editor", "editor"] + (
         ["editor"] if retry_timeout else []
@@ -258,7 +273,7 @@ def test_agent_publication_timeout_keeps_baseline_and_research(shadow, monkeypat
     )
 
     def timeout(evaluator, role, instructions, payload, output_type):
-        return output_type.model_validate(selection) if role == "curator" else None
+        return _chief_answer(output_type, selection) if role == "curator" else None
 
     monkeypatch.setattr(sdk, "call_agent", timeout)
     paths = [data / "manifest.json", *sorted((data / "editorial").rglob("*.json"))]
@@ -268,3 +283,115 @@ def test_agent_publication_timeout_keeps_baseline_and_research(shadow, monkeypat
         == "baseline_retained"
     )
     assert [path.read_bytes() for path in paths] == before
+
+
+def test_chief_tiers_cover_candidates_and_apply_caps(shadow):
+    from radar.editorial.curate import ChiefDaily, _chief_result
+    from radar.models import load_briefing
+
+    data, _, _ = shadow
+    first, second, third, *_ = load_briefing(
+        (data / "briefings/2026-12-01.json").read_bytes()
+    ).cards
+    first = first.model_copy(update={"verification": "partial"})
+    second = second.model_copy(
+        update={
+            "category": "보안·운영",
+            "verification": "verified",
+            "interest_fit": 0,
+            "actively_exploited": False,
+        }
+    )
+    selection = ChiefDaily.model_validate(
+        {
+            "tiers": [
+                {"card_id": key, "tier": "must_know"}
+                for key in (first.card_id, second.card_id, "unknown")
+            ],
+            "ranked": [
+                {"card_id": "unknown", "reason": "Ignored"},
+                {"card_id": first.card_id, "reason": "Selected"},
+            ],
+            "action_needed": [],
+        }
+    )
+    tiers, picks, actions, overrides = _chief_result(selection, [first, second, third])
+    assert tiers == {
+        first.card_id: "worth_trying",
+        second.card_id: "worth_watching",
+        third.card_id: third.tier,
+    }
+    assert picks == {first.card_id: "Selected"}
+    assert actions == []
+    assert {row["card_id"] for row in overrides} == {first.card_id, second.card_id}
+
+
+def test_chief_failure_publishes_fallback(shadow, monkeypatch):
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.build import check_editorial
+    from radar.editorial.curate import publish_agent_feed
+    from radar.slice import validate_snapshot
+
+    data, _, destination = shadow
+    evaluator = SimpleNamespace(
+        config=SimpleNamespace(model_for=lambda _: "test-model"),
+        budget_state=lambda: SimpleNamespace(calls=0, estimated_usd=0),
+        last_failure="budget",
+    )
+    monkeypatch.setattr(sdk, "call_agent", lambda *_: None)
+    research_path = data / "manifest.json"
+    feed_path = data / "editorial/feeds/2026-12-01.json"
+    research_before = research_path.read_bytes()
+    stories = json.loads(feed_path.read_bytes())["stories"]
+    assert (
+        publish_agent_feed(data, destination, None, lambda: evaluator)
+        == "baseline_retained"
+    )
+    feed = json.loads(feed_path.read_bytes())
+    assert feed["fallback"] and feed["fallback_reason"] == "budget"
+    assert [story["story_id"] for story in feed["stories"]] == [
+        s["story_id"] for s in stories
+    ]
+    assert research_path.read_bytes() == research_before
+    check_editorial(data, validate_snapshot(data).published)
+
+
+def test_archive_uses_chief_tiers(shadow, monkeypatch):
+    from types import SimpleNamespace
+
+    from radar.editorial import sdk
+    from radar.editorial.curate import publish_agent_feed
+
+    data, _, destination = shadow
+    feed_path = data / "editorial/feeds/2026-12-01.json"
+    archive_path = data / "editorial/archive.json"
+    evaluator = SimpleNamespace(
+        config=SimpleNamespace(model_for=lambda _: "test-model"),
+        budget_state=lambda: SimpleNamespace(calls=1, estimated_usd=0),
+    )
+
+    def call(evaluator, role, instructions, payload, output_type):
+        assert role == "curator"
+        return output_type.model_validate(
+            {
+                "tiers": [
+                    {"card_id": card["card_id"], "tier": "worth_trying"}
+                    for card in payload["candidates"]
+                ],
+                "ranked": [],
+                "action_needed": [],
+            }
+        )
+
+    monkeypatch.setattr(sdk, "call_agent", call)
+    assert publish_agent_feed(data, destination, None, lambda: evaluator) == "ok"
+    feed = json.loads(feed_path.read_bytes())
+    assert not feed["fallback"]
+    assert set(feed["tiers"].values()) == {"worth_trying"}
+    items = json.loads(archive_path.read_bytes())["items"]
+    updated = [
+        item for item in items if item["representative_card_id"] in feed["tiers"]
+    ]
+    assert updated and all(item["tier"] == "worth_trying" for item in updated)

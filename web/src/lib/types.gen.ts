@@ -155,6 +155,11 @@ export type Coverage = {
   "runs_seen": number;
 };
 
+export type EditorialActionV1 = {
+  "action": string;
+  "card_id": string;
+};
+
 export type EditorialArchiveItemV1 = {
   "briefing_date": string;
   "category": string;
@@ -166,6 +171,7 @@ export type EditorialArchiveItemV1 = {
   "representative_card_id": string;
   "summary"?: string | null;
   "technology_id": string;
+  "tier"?: "must_know" | "worth_trying" | "worth_watching" | null;
   "type": "technology_coverage";
 };
 
@@ -219,14 +225,18 @@ export type EditorialComparisonRowV1 = {
 };
 
 export type EditorialFeedV1 = {
+  "action_needed"?: Array<EditorialActionV1> | null;
   "date": string;
   "dropped_count": number;
   "editorial_run_id": string;
+  "fallback"?: boolean | null;
+  "fallback_reason"?: "price_unknown" | "budget" | "schema" | "call_failed" | null;
   "generated_at": string;
   "schema_version": "editorial-1.0";
   "source_run_id": string;
   "source_sha256": string;
   "stories": Array<EditorialStoryV1>;
+  "tiers"?: Record<string, "must_know" | "worth_trying" | "worth_watching"> | null;
 };
 
 export type EditorialManifestV1 = {
@@ -266,6 +276,8 @@ export type EditorialStoryV1 = {
   "technology_id": string;
   "what": EditorialCitedTextV1;
   "why": EditorialCitedTextV1 | null;
+  "why_reason"?: string | null;
+  "why_source"?: "chief" | "rule" | null;
 };
 
 export type EditorialTechV1 = {

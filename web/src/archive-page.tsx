@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Edition, issueNumber } from "./briefing";
 import { SaveButton } from "./saved-page";
-import { TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { EditorialNotes, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { archiveYears, filterArchive, techHash } from "./lib/archive";
 import { loadArchive, loadBriefing, SchemaVersionError } from "./lib/data";
 import { loadEditorialFeed, type EditorialIndex } from "./lib/editorial-data";
@@ -151,6 +151,7 @@ function ArchivedEdition({
   return (
     <>
       {topBar}
+      <EditorialNotes feed={feed} cards={briefing.cards} />
       {viewMode === "cards" ? (
         <TodayStories
           key={`archive:${date}:${feed?.editorial_run_id ?? briefing.run_id}`}
@@ -165,7 +166,9 @@ function ArchivedEdition({
       ) : (
         <>
           <div className="archive-all-bar">{modeToggle}</div>
-          <Edition briefing={briefing} archived researchActions={researchActions} />
+          <Edition briefing={{ ...briefing, cards: briefing.cards.map((card) => ({
+            ...card, tier: feed?.tiers?.[card.card_id] ?? card.tier,
+          })) }} archived researchActions={researchActions} />
         </>
       )}
     </>

@@ -1,5 +1,28 @@
 {
   "$defs": {
+    "EditorialActionV1": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Card Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "card_id",
+        "action"
+      ],
+      "title": "EditorialActionV1",
+      "type": "object"
+    },
     "EditorialChatContentV1": {
       "additionalProperties": false,
       "properties": {
@@ -325,6 +348,36 @@
               "type": "null"
             }
           ]
+        },
+        "why_reason": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why Reason"
+        },
+        "why_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "chief",
+                "rule"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why Source"
         }
       },
       "required": [
@@ -345,6 +398,21 @@
   },
   "additionalProperties": false,
   "properties": {
+    "action_needed": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/EditorialActionV1"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action Needed"
+    },
     "date": {
       "format": "date",
       "title": "Date",
@@ -360,6 +428,36 @@
       "pattern": "^[a-zA-Z0-9_./:#-]+$",
       "title": "Editorial Run Id",
       "type": "string"
+    },
+    "fallback": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback"
+    },
+    "fallback_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "price_unknown",
+            "budget",
+            "schema",
+            "call_failed"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Fallback Reason"
     },
     "generated_at": {
       "format": "date-time",
@@ -390,6 +488,26 @@
       "title": "Stories",
       "type": "array",
       "uniqueItems": true
+    },
+    "tiers": {
+      "anyOf": [
+        {
+          "additionalProperties": {
+            "enum": [
+              "must_know",
+              "worth_trying",
+              "worth_watching"
+            ],
+            "type": "string"
+          },
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Tiers"
     }
   },
   "required": [

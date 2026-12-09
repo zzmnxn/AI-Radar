@@ -42,11 +42,10 @@ def test_score_and_agreement_order():
     assert [c.score for c in cards] == [79, 69]
 
 
-def test_threshold_boundary():
-    at = SETTINGS.model_copy(update={"min_score": 69})
-    above = SETTINGS.model_copy(update={"min_score": 70})
-    assert ids(select_cards([item()], [], at)) == ["e1"]
-    assert select_cards([item()], [], above) == []
+def test_no_min_score_drop(tmp_path):
+    (tmp_path / "pipeline.yaml").write_text("research: {min_score: 100}")
+    settings = load_research_settings(tmp_path)
+    assert ids(select_cards([item()], [], settings)) == ["e1"]
 
 
 def test_shown_revision_is_blocked_and_higher_revision_is_an_update():
@@ -87,8 +86,8 @@ def test_security_is_must_know_for_my_tools_or_real_exploitation():
     ) == {"mine": "must_know", "exploited": "must_know", "other": "worth_watching"}
 
 
-def test_off_interest_news_is_dropped():
-    assert tiers(item("off", interest_fit=0, level=3)) == {}
+def test_off_interest_news_stays_worth_watching():
+    assert tiers(item("off", interest_fit=0, level=3)) == {"off": "worth_watching"}
 
 
 def test_no_card_cap_and_community_stays_watch():

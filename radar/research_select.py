@@ -18,8 +18,6 @@ class ResearchSettings(Contract):
     agreement_bonus: float = 10
     official_bonus: float = 5
     partial_penalty: float = 10
-    # Cards below this score are dropped; community and exploited cards are exempt.
-    min_score: float = Field(default=40, ge=0, le=100)
     # A direct-fit card needs this score to be must_know.
     must_know_score: float = Field(default=75, ge=0, le=100)
     allow_partial_why: bool = True
@@ -37,7 +35,9 @@ class ResearchSettings(Contract):
 
 def load_research_settings(directory: Path) -> ResearchSettings:
     document = yaml.safe_load((directory / "pipeline.yaml").read_text(encoding="utf-8"))
-    return ResearchSettings.model_validate(document.get("research", {}))
+    settings = document.get("research", {})
+    settings.pop("min_score", None)  # Compatibility with older pipeline files.
+    return ResearchSettings.model_validate(settings)
 
 
 def _fit(card):
@@ -90,9 +90,6 @@ def select_cards(items, shown, settings: ResearchSettings, capped=frozenset()):
         if card is None or (card.event_id, card.revision) in seen:
             continue
         score = _score(checked, card, settings)
-        exempt = card.verification == "community" or card.actively_exploited
-        if not exempt and score < settings.min_score:
-            continue
         prior = previous.get(card.event_id)
         if prior and prior["revision"] > card.revision:
             continue

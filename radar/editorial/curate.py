@@ -7,22 +7,28 @@ from decimal import Decimal
 from fcntl import LOCK_EX, flock
 from hashlib import sha256
 from pathlib import Path
-from urllib.parse import urlsplit
 from shutil import copyfile
+from urllib.parse import urlsplit
 
 from pydantic import Field, ValidationError
 
-from ..models import Contract, ResearchCard
+from ..models import Contract, ResearchCard, Tier
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
+from ..research_select import SECURITY, ResearchSettings, _tier
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
 from .build import _briefings, check_editorial
 from .models import (
+    ARCHIVE_PATH,
     MANIFEST_PATH,
+    EditorialActionV1,
+    EditorialArchiveV1,
     EditorialFeedV1,
+    EditorialId,
     EditorialIds,
     EditorialStoryV1,
     EditorialTechV1,
+    ShortEditorialText,
     research_history_sha256,
     validate_editorial,
 )
@@ -36,6 +42,66 @@ class CuratorSelection(Contract):
     ranked_card_ids: EditorialIds
     # One short line per pick, in the same order; shown in the run log only.
     reasons: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ChiefTier(Contract):
+    card_id: EditorialId
+    tier: Tier
+
+
+class ChiefPick(Contract):
+    card_id: EditorialId
+    reason: ShortEditorialText
+
+
+class ChiefDaily(Contract):
+    # Structured Outputs requires fixed object keys. The public feed uses a map.
+    tiers: list[ChiefTier]
+    ranked: list[ChiefPick] = Field(max_length=10)
+    action_needed: list[EditorialActionV1]
+
+
+class ChiefFailure(ValueError):
+    def __init__(self, code):
+        self.code = code
+        super().__init__(f"Chief failed: {code}")
+
+
+def _chief_result(selection, candidates):
+    cards = {card.card_id: card for card in candidates}
+    tiers = {key: card.tier for key, card in cards.items()}
+    picks, actions, overrides = {}, [], []
+
+    def known(key):
+        if key not in cards:
+            print(f"chief_unknown_card {key}", file=sys.stderr)
+            return False
+        return True
+
+    for entry in selection.tiers:
+        if not known(entry.card_id):
+            continue
+        card = cards[entry.card_id]
+        proposed = tier = entry.tier
+        if tier == "must_know":
+            if card.category == SECURITY:
+                tier = _tier(card, card.score, ResearchSettings())
+            if tier == "must_know" and card.verification == "partial":
+                tier = "worth_trying"
+        if tier != proposed:
+            override = {"card_id": card.card_id, "proposed": proposed, "tier": tier}
+            overrides.append(override)
+            print(f"chief_overrides {override}", file=sys.stderr)
+        tiers[card.card_id] = tier
+    for entry in selection.ranked:
+        if known(entry.card_id):
+            picks.setdefault(entry.card_id, entry.reason)
+    seen_actions = set()
+    for entry in selection.action_needed:
+        if known(entry.card_id) and entry.card_id not in seen_actions:
+            actions.append(entry)
+            seen_actions.add(entry.card_id)
+    return tiers, picks, actions, overrides
 
 
 class RecordedResponses(Contract):
@@ -183,7 +249,7 @@ def _run_shadow(
                 editor,
                 evaluator.config.model_for("chief"),
                 evaluator.config.model_for("editor"),
-                CuratorSelection.model_json_schema(),
+                ChiefDaily.model_json_schema(),
                 EditorStories.model_json_schema(),
             ]
         ).encode()
@@ -255,13 +321,13 @@ def _run_shadow(
         write_json_atomic(progress_path, progress)
         before = after
 
+    tiers = actions = None
+    picks, overrides = {}, []
     if recorded is not None:
         responses = RecordedResponses.model_validate_json(raw)
         ranked = responses.curator.ranked_card_ids
     else:
-        eligible = [
-            card for card in today if card.card_id in technologies and _supported(card)
-        ]
+        eligible = today
         candidates = (
             []
             if "curator" in progress
@@ -273,29 +339,26 @@ def _run_shadow(
             )
         )
         if "curator" in progress:
-            selection = CuratorSelection.model_validate(progress["curator"])
+            selection = ChiefDaily.model_validate(progress["curator"])
         elif candidates:
             selection = call_agent(
                 evaluator,
                 "curator",
                 curator,
                 {"candidates": candidates},
-                CuratorSelection,
+                ChiefDaily,
             )
         else:
-            selection = CuratorSelection(ranked_card_ids=[])
+            selection = ChiefDaily(tiers=[], ranked=[], action_needed=[])
         if selection is None:
             code = evaluator.last_failure or "api_error"
             progress["curator_error"] = code
             checkpoint()
-            raise ValueError(f"Curator failed: {code}")
-        ranked = selection.ranked_card_ids
-        if set(ranked) - {card.card_id for card in eligible}:
-            progress["curator_error"] = "schema_invalid"
-            checkpoint()
-            raise ValueError("Curator selected an ineligible card")
-        for key, reason in zip(ranked, selection.reasons):
-            print(f"curator pick {key}: {reason[:200]}", file=sys.stderr)
+            raise ChiefFailure(code)
+        tiers, picks, actions, overrides = _chief_result(selection, eligible)
+        ranked = [
+            key for key in picks if key in technologies and _supported(cards[key])
+        ]
         progress.pop("curator_error", None)
         progress["curator"] = selection.model_dump(mode="json")
         checkpoint()
@@ -410,6 +473,10 @@ def _run_shadow(
                     {"card_id": key, "story_id": story.story_id, "code": error}
                 )
                 continue
+            if recorded is None:
+                story = story.model_copy(
+                    update={"why_source": "chief", "why_reason": picks[key]}
+                )
             stories.append(story)
             seen_events.add(cards[key].event_id)
             seen_stories.add(story.story_id)
@@ -429,6 +496,9 @@ def _run_shadow(
         generated_at=latest.generated_at,
         stories=stories,
         dropped_count=len(dropped),
+        tiers=tiers,
+        action_needed=actions,
+        fallback=False if recorded is None else None,
     )
     baseline_path = f"editorial/feeds/{day}.json"
     baseline = (
@@ -448,6 +518,7 @@ def _run_shadow(
             else None,
             "retryable": any(row["code"] in RETRYABLE for row in dropped),
             "dropped": dropped,
+            "chief_overrides": overrides,
             "feed": feed.model_dump(mode="json"),
         },
     )
@@ -466,21 +537,36 @@ def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
         ) and previous.source_history_sha256 == research_history_sha256(research):
             return "skipped"
         # Re-run evidence checks on checkpointed answers before they become public.
-        path, _ = _run_shadow(
-            data,
-            output,
-            research.date,
-            evaluator=evaluator_factory(),
-            reuse_report=False,
-            lookup=lookup,
-        )
-        result = json.loads(path.read_bytes())
-        feed = EditorialFeedV1.model_validate(result["feed"])
-        if result["retryable"] or (feed.dropped_count and not feed.stories):
-            return "baseline_retained"
-
-        run_id = "agent-" + result["fingerprint"]
         feed_key = f"editorial/feeds/{research.date}.json"
+        outcome = "ok"
+        try:
+            path, _ = _run_shadow(
+                data,
+                output,
+                research.date,
+                evaluator=evaluator_factory(),
+                reuse_report=False,
+                lookup=lookup,
+            )
+        except ChiefFailure as exc:
+            reason = {
+                "price_unknown": "price_unknown",
+                "budget": "budget",
+                "schema_error": "schema",
+                "schema_invalid": "schema",
+            }.get(exc.code, "call_failed")
+            print(f"chief_failed {reason}", file=sys.stderr)
+            feed = EditorialFeedV1.model_validate_json((data / feed_key).read_bytes())
+            feed = feed.model_copy(update={"fallback": True, "fallback_reason": reason})
+            run_id = previous.editorial_run_id
+            outcome = "baseline_retained"
+        else:
+            result = json.loads(path.read_bytes())
+            feed = EditorialFeedV1.model_validate(result["feed"])
+            if result["retryable"] or (feed.dropped_count and not feed.stories):
+                return "baseline_retained"
+            run_id = "agent-" + result["fingerprint"]
+
         for key in previous.files:
             if key != feed_key:
                 (stage / key).parent.mkdir(parents=True, exist_ok=True)
@@ -495,6 +581,14 @@ def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
             **previous.files,
             feed_key: sha256((stage / feed_key).read_bytes()).hexdigest(),
         }
+        if outcome == "ok" and feed.tiers:
+            archive_path = stage / ARCHIVE_PATH
+            archive = EditorialArchiveV1.model_validate_json(archive_path.read_bytes())
+            for item in archive.items:
+                if item.representative_card_id in feed.tiers:
+                    item.tier = feed.tiers[item.representative_card_id]
+            write_json_atomic(archive_path, archive.model_dump(mode="json"))
+            files[ARCHIVE_PATH] = sha256(archive_path.read_bytes()).hexdigest()
         manifest = previous.model_copy(
             update={
                 "editorial_run_id": run_id,
@@ -510,4 +604,4 @@ def publish_agent_feed(data, output, day, evaluator_factory, *, lookup=None):
             for card in briefing.cards
         }
         validate_editorial(stage, research, cards, source_root=data)
-    return "ok"
+    return outcome

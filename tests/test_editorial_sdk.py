@@ -173,9 +173,9 @@ def test_sdk_empty_and_invalid_outputs_have_distinct_codes(tmp_path, monkeypatch
 
 def test_sdk_uses_strict_agent_schema_for_curator_and_editor():
     pytest.importorskip("agents")
-    from radar.editorial.curate import CuratorSelection, EditorStories
+    from radar.editorial.curate import ChiefDaily, EditorStories
 
-    for output_type in (CuratorSelection, EditorStories):
+    for output_type in (ChiefDaily, EditorStories):
         wire_schema = sdk._editorial_output_schema(output_type).json_schema()
         # Pydantic emits nested oneOf for Editorial's discriminated content union.
         # The SDK and local sanitizer rewrite it to the Structured Outputs supported
@@ -202,7 +202,8 @@ def test_role_model_is_sent_and_used_for_settlement(tmp_path, monkeypatch):
     evaluator.config.models["chief"] = "chief-model"
     evaluator.config.prices["chief-model"] = TokenPrice(input=3, output=5)
 
-    def run(*args, model):
+    def run(*args, model, max_output_tokens):
+        assert max_output_tokens == sdk.CHIEF_MAX_OUTPUT_TOKENS
         assert model == "chief-model"
         return _result()
 

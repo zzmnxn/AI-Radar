@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { EditorialNotes, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
@@ -107,9 +107,12 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
         <span>마지막 성공 {success}</span>
       </p>}
       {waiting ? <TodayLoading date={published?.date} />
-        : hasPager ? <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
+        : hasPager ? <>
+          <EditorialNotes feed={feed} cards={briefing.cards} />
+          <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
+        </>
         : fallback ? <>
-          <p className="notice" role="status">편집본 갱신 지연 · 원본 리서치로 표시
+          <p className="notice" role="status">자동 순서 · 편집본 갱신 지연
             <button type="button" onClick={retryEditorial}>편집본 다시 시도</button>
           </p>
           <TodayStories key={`research:${briefing.run_id}`} date={briefing.date}

@@ -7,7 +7,7 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let TodayStories: any;
+let TodayStories: any, EditorialNotes: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 let buildFallbackStories: any, buildFeedStories: any;
@@ -19,7 +19,7 @@ before(async () => {
   });
   ({ Explore } = await server.ssrLoadModule("/src/explore-page.tsx"));
   ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
-  ({ TodayStories } = await server.ssrLoadModule("/src/today-stories.tsx"));
+  ({ TodayStories, EditorialNotes } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
@@ -283,8 +283,11 @@ test("buildFallbackStories caps to 5 unique-event cards sorted by tier and score
   assert.ok(!fallback.some((story: any) => story.card.card_id === "id_5"));
 
   const feed = {
+    tiers: { must: "worth_trying" },
     stories: [{
       story_id: "s1",
+      why_source: "chief",
+      why_reason: "개발 환경에 바로 적용할 수 있어요.",
       headline: "헤드라인",
       hook: "훅",
       primary_card_id: "must",
@@ -297,4 +300,17 @@ test("buildFallbackStories caps to 5 unique-event cards sorted by tier and score
   const paired = buildFeedStories(feed, v2, { items: [{ ...technology, coverage_relation: "rediscovery", coverage_count: 2, representative_card_id: "must" }] });
   assert.equal(paired?.length, 1);
   assert.equal(paired?.[0].tech?.relation, "rediscovery");
+  assert.equal(paired?.[0].card.tier, "worth_trying");
+  assert.match(html(TodayStories, { date: v2.date, fingerprint: "chief", stories: paired }), /왜 골랐나요 · AI 판단/);
+});
+
+test("Editorial notes label actions and explain automatic ordering", () => {
+  const cards = v2.cards;
+  const action = html(EditorialNotes, {
+    feed: { action_needed: [{ card_id: cards[0].card_id, action: "설정을 확인하세요." }] },
+    cards,
+  });
+  assert.match(action, /조치 필요 · AI 판단/);
+  assert.match(action, /설정을 확인하세요/);
+  assert.match(html(EditorialNotes, { feed: { fallback: true, fallback_reason: "budget" }, cards }), /자동 순서 · 예산 또는 호출 상한 도달/);
 });

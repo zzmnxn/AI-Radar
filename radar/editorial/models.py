@@ -24,6 +24,7 @@ from ..models import (
     Plain,
     PublishedSnapshot,
     ResearchCard,
+    Tier,
     load_briefing,
 )
 
@@ -107,6 +108,14 @@ class EditorialComparisonContentV1(Contract):
     rows: list[EditorialComparisonRowV1] = Field(min_length=1, max_length=5)
 
 
+ShortEditorialText = Annotated[str, Field(min_length=1, max_length=200), Plain]
+
+
+class EditorialActionV1(Contract):
+    card_id: EditorialId
+    action: ShortEditorialText
+
+
 class EditorialStoryV1(Contract):
     story_id: EditorialId
     technology_id: TechnologyId
@@ -121,6 +130,8 @@ class EditorialStoryV1(Contract):
         Field(discriminator="type"),
     ]
     related_card_ids: EditorialIds = Field(max_length=3)
+    why_source: Literal["chief", "rule"] | None = None
+    why_reason: ShortEditorialText | None = None
 
     @model_validator(mode="after")
     def primary_card_is_a_source(self):
@@ -155,6 +166,12 @@ class EditorialFeedV1(Contract):
         max_length=5, json_schema_extra={"uniqueItems": True}
     )
     dropped_count: int = Field(ge=0)
+    tiers: dict[str, Tier] | None = None
+    action_needed: list[EditorialActionV1] | None = None
+    fallback: bool | None = None
+    fallback_reason: (
+        Literal["price_unknown", "budget", "schema", "call_failed"] | None
+    ) = None
 
     @field_validator("stories")
     @classmethod
@@ -220,6 +237,7 @@ class EditorialArchiveItemV1(Contract):
     summary: Body | None = None
     coverage_relation: CoverageRelation | None = None
     detail_key: DetailKey
+    tier: Tier | None = None
 
 
 class EditorialArchiveV1(Contract):
@@ -421,6 +439,11 @@ def validate_editorial(
             or feed.editorial_run_id != manifest.editorial_run_id
         ):
             raise ValueError(f"source_mismatch file={path}")
+        _check_cards(
+            {card.card_id: card for card in briefing.cards},
+            [*(feed.tiers or {}), *(item.card_id for item in feed.action_needed or [])],
+            path,
+        )
         for story in feed.stories:
             _check_cards(cards, story.source_card_ids + story.related_card_ids, path)
             _check_claims(cards, story.source_card_ids, story.claim_ids(), path)

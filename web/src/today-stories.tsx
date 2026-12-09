@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Blocks } from "./blocks/blocks";
 import { Explanation, issueNumber, Text } from "./briefing";
 import type { DeckStory } from "./lib/stories";
-import type { CardClaim, EditorialStoryV1, ResearchCard } from "./lib/types.gen";
+import type { CardClaim, EditorialFeedV1, EditorialStoryV1, ResearchCard } from "./lib/types.gen";
 
 export type TodayStory = DeckStory & {
   actions?: ReactNode;
@@ -111,6 +111,31 @@ export function TodayLoading({ date, archived = false }: { date?: string; archiv
       </div>
     </section>
   );
+}
+
+const fallbackReasons = {
+  price_unknown: "모델 단가 누락",
+  budget: "예산 또는 호출 상한 도달",
+  schema: "편집 결과 형식 오류",
+  call_failed: "편집장 호출 실패",
+};
+
+export function EditorialNotes({ feed, cards }: { feed: EditorialFeedV1 | null; cards: ResearchCard[] }) {
+  if (!feed) return null;
+  const titles = new Map(cards.map((card) => [card.card_id, card.title_ko]));
+  return <>
+    {feed.fallback && <p className="notice" role="status">
+      자동 순서{feed.fallback_reason && ` · ${fallbackReasons[feed.fallback_reason]}`}
+    </p>}
+    {!!feed.action_needed?.length && <section className="notice" aria-label="조치 필요">
+      <strong>조치 필요 · AI 판단</strong>
+      <ul>
+        {feed.action_needed.map(({ card_id, action }) => <li key={card_id}>
+          {titles.get(card_id)} · {action}
+        </li>)}
+      </ul>
+    </section>}
+  </>;
 }
 
 export function TodayStories({
@@ -319,6 +344,13 @@ export function TodayStories({
                   </div>
                 )}
 
+                {story.whyReason && (
+                  <div className="qa-block">
+                    <span className="qa-label">왜 골랐나요 · AI 판단</span>
+                    <p>{story.whyReason}</p>
+                  </div>
+                )}
+
                 <StoryBody story={story} onCite={toggleCite} />
 
                 {primaryBlock && (
@@ -441,8 +473,7 @@ export function TodayStories({
                 )}
 
                 <details className="why-picked">
-                  <summary>왜 골랐나요</summary>
-                  <p>AI 판단 아님 · 브리핑에 기록된 분류·등급·점수·관심 적합도·검증 상태를 표시합니다.</p>
+                  <summary>{story.whyReason ? "편집에 참고한 정보" : "왜 골랐나요"}</summary>
                   <p>
                     {story.card.category} · {tiers[story.card.tier]} · {story.card.score}점 ·{" "}
                     {story.card.interest_fit ?? "관심 적합도 기록 없음"} · {verifLabels[story.card.verification]}

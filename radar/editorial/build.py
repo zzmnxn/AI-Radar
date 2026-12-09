@@ -85,7 +85,7 @@ def _supported_what(card):
     )
 
 
-def _details(stage, briefings, identity):
+def _details(stage, briefings, identity, tiers):
     coverage = defaultdict(dict)
     relations = defaultdict(list)
     for briefing in briefings:
@@ -158,6 +158,9 @@ def _details(stage, briefings, identity):
                 summary=summary.text if summary else None,
                 coverage_relation=by_source.get(card.card_id, "first_coverage"),
                 detail_key=slug,
+                tier=tiers.get(card.card_id, card.tier)
+                if isinstance(card, ResearchCard)
+                else None,
             )
         )
     archive = EditorialArchiveV1(
@@ -192,11 +195,45 @@ def _stories(briefing, identity):
                 why=_text(card.why),
                 content=EditorialStoryContentV1(type="story", paragraphs=[what]),
                 related_card_ids=[],
+                why_source="rule",
             )
         )
         if len(stories) == 5:
             break
     return stories
+
+
+def _carry_prior_feeds(data, stage, research, day):
+    """Keep past editions only while their Research source bytes still match."""
+    try:
+        manifest = EditorialManifestV1.model_validate_json(
+            (data / EDITORIAL_MANIFEST).read_bytes()
+        )
+    except (ValueError, OSError):
+        return {}
+
+    tiers = {}
+    for key, digest in manifest.files.items():
+        if not key.startswith("editorial/feeds/"):
+            continue
+        try:
+            raw = (data / key).read_bytes()
+            if sha256(raw).hexdigest() != digest:
+                continue
+            feed = EditorialFeedV1.model_validate_json(raw)
+        except (ValueError, OSError):
+            continue
+        if (
+            feed.date >= day
+            or key != f"editorial/feeds/{feed.date}.json"
+            or research.files.get(f"briefings/{feed.date}.json") != feed.source_sha256
+        ):
+            continue
+        target = stage / key
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+        tiers.update(feed.tiers or {})
+    return tiers
 
 
 def publish_editorial(data, day, research_run_id, *, preview, config):
@@ -228,7 +265,9 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
             prior_aliases=prior_aliases,
             **({"max_lookups": 0} if preview else {}),
         )
-        _details(stage, briefings, identity)
+        _details(
+            stage, briefings, identity, _carry_prior_feeds(data, stage, research, day)
+        )
         latest = briefings[-1]
         now = datetime.now(timezone.utc)
         source = f"briefings/{day}.json"
@@ -243,6 +282,12 @@ def publish_editorial(data, day, research_run_id, *, preview, config):
             generated_at=now,
             stories=_stories(latest, identity),
             dropped_count=0,
+            fallback=True,
+            tiers={
+                card.card_id: card.tier
+                for card in latest.cards
+                if isinstance(card, ResearchCard)
+            },
             **source_fields,
         )
         write_json_atomic(

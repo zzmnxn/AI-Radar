@@ -147,7 +147,7 @@ def test_verified_identity_survives_unavailable_crosslinks(tmp_path, briefings, 
     from radar.storage import write_json_atomic
 
     before = build_identity_index(briefings, fetch=fetch)
-    _details(tmp_path, briefings, before)
+    _details(tmp_path, briefings, before, {})
     manifest = json.loads((FIXTURE / "editorial/manifest.json").read_bytes())
     manifest["files"].update(
         {
@@ -180,6 +180,6 @@ def test_community_claim_is_not_used_as_public_summary(tmp_path, briefings):
         }
     )
     day = current.model_copy(update={"cards": [community]})
-    _details(tmp_path, [day], build_identity_index([day], max_lookups=0))
+    _details(tmp_path, [day], build_identity_index([day], max_lookups=0), {})
     archive = json.loads((tmp_path / "editorial/archive.json").read_bytes())
     assert archive["items"][0]["summary"] is None

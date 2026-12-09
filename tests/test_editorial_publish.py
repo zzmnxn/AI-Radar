@@ -262,3 +262,22 @@ def test_history_changes_rebuild_an_unchanged_latest_briefing(tmp_path):
         for row in archive["items"]
     )
     assert cli(tmp_path, "validate-data", "--strict").returncode == 0
+
+
+def test_baseline_feed_marks_fallback_and_survives_next_run(tmp_path):
+    first = cli(tmp_path, "run", "--no-llm", "--date", "2026-12-07")
+    assert first.returncode == 0, first.stderr
+    key = "editorial/feeds/2026-12-07.json"
+    old = (tmp_path / key).read_bytes()
+    feed = json.loads(old)
+    assert feed["fallback"] is True
+    assert feed["tiers"] and feed["stories"]
+    assert all(story["why_source"] == "rule" for story in feed["stories"])
+
+    second = cli(tmp_path, "run", "--no-llm", "--date", "2026-12-08")
+    assert second.returncode == 0, second.stderr
+    assert (tmp_path / key).read_bytes() == old
+    manifest = json.loads((tmp_path / "editorial/manifest.json").read_bytes())
+    assert key in manifest["files"]
+    assert manifest["published_date"] == "2026-12-08"
+    assert cli(tmp_path, "validate-data", "--strict").returncode == 0

@@ -21,6 +21,7 @@ export type DeckStory = {
   hook?: string;
   what: string;
   why?: string;
+  whyReason?: string;
   card: ResearchCard;
   content?: EditorialStoryV1["content"];
   tech?: StoryRelation;
@@ -63,7 +64,8 @@ export function buildFeedStories(
       hook: story.hook,
       what: story.what.text,
       why: story.why?.text,
-      card,
+      card: { ...card, tier: feed.tiers?.[card.card_id] ?? card.tier },
+      whyReason: story.why_source === "chief" ? story.why_reason ?? undefined : undefined,
       content: story.content,
       tech: relationFrom(item, card),
     });
