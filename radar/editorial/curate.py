@@ -153,13 +153,28 @@ def _candidates(cards, lookup):
 
 
 def _fit_input(candidates, instructions, count, limit):
-    """Shorten the longest fields until the curator call fits its input limit."""
-    for name, size in (("why", 0), ("what", 80), ("what", 0)):
-        if count(instructions, {"candidates": candidates}) <= limit:
-            break
+    """Fit the chief call into its input limit.
+
+    Long fields are shortened first, keeping the start of `what`. If that is not
+    enough, the lowest formula scores are left out; those cards keep their
+    provisional Research tier because the chief never sees them.
+    """
+
+    def fits(rows):
+        return count(instructions, {"candidates": rows}) <= limit
+
+    for name, size in (("why", 0), ("what", 80)):
+        if fits(candidates):
+            return candidates
         for row in candidates:
             row[name] = row[name][:size]
-    return candidates
+    kept = list(candidates)
+    lowest = sorted(kept, key=lambda row: (row.get("score", 0), row.get("card_id", "")))
+    for row in lowest:
+        if fits(kept):
+            break
+        kept.remove(row)
+    return kept
 
 
 def _story_error(story, card, cards, technology):
@@ -340,6 +355,7 @@ def _run_shadow(
 
     tiers = actions = None
     picks, overrides = {}, []
+    trimmed = 0
     if recorded is not None:
         responses = RecordedResponses.model_validate_json(raw)
         ranked = responses.curator.ranked_card_ids
@@ -357,7 +373,11 @@ def _run_shadow(
         )
         if "curator" in progress:
             selection = ChiefDaily.model_validate(progress["curator"])
+            trimmed = progress.get("chief_trimmed", 0)
         elif candidates:
+            trimmed = len(eligible) - len(candidates)
+            if trimmed:
+                print(f"chief_trimmed {trimmed}", file=sys.stderr)
             selection = call_agent(
                 evaluator,
                 "curator",
@@ -378,6 +398,7 @@ def _run_shadow(
         ]
         progress.pop("curator_error", None)
         progress["curator"] = selection.model_dump(mode="json")
+        progress["chief_trimmed"] = trimmed
         checkpoint()
     if set(ranked) - {card.card_id for card in today}:
         raise ValueError("Curator selected a card outside the target briefing")
@@ -536,6 +557,7 @@ def _run_shadow(
             "retryable": any(row["code"] in RETRYABLE for row in dropped),
             "dropped": dropped,
             "chief_overrides": overrides,
+            "chief_trimmed": trimmed,
             "feed": feed.model_dump(mode="json"),
         },
     )
