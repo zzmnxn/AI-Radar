@@ -2,7 +2,7 @@ import json
 from datetime import datetime, timezone
 from decimal import Decimal
 
-from radar.llm import ModelConfig, OpenAIEvaluator
+from radar.llm import ModelConfig, OpenAIEvaluator, TokenPrice
 
 NOW = datetime(2026, 11, 18, tzinfo=timezone.utc)
 
@@ -94,3 +94,79 @@ def test_headline_is_capped_at_30_characters():
     with pytest.raises(ValidationError):
         Headline(headline_ko="가" * 31)
     assert "30자" in Path("prompts/headline.md").read_text(encoding="utf-8")
+
+
+def test_role_model_falls_back_to_radar_model(tmp_path):
+    assert _adapter(tmp_path, None).config.model_for("chief") == "configured-model"
+
+
+def test_role_model_uses_config(tmp_path):
+    sent = []
+    evaluator = _adapter(
+        tmp_path,
+        lambda payload, _: (
+            sent.append(payload) or _respond('{"verdicts":[]}')(None, None)
+        ),
+    )
+    evaluator.config.models["judge"] = "judge-model"
+    evaluator.config.prices["judge-model"] = TokenPrice(input=2, output=3)
+    assert evaluator.judge([]) == []
+    assert sent[0]["model"] == "judge-model"
+    assert evaluator.budget_state().estimated_usd == Decimal("0.00005")
+
+
+def test_unknown_price_raises_before_call(tmp_path):
+    import pytest
+
+    from radar.llm import ModelError
+
+    evaluator = _adapter(tmp_path, lambda *_: pytest.fail("unpriced request"))
+    evaluator.config.models["judge"] = "unpriced"
+    with pytest.raises(ModelError, match="price_unknown"):
+        evaluator.judge([])
+    assert evaluator.budget_state().calls == 0
+
+
+def test_lane_caps_block_weekly_after_three(tmp_path):
+    from datetime import timedelta
+
+    evaluator = _adapter(tmp_path, None)
+    for _ in range(3):
+        assert evaluator.reserve_editorial(1, 1, lane="weekly") is not None
+    tomorrow = OpenAIEvaluator(
+        evaluator.config, "fake-key", tmp_path, NOW + timedelta(days=1)
+    )
+    assert tomorrow.reserve_editorial(1, 1, lane="weekly") is None
+    assert tomorrow.reserve_editorial(1, 1) is not None
+
+
+def test_budget_state_reads_old_file(tmp_path):
+    evaluator = _adapter(tmp_path, None)
+    evaluator.path.parent.mkdir()
+    evaluator.path.write_text(json.dumps({"date": evaluator.day, "editorial_calls": 4}))
+    state = evaluator.budget_state()
+    assert (state.editorial_calls, state.weekly_calls, state.monthly_calls) == (4, 0, 0)
+
+
+def test_lane_caps_reset_on_week_and_month_boundaries(tmp_path):
+    from datetime import UTC
+
+    def evaluator(year, month, day):
+        config = _adapter(tmp_path, None).config
+        return OpenAIEvaluator(
+            config, "fake-key", tmp_path, datetime(year, month, day, tzinfo=UTC)
+        )
+
+    sunday = evaluator(2026, 11, 29)
+    for _ in range(3):
+        assert sunday.reserve_editorial(1, 1, lane="weekly") is not None
+    for _ in range(2):
+        assert sunday.reserve_editorial(1, 1, lane="monthly") is not None
+
+    monday = evaluator(2026, 11, 30)
+    assert monday.reserve_editorial(1, 1, lane="monthly") is None
+    assert monday.reserve_editorial(1, 1, lane="weekly") is not None
+
+    december = evaluator(2026, 12, 1)
+    assert december.budget_state().weekly_calls == 1
+    assert december.reserve_editorial(1, 1, lane="monthly") is not None

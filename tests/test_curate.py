@@ -157,7 +157,7 @@ def test_live_shadow_reuses_validated_feed_without_calls(
     before = (data / "editorial/manifest.json").read_bytes()
     calls = []
     evaluator = SimpleNamespace(
-        config=SimpleNamespace(model="test-model"),
+        config=SimpleNamespace(model_for=lambda _: "test-model"),
         budget_state=lambda: SimpleNamespace(
             calls=len(calls), estimated_usd=Decimal("0.01") * len(calls)
         ),
@@ -252,7 +252,7 @@ def test_agent_publication_timeout_keeps_baseline_and_research(shadow, monkeypat
     data, recorded, destination = shadow
     selection = json.loads(recorded.read_bytes())["curator"]
     evaluator = SimpleNamespace(
-        config=SimpleNamespace(model="test-model"),
+        config=SimpleNamespace(model_for=lambda _: "test-model"),
         budget_state=lambda: SimpleNamespace(calls=0, estimated_usd=0),
         last_failure="timeout",
     )

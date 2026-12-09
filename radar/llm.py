@@ -1,10 +1,12 @@
 import http.client
 import json
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Literal
 from zoneinfo import ZoneInfo
 
+import yaml
 from pydantic import Field, ValidationError
 
 from .models import Contract, Count, Usage
@@ -27,9 +29,25 @@ TOKEN_UNIT = Decimal(1_000_000)
 
 
 Failure = Literal[
-    "budget", "api_error", "fetch_transient", "fetch_permanent", "schema_error"
+    "budget",
+    "api_error",
+    "fetch_transient",
+    "fetch_permanent",
+    "schema_error",
+    "price_unknown",
 ]
 Support = Literal["supported", "partial", "unsupported", "nei"]
+
+
+class TokenPrice(Contract):
+    input: Decimal = Field(ge=0, allow_inf_nan=False)
+    output: Decimal = Field(ge=0, allow_inf_nan=False)
+
+
+class EditorialCaps(Contract):
+    daily: Count = 7
+    weekly: Count = 3
+    monthly: Count = 2
 
 
 class ModelConfig(Contract):
@@ -39,6 +57,27 @@ class ModelConfig(Contract):
     output_usd_per_million: Decimal = Field(gt=0, allow_inf_nan=False)
     max_calls: int = Field(default=101, ge=1, le=500)
     max_input_tokens: int = Field(default=20_000, ge=1)
+
+    models: dict[str, str | None] = Field(default_factory=dict)
+    prices: dict[str, TokenPrice] = Field(default_factory=dict)
+    editorial_caps: EditorialCaps = Field(default_factory=EditorialCaps)
+
+    def model_for(self, role: str) -> str:
+        return self.models.get(role) or self.model
+
+    @classmethod
+    def from_pipeline(cls, directory: Path, **values):
+        config = yaml.safe_load(
+            (directory / "pipeline.yaml").read_text(encoding="utf-8")
+        )
+        values.update(
+            {
+                key: config[key]
+                for key in ("models", "prices", "editorial_caps")
+                if key in config
+            }
+        )
+        return cls(**values)
 
 
 class Judgment(Contract):
@@ -68,9 +107,10 @@ class Headline(Contract):
 class BudgetState(Contract):
     date: str
     calls: Count = 0
-    # Editorial calls use the same daily ledger as Research.  Keeping their count
-    # separately makes the fixed Editorial ceiling survive process restarts.
+    # Lane counters survive restarts and reset on their respective KST boundaries.
     editorial_calls: Count = 0
+    weekly_calls: Count = 0
+    monthly_calls: Count = 0
     estimated_usd: Decimal = Field(default=Decimal(0), ge=0, allow_inf_nan=False)
     input_tokens: Count = 0
     output_tokens: Count = 0
@@ -186,46 +226,83 @@ class OpenAIEvaluator:
                 return state
             if state.date > self.day:
                 raise ValueError("Budget date is newer than the current KST date")
+            previous = date.fromisoformat(state.date)
+            current = date.fromisoformat(self.day)
+            return BudgetState(
+                date=self.day,
+                weekly_calls=state.weekly_calls
+                if previous.isocalendar()[:2] == current.isocalendar()[:2]
+                else 0,
+                monthly_calls=state.monthly_calls
+                if state.date[:7] == self.day[:7]
+                else 0,
+            )
         return BudgetState(date=self.day)
 
-    def _cost(self, input_tokens, output_tokens):
+    def _cost(self, input_tokens, output_tokens, *, model):
+        if price := self.config.prices.get(model):
+            return (
+                input_tokens * price.input + output_tokens * price.output
+            ) / TOKEN_UNIT
+        if model != self.config.model:
+            self.last_failure = "price_unknown"
+            self.last_error = "price_unknown"
+            raise ModelError("price_unknown", "price_unknown")
         return (
             input_tokens * self.config.input_usd_per_million
             + output_tokens * self.config.output_usd_per_million
         ) / TOKEN_UNIT
 
-    def reserve_editorial(self, input_tokens, output_tokens, *, max_calls):
+    def reserve_editorial(
+        self, input_tokens, output_tokens, *, lane="daily", model=None
+    ):
         """Reserve one bounded Editorial SDK call in the shared daily ledger.
 
         The reservation is deliberately retained when a provider fails before it
         reports usage.  This matches Research's conservative accounting and keeps
-        the seven-call guard effective for the remainder of the run.
+        the lane cap effective across retries.
         """
         if any(
             type(value) is not int or value < 0
-            for value in (input_tokens, output_tokens, max_calls)
+            for value in (input_tokens, output_tokens)
         ):
             raise ValueError("editorial budget values must be non-negative integers")
         self.last_budget_block = False
         self.last_failure = None
         budget = self.budget_state()
-        reservation = self._cost(input_tokens, output_tokens)
+        counter = {
+            "daily": "editorial_calls",
+            "weekly": "weekly_calls",
+            "monthly": "monthly_calls",
+        }[lane]
+        lane_calls = getattr(budget, counter)
+        max_calls = getattr(self.config.editorial_caps, lane)
+        reservation = self._cost(
+            input_tokens, output_tokens, model=model or self.config.model
+        )
         if (
             budget.calls + 1 > self.config.max_calls
-            or budget.editorial_calls + 1 > max_calls
+            or lane_calls + 1 > max_calls
             or budget.estimated_usd + reservation > self.config.daily_budget_usd
         ):
             self.last_budget_block = True
             self.last_failure = "budget"
             return None
         budget.calls += 1
-        budget.editorial_calls += 1
+        setattr(budget, counter, lane_calls + 1)
         budget.estimated_usd += reservation
         write_json_atomic(self.path, budget.model_dump(mode="json"))
         return reservation
 
     def finish_editorial(
-        self, reservation, role, *, input_tokens=None, output_tokens=None
+        self,
+        reservation,
+        role,
+        *,
+        model,
+        lane="daily",
+        input_tokens=None,
+        output_tokens=None,
     ):
         """Record reported SDK usage, retaining the reservation when it is absent."""
         if (input_tokens is not None or output_tokens is not None) and any(
@@ -238,13 +315,14 @@ class OpenAIEvaluator:
         used_input = used_output = 0
         if input_tokens is not None and output_tokens is not None:
             used_input, used_output = input_tokens, output_tokens
-            cost = self._cost(used_input, used_output)
+            cost = self._cost(used_input, used_output, model=model)
             budget.input_tokens += used_input
             budget.output_tokens += used_output
             budget.estimated_usd += cost - reservation
             self.last_usage = Usage(input_tokens=used_input, output_tokens=used_output)
+        stage = f"editorial_{role}" if lane == "daily" else f"editorial_{lane}_{role}"
         totals = self.usage_by_stage.setdefault(
-            f"editorial_{role}",
+            stage,
             {"calls": 0, "input_tokens": 0, "output_tokens": 0, "cost_usd": Decimal(0)},
         )
         totals["calls"] += 1
@@ -380,8 +458,9 @@ class OpenAIEvaluator:
         self.last_error = None
         self.last_budget_block = False
         self.last_failure = None
+        model = self.config.model_for(stage)
         payload = {
-            "model": self.config.model,
+            "model": model,
             "store": False,
             "instructions": prompt,
             "input": body,
@@ -401,18 +480,26 @@ class OpenAIEvaluator:
             self.last_failure = "schema_error"
             self.last_error = f"input_too_large:{input_estimate}"
             return None
-        estimate = self._cost(input_estimate, max_output_tokens)
-        headline = self._cost(HEADLINE_INPUT_TOKENS, HEADLINE_OUTPUT_TOKENS)
-        judgment = self._cost(self.config.max_input_tokens, JUDGE_OUTPUT_TOKENS)
-        reserve = (0 if is_headline else headline) + (
-            judgment if reserve_judgment else 0
-        )
-        if reserve_analysis:
-            reserve += self.candidate_budget()[1]
         if self.eval_budget:
             # UTF-8 byte length bounds input tokens conservatively for evaluation.
-            estimate = self._cost(size + 1024, max_output_tokens)
-            reserve = 0
+            input_estimate = size + 1024
+        estimate = self._cost(input_estimate, max_output_tokens, model=model)
+        reserve = 0
+        if not self.eval_budget:
+            if not is_headline:
+                reserve += self._cost(
+                    HEADLINE_INPUT_TOKENS,
+                    HEADLINE_OUTPUT_TOKENS,
+                    model=self.config.model_for("headline"),
+                )
+            if reserve_judgment:
+                reserve += self._cost(
+                    self.config.max_input_tokens,
+                    JUDGE_OUTPUT_TOKENS,
+                    model=self.config.model_for("judge"),
+                )
+            if reserve_analysis:
+                reserve += self.candidate_budget()[1]
         reservation = estimate + reserve
         budget = self.budget_state()
         if (
@@ -444,7 +531,7 @@ class OpenAIEvaluator:
             )
             budget.input_tokens += input_tokens
             budget.output_tokens += output_tokens
-            cost = self._cost(input_tokens, output_tokens)
+            cost = self._cost(input_tokens, output_tokens, model=model)
             if response.get("status") != "completed":
                 raise ModelError("incomplete response", "schema_error")
             outputs = [

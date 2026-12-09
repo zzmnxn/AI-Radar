@@ -200,7 +200,7 @@ def _run_command(arguments, data):
                     }
                     if limit := os.environ.get("RADAR_MAX_CALLS"):
                         values["max_calls"] = limit
-                    config = ModelConfig(**values)
+                    config = ModelConfig.from_pipeline(arguments.merge_config, **values)
                     settings = load_research_settings(arguments.merge_config)
                     evaluator = OpenAIEvaluator(
                         config, os.environ["OPENAI_API_KEY"], data, started
@@ -411,7 +411,7 @@ def main() -> None:
             if limit := os.environ.get("RADAR_MAX_CALLS"):
                 settings["max_calls"] = limit
             return OpenAIEvaluator(
-                ModelConfig(**settings),
+                ModelConfig.from_pipeline(arguments.merge_config, **settings),
                 os.environ["OPENAI_API_KEY"],
                 data,
                 datetime.now(KST),

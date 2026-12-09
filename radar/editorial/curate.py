@@ -181,7 +181,8 @@ def _run_shadow(
             [
                 curator,
                 editor,
-                evaluator.config.model,
+                evaluator.config.model_for("chief"),
+                evaluator.config.model_for("editor"),
                 CuratorSelection.model_json_schema(),
                 EditorStories.model_json_schema(),
             ]

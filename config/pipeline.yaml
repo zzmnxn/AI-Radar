@@ -126,3 +126,10 @@ research:
     - blog.pragmaticengineer.com
     - jvns.ca
     - danluu.com
+
+# Role overrides use RADAR_MODEL when unset.
+models:
+  chief: null
+  editor: null
+prices: {}
+editorial_caps: {daily: 7, weekly: 3, monthly: 2}

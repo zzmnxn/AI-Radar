@@ -322,7 +322,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-09</span>
-    <span>마지막 반영: 게재 기준 세 갈래(신뢰·목록 밖·탈락), Curator가 내용·반응·취향으로 Today 선정, 수집 프롬프트 v3.5</span>
+    <span>마지막 반영: 역할별 모델·단가 설정과 Editorial 레인별 호출 상한</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -585,7 +585,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/editorial/curate.py</code> · <code>radar/editorial/sdk.py</code> · <code>prompts/editorial/</code> · <code>radar/__main__.py</code> · <code>tests/fixtures/editorial/recorded/</code></p>
     <p><code>python -m radar run --editorial-shadow --recorded-editorial 파일</code>은 발행된 Research와 Editorial을 검증한 뒤 녹화된 Curator 순위와 Editor 응답을 읽는다. 최대 다섯 장의 후보를 확인하고, 확인된 Claim ID가 맞지 않거나 구조·카드 참조가 잘못된 스토리를 제외한다. 제외한 수만큼 다음 후보를 한 번만 확인한다. 비교는 원본 카드의 <code>update_of</code> 쌍에서 이전과 이번 근거를 각각 확인한다.</p>
     <p>녹화 파일 없이 실행하면 Curator가 확인된 근거와 기술 ID가 있는 후보를 고른다. Curator는 제목·점수·등급 외에 <code>what</code>·<code>why</code> 첫 문장, 출처 도메인, 신뢰 여부, star·Hacker News 점수, 찾은 에이전트 수를 받고, 입력이 12,000토큰을 넘으면 문장을 줄인다. <code>prompts/editorial/curator.md</code>의 독자 취향과 순서(써볼 새 도구와 독자 도구의 조치할 문제를 앞에, 다른 제품의 보안 문제는 제외)로 직접 판단하며 종류별 개수나 최소 개수는 없다. 화면에는 앞의 5개까지 쓰고 고른 이유는 실행 로그에만 남긴다. Editor는 후보와 관련 카드의 공개 Claim으로 스토리를 작성한다. 모델·SDK 버전·프롬프트·출력 계약·입력 이력이 실행 지문에 들어간다. SDK 추적은 꺼져 있다. 실시간 실행은 <code>out/editorial-shadow/YYYY-MM-DD.live-progress.json</code>에 완료한 응답을 남기고, 예산·요청 제한·시간 초과 등으로 재시도할 때 완료한 호출을 재사용한다.</p>
-    <p>실시간 호출은 Research와 같은 KST 예산 장부를 사용한다. 호출 전에 비용과 횟수를 예약하며 Editorial은 하루 총 7회까지 허용한다. 사용량을 받으면 실제 토큰으로 정산한다.</p>
+    <p>실시간 호출은 Research와 같은 KST 예산 장부를 사용한다. 호출 전에 비용과 횟수를 예약한다. 오늘 Curator와 Editor는 합쳐서 하루 7회까지 호출한다. 예산 장부는 주간 호출 3회와 월간 호출 2회의 상한도 지원한다. 사용량을 받으면 호출 모델의 실제 토큰으로 정산한다.</p>
     <p>결과와 제외 사유는 <code>out/editorial-shadow/YYYY-MM-DD.json</code>에 쓴다. 원본 이력, 공개 Editorial 매니페스트, 녹화 응답이 같으면 기존 결과를 재사용한다. 녹화 모드의 모델 호출은 0회이며, 공개 데이터와 Pages 빌드에는 shadow 출력이 들어가지 않는다.</p>
   </article>
 </section>
@@ -611,7 +611,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>Editorial 교차 링크 조회</td><td><code>radar/editorial/identity.py</code></td><td>인덱스 생성당 최대 60회, URL별 응답 재사용</td></tr>
       <tr><td>카드 분류</td><td><code>radar/models.py</code> <code>CATEGORIES</code>, <code>prompts/synthesize.md</code>, <code>web/src/lib/radar.ts</code></td><td>관심 12개 + 보안·운영 + 기타</td></tr>
       <tr><td>모델·예산</td><td>Actions 변수 <code>RADAR_*</code></td><td>gpt-5.4-mini, $1.00, 250회</td></tr>
-      <tr><td>Editorial 일일 호출</td><td><code>radar/editorial/sdk.py · EDITORIAL_MAX_CALLS</code></td><td>KST 하루 최대 7회, Research와 총비용·총호출 한도 공유</td></tr>
+      <tr><td>역할별 모델과 단가</td><td><code>config/pipeline.yaml · models, prices</code></td><td>역할 설정이 비어 있으면 RADAR_MODEL을 쓴다. 기본 모델은 환경 변수 단가를 쓸 수 있다. 다른 모델에는 100만 토큰당 입력·출력 단가가 필요하며, 단가 누락 시 호출을 막는다.</td></tr>
+      <tr><td>Editorial 호출 상한</td><td><code>config/pipeline.yaml · editorial_caps</code></td><td>KST 하루 7회, ISO 주 3회, 달 2회. Research와 일일 총비용·총호출 한도 공유.</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>20:07, 21:37 UTC (KST 05:07, 06:37)</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
       <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>적합도×20, level×8, 합의 +10, 공식 +5, partial −10, 최저 40, must_know 75, why partial 허용, 원문 fetch 200</td></tr>

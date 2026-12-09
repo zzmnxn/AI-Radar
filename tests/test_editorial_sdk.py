@@ -46,7 +46,7 @@ def test_sdk_call_validates_output_and_uses_shared_ledger(tmp_path, monkeypatch)
     evaluator = _evaluator(tmp_path)
     calls = []
 
-    def run(*args):
+    def run(*args, **kwargs):
         calls.append(args)
         return _result()
 
@@ -72,7 +72,7 @@ def test_sdk_call_cap_is_seven_across_evaluator_restarts(tmp_path, monkeypatch):
     monkeypatch.setattr(
         sdk,
         "_run_sdk",
-        lambda *args: calls.append(args) or _result(),
+        lambda *args, **kwargs: calls.append(args) or _result(),
     )
     for _ in range(7):
         assert (
@@ -91,7 +91,7 @@ def test_sdk_call_cap_is_seven_across_evaluator_restarts(tmp_path, monkeypatch):
 
 def test_sdk_input_limit_does_not_reserve_or_call(tmp_path, monkeypatch):
     evaluator = _evaluator(tmp_path)
-    monkeypatch.setattr(sdk, "_run_sdk", lambda *_: AssertionError("called"))
+    monkeypatch.setattr(sdk, "_run_sdk", lambda *_, **kwargs: AssertionError("called"))
     assert (
         sdk.call_agent(
             evaluator,
@@ -108,7 +108,9 @@ def test_sdk_input_limit_does_not_reserve_or_call(tmp_path, monkeypatch):
 
 def test_sdk_failure_keeps_the_reserved_call(tmp_path, monkeypatch):
     evaluator = _evaluator(tmp_path)
-    monkeypatch.setattr(sdk, "_run_sdk", lambda *_: (_ for _ in ()).throw(OSError()))
+    monkeypatch.setattr(
+        sdk, "_run_sdk", lambda *_, **kwargs: (_ for _ in ()).throw(OSError())
+    )
     assert (
         sdk.call_agent(evaluator, "curator", "Choose.", {"cards": []}, Answer) is None
     )
@@ -132,7 +134,9 @@ def test_sdk_failure_codes_are_safe_for_shadow_reports(
 ):
     evaluator = _evaluator(tmp_path)
     error = type(error_name, (Exception,), {})()
-    monkeypatch.setattr(sdk, "_run_sdk", lambda *_: (_ for _ in ()).throw(error))
+    monkeypatch.setattr(
+        sdk, "_run_sdk", lambda *_, **kwargs: (_ for _ in ()).throw(error)
+    )
     assert (
         sdk.call_agent(evaluator, "curator", "Choose.", {"cards": []}, Answer) is None
     )
@@ -144,7 +148,7 @@ def test_sdk_empty_and_invalid_outputs_have_distinct_codes(tmp_path, monkeypatch
     monkeypatch.setattr(
         sdk,
         "_run_sdk",
-        lambda *_: SimpleNamespace(
+        lambda *_, **kwargs: SimpleNamespace(
             final_output=None, context_wrapper=SimpleNamespace(usage=None)
         ),
     )
@@ -157,7 +161,7 @@ def test_sdk_empty_and_invalid_outputs_have_distinct_codes(tmp_path, monkeypatch
     monkeypatch.setattr(
         sdk,
         "_run_sdk",
-        lambda *_: SimpleNamespace(
+        lambda *_, **kwargs: SimpleNamespace(
             final_output={}, context_wrapper=SimpleNamespace(usage=None)
         ),
     )
@@ -183,7 +187,34 @@ def test_sdk_uses_strict_agent_schema_for_curator_and_editor():
 
 def test_over_budget_skips_call(tmp_path, monkeypatch):
     evaluator = _evaluator(tmp_path, budget="0.003")
-    monkeypatch.setattr(sdk, "_run_sdk", lambda *_: pytest.fail("unreserved call"))
+    monkeypatch.setattr(
+        sdk, "_run_sdk", lambda *_, **kwargs: pytest.fail("unreserved call")
+    )
     assert sdk.call_agent(evaluator, "editor", "Write.", {"cards": []}, Answer) is None
     assert evaluator.last_failure == "budget"
     assert not evaluator.path.exists()
+
+
+def test_role_model_is_sent_and_used_for_settlement(tmp_path, monkeypatch):
+    from radar.llm import TokenPrice
+
+    evaluator = _evaluator(tmp_path)
+    evaluator.config.models["chief"] = "chief-model"
+    evaluator.config.prices["chief-model"] = TokenPrice(input=3, output=5)
+
+    def run(*args, model):
+        assert model == "chief-model"
+        return _result()
+
+    monkeypatch.setattr(sdk, "_run_sdk", run)
+    assert sdk.call_agent(evaluator, "curator", "Choose.", {}, Answer)
+    assert evaluator.budget_state().estimated_usd == Decimal("0.00025")
+
+
+def test_unknown_chief_price_skips_sdk(tmp_path, monkeypatch):
+    evaluator = _evaluator(tmp_path)
+    evaluator.config.models["chief"] = "unpriced"
+    monkeypatch.setattr(sdk, "_run_sdk", lambda *a, **kw: pytest.fail("unpriced call"))
+    assert sdk.call_agent(evaluator, "curator", "Choose.", {}, Answer) is None
+    assert evaluator.last_failure == "price_unknown"
+    assert evaluator.budget_state().calls == 0

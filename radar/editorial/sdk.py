@@ -3,10 +3,9 @@
 import asyncio
 import json
 
-from ..llm import BYTES_PER_TOKEN, _structured_schema
+from ..llm import BYTES_PER_TOKEN, ModelError, _structured_schema
 
 EDITORIAL_SDK_VERSION = "0.26.2"
-EDITORIAL_MAX_CALLS = 7
 EDITORIAL_MAX_INPUT_TOKENS = 12_000
 EDITORIAL_MAX_OUTPUT_TOKENS = 1_600
 EDITORIAL_TIMEOUT_SECONDS = 60.0
@@ -86,7 +85,7 @@ def _editorial_output_schema(output_type):
     return EditorialOutputSchema(output_type)
 
 
-def _run_sdk(evaluator, role, instructions, payload, output_type):
+def _run_sdk(evaluator, role, instructions, payload, output_type, *, model):
     """Run one stateless, no-tool Agents SDK invocation.
 
     This small seam is intentionally replaceable in offline tests.  It prevents
@@ -100,7 +99,7 @@ def _run_sdk(evaluator, role, instructions, payload, output_type):
             agent = Agent(
                 name=f"Radar {role.title()}",
                 instructions=instructions,
-                model=evaluator.config.model,
+                model=model,
                 output_type=_editorial_output_schema(output_type),
                 model_settings=ModelSettings(
                     max_tokens=EDITORIAL_MAX_OUTPUT_TOKENS,
@@ -121,10 +120,10 @@ def _run_sdk(evaluator, role, instructions, payload, output_type):
     return asyncio.run(run())
 
 
-def call_agent(evaluator, role, instructions, payload, output_type):
+def call_agent(evaluator, role, instructions, payload, output_type, *, lane="daily"):
     """Return a schema-validated Agent answer, or ``None`` after a bounded failure."""
-    if role not in {"curator", "editor"}:
-        raise ValueError("role must be curator or editor")
+    if role not in {"curator", "chief", "editor"}:
+        raise ValueError("role must be curator, chief, or editor")
     if not isinstance(payload, dict):
         raise TypeError("payload must be a dictionary")
     require_sdk()
@@ -133,11 +132,13 @@ def call_agent(evaluator, role, instructions, payload, output_type):
         evaluator.last_failure = "schema_error"
         evaluator.last_error = f"input_too_large:{input_tokens}"
         return None
-    reservation = evaluator.reserve_editorial(
-        input_tokens,
-        EDITORIAL_MAX_OUTPUT_TOKENS,
-        max_calls=EDITORIAL_MAX_CALLS,
-    )
+    model = evaluator.config.model_for("chief" if role == "curator" else role)
+    try:
+        reservation = evaluator.reserve_editorial(
+            input_tokens, EDITORIAL_MAX_OUTPUT_TOKENS, lane=lane, model=model
+        )
+    except ModelError:
+        return None
     if reservation is None:
         return None
     evaluator.last_usage = evaluator.last_usage.model_copy(
@@ -145,7 +146,9 @@ def call_agent(evaluator, role, instructions, payload, output_type):
     )
     input_used = output_used = None
     try:
-        result = _run_sdk(evaluator, role, instructions, payload, output_type)
+        result = _run_sdk(
+            evaluator, role, instructions, payload, output_type, model=model
+        )
         input_used, output_used = _usage(result)
         if getattr(result, "final_output", None) in (None, ""):
             evaluator.last_failure = "empty_output"
@@ -159,5 +162,10 @@ def call_agent(evaluator, role, instructions, payload, output_type):
         return None
     finally:
         evaluator.finish_editorial(
-            reservation, role, input_tokens=input_used, output_tokens=output_used
+            reservation,
+            role,
+            model=model,
+            lane=lane,
+            input_tokens=input_used,
+            output_tokens=output_used,
         )
