@@ -7,7 +7,7 @@ import { createServer, type ViteDevServer } from "vite";
 
 // Components are TSX, so they are loaded through the Vite already used to build.
 let server: ViteDevServer;
-let TodayStories: any, EditorialNotes: any, PromptDriftNotice: any;
+let TodayStories: any, EditorialNotes: any, ActionNeeded: any, PromptDriftNotice: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
 let buildFallbackStories: any, buildFeedStories: any;
@@ -19,7 +19,7 @@ before(async () => {
   });
   ({ Explore } = await server.ssrLoadModule("/src/explore-page.tsx"));
   ({ SavedPage, SavedContext } = await server.ssrLoadModule("/src/saved-page.tsx"));
-  ({ TodayStories, EditorialNotes, PromptDriftNotice } = await server.ssrLoadModule("/src/today-stories.tsx"));
+  ({ TodayStories, EditorialNotes, ActionNeeded, PromptDriftNotice } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Edition } = await server.ssrLoadModule("/src/briefing.tsx"));
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
@@ -306,13 +306,13 @@ test("buildFallbackStories caps to 5 unique-event cards sorted by tier and score
 
 test("Editorial notes label actions and explain automatic ordering", () => {
   const cards = v2.cards;
-  const action = html(EditorialNotes, {
-    feed: { action_needed: [{ card_id: cards[0].card_id, action: "설정을 확인하세요." }] },
-    cards,
-  });
+  const feed = { action_needed: [{ card_id: cards[0].card_id, action: "설정을 확인하세요." }] };
+  assert.equal(html(EditorialNotes, { feed }), "");
+  const action = html(ActionNeeded, { feed, cards });
   assert.match(action, /조치 필요 · AI 판단/);
+  assert.doesNotMatch(action, /class="notice"/);
   assert.match(action, /설정을 확인하세요/);
-  assert.match(html(EditorialNotes, { feed: { fallback: true, fallback_reason: "budget" }, cards }), /자동 순서 · 예산 또는 호출 상한 도달/);
+  assert.match(html(EditorialNotes, { feed: { fallback: true, fallback_reason: "budget" } }), /자동 순서 · 예산 또는 호출 상한 도달/);
 });
 
 test("Today warns about prompt drift and accepts manifests without the field", () => {

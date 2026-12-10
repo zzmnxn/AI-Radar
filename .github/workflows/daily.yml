@@ -26,6 +26,10 @@ on:
         description: Redeploy the last validated snapshot
         type: boolean
         default: false
+      notify:
+        description: Send the Discord notification after deploying
+        type: boolean
+        default: true
       migrate_db:
         description: Create missing tables in the observation database first
         type: boolean
@@ -215,7 +219,8 @@ jobs:
       - name: Notify Discord
         if: >-
           (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success') &&
-          (needs.pipeline.outputs.commit_sha != '' || inputs.deploy_only)
+          (needs.pipeline.outputs.commit_sha != '' || inputs.deploy_only) &&
+          (github.event_name != 'workflow_dispatch' || inputs.notify)
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

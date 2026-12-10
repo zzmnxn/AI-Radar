@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, DataMessage } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { EditorialNotes, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { ActionNeeded, EditorialNotes, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
@@ -109,8 +109,9 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
       <PromptDriftNotice run={manifest.last_run} />
       {waiting ? <TodayLoading date={published?.date} />
         : hasPager ? <>
-          <EditorialNotes feed={feed} cards={briefing.cards} />
+          <EditorialNotes feed={feed} />
           <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
+          <ActionNeeded feed={feed} cards={briefing.cards} />
         </>
         : fallback ? <>
           <p className="notice" role="status">자동 순서 · 편집본 갱신 지연

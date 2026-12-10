@@ -130,22 +130,25 @@ export function PromptDriftNotice({ run }: { run: LastRun }) {
   </p>;
 }
 
-export function EditorialNotes({ feed, cards }: { feed: EditorialFeedV1 | null; cards: ResearchCard[] }) {
-  if (!feed) return null;
+/** Top warnings are only for publishing problems; the action list sits below the stories. */
+export function EditorialNotes({ feed }: { feed: EditorialFeedV1 | null }) {
+  if (!feed?.fallback) return null;
+  return <p className="notice" role="status">
+    자동 순서{feed.fallback_reason && ` · ${fallbackReasons[feed.fallback_reason]}`}
+  </p>;
+}
+
+export function ActionNeeded({ feed, cards }: { feed: EditorialFeedV1 | null; cards: ResearchCard[] }) {
+  if (!feed?.action_needed?.length) return null;
   const titles = new Map(cards.map((card) => [card.card_id, card.title_ko]));
-  return <>
-    {feed.fallback && <p className="notice" role="status">
-      자동 순서{feed.fallback_reason && ` · ${fallbackReasons[feed.fallback_reason]}`}
-    </p>}
-    {!!feed.action_needed?.length && <section className="notice" aria-label="조치 필요">
-      <strong>조치 필요 · AI 판단</strong>
-      <ul>
-        {feed.action_needed.map(({ card_id, action }) => <li key={card_id}>
-          {titles.get(card_id)} · {action}
-        </li>)}
-      </ul>
-    </section>}
-  </>;
+  return <section className="action-needed" aria-label="조치 필요">
+    <h2>조치 필요 · AI 판단</h2>
+    <ul>
+      {feed.action_needed.map(({ card_id, action }) => <li key={card_id}>
+        <strong>{titles.get(card_id)}</strong> · {action}
+      </li>)}
+    </ul>
+  </section>;
 }
 
 export function TodayStories({

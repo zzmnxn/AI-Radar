@@ -279,6 +279,17 @@ code {
   cursor: pointer;
 }
 
+.action-needed {
+  max-width: var(--read);
+  margin: 1.5rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: .88rem;
+}
+.action-needed h2 { margin: 0 0 .5rem; font-size: .95rem; }
+.action-needed ul { margin: 0; padding-inline-start: 1.1rem; }
+.action-needed li + li { margin-top: .35rem; }
+
 /* Cover Header */
 .edition-cover {
   display: flex;
