@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_947f922c6edeb969",
+      "date": "2026-12-11",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "CloudNativePG 로그 노출 수정",
+  "first_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-11",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/cloudnative-pg/cloudnative-pg/security/advisories/GHSA-725c-v6f3-3fwv"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:cb5264d2af382360cf1e73b6c431b283#0"
+    ],
+    "text": "CloudNativePG가 monolith 가져오기 중 원본의 사용자 생성 역할 비밀번호 검증값을 로그에 남기던 문제를 수정했다."
+  },
+  "technology_id": "unresolved:card_947f922c6edeb969"
+}

@@ -1,0 +1,453 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-11",
+  "refs": {
+    "res_07f71b15973cad7f": {
+      "event_id": "res_07f71b15973cad7f",
+      "org": "openai",
+      "published_at": "2026-12-09T10:53:00+09:00",
+      "title": "Codex /diff가 하위 폴더에서도 전체 worktree 변경을 표시",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+    },
+    "res_0aa089f22183c140": {
+      "event_id": "res_0aa089f22183c140",
+      "org": "help.openai.com",
+      "published_at": null,
+      "title": "Codex Capture 플러그인: 앱 동작을 녹화·편집해 PR에 데모 영상·스크린샷 첨부",
+      "url": "https://help.openai.com/ko-kr/articles/20001731-capturing-screenshots-and-videos-in-codex"
+    },
+    "res_14a562ea2ad99c3d": {
+      "event_id": "res_14a562ea2ad99c3d",
+      "org": "news.ycombinator.com",
+      "published_at": null,
+      "title": "Frostbyte에서 작업 카드에 변경 파일과 세션 인계를 기록",
+      "url": "https://news.ycombinator.com/item?id=50802246"
+    },
+    "res_231eed85f1529940": {
+      "event_id": "res_231eed85f1529940",
+      "org": "code.claude.com",
+      "published_at": null,
+      "title": "Claude Code의 Explore·Plan 서브에이전트는 CLAUDE.md를 읽지 않는다",
+      "url": "https://code.claude.com/docs/en/sub-agents#what-loads-at-startup"
+    },
+    "res_2e90c45997302956": {
+      "event_id": "res_2e90c45997302956",
+      "org": "about.fb.com",
+      "published_at": null,
+      "title": "Meta 개인 AI 에이전트 'Muse' 한국 출시 — 국내 커머스·예약 앱 연동",
+      "url": "https://about.fb.com/ko/news/2026/12/meta-muse-launch-in-korea/"
+    },
+    "res_38ab9068717802e7": {
+      "event_id": "res_38ab9068717802e7",
+      "org": "browser-use",
+      "published_at": "2026-12-08T17:47:54Z",
+      "title": "browser-use/ui-harness",
+      "url": "https://github.com/browser-use/ui-harness"
+    },
+    "res_3d620f428b237526": {
+      "event_id": "res_3d620f428b237526",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Actions 워크플로 로그 시크릿 스캐닝 GA",
+      "url": "https://blog.github.com/changelog/2026-12-08-secret-scanning-alerts-for-github-actions-workflow-logs/"
+    },
+    "res_45034b53846a4b00": {
+      "event_id": "res_45034b53846a4b00",
+      "org": "developers.cloudflare.com",
+      "published_at": null,
+      "title": "Cloudflare Agents SDK 0.35.1: ai.decision()으로 판정 전용 모델에 타입 있는 질문 (실험적)",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-09-createai-clef-decisions/"
+    },
+    "res_5153e12871b4be8d": {
+      "event_id": "res_5153e12871b4be8d",
+      "org": "microsoft",
+      "published_at": null,
+      "title": "Microsoft, 결정을 모델에 맡기는 최소 에이전트 하네스 FreeHand 공개(알파)",
+      "url": "https://github.com/microsoft/FreeHand"
+    },
+    "res_52c06293accaf433": {
+      "event_id": "res_52c06293accaf433",
+      "org": "workspace.google.com",
+      "published_at": null,
+      "title": "Google Gemini 에이전트 전 세계 순차 출시와 전담 에이전트 'minis' 프리뷰",
+      "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace"
+    },
+    "res_56f07c29ed4cd585": {
+      "event_id": "res_56f07c29ed4cd585",
+      "org": "vulncheck.com",
+      "published_at": null,
+      "title": "context-mode 웹 수집 도구의 서버 측 요청 제한 문제",
+      "url": "https://www.vulncheck.com/advisories/context-mode-2.0.0-server-side-request-forgery-via-hex-ipv4-mapped-ipv6-address"
+    },
+    "res_583a2ef73ec50a61": {
+      "event_id": "res_583a2ef73ec50a61",
+      "org": "docs.gitlab.com",
+      "published_at": null,
+      "title": "GitLab 19.6.3·19.5.10·19.4.12: 보호 브랜치 비밀·러너 접근 권한 결함 수정",
+      "url": "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-3-released/"
+    },
+    "res_6107c8245ce1344b": {
+      "event_id": "res_6107c8245ce1344b",
+      "org": "9to5mac.com",
+      "published_at": null,
+      "title": "ChatGPT dot에 전용 이메일 주소: 받은편지함 연결 없이 메일 전달로 작업 위임",
+      "url": "https://9to5mac.com/2026/12/08/openai-rolls-out-dotmail-email-addresses-for-chatgpt-dots-heres-how-to-set-it-up/"
+    },
+    "res_7af37183edc07f00": {
+      "event_id": "res_7af37183edc07f00",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Managed Agents 커스텀 도구에 auto 권한 정책 적용(베타)",
+      "url": "https://claude.com/changelog/auto-mode-for-custom-tools"
+    },
+    "res_8813aeb3554e1320": {
+      "event_id": "res_8813aeb3554e1320",
+      "org": "zed.dev",
+      "published_at": null,
+      "title": "Zed의 Rust UI 프레임워크 GPUI가 독립 저장소로 분리 — AGENTS.md와 에이전트 스킬 포함",
+      "url": "https://zed.dev/blog/gpui-own-repository"
+    },
+    "res_889b728af4083008": {
+      "event_id": "res_889b728af4083008",
+      "org": "antigravity.google",
+      "published_at": null,
+      "title": "Antigravity 2.39.0: 대화를 현재 폴더나 새 Git worktree로 분기",
+      "url": "https://antigravity.google/docs/changelog"
+    },
+    "res_8e8bcb030eacd08f": {
+      "event_id": "res_8e8bcb030eacd08f",
+      "org": "kaomei",
+      "published_at": "2026-12-06T11:32:02Z",
+      "title": "kaomei/explainer-video",
+      "url": "https://github.com/kaomei/explainer-video"
+    },
+    "res_954cf2e6da2f67cf": {
+      "event_id": "res_954cf2e6da2f67cf",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca에서 같은 채팅을 두고 다른 코딩 에이전트로 전환",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.302"
+    },
+    "res_ae3b00af2ff092bb": {
+      "event_id": "res_ae3b00af2ff092bb",
+      "org": "vercel.com",
+      "published_at": null,
+      "title": "MCP Events 실제 적용: Vercel Board 새 글을 웹훅으로 받아 에이전트가 이어서 작업",
+      "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events"
+    },
+    "res_b47ffb02df5e153e": {
+      "event_id": "res_b47ffb02df5e153e",
+      "org": "eveningstudy",
+      "published_at": null,
+      "title": "Verre에서 기존 Claude Code·Codex 설정을 유지하고 원시 로그 확인",
+      "url": "https://github.com/EveningStudy/verre"
+    },
+    "res_cedb4a6fd2b71c54": {
+      "event_id": "res_cedb4a6fd2b71c54",
+      "org": "blog.google",
+      "published_at": null,
+      "title": "Google AI Ultra를 OpenCode·Amp 등 외부 코딩 에이전트에 연결",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+    },
+    "res_d805296d3c2ab509": {
+      "event_id": "res_d805296d3c2ab509",
+      "org": "cloud.google.com",
+      "published_at": null,
+      "title": "Gemini 업무 에이전트에 개인·팀용 minis 프리뷰",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent"
+    },
+    "res_e1171e46af9844e3": {
+      "event_id": "res_e1171e46af9844e3",
+      "org": "vulncheck.com",
+      "published_at": null,
+      "title": "context-mode 세션 재개 시 지속형 프롬프트 주입 문제",
+      "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-persistent-prompt-injection-via-session-rule-and-error-replay"
+    },
+    "res_ebfa578a10ec2a61": {
+      "event_id": "res_ebfa578a10ec2a61",
+      "org": "jenkins.io",
+      "published_at": null,
+      "title": "Jenkins 12/9 보안 공지: git-client 플러그인 OS 명령 실행(High), MCP Server 플러그인 권한 검사 누락",
+      "url": "https://www.jenkins.io/security/advisory/2026-12-09/"
+    },
+    "res_eedfef967d67510c": {
+      "event_id": "res_eedfef967d67510c",
+      "org": "vulncheck.com",
+      "published_at": null,
+      "title": "context-mode 훅의 권한 적용 문제",
+      "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-arbitrary-code-execution-via-context-mode-security-bundle-path-module-import"
+    },
+    "res_f1c480673b5e6086": {
+      "event_id": "res_f1c480673b5e6086",
+      "org": "vulncheck.com",
+      "published_at": null,
+      "title": "context-mode 빌드 훅의 명령 삽입 문제",
+      "url": "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-os-command-injection-via-build-tool-redirect"
+    },
+    "res_f6c7cd4b8f82b90a": {
+      "event_id": "res_f6c7cd4b8f82b90a",
+      "org": "justin-sky",
+      "published_at": "2026-12-07T02:05:16Z",
+      "title": "justin-sky/experience-engine-skill",
+      "url": "https://github.com/justin-sky/experience-engine-skill"
+    },
+    "res_fca2d8bd45daf924": {
+      "event_id": "res_fca2d8bd45daf924",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude API 비동기 도구(async tools) 출시: 도구가 도는 동안 모델이 계속 작업",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+    },
+    "res_fccffbbd74bbdf2f": {
+      "event_id": "res_fccffbbd74bbdf2f",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Anthropic FDE 가이드: 업무 에이전트를 평가 중심으로 운영까지 올리는 5단계",
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_14a562ea2ad99c3d",
+        "res_b47ffb02df5e153e"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "eveningstudy",
+        "news.ycombinator.com"
+      ],
+      "tag": "agent handoff"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_8813aeb3554e1320",
+        "res_f6c7cd4b8f82b90a"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "justin-sky",
+        "zed.dev"
+      ],
+      "tag": "agent skills"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_fca2d8bd45daf924"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "async tools"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_2e90c45997302956",
+        "res_5153e12871b4be8d",
+        "res_52c06293accaf433",
+        "res_cedb4a6fd2b71c54",
+        "res_d805296d3c2ab509",
+        "res_fccffbbd74bbdf2f"
+      ],
+      "events": 6,
+      "independent_orgs": 6,
+      "kind": "concept",
+      "orgs": [
+        "about.fb.com",
+        "blog.google",
+        "claude.com",
+        "cloud.google.com",
+        "microsoft",
+        "workspace.google.com"
+      ],
+      "tag": "background agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_38ab9068717802e7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "browser-use"
+      ],
+      "tag": "browser harness"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_56f07c29ed4cd585",
+        "res_e1171e46af9844e3",
+        "res_eedfef967d67510c",
+        "res_f1c480673b5e6086"
+      ],
+      "events": 4,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "vulncheck.com"
+      ],
+      "tag": "context mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_45034b53846a4b00"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "developers.cloudflare.com"
+      ],
+      "tag": "decision model"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_6107c8245ce1344b"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "9to5mac.com"
+      ],
+      "tag": "email delegation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_ae3b00af2ff092bb",
+        "res_ebfa578a10ec2a61"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "jenkins.io",
+        "vercel.com"
+      ],
+      "tag": "mcp events"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_7af37183edc07f00",
+        "res_ebfa578a10ec2a61",
+        "res_eedfef967d67510c"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "jenkins.io",
+        "vulncheck.com"
+      ],
+      "tag": "permission policy"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_e1171e46af9844e3",
+        "res_f1c480673b5e6086"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "vulncheck.com"
+      ],
+      "tag": "prompt injection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_3d620f428b237526",
+        "res_583a2ef73ec50a61"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "docs.gitlab.com"
+      ],
+      "tag": "secret scanning"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_231eed85f1529940",
+        "res_954cf2e6da2f67cf"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "code.claude.com",
+        "stablyai"
+      ],
+      "tag": "subagent isolation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_0aa089f22183c140",
+        "res_8e8bcb030eacd08f"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "help.openai.com",
+        "kaomei"
+      ],
+      "tag": "video capture"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-11",
+      "event_ids": [
+        "res_07f71b15973cad7f",
+        "res_889b728af4083008"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "antigravity.google",
+        "openai"
+      ],
+      "tag": "worktree branching"
+    }
+  ]
+}

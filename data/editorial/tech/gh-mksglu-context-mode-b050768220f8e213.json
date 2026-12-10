@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_1be924eded70a68e",
+      "date": "2026-12-11",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": "https://contextmode.ai/",
+  "display_name": "context-mode 2.x 업그레이드 필요",
+  "first_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-11",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.vulncheck.com/advisories/context-mode-before-2.0.0-persistent-prompt-injection-via-session-rule-and-error-replay",
+    "https://github.com/mksglu/context-mode/releases/tag/v2.0.0"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:750e550cd39d4c86c996fa30edd06fec#0"
+    ],
+    "text": "컨텍스트 압축과 세션 재개 과정에서 신뢰하지 않는 저장소 내용이 에이전트의 지시에 남을 수 있다고 공개됐다."
+  },
+  "technology_id": "gh:mksglu/context-mode"
+}

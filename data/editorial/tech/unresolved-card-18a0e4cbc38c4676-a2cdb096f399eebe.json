@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_18a0e4cbc38c4676",
+      "date": "2026-12-11",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Jenkins git-client 취약점 공지",
+  "first_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-11",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.jenkins.io/security/advisory/2026-12-09/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:e275833801dd063ba8ece6bccccfa402#0"
+    ],
+    "text": "git-client 6.7.1 이하에서는 원격 저장소로 push할 때 원격 URL과 refspec 검증이 되지 않는다."
+  },
+  "technology_id": "unresolved:card_18a0e4cbc38c4676"
+}

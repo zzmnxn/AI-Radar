@@ -4,22 +4,46 @@
       "card_id": "card_ee871e06078395a2",
       "date": "2026-12-05",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_645c9fb9a0d047d3",
+      "date": "2026-12-11",
+      "relation": "update"
     }
   ],
   "canonical_url": "https://geminicli.com/",
-  "display_name": "Gemini CLI A2A 서버 인증·입력 검증 강화",
+  "display_name": "Gemini CLI MCP 출처 검증 강화",
   "first_seen_on": "2026-12-05",
-  "last_seen_on": "2026-12-05",
-  "related": [],
+  "last_seen_on": "2026-12-11",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://geminicli.com/",
+        "https://github.com/google-gemini/gemini-cli",
+        "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+        "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0"
+      ],
+      "relation_id": "identity-f3c99eb285754ed6",
+      "source_id": "card_645c9fb9a0d047d3",
+      "status": "verified",
+      "target_id": "card_ee871e06078395a2",
+      "type": "update"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
-    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0"
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+    "https://geminicli.com/docs/changelogs/latest/",
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0",
+    "https://github.com/google-gemini/gemini-cli/pull/30441",
+    "https://github.com/google-gemini/gemini-cli/pull/30568"
   ],
   "summary": {
     "claim_ids": [
-      "f:00ec75bf392ef2c74ebb16cee76f1659#0"
+      "f:ba7dd654cef857c97fc176e49660243f#0"
     ],
-    "text": "Gemini CLI 0.72.0에서 A2A 서버가 Bearer 토큰 인증을 강제하고 요청 입력을 검증하도록 바뀌었다."
+    "text": "Gemini CLI 0.73.0은 확장 설치·업데이트 동의 화면이 모든 확장 내용을 검사해 보여 주도록 넓어졌다."
   },
   "technology_id": "gh:google-gemini/gemini-cli"
 }

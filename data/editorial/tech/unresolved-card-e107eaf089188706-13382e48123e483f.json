@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_e107eaf089188706",
+      "date": "2026-12-11",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "context-mode 2.0.0 미만 SSRF 경로 수정",
+  "first_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-11",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.vulncheck.com/advisories/context-mode-2.0.0-server-side-request-forgery-via-hex-ipv4-mapped-ipv6-address"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:6b0b84d60f51bc56e032f35da564e88f#0"
+    ],
+    "text": "context-mode 웹 수집 도구의 주소 분류 문제로 loopback 서비스와 클라우드 인스턴스 메타데이터 엔드포인트에 접근할 수 있다."
+  },
+  "technology_id": "unresolved:card_e107eaf089188706"
+}

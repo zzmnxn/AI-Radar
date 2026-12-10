@@ -1,0 +1,277 @@
+{
+  "action_needed": [
+    {
+      "action": "지원 계열(Node.js 26.x·24.x·22.x)이라면 보안 수정본으로 바로 업데이트하세요.",
+      "card_id": "card_1860512838152600"
+    },
+    {
+      "action": "LM Studio에서 사용자 제공 MCP 스키마를 신뢰하기 전까지는 사용을 중단하거나 최신 패치로 올리세요.",
+      "card_id": "card_bfaee4665640cb1b"
+    }
+  ],
+  "date": "2026-12-11",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-1e59e64e088dd593d11d65e50f668f05686bf57709d27f9ef53e55758c38f597",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-10T22:00:56.581674Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "e9ace230d21641a68d9302d516fac4ef",
+  "source_sha256": "ad8f638d5a7a0c7ccb417c64c295276698172efd7149c9a184888b593ed62a52",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:5f3013fb2b0241ccd1deb3bffe355d2c#0"
+            ],
+            "text": "사용자 제공 스키마를 검증하지 않아 코드 생성에 쓴다. [f:5f3013fb2b0241ccd1deb3bffe355d2c#0]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "LM Studio MCP 스키마 검증 취약점",
+      "hook": "사용자가 넣은 스키마가 그대로 코드 생성에 쓰일 수 있습니다.",
+      "primary_card_id": "card_bfaee4665640cb1b",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_bfaee4665640cb1b"
+      ],
+      "story_id": "card_bfaee4665640cb1b",
+      "technology_id": "unresolved:card_bfaee4665640cb1b",
+      "what": {
+        "claim_ids": [
+          "f:5f3013fb2b0241ccd1deb3bffe355d2c#0"
+        ],
+        "text": "사용자 제공 스키마를 검증하지 않아 코드 생성에 쓴다. [f:5f3013fb2b0241ccd1deb3bffe355d2c#0]"
+      },
+      "why": null,
+      "why_reason": "LM Studio를 쓰는 개발자라면 사용자 제공 MCP 스키마로 원격 코드 실행이 가능해질 수 있어 우선 확인이 필요합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:847382f81952c72064c6a5f96c3b7765#0",
+              "f:1347d8d486bcc4e49493192b8e379d4f#0"
+            ],
+            "text": "Node.js에 26.x, 24.x, 22.x 업데이트가 제공된다. [f:847382f81952c72064c6a5f96c3b7765#0] 일부 프록시 설정 오류의 메시지에 프록시 자격 증명이 남는 문제를 보완했다. [f:1347d8d486bcc4e49493192b8e379d4f#0]"
+          },
+          {
+            "claim_ids": [
+              "f:1347d8d486bcc4e49493192b8e379d4f#1"
+            ],
+            "text": "환경 변수 기반 프록시를 사용하면 컨테이너 로그나 로그 수집기에 자격 증명이 남았는지 점검할 이유가 있다. [f:1347d8d486bcc4e49493192b8e379d4f#1]"
+          },
+          {
+            "claim_ids": [
+              "f:1347d8d486bcc4e49493192b8e379d4f#2"
+            ],
+            "text": "사용 계열을 22.24.0, 24.24.0 또는 26.15.0 이상으로 올린다. 의심되는 과거 로그는 접근을 제한하고 실제 노출을 확인한 자격 증명은 교체한다. [f:1347d8d486bcc4e49493192b8e379d4f#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Node.js 보안 업데이트 배포",
+      "hook": "프록시 설정 오류와 관련된 메시지에 자격 증명이 남는 문제를 보완하는 업데이트가 나왔다.",
+      "primary_card_id": "card_1860512838152600",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_1860512838152600"
+      ],
+      "story_id": "card_1860512838152600",
+      "technology_id": "unresolved:card_1860512838152600",
+      "what": {
+        "claim_ids": [
+          "f:847382f81952c72064c6a5f96c3b7765#0",
+          "f:1347d8d486bcc4e49493192b8e379d4f#0"
+        ],
+        "text": "Node.js에 26.x, 24.x, 22.x 업데이트가 제공된다. [f:847382f81952c72064c6a5f96c3b7765#0] 일부 프록시 설정 오류의 메시지에 프록시 자격 증명이 남는 문제를 보완했다. [f:1347d8d486bcc4e49493192b8e379d4f#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:1347d8d486bcc4e49493192b8e379d4f#1",
+          "f:1347d8d486bcc4e49493192b8e379d4f#2"
+        ],
+        "text": "환경 변수 기반 프록시를 사용하면 컨테이너 로그나 로그 수집기에 자격 증명이 남았는지 점검할 이유가 있다. [f:1347d8d486bcc4e49493192b8e379d4f#1] 사용 계열을 22.24.0, 24.24.0 또는 26.15.0 이상으로 올린다. 의심되는 과거 로그는 접근을 제한하고 실제 노출을 확인한 자격 증명은 교체한다. [f:1347d8d486bcc4e49493192b8e379d4f#2]"
+      },
+      "why_reason": "Node.js 지원 계열을 쓰는 개발자는 보안 수정본 배포 여부를 바로 확인하고 업데이트할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0de2bae0a6c262916d21e56f6a25463e#0"
+            ],
+            "text": "프로젝트의 Claude Code 지침을 감사하는 방법이 있다. [f:0de2bae0a6c262916d21e56f6a25463e#0]"
+          },
+          {
+            "claim_ids": [
+              "f:0de2bae0a6c262916d21e56f6a25463e#2"
+            ],
+            "text": "업데이트 후 Claude Code 세션에서 감사 명령을 실행한다. [f:0de2bae0a6c262916d21e56f6a25463e#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code 지침 감사 방법 추가",
+      "hook": "프로젝트 지침을 점검하는 감사 절차를 안내한다.",
+      "primary_card_id": "card_e2c7903de539663a",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_e2c7903de539663a"
+      ],
+      "story_id": "card_e2c7903de539663a",
+      "technology_id": "unresolved:card_e2c7903de539663a",
+      "what": {
+        "claim_ids": [
+          "f:0de2bae0a6c262916d21e56f6a25463e#0",
+          "f:0de2bae0a6c262916d21e56f6a25463e#2"
+        ],
+        "text": "프로젝트의 Claude Code 지침을 감사하는 방법이 있다. [f:0de2bae0a6c262916d21e56f6a25463e#0] 업데이트 후 Claude Code 세션에서 감사 명령을 실행한다. [f:0de2bae0a6c262916d21e56f6a25463e#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:109fecbc7e224760b3c3377755adec65#0",
+          "f:109fecbc7e224760b3c3377755adec65#1",
+          "f:0de2bae0a6c262916d21e56f6a25463e#1"
+        ],
+        "text": "완료된 작업을 명확한 완료 기준으로 검사하라고 권한다. [f:109fecbc7e224760b3c3377755adec65#0] 목표와 이유, 완료 기준을 주라고 권한다. [f:109fecbc7e224760b3c3377755adec65#1] 공개 스킬은 감사 보고서를 파일 위치와 신뢰도에 연결한다. [f:0de2bae0a6c262916d21e56f6a25463e#1]"
+      },
+      "why_reason": "Claude Code 프로젝트 지침을 오래 써온 사람이라면 낡은 규칙을 자동 점검하는 데 바로 써볼 만합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:a637a2ee33472d77c7051872dcee9c74#0"
+            ],
+            "text": "claude mcp add --web으로 원격 MCP 서버를 계정 커넥터로 추가한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, 웹에서 원격 MCP 서버를 계정 커넥터로 추가",
+      "hook": "새 커맨드로 원격 MCP 서버를 계정 커넥터에 연결할 수 있다.",
+      "primary_card_id": "card_d3ec86d26373a146",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_d3ec86d26373a146"
+      ],
+      "story_id": "card_d3ec86d26373a146",
+      "technology_id": "unresolved:card_d3ec86d26373a146",
+      "what": {
+        "claim_ids": [
+          "f:a637a2ee33472d77c7051872dcee9c74#0"
+        ],
+        "text": "claude mcp add --web으로 원격 MCP 서버를 계정 커넥터로 추가한다."
+      },
+      "why": null,
+      "why_reason": "Claude Code 웹에서 원격 MCP 서버를 계정 커넥터로 붙일 수 있어 에이전트 연동을 바로 확장할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:bd7653aa20c5948fa85480825ae438cc#0"
+            ],
+            "text": "세션 목록 명령이 추가됐다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot CLI에 세션 목록 명령이 추가됐다",
+      "hook": "Copilot CLI에서 세션을 나열하는 새 명령이 들어왔다.",
+      "primary_card_id": "card_a639ca1e5752b5a1",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_a639ca1e5752b5a1"
+      ],
+      "story_id": "card_a639ca1e5752b5a1",
+      "technology_id": "unresolved:card_a639ca1e5752b5a1",
+      "what": {
+        "claim_ids": [
+          "f:bd7653aa20c5948fa85480825ae438cc#0"
+        ],
+        "text": "세션 목록 명령이 추가됐다."
+      },
+      "why": null,
+      "why_reason": "Copilot CLI에서 대화형 UI 없이 세션 목록을 볼 수 있어 원격·로컬 작업 흐름 점검이 쉬워집니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_085e051be7dae9b9": "worth_trying",
+    "card_13fe1c430c50505c": "worth_trying",
+    "card_1860512838152600": "must_know",
+    "card_18a0e4cbc38c4676": "worth_watching",
+    "card_1be924eded70a68e": "worth_watching",
+    "card_20d1f29d135f434d": "worth_watching",
+    "card_214027be85454bd3": "worth_trying",
+    "card_23cf20b91a258897": "worth_watching",
+    "card_253bb7dfdc3de16f": "worth_watching",
+    "card_29d87f29dacb599c": "worth_watching",
+    "card_2b7a82f06932a35c": "worth_watching",
+    "card_3587bc228a2e1017": "worth_trying",
+    "card_35b78720608eb954": "worth_trying",
+    "card_3bfbddc1cd738713": "worth_trying",
+    "card_4553f4461656e1f3": "worth_trying",
+    "card_4760c4f998273645": "worth_watching",
+    "card_497c6be2152efd67": "worth_watching",
+    "card_4ea7953defd26ae7": "worth_trying",
+    "card_55ed2ce7f531d3ca": "worth_trying",
+    "card_5979c87b819ed727": "worth_trying",
+    "card_5ec11609acc2bc6f": "worth_trying",
+    "card_5fc5c6b02b8df518": "worth_watching",
+    "card_60aba35753d58100": "worth_watching",
+    "card_645c9fb9a0d047d3": "worth_watching",
+    "card_688aaa2a54cd99a0": "worth_watching",
+    "card_697927cf94d62fd5": "worth_trying",
+    "card_7055aa0249e789ca": "worth_trying",
+    "card_732548b847534759": "worth_watching",
+    "card_77124645d48d7eec": "worth_watching",
+    "card_7fc3925f933520e0": "worth_watching",
+    "card_804db39b2f81a1c6": "worth_watching",
+    "card_84fd9643ed5369fb": "worth_watching",
+    "card_8666731d74ae0b2d": "worth_watching",
+    "card_8c9b036f2785d9b7": "worth_watching",
+    "card_8f67692e826456dd": "worth_watching",
+    "card_947f922c6edeb969": "worth_watching",
+    "card_98a2a4e7e6ce9eeb": "worth_trying",
+    "card_9faf9db99db2383e": "worth_watching",
+    "card_a273722ae110f249": "worth_watching",
+    "card_a639ca1e5752b5a1": "worth_trying",
+    "card_a69768217bf30479": "worth_trying",
+    "card_a850404a30b29544": "worth_watching",
+    "card_a8f78905236ae33f": "worth_watching",
+    "card_afc11077b33fb6b6": "worth_trying",
+    "card_bb4ae7714851ee2c": "worth_trying",
+    "card_bfaee4665640cb1b": "must_know",
+    "card_c30699867cb63852": "worth_watching",
+    "card_c59c2abcc1611fdd": "worth_watching",
+    "card_ca15ee212a19fa44": "worth_trying",
+    "card_cc042c391a54aaa6": "worth_watching",
+    "card_cc759b401e237156": "worth_watching",
+    "card_cde8d0a7642d5057": "worth_trying",
+    "card_d013f22300f8e2a6": "worth_trying",
+    "card_d3ec86d26373a146": "worth_trying",
+    "card_d40dc3eb7cd42294": "worth_watching",
+    "card_ddf57c3ae525b939": "worth_trying",
+    "card_e107eaf089188706": "worth_watching",
+    "card_e2c7903de539663a": "worth_trying",
+    "card_e4e412bfd60e1dd6": "worth_watching",
+    "card_ef66630c76f4d561": "worth_trying",
+    "card_f10338cc60dd8bec": "worth_watching",
+    "card_f12b2030434bad04": "worth_watching",
+    "card_f53078657757eb4c": "worth_trying"
+  }
+}
