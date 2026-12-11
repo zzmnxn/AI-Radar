@@ -4,23 +4,43 @@
       "card_id": "card_0c4bc40d4e96c55b",
       "date": "2026-11-30",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_b73e01a0f8066bb6",
+      "date": "2026-12-12",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/backnotprop/plannotator",
-  "display_name": "Plannotator 코드 리뷰 전용 Inbox",
+  "display_name": "Plannotator 브랜치·worktree 리뷰 선택",
   "first_seen_on": "2026-11-30",
-  "last_seen_on": "2026-11-30",
-  "related": [],
+  "last_seen_on": "2026-12-12",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/backnotprop/plannotator",
+        "https://plannotator.ai/"
+      ],
+      "relation_id": "identity-6ac6830b6334af16",
+      "source_id": "card_b73e01a0f8066bb6",
+      "status": "verified",
+      "target_id": "card_0c4bc40d4e96c55b",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/backnotprop/plannotator/releases/tag/v0.29.7",
-    "https://github.com/backnotprop/plannotator/releases/tag/v0.29.6"
+    "https://github.com/backnotprop/plannotator/releases/tag/v0.29.6",
+    "https://github.com/backnotprop/plannotator/releases/tag/v0.29.27",
+    "https://plannotator.ai/inbox/review"
   ],
   "summary": {
     "claim_ids": [
-      "f:2d4df1a8e7698b32b6d75bbccef4b8e7#0"
+      "f:ad2c51ffa08935ad8bd6d71cd51c79a6#0"
     ],
-    "text": "코드 리뷰에만 쓰는 Inbox를 열 수 있다."
+    "text": "리뷰 화면에서 로컬 브랜치나 worktree를 골라 해당 작업 기준으로 리뷰를 시작할 수 있게 됐다."
   },
   "technology_id": "gh:backnotprop/plannotator"
 }

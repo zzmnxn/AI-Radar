@@ -1,0 +1,257 @@
+{
+  "action_needed": [
+    {
+      "action": "Cisco Secure Email Gateway를 쓰고 있다면 최신 보안 공지를 확인하고, 해당 결함에 대한 완화·패치 조치를 즉시 적용하세요.",
+      "card_id": "card_0bb7a72a70a45096"
+    }
+  ],
+  "date": "2026-12-12",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-b1383e98ee5d1bed74d0ce31850a7d36c86d07d0fe521a661b0eab021847a51f",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-11T22:00:59.890069Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "622a036f0ae24df696cf94c394925c3d",
+  "source_sha256": "551a70ce8dbaf36480f77d1ccc406a4430778556526fc094ec9c3bc45e8663e0",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e321c8b4ecc005f70d3c705d89830fcb#0"
+            ],
+            "text": "Cisco는 Secure Email Gateway Anti-Spam 엔진 코드 주입 결함이 실제로 악용되고 있다고 공지했다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Cisco Secure Email Gateway 코드 주입 결함, 실제 악용 확인",
+      "hook": "Cisco가 Secure Email Gateway의 Anti-Spam 엔진 코드 주입 결함이 실제로 악용되고 있다고 공지했다.",
+      "primary_card_id": "card_0bb7a72a70a45096",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0bb7a72a70a45096"
+      ],
+      "story_id": "card_0bb7a72a70a45096",
+      "technology_id": "unresolved:card_0bb7a72a70a45096",
+      "what": {
+        "claim_ids": [
+          "f:e321c8b4ecc005f70d3c705d89830fcb#0"
+        ],
+        "text": "Cisco는 Secure Email Gateway Anti-Spam 엔진 코드 주입 결함이 실제로 악용되고 있다고 공지했다."
+      },
+      "why": null,
+      "why_reason": "Cisco Secure Email Gateway에서 실제 악용 중인 코드 주입이라, 해당 제품을 쓰는 독자는 오늘 바로 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:7e31a312b1b2bb0f7dc89b744b700225#0"
+            ],
+            "text": "일반 MCP 상태·비활성화·제거를 통합한다."
+          },
+          {
+            "claim_ids": [
+              "f:7e31a312b1b2bb0f7dc89b744b700225#1"
+            ],
+            "text": "Desktop와 터미널 환경이 모두 대상이다."
+          },
+          {
+            "claim_ids": [
+              "f:7e31a312b1b2bb0f7dc89b744b700225#2"
+            ],
+            "text": "CLI에서 업데이트 명령을 쓸 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Hermes Agent, MCP 관리와 업데이트를 한곳에 묶다",
+      "hook": "Desktop와 터미널에서 일반 MCP 상태 관리, 비활성화, 제거, 그리고 CLI 업데이트까지 다룬다.",
+      "primary_card_id": "card_fe1e12db37e5bda6",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_fe1e12db37e5bda6"
+      ],
+      "story_id": "card_fe1e12db37e5bda6",
+      "technology_id": "gh:nousresearch/hermes-agent",
+      "what": {
+        "claim_ids": [
+          "f:7e31a312b1b2bb0f7dc89b744b700225#0",
+          "f:7e31a312b1b2bb0f7dc89b744b700225#1",
+          "f:7e31a312b1b2bb0f7dc89b744b700225#2"
+        ],
+        "text": "Hermes Agent는 일반 MCP 상태·비활성화·제거를 통합하며, Desktop과 터미널 환경이 모두 대상이다. CLI에서 업데이트 명령도 쓸 수 있다."
+      },
+      "why": null,
+      "why_reason": "Hermes Agent가 MCP 연결의 상태 확인·비활성화·제거를 한곳에 묶어, MCP를 쓰는 사람은 관리 흐름을 바로 개선할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:6d88f5212d00834a62c2d009f9f0c261#2"
+            ],
+            "text": "handoff 스킬은 대화를 압축해 다른 에이전트가 이어받게 한다."
+          },
+          {
+            "claim_ids": [
+              "f:6d88f5212d00834a62c2d009f9f0c261#1"
+            ],
+            "text": "그 밖의 에이전트에는 npx로 스킬을 설치한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Matt Pocock 에이전트 스킬 모음",
+      "hook": "실무 엔지니어링용 에이전트 스킬을 한곳에 모은 저장소다.",
+      "primary_card_id": "card_87971911c1cc86b6",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_87971911c1cc86b6"
+      ],
+      "story_id": "card_87971911c1cc86b6",
+      "technology_id": "unresolved:card_87971911c1cc86b6",
+      "what": {
+        "claim_ids": [
+          "f:6d88f5212d00834a62c2d009f9f0c261#0"
+        ],
+        "text": "이 저장소는 실무 엔지니어링용 에이전트 스킬 모음이다."
+      },
+      "why": null,
+      "why_reason": "handoff 같은 실무 스킬 모음이라, Claude Code·Codex·ChatGPT를 오가며 작업 넘기기 좋은 재료입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:ad2c51ffa08935ad8bd6d71cd51c79a6#0"
+            ],
+            "text": "Plannotator는 브랜치 또는 worktree 선택을 추가했다."
+          },
+          {
+            "claim_ids": [
+              "f:ad2c51ffa08935ad8bd6d71cd51c79a6#1"
+            ],
+            "text": "worktree의 리뷰 초안과 댓글은 기본 체크아웃과 분리된다."
+          },
+          {
+            "claim_ids": [
+              "f:ad2c51ffa08935ad8bd6d71cd51c79a6#2"
+            ],
+            "text": "리뷰용 Inbox를 CLI로 열 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Plannotator, 브랜치와 worktree를 나눠 리뷰한다",
+      "hook": "리뷰 초안과 댓글을 기본 체크아웃과 분리해 다루는 흐름이 들어왔다.",
+      "primary_card_id": "card_b73e01a0f8066bb6",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b73e01a0f8066bb6"
+      ],
+      "story_id": "card_b73e01a0f8066bb6",
+      "technology_id": "gh:backnotprop/plannotator",
+      "what": {
+        "claim_ids": [
+          "f:ad2c51ffa08935ad8bd6d71cd51c79a6#0",
+          "f:ad2c51ffa08935ad8bd6d71cd51c79a6#1",
+          "f:ad2c51ffa08935ad8bd6d71cd51c79a6#2"
+        ],
+        "text": "Plannotator는 브랜치 또는 worktree 선택을 추가했고, worktree의 리뷰 초안과 댓글을 기본 체크아웃과 분리한다. 리뷰용 Inbox를 CLI로 열 수도 있다."
+      },
+      "why": null,
+      "why_reason": "브랜치와 worktree 기준으로 리뷰를 시작할 수 있어, 여러 작업을 동시에 굴리는 개발자에게 바로 유용합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#0"
+            ],
+            "text": "Copilot 공개 프리뷰에서 모델이 짧은 JavaScript를 작성하면 `run_program`이 의존 호출, 반복, 출력 필터링을 처리하고 최종 결과를 모델에 전달한다. [f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#0]"
+          },
+          {
+            "claim_ids": [
+              "f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#1"
+            ],
+            "text": "이 방식은 여러 파일을 순서대로 검사하는 작업에서 모델 왕복과 컨텍스트 유입을 줄일 수 있다. [f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#1]"
+          },
+          {
+            "claim_ids": [
+              "f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#2"
+            ],
+            "text": "CLI 1.0.123 이상에서는 `/settings programmaticToolCalling on`을 실행한 뒤 CLI를 재시작하면 된다. [f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot에 프로그램형 도구 호출이 추가됐다",
+      "hook": "짧은 JavaScript를 모델이 작성하면 실행과 반복 처리를 도구가 맡는다.",
+      "primary_card_id": "card_ab45dc539832b285",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_ab45dc539832b285"
+      ],
+      "story_id": "card_ab45dc539832b285",
+      "technology_id": "unresolved:card_ab45dc539832b285",
+      "what": {
+        "claim_ids": [
+          "f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#0"
+        ],
+        "text": "Copilot 공개 프리뷰에서 모델이 짧은 JavaScript를 작성하면 `run_program`이 의존 호출, 반복, 출력 필터링을 처리하고 최종 결과를 모델에 전달한다. [f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#1"
+        ],
+        "text": "여러 파일을 순서대로 검사하는 작업에서 모델 왕복과 컨텍스트 유입을 줄일 수 있다. [f:a6c7ec88eaf0a8c7b94cb4fb49d40a57#1]"
+      },
+      "why_reason": "Copilot의 run_program으로 여러 도구 호출을 묶어 처리해, 반복 검사형 작업을 더 끊김 없이 돌릴 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_02b2cbfbcb380cbc": "worth_trying",
+    "card_0bb7a72a70a45096": "worth_trying",
+    "card_0da50d29d49092b9": "worth_trying",
+    "card_10049a78345ea741": "worth_trying",
+    "card_106e4e366cfb5c27": "worth_trying",
+    "card_230445403f7160b7": "worth_watching",
+    "card_42dcfc6330b260e9": "worth_trying",
+    "card_5eb6964e850083ba": "worth_trying",
+    "card_676198730b72e454": "worth_watching",
+    "card_78272bbb60af235e": "worth_trying",
+    "card_7aab3ecadcb0d8b4": "worth_watching",
+    "card_8471988d9265edb9": "worth_trying",
+    "card_87971911c1cc86b6": "worth_trying",
+    "card_9243afae8e3b424f": "worth_trying",
+    "card_945e94d57031f753": "worth_trying",
+    "card_a7bdb48729360b93": "worth_watching",
+    "card_ab45dc539832b285": "worth_trying",
+    "card_ad1028dfa1eb48fb": "worth_watching",
+    "card_b1aa2d47a3f28312": "worth_watching",
+    "card_b73e01a0f8066bb6": "worth_trying",
+    "card_b9661ed7dd2402f8": "worth_watching",
+    "card_be1a40cbcf25091d": "worth_trying",
+    "card_bf0e07af4f2d2220": "worth_trying",
+    "card_d2944c64864de7bc": "worth_trying",
+    "card_dbccdf73bf6ef291": "worth_watching",
+    "card_dcffde9a85531380": "worth_watching",
+    "card_e74e780f504dfdb8": "worth_trying",
+    "card_fbd9d35ff2b8f2b5": "worth_trying",
+    "card_fd1ebd839334e79b": "worth_trying",
+    "card_fe1e12db37e5bda6": "worth_trying"
+  }
+}

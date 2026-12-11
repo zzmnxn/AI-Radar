@@ -1,0 +1,27 @@
+{
+  "articles": [
+    {
+      "card_id": "card_78272bbb60af235e",
+      "date": "2026-12-12",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "sqlite-utils에 `--record` 추가",
+  "first_seen_on": "2026-12-12",
+  "last_seen_on": "2026-12-12",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/simonw/sqlite-utils/releases/tag/4.3",
+    "https://simonwillison.net/2026/Dec/10/sqlite-utils/",
+    "https://sqlite-utils.datasette.io/en/latest/migrations.html#dry-runs"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:f545ab772c54c5d1c81b5e137919edf2#0"
+    ],
+    "text": "sqlite-utils 4.3에서 스키마 변경을 DB에 바로 적용하지 않고, 같은 작업을 Python 호출로 migrations.py에 기록할 수 있다."
+  },
+  "technology_id": "unresolved:card_78272bbb60af235e"
+}

@@ -1,0 +1,341 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-12",
+  "refs": {
+    "res_3c799574aa71a886": {
+      "event_id": "res_3c799574aa71a886",
+      "org": "jfarcand",
+      "published_at": null,
+      "title": "mirroir-mcp: macOS iPhone Mirroring으로 에이전트가 실제 아이폰을 조작하고, 탐색 결과를 SKILL.md·재생 테스트로 저장",
+      "url": "https://github.com/jfarcand/mirroir-mcp"
+    },
+    "res_3c9542e67bd861f9": {
+      "event_id": "res_3c9542e67bd861f9",
+      "org": "anthropics",
+      "published_at": "2026-12-10T00:00:00+09:00",
+      "title": "Claude Code가 중단되거나 실패한 워크플로를 재개",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.345"
+    },
+    "res_421acf5a3f45380a": {
+      "event_id": "res_421acf5a3f45380a",
+      "org": "simonw",
+      "published_at": null,
+      "title": "sqlite-utils에서 스키마 변경 제안을 migration 파일로 기록",
+      "url": "https://github.com/simonw/sqlite-utils/releases/tag/4.3"
+    },
+    "res_54ae19b8e8223c7a": {
+      "event_id": "res_54ae19b8e8223c7a",
+      "org": "warpdotdev",
+      "published_at": "2026-12-09T22:12:08Z",
+      "title": "warpdotdev/open-factory-spec",
+      "url": "https://github.com/warpdotdev/open-factory-spec"
+    },
+    "res_6914be96026dd6ca": {
+      "event_id": "res_6914be96026dd6ca",
+      "org": "windmill-labs",
+      "published_at": null,
+      "title": "Windmill, 워크스페이스 모델의 토큰 사용량을 에이전트·플로우 단계별로 집계",
+      "url": "https://github.com/windmill-labs/windmill/releases/tag/v1.906.0"
+    },
+    "res_6ca90ed4731070e8": {
+      "event_id": "res_6ca90ed4731070e8",
+      "org": "langchain-ai",
+      "published_at": null,
+      "title": "LangGraph, 메시지 기록용 TranscriptChannel을 Pregel 실행기에 연결",
+      "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.3.2"
+    },
+    "res_9472f3b29719214d": {
+      "event_id": "res_9472f3b29719214d",
+      "org": "huggingface",
+      "published_at": null,
+      "title": "Hugging Face, hf-cli 스킬을 짧은 인덱스와 필요할 때 읽는 도움말로 개편",
+      "url": "https://github.com/huggingface/huggingface_hub/releases/tag/v2.7.0"
+    },
+    "res_99f254ec23d26f80": {
+      "event_id": "res_99f254ec23d26f80",
+      "org": "hkuds",
+      "published_at": null,
+      "title": "CLI-Anything(HKUDS, Apache-2.0): 기존 앱의 코드베이스에서 에이전트용 CLI를 7단계로 생성하고 CLI-Hub로 설치",
+      "url": "https://github.com/HKUDS/CLI-Anything"
+    },
+    "res_ae3b00af2ff092bb": {
+      "event_id": "res_ae3b00af2ff092bb",
+      "org": "vercel.com",
+      "published_at": null,
+      "title": "Vercel Board에서 MCP 이벤트로 에이전트 작업 시작·재개",
+      "url": "https://vercel.com/changelog/vercel-board-now-supports-mcp-events"
+    },
+    "res_b6c2d263e91e3685": {
+      "event_id": "res_b6c2d263e91e3685",
+      "org": "mattpocock",
+      "published_at": null,
+      "title": "mattpocock/skills: 요구사항 인터뷰(grill)·핸드오프·스펙 구현까지 27개 스킬 묶음, Claude Code·Codex 플러그인으로 설치",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    "res_c1c24582600eb647": {
+      "event_id": "res_c1c24582600eb647",
+      "org": "flaviocopes.com",
+      "published_at": "2026-12-06T00:00:00+09:00",
+      "title": "코딩 에이전트 샌드박스 실측: 승인창·정규식 차단 목록은 우회되고, Seatbelt·Docker는 5가지 탐침을 모두 막았다",
+      "url": "https://flaviocopes.com/agent-sandboxing-permissions/"
+    },
+    "res_c353e83166dd2cd8": {
+      "event_id": "res_c353e83166dd2cd8",
+      "org": "siteboon",
+      "published_at": null,
+      "title": "CloudCLI UI, 답변 일부를 인용해 원본 링크와 함께 새 세션 시작",
+      "url": "https://github.com/siteboon/claudecodeui/releases/tag/v1.37.13"
+    },
+    "res_c79638f8c182a7c7": {
+      "event_id": "res_c79638f8c182a7c7",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Cowork의 Dispatch 종료: 예약 작업은 내 컴퓨터에서 더 이상 실행되지 않음",
+      "url": "https://claude.com/changelog/dispatch-is-now-retired"
+    },
+    "res_cba43dc2941462d3": {
+      "event_id": "res_cba43dc2941462d3",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Copilot이 여러 도구 호출을 한 프로그램으로 실행",
+      "url": "https://blog.github.com/changelog/2026-12-10-programmatic-tool-calling-in-github-copilot/"
+    },
+    "res_df14fbf735718f69": {
+      "event_id": "res_df14fbf735718f69",
+      "org": "backnotprop",
+      "published_at": null,
+      "title": "Plannotator Inbox에서 로컬 브랜치와 worktree를 골라 리뷰",
+      "url": "https://github.com/backnotprop/plannotator/releases/tag/v0.29.27"
+    },
+    "res_eac3037b65364385": {
+      "event_id": "res_eac3037b65364385",
+      "org": "huggingface.co",
+      "published_at": null,
+      "title": "CUGA, 이벤트가 에이전트를 깨우고 원래 채팅 채널로 결과를 보내는 구조 공개",
+      "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+    },
+    "res_f1358bfdf42d2df1": {
+      "event_id": "res_f1358bfdf42d2df1",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Issue Artifacts 정식 출시, 에이전트가 이슈에 작업 인계 자료를 첨부",
+      "url": "https://blog.github.com/changelog/2026-12-10-issue-artifacts-ga/"
+    },
+    "res_fca2d8bd45daf924": {
+      "event_id": "res_fca2d8bd45daf924",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Messages API가 비동기 도구 결과를 정식 지원",
+      "url": "https://claude.com/changelog/async-tools-keep-claude-working"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_fca2d8bd45daf924"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "asynchronous tool results"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_df14fbf735718f69"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "backnotprop"
+      ],
+      "tag": "branch review inbox"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_eac3037b65364385"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "huggingface.co"
+      ],
+      "tag": "event-driven wakeup"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_c79638f8c182a7c7",
+        "res_f1358bfdf42d2df1"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "claude.com"
+      ],
+      "tag": "handoff artifacts"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_3c799574aa71a886"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "jfarcand"
+      ],
+      "tag": "iphone mirroring control"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_421acf5a3f45380a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "simonw"
+      ],
+      "tag": "migration recording"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_99f254ec23d26f80"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "hkuds"
+      ],
+      "tag": "multi-step cli generation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_cba43dc2941462d3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com"
+      ],
+      "tag": "multiple tool calls"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_c1c24582600eb647"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "flaviocopes.com"
+      ],
+      "tag": "sandbox escape testing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_9472f3b29719214d",
+        "res_b6c2d263e91e3685"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "huggingface",
+        "mattpocock"
+      ],
+      "tag": "skill packs"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_54ae19b8e8223c7a",
+        "res_b6c2d263e91e3685"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "mattpocock",
+        "warpdotdev"
+      ],
+      "tag": "spec-driven development"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_6914be96026dd6ca"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "windmill-labs"
+      ],
+      "tag": "token usage accounting"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_6ca90ed4731070e8",
+        "res_c353e83166dd2cd8"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "langchain-ai",
+        "siteboon"
+      ],
+      "tag": "transcript logging"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-12",
+      "event_ids": [
+        "res_3c9542e67bd861f9",
+        "res_ae3b00af2ff092bb"
+      ],
+      "events": 2,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "learn.chatgpt.com",
+        "vercel.com"
+      ],
+      "tag": "workflow resume"
+    }
+  ]
+}
