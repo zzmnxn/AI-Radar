@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "card_id": "card_0814683ecc0f1b6a",
+      "date": "2026-11-28",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_89ab188903c9d09a",
+      "date": "2026-11-29",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_c6b5cb6e48cd285a",
+      "date": "2026-12-13",
+      "relation": "rediscovery"
+    }
+  ],
+  "canonical_url": "https://crush.charm.land/",
+  "display_name": "Crush 최근 대화 원문 보존",
+  "first_seen_on": "2026-11-28",
+  "last_seen_on": "2026-12-13",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://crush.charm.land/",
+        "https://github.com/charmbracelet/crush"
+      ],
+      "relation_id": "identity-79c8f3436aeb3422",
+      "source_id": "card_89ab188903c9d09a",
+      "status": "verified",
+      "target_id": "card_0814683ecc0f1b6a",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://crush.charm.land/",
+        "https://github.com/charmbracelet/crush"
+      ],
+      "relation_id": "identity-62ad2c99db175411",
+      "source_id": "card_c6b5cb6e48cd285a",
+      "status": "verified",
+      "target_id": "card_89ab188903c9d09a",
+      "type": "rediscovery"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/charmbracelet/crush/releases/tag/v0.102.0",
+    "https://github.com/charmbracelet/crush/releases/tag/v0.103.0",
+    "https://github.com/charmbracelet/crush/releases/tag/v1.0.0"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:dd55610011d50810b0c388617f4d4d7f#0"
+    ],
+    "text": "Crush 1.0은 컨텍스트 압축 뒤에도 최근 대화를 원문 그대로 남겨, 방금 한 지시가 바뀌지 않게 한다."
+  },
+  "technology_id": "gh:charmbracelet/crush"
+}

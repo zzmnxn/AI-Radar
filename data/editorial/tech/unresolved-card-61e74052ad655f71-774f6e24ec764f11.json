@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_61e74052ad655f71",
+      "date": "2026-12-13",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "mcp-server-fetch 자원 한도 문제 수정",
+  "first_seen_on": "2026-12-13",
+  "last_seen_on": "2026-12-13",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hv7x-73r7-c6pf"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:be2fd974e1cbc16947886e17c6aeea69#0"
+    ],
+    "text": "mcp-server-fetch에서 원격 응답 처리 시 무제한 대역폭·CPU 소모와 작업자 무기한 점유 문제가 공지됐다."
+  },
+  "technology_id": "unresolved:card_61e74052ad655f71"
+}

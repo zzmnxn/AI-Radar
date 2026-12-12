@@ -1,0 +1,326 @@
+{
+  "action_needed": [
+    {
+      "action": "mcp-server-fetch를 최신 수정판으로 올리고 원격 응답 처리의 대역폭·CPU·작업 시간 제한을 적용하라.",
+      "card_id": "card_61e74052ad655f71"
+    },
+    {
+      "action": "에이전트 트레이스와 로그에서 평문 키를 마스킹하고 MCP 내부 접근 차단 상태를 점검하라.",
+      "card_id": "card_a636c6fd2555fa80"
+    },
+    {
+      "action": "GitLab work item이나 외부 문서의 숨은 지시문을 신뢰하지 말고, 에이전트가 읽는 입력을 필터링하라.",
+      "card_id": "card_f607744260b92729"
+    },
+    {
+      "action": "orjson 사용 경로를 전부 찾아 수정판 없이 의존성 교체가 필요한지 점검하라.",
+      "card_id": "card_42b72fb8bacd9610"
+    }
+  ],
+  "date": "2026-12-13",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-26eeec6a49a541bfb02c19c5467f125180f8d825a0e0d957a88db43806a70e8b",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-12T22:00:51.465892Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "4a1fe7a67c164f13b3d57718f9a4e726",
+  "source_sha256": "2700ac60339594db0d4146a778e8942767992a6bff3904826a764713aeda9271",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:26271c8166336ebd4b8f4846b87c1973#0"
+            ],
+            "text": "Codex와 Responses API에 Persistent 모드를 도입했다. [f:26271c8166336ebd4b8f4846b87c1973#0]"
+          },
+          {
+            "claim_ids": [
+              "f:26271c8166336ebd4b8f4846b87c1973#1",
+              "f:6ac6e7253135f00bc88b4bb9a8af42c0#0"
+            ],
+            "text": "이 모드는 한 요청에 더 많은 작업 시간을 할당할 수 있게 하며, 최대 추론 강도에서도 보통보다 더 오래 한 요청에 시간을 쓴다. [f:26271c8166336ebd4b8f4846b87c1973#1] [f:6ac6e7253135f00bc88b4bb9a8af42c0#0]"
+          },
+          {
+            "claim_ids": [
+              "f:6ac6e7253135f00bc88b4bb9a8af42c0#1"
+            ],
+            "text": "몇 시간, 때로 하루 넘게 독립적으로 작업할 수 있다. [f:6ac6e7253135f00bc88b4bb9a8af42c0#1]"
+          },
+          {
+            "claim_ids": [
+              "f:26271c8166336ebd4b8f4846b87c1973#2"
+            ],
+            "text": "Codex 설정에서 활성화한다. [f:26271c8166336ebd4b8f4846b87c1973#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Codex와 Responses API에 Persistent 모드를 도입했다",
+      "hook": "긴 작업을 더 오래 이어가게 하는 새 모드가 추가됐다.",
+      "primary_card_id": "card_160d9d9873801cd4",
+      "related_card_ids": [
+        "card_98a2a4e7e6ce9eeb"
+      ],
+      "source_card_ids": [
+        "card_160d9d9873801cd4"
+      ],
+      "story_id": "card_160d9d9873801cd4",
+      "technology_id": "unresolved:card_160d9d9873801cd4",
+      "what": {
+        "claim_ids": [
+          "f:26271c8166336ebd4b8f4846b87c1973#0",
+          "f:26271c8166336ebd4b8f4846b87c1973#1",
+          "f:6ac6e7253135f00bc88b4bb9a8af42c0#0"
+        ],
+        "text": "Codex와 Responses API에 Persistent 모드를 도입했다. [f:26271c8166336ebd4b8f4846b87c1973#0] 이 모드는 한 요청에 더 많은 작업 시간을 할당할 수 있게 하며, 최대 추론 강도에서도 보통보다 더 오래 한 요청에 시간을 쓴다. [f:26271c8166336ebd4b8f4846b87c1973#1] [f:6ac6e7253135f00bc88b4bb9a8af42c0#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:6ac6e7253135f00bc88b4bb9a8af42c0#1"
+        ],
+        "text": "몇 시간, 때로 하루 넘게 독립적으로 작업할 수 있도록 설계됐다. [f:6ac6e7253135f00bc88b4bb9a8af42c0#1]"
+      },
+      "why_reason": "ChatGPT·Codex·Responses API에 바로 붙는 새 Persistent 모드라 오늘 바로 써볼 만한 변화다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:dd55610011d50810b0c388617f4d4d7f#0"
+            ],
+            "text": "압축 후 최근 대화를 그대로 보존한다."
+          },
+          {
+            "claim_ids": [
+              "f:78ea6eaee7f023d78c55ec7a2e969ecc#0"
+            ],
+            "text": "Crush가 대화형 터미널을 실행할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:78ea6eaee7f023d78c55ec7a2e969ecc#1"
+            ],
+            "text": "입력이 필요한 단계에서 사용자가 제어권을 받을 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:dd55610011d50810b0c388617f4d4d7f#1"
+            ],
+            "text": "변경된 메시지 범위와 전체 기록을 확인할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:dd55610011d50810b0c388617f4d4d7f#2"
+            ],
+            "text": "최근 구간 보존량을 crushrc에서 조정한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Crush, 최근 대화는 그대로 보존하고 필요한 순간엔 사용자가 제어를 넘겨받는다",
+      "hook": "압축해도 방금 나눈 대화는 남고, 터미널 흐름은 필요할 때 사용자가 다시 잡을 수 있다.",
+      "primary_card_id": "card_c6b5cb6e48cd285a",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_c6b5cb6e48cd285a"
+      ],
+      "story_id": "card_c6b5cb6e48cd285a",
+      "technology_id": "gh:charmbracelet/crush",
+      "what": {
+        "claim_ids": [
+          "f:dd55610011d50810b0c388617f4d4d7f#0",
+          "f:78ea6eaee7f023d78c55ec7a2e969ecc#0",
+          "f:78ea6eaee7f023d78c55ec7a2e969ecc#1"
+        ],
+        "text": "압축 후 최근 대화를 그대로 보존하고, Crush는 대화형 터미널을 실행할 수 있으며 입력이 필요한 단계에서 사용자가 제어권을 받을 수 있다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:dd55610011d50810b0c388617f4d4d7f#1",
+          "f:dd55610011d50810b0c388617f4d4d7f#2"
+        ],
+        "text": "변경된 메시지 범위와 전체 기록을 확인할 수 있고, 최근 구간 보존량은 crushrc에서 조정한다."
+      },
+      "why_reason": "컨텍스트 압축 후에도 최근 대화를 원문으로 보존해 에이전트 작업에서 직전 지시가 흔들리는 문제를 줄인다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:027226c696129c6f980d36644f76682c#0"
+            ],
+            "text": "라우팅 규칙과 예산을 Pi에서 다룬다."
+          },
+          {
+            "claim_ids": [
+              "f:027226c696129c6f980d36644f76682c#1"
+            ],
+            "text": "Pi 세션에서 직접 지원한다."
+          },
+          {
+            "claim_ids": [
+              "f:027226c696129c6f980d36644f76682c#2"
+            ],
+            "text": "Pi 추론 공급자를 선택한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Radius Inference 정식 제공",
+      "hook": "Pi에서 라우팅 규칙과 예산을 직접 다루는 추론 기능이 정식 제공됐다.",
+      "primary_card_id": "card_29e8970b8fc93bbe",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_29e8970b8fc93bbe"
+      ],
+      "story_id": "card_29e8970b8fc93bbe",
+      "technology_id": "unresolved:card_29e8970b8fc93bbe",
+      "what": {
+        "claim_ids": [
+          "f:027226c696129c6f980d36644f76682c#0",
+          "f:027226c696129c6f980d36644f76682c#1",
+          "f:027226c696129c6f980d36644f76682c#2"
+        ],
+        "text": "라우팅 규칙과 예산을 Pi에서 다루며, Pi 세션에서 직접 지원하고, Pi 추론 공급자를 선택할 수 있다."
+      },
+      "why": null,
+      "why_reason": "모델 라우팅·예산을 Pi 안에서 직접 다뤄 에이전트 세션 흐름을 끊지 않고 운영하기 좋다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:7ab7f521070b520750c1dc836c05d990#0"
+            ],
+            "text": "이 저장소는 코딩 에이전트를 보안 감사자로 바꾸는 스킬이다."
+          },
+          {
+            "claim_ids": [
+              "f:7ab7f521070b520750c1dc836c05d990#1",
+              "f:7ab7f521070b520750c1dc836c05d990#2"
+            ],
+            "text": "중·하위 발견의 약 절반은 잡음이거나 과장됐고, 한 번의 실행은 반복 실행 전체 발견의 절반 정도만 찾는다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "보안 감사 스킬 공개",
+      "hook": "코딩 에이전트를 보안 감사자로 바꾸는 스킬이 공개됐다.",
+      "primary_card_id": "card_b5d7f0cfe5e097f2",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b5d7f0cfe5e097f2"
+      ],
+      "story_id": "card_b5d7f0cfe5e097f2",
+      "technology_id": "unresolved:card_b5d7f0cfe5e097f2",
+      "what": {
+        "claim_ids": [
+          "f:7ab7f521070b520750c1dc836c05d990#0"
+        ],
+        "text": "이 저장소는 코딩 에이전트를 보안 감사자로 바꾸는 스킬이다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:7ab7f521070b520750c1dc836c05d990#1",
+          "f:7ab7f521070b520750c1dc836c05d990#2"
+        ],
+        "text": "중·하위 발견의 약 절반은 잡음이거나 과장됐고, 한 번의 실행은 반복 실행 전체 발견의 절반 정도만 찾는다."
+      },
+      "why_reason": "코딩 에이전트를 보안 감사자로 바꾸는 실용 스킬이라 Claude Code·Codex 작업에 바로 얹기 좋다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:4d0a3c7deba94041586d5fda267b4271#0"
+            ],
+            "text": "Gemini Transcribe 1은 93개 언어를 지원한다."
+          },
+          {
+            "claim_ids": [
+              "f:35d96d1996a0dc36884723c54af2937b#0"
+            ],
+            "text": "실시간 전사와 전화 오디오 용도로 발표됐다."
+          },
+          {
+            "claim_ids": [
+              "f:5a070f011d623922d2eac2ad03100c5a#1"
+            ],
+            "text": "단어 시간 정보를 이용한 검색이 가능하다."
+          },
+          {
+            "claim_ids": [
+              "f:4d0a3c7deba94041586d5fda267b4271#1"
+            ],
+            "text": "Gemini API와 AI Studio에서 오늘부터 쓸 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Gemini Transcribe 1 배치 전사 출시",
+      "hook": "배치 전사와 검색 가능한 단어 시간 정보가 포함된 Gemini Transcribe 1이 공개됐다.",
+      "primary_card_id": "card_48d0881c6c7c8ce2",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_48d0881c6c7c8ce2"
+      ],
+      "story_id": "card_48d0881c6c7c8ce2",
+      "technology_id": "unresolved:card_48d0881c6c7c8ce2",
+      "what": {
+        "claim_ids": [
+          "f:5a070f011d623922d2eac2ad03100c5a#0"
+        ],
+        "text": "배치용 Gemini Transcribe 1을 발표했다."
+      },
+      "why": null,
+      "why_reason": "긴 오디오 배치 전사와 단어별 타임스탬프가 있어 회의·녹음 정리에 바로 써먹기 좋다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_06bf2d7c680bad4a": "worth_watching",
+    "card_0a831d6276d430d9": "worth_watching",
+    "card_160d9d9873801cd4": "must_know",
+    "card_167f3e8ac5d48689": "worth_watching",
+    "card_1ad7565ec4ce9831": "worth_trying",
+    "card_1dc9ca6bfd45758f": "worth_watching",
+    "card_25bd27e3fa32e284": "worth_watching",
+    "card_29e8970b8fc93bbe": "worth_trying",
+    "card_35f1d16ba9a961ad": "worth_watching",
+    "card_39fb4cadd41336ec": "worth_watching",
+    "card_42b72fb8bacd9610": "worth_trying",
+    "card_48d0881c6c7c8ce2": "worth_trying",
+    "card_4a56dc590760a170": "worth_watching",
+    "card_4d18423308dff302": "worth_watching",
+    "card_50aca80a3ffae9d0": "worth_trying",
+    "card_529be150cfd71f0f": "worth_watching",
+    "card_5b285c3783f38391": "worth_watching",
+    "card_61e74052ad655f71": "must_know",
+    "card_89f521a5121f142f": "worth_watching",
+    "card_a636c6fd2555fa80": "must_know",
+    "card_b1a899da269204bb": "worth_watching",
+    "card_b5d7f0cfe5e097f2": "worth_trying",
+    "card_b88e7832c5ab1a3b": "worth_watching",
+    "card_c6b5cb6e48cd285a": "worth_trying",
+    "card_c8f2ce7bf95edd66": "worth_watching",
+    "card_d56809470bdc3b0b": "worth_watching",
+    "card_d8dfb713aa707911": "worth_trying",
+    "card_e13180e4c3f69f3c": "worth_trying",
+    "card_ebb2f2aa806a51e2": "worth_watching",
+    "card_eed0d6d14da4ad53": "worth_watching",
+    "card_f607744260b92729": "must_know",
+    "card_f7d48d2a65388657": "worth_watching",
+    "card_fb3075a9ac97b5c7": "worth_watching"
+  }
+}

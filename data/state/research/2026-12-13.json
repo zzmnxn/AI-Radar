@@ -1,0 +1,1765 @@
+{
+  "events": [
+    {
+      "entry_keys": [
+        "f:60219a3bd68bbf3a89870e8694cbc00e",
+        "f:8917f6cc822f1310f4e4497336779e5b",
+        "f:61c8c529c2aa28707af146398510f861",
+        "f:94da586fcafacb52ec4d3177474ad8a8"
+      ],
+      "event_id": "res_3a880bb68f170ae6",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://zenn.dev/kamomekun/articles/541ac12d763af0",
+        "https://zenn.dev/flinters_blog/articles/9a48d9514ba162",
+        "https://zenn.dev/tokium_dev/articles/workflow-migration-dogfooding",
+        "https://zenn.dev/sayhi2ai/articles/81c0a6d7146da0"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:9761cd2351db3fddfbe8d54bd3f2c123",
+        "f:0207e1ab71867c8118adb15ba97cd4b7"
+      ],
+      "event_id": "res_1699442f403bfaba",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://zenn.dev/kai_yama/articles/4008156c79a3d4",
+        "https://zenn.dev/kai_yama/articles/4008156c79a3d4"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:6edb713101742f1b8c77525142a34b79",
+        "f:e50d3d141b7d9754328ceac150f98da9"
+      ],
+      "event_id": "res_7cc73cfb546df435",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://zenn.dev/kinotex/articles/867a569d1c13a1",
+        "https://zenn.dev/recliabits/articles/claude-code-actions-discord-digest_2"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:5498fdb1ac6ab29aab6e3c595f0ac135"
+      ],
+      "event_id": "res_16ace7028c603c9c",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://news.hada.io/topic?id=38602"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:d2c72e5dd55d9b02f6a3819d57d8b129"
+      ],
+      "event_id": "res_99a7842bdad139e9",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://news.ycombinator.com/item?id=50830378"
+      ]
+    },
+    {
+      "card_id": "card_d8dfb713aa707911",
+      "entry_keys": [
+        "f:6451d3da627700ff842b01e308c4ceb9",
+        "f:5655d0453b94057b5719170e364b5d97",
+        "f:b3d8816ceb219f201e2fa7f244f94c33",
+        "f:5ef6e694ac41d0825cdad030d1d55127",
+        "f:6c7da184c56d9420c01af613853496ed",
+        "f:f71da7a23774c6e2d1261f97f4e9b734",
+        "f:3626d47acbf78987ce27d13d6b11cae9",
+        "f:557b120b1a6cade9195fe9a628ca574b"
+      ],
+      "error": null,
+      "event_id": "res_32fde01c9dd31975",
+      "evidence": [
+        {
+          "chars": 11463,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.346",
+          "http_status": 200,
+          "text_sha256": "8f071efe576e05c313a2938cec7188f74c193be0c7712bcafe9ec09be87b373a",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:6451d3da627700ff842b01e308c4ceb9#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:6451d3da627700ff842b01e308c4ceb9#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5655d0453b94057b5719170e364b5d97#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5655d0453b94057b5719170e364b5d97#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5655d0453b94057b5719170e364b5d97#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5655d0453b94057b5719170e364b5d97#3",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:b3d8816ceb219f201e2fa7f244f94c33#0",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:b3d8816ceb219f201e2fa7f244f94c33#1",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:b3d8816ceb219f201e2fa7f244f94c33#2",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:b3d8816ceb219f201e2fa7f244f94c33#3",
+          "status": "nei"
+        },
+        {
+          "claim_ref": "f:5ef6e694ac41d0825cdad030d1d55127#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5ef6e694ac41d0825cdad030d1d55127#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6c7da184c56d9420c01af613853496ed#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6c7da184c56d9420c01af613853496ed#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6c7da184c56d9420c01af613853496ed#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6c7da184c56d9420c01af613853496ed#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f71da7a23774c6e2d1261f97f4e9b734#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:3626d47acbf78987ce27d13d6b11cae9#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:557b120b1a6cade9195fe9a628ca574b#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:557b120b1a6cade9195fe9a628ca574b#1",
+          "status": "unfetched"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_160d9d9873801cd4",
+      "entry_keys": [
+        "f:26271c8166336ebd4b8f4846b87c1973",
+        "f:68af40078fbb92a53a7e06911d9b277e",
+        "f:172471a68fc0d127f268bffb44e342ae",
+        "f:6ac6e7253135f00bc88b4bb9a8af42c0",
+        "f:a2e90e8b9f99d0174f8f549f84d0d191"
+      ],
+      "error": null,
+      "event_id": "res_dd40f2aef6772940",
+      "evidence": [
+        {
+          "chars": 15164,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "http_status": 200,
+          "text_sha256": "4dc651eee6f3e6506e2067f2cb4437efc1f36f2be6a594615d63b44618f75dfc",
+          "truncated": false,
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "chars": 3241,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
+          "http_status": 200,
+          "text_sha256": "ce80f7bba13e5006288700468f7cdd7ad7ea4399421ae26b5b3cbc5ab420caa9",
+          "truncated": false,
+          "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra"
+        },
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://learn.chatgpt.com/docs/changelog",
+          "http_status": 200,
+          "text_sha256": "bf22e660ce1e98a7ba9c048aa4f315148e3a7f6b38d12781b86f4c16f85091cc",
+          "truncated": true,
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        }
+      ],
+      "rejection": null,
+      "revision": 2,
+      "verdicts": [
+        {
+          "claim_ref": "f:26271c8166336ebd4b8f4846b87c1973#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:26271c8166336ebd4b8f4846b87c1973#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:26271c8166336ebd4b8f4846b87c1973#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:68af40078fbb92a53a7e06911d9b277e#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:68af40078fbb92a53a7e06911d9b277e#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:68af40078fbb92a53a7e06911d9b277e#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:68af40078fbb92a53a7e06911d9b277e#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:172471a68fc0d127f268bffb44e342ae#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:172471a68fc0d127f268bffb44e342ae#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:172471a68fc0d127f268bffb44e342ae#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6ac6e7253135f00bc88b4bb9a8af42c0#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6ac6e7253135f00bc88b4bb9a8af42c0#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6ac6e7253135f00bc88b4bb9a8af42c0#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6ac6e7253135f00bc88b4bb9a8af42c0#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a2e90e8b9f99d0174f8f549f84d0d191#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a2e90e8b9f99d0174f8f549f84d0d191#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_42b72fb8bacd9610",
+      "entry_keys": [
+        "f:ae34b0f8d628113771d989a6a7a5c610",
+        "f:57a23c369790e21f46d50915e4072d13"
+      ],
+      "error": null,
+      "event_id": "res_ebdecbb3d601ea2e",
+      "evidence": [
+        {
+          "chars": 11468,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/",
+          "http_status": 200,
+          "text_sha256": "d8a251f4eb82e93471d9099c4518be28b9a23921c3d8a0786689891bb2c614a6",
+          "truncated": false,
+          "url": "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:ae34b0f8d628113771d989a6a7a5c610#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:ae34b0f8d628113771d989a6a7a5c610#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:ae34b0f8d628113771d989a6a7a5c610#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:ae34b0f8d628113771d989a6a7a5c610#3",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:57a23c369790e21f46d50915e4072d13#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:57a23c369790e21f46d50915e4072d13#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:57a23c369790e21f46d50915e4072d13#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:57a23c369790e21f46d50915e4072d13#3",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_a636c6fd2555fa80",
+      "entry_keys": [
+        "f:33f495b003518cad1321f5361e8cc3e2"
+      ],
+      "error": null,
+      "event_id": "res_5978c9846177117c",
+      "evidence": [
+        {
+          "chars": 11356,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://posthog.com/blog/posthog-attack-dec-2026",
+          "http_status": 200,
+          "text_sha256": "7b78017754c7411ea17b602e3427e84c3c159d3cf8dc6cb50bc132ed674cfc96",
+          "truncated": false,
+          "url": "https://posthog.com/blog/posthog-attack-dec-2026"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:33f495b003518cad1321f5361e8cc3e2#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:33f495b003518cad1321f5361e8cc3e2#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:33f495b003518cad1321f5361e8cc3e2#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:33f495b003518cad1321f5361e8cc3e2#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:f47b84861afdd8b3560249803128e198"
+      ],
+      "error": null,
+      "event_id": "res_6c64a1fa594be76b",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:f47b84861afdd8b3560249803128e198#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:f47b84861afdd8b3560249803128e198#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:f47b84861afdd8b3560249803128e198#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:f47b84861afdd8b3560249803128e198#3",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_48d0881c6c7c8ce2",
+      "entry_keys": [
+        "f:5a070f011d623922d2eac2ad03100c5a",
+        "f:35d96d1996a0dc36884723c54af2937b",
+        "f:4d0a3c7deba94041586d5fda267b4271"
+      ],
+      "error": null,
+      "event_id": "res_76ef102020e5d010",
+      "evidence": [
+        {
+          "chars": 9088,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "http_status": 200,
+          "text_sha256": "bb7e009e7451740ccc1d4df1f51c32107d337e2350d99230160a946c08ae3563",
+          "truncated": false,
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:5a070f011d623922d2eac2ad03100c5a#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5a070f011d623922d2eac2ad03100c5a#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5a070f011d623922d2eac2ad03100c5a#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:5a070f011d623922d2eac2ad03100c5a#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5a070f011d623922d2eac2ad03100c5a#4",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:35d96d1996a0dc36884723c54af2937b#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:35d96d1996a0dc36884723c54af2937b#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:35d96d1996a0dc36884723c54af2937b#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:35d96d1996a0dc36884723c54af2937b#3",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:4d0a3c7deba94041586d5fda267b4271#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:4d0a3c7deba94041586d5fda267b4271#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:4d0a3c7deba94041586d5fda267b4271#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_c6b5cb6e48cd285a",
+      "entry_keys": [
+        "f:dd55610011d50810b0c388617f4d4d7f",
+        "f:78ea6eaee7f023d78c55ec7a2e969ecc"
+      ],
+      "error": null,
+      "event_id": "res_4e88023d75dac384",
+      "evidence": [
+        {
+          "chars": 18106,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/charmbracelet/crush/releases/tags/v1.0.0",
+          "http_status": 200,
+          "text_sha256": "035a4aa18d21758313ac8dfaa63a2c82fbafb61a42b46658397df38bda1d14ba",
+          "truncated": false,
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:dd55610011d50810b0c388617f4d4d7f#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:dd55610011d50810b0c388617f4d4d7f#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:dd55610011d50810b0c388617f4d4d7f#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:dd55610011d50810b0c388617f4d4d7f#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:78ea6eaee7f023d78c55ec7a2e969ecc#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:78ea6eaee7f023d78c55ec7a2e969ecc#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:78ea6eaee7f023d78c55ec7a2e969ecc#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:78ea6eaee7f023d78c55ec7a2e969ecc#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_f607744260b92729",
+      "entry_keys": [
+        "f:52544661d920e2d088eb0f3902ff7325"
+      ],
+      "error": null,
+      "event_id": "res_2680436695e53975",
+      "evidence": [
+        {
+          "chars": 6701,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "http_status": 200,
+          "text_sha256": "9ddb6403661034cb142a76ace30695450a22dde5bd1c41c21c9dc6119fd94de9",
+          "truncated": false,
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:52544661d920e2d088eb0f3902ff7325#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:52544661d920e2d088eb0f3902ff7325#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:d7114a30cfca51e82b33e1dc71d211ef"
+      ],
+      "error": null,
+      "event_id": "res_4193c39d30c8a765",
+      "evidence": [
+        {
+          "chars": 35,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://grafana.com/whats-new/2026-12-10-introducing-gavel-1--a-judge-for-your-ai-agents/",
+          "http_status": 200,
+          "text_sha256": "832365da11afd2c6f2264cb2fc6e1a19412a16c9479c7b01a4c2a41576c78921",
+          "truncated": false,
+          "url": "https://grafana.com/whats-new/2026-12-10-introducing-gavel-1--a-judge-for-your-ai-agents/"
+        },
+        {
+          "chars": 15496,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://huggingface.co/grafanalabs/gavel-1-nano",
+          "http_status": 200,
+          "text_sha256": "f6de803eb896e3e4d2c7a3996a0e102dbfc040ab70eeccdef6d3c1042a936300",
+          "truncated": false,
+          "url": "https://huggingface.co/grafanalabs/gavel-1-nano"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:d7114a30cfca51e82b33e1dc71d211ef#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:d7114a30cfca51e82b33e1dc71d211ef#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:d7114a30cfca51e82b33e1dc71d211ef#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:d7114a30cfca51e82b33e1dc71d211ef#3",
+          "status": "unsupported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_50aca80a3ffae9d0",
+      "entry_keys": [
+        "f:5065c4d5c60a90357c6946c688cf0397"
+      ],
+      "error": null,
+      "event_id": "res_4ccdf547a1e2a150",
+      "evidence": [
+        {
+          "chars": 9911,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/papapitufo/atlas/readme",
+          "http_status": 200,
+          "text_sha256": "189aa9a071cac7aac1bf1500280513505c3c2b923271bfa197bfd83c3ff6b7f0",
+          "truncated": false,
+          "url": "https://github.com/papapitufo/atlas"
+        },
+        {
+          "chars": 2981,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot",
+          "http_status": 200,
+          "text_sha256": "8ff843e35765e7a0e8b43537c12734559fa1fb80680c924e174b62158014f623",
+          "truncated": false,
+          "url": "https://www.robimoller.com/blog/article/2026/12/visualizing-code-helps-a-lot"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:5065c4d5c60a90357c6946c688cf0397#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5065c4d5c60a90357c6946c688cf0397#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:5065c4d5c60a90357c6946c688cf0397#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:5065c4d5c60a90357c6946c688cf0397#3",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_61e74052ad655f71",
+      "entry_keys": [
+        "f:be2fd974e1cbc16947886e17c6aeea69"
+      ],
+      "error": null,
+      "event_id": "res_70cc802512886c73",
+      "evidence": [
+        {
+          "chars": 11072,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hv7x-73r7-c6pf",
+          "http_status": 200,
+          "text_sha256": "5387f6508c0863e5fa471db48a834a6dc7010a0732d6703f829f9e2d972076c4",
+          "truncated": false,
+          "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-hv7x-73r7-c6pf"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:be2fd974e1cbc16947886e17c6aeea69#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:be2fd974e1cbc16947886e17c6aeea69#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:be2fd974e1cbc16947886e17c6aeea69#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:be2fd974e1cbc16947886e17c6aeea69#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_b5d7f0cfe5e097f2",
+      "entry_keys": [
+        "f:7ab7f521070b520750c1dc836c05d990"
+      ],
+      "error": null,
+      "event_id": "res_8fa347a3ffb89c65",
+      "evidence": [
+        {
+          "chars": 27582,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/cloudflare/security-audit-skill/readme",
+          "http_status": 200,
+          "text_sha256": "79a6f929b92d013a5a43bad2a98fc8ca69b2cc86be3a5a24668d48a45781d53f",
+          "truncated": false,
+          "url": "https://github.com/cloudflare/security-audit-skill"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:7ab7f521070b520750c1dc836c05d990#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7ab7f521070b520750c1dc836c05d990#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7ab7f521070b520750c1dc836c05d990#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_1ad7565ec4ce9831",
+      "entry_keys": [
+        "f:baff8fbd28e17e8a8045896c07fa74ab"
+      ],
+      "error": null,
+      "event_id": "res_bdce6dbfdb7b81cb",
+      "evidence": [
+        {
+          "chars": 15011,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/google/adk-kotlin/releases/tags/v2.0.0",
+          "http_status": 200,
+          "text_sha256": "d05ffdb3e9352c077bdc3c8453f05538aaaa05a96309f58db67ef4327eed4395",
+          "truncated": false,
+          "url": "https://github.com/google/adk-kotlin/releases/tag/v2.0.0"
+        },
+        {
+          "chars": 12970,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://developers.googleblog.com/en/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+          "http_status": 200,
+          "text_sha256": "2ed37d5cc88623f7c37dde807533e377f92602df07ed67beeef62b588e68d45d",
+          "truncated": false,
+          "url": "https://developers.googleblog.com/en/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:baff8fbd28e17e8a8045896c07fa74ab#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:baff8fbd28e17e8a8045896c07fa74ab#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:baff8fbd28e17e8a8045896c07fa74ab#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:baff8fbd28e17e8a8045896c07fa74ab#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:cdb2ae43c99dae5b84c54da274af7b62"
+      ],
+      "error": null,
+      "event_id": "res_f33e7163dc140f57",
+      "evidence": [
+        {
+          "chars": 49260,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/mksglu/context-mode/readme",
+          "http_status": 200,
+          "text_sha256": "568aaf8d2ff35117b38e7ea2c75851a4240e464cd6f1dbdcb27e701b4d0fa8d8",
+          "truncated": false,
+          "url": "https://github.com/mksglu/context-mode"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:cdb2ae43c99dae5b84c54da274af7b62#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:cdb2ae43c99dae5b84c54da274af7b62#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:cdb2ae43c99dae5b84c54da274af7b62#2",
+          "status": "unsupported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_ebb2f2aa806a51e2",
+      "entry_keys": [
+        "f:44e5b703d02cb8efd64d51e317a16593"
+      ],
+      "error": null,
+      "event_id": "res_1382bb75c0a7ad9c",
+      "evidence": [
+        {
+          "chars": 16909,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "http_status": 200,
+          "text_sha256": "0349fe2b3f7e098d7eaf815f3255dfcf2df5fadd460a35a2705f1e66ece16c52",
+          "truncated": false,
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:44e5b703d02cb8efd64d51e317a16593#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:44e5b703d02cb8efd64d51e317a16593#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:6fadf55295b9aacb582eecafae15ebbb"
+      ],
+      "error": null,
+      "event_id": "res_15dda4b71c5d9bc8",
+      "evidence": [
+        {
+          "chars": 15525,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/DietrichGebert/ponytail/readme",
+          "http_status": 200,
+          "text_sha256": "3cefab0a807ced632865a3494b3ae3f5a5233f693944f31d5a901da2f510806b",
+          "truncated": false,
+          "url": "https://github.com/DietrichGebert/ponytail"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:6fadf55295b9aacb582eecafae15ebbb#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:6fadf55295b9aacb582eecafae15ebbb#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6fadf55295b9aacb582eecafae15ebbb#2",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_4a56dc590760a170",
+      "entry_keys": [
+        "f:63ae616fa77c8e1a96500cb385ed5dd1"
+      ],
+      "error": null,
+      "event_id": "res_1da7c6ca35813d2e",
+      "evidence": [
+        {
+          "chars": 7580,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/jart/cosmopolitan/releases/tags/5.0.0",
+          "http_status": 200,
+          "text_sha256": "7b896c5966decf43b979f843e1f79af15b807288a6b0e324c09d556bf7a66a8a",
+          "truncated": false,
+          "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:63ae616fa77c8e1a96500cb385ed5dd1#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:63ae616fa77c8e1a96500cb385ed5dd1#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_e13180e4c3f69f3c",
+      "entry_keys": [
+        "f:065cd759636cda2cb931698db904da3b"
+      ],
+      "error": null,
+      "event_id": "res_207d3d499d896425",
+      "evidence": [
+        {
+          "chars": 18562,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/erkamyaman/unslop-anything/readme",
+          "http_status": 200,
+          "text_sha256": "305c4baffd7665555d1687ff1b49ba9809b68f9ddbaab88990ea122576dbcee6",
+          "truncated": false,
+          "url": "https://github.com/erkamyaman/unslop-anything"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:065cd759636cda2cb931698db904da3b#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:065cd759636cda2cb931698db904da3b#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:065cd759636cda2cb931698db904da3b#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:065cd759636cda2cb931698db904da3b#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_529be150cfd71f0f",
+      "entry_keys": [
+        "f:62fe187f83627212c9a804edb46970b4"
+      ],
+      "error": null,
+      "event_id": "res_3a0b007f34aede02",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://docs.factory.com/changelog/release-notes",
+          "http_status": 200,
+          "text_sha256": "80a959dc53adb9f7c90fa9c9d58dd6bb0fec413a08b18b280bb26ad61587026a",
+          "truncated": true,
+          "url": "https://docs.factory.com/changelog/release-notes"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:62fe187f83627212c9a804edb46970b4#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:62fe187f83627212c9a804edb46970b4#1",
+          "status": "partial"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_167f3e8ac5d48689",
+      "entry_keys": [
+        "f:0c09224c94c602b14a55a88055d64c64"
+      ],
+      "error": null,
+      "event_id": "res_7fb4e56c351318fd",
+      "evidence": [
+        {
+          "chars": 206,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/simonw/datasette-graphql/releases/tags/3.2a0",
+          "http_status": 200,
+          "text_sha256": "b2c0d80f79750b3884f05958964285b880da37c4c985816aa2edefd02137ede3",
+          "truncated": false,
+          "url": "https://github.com/simonw/datasette-graphql/releases/tag/3.2a0"
+        },
+        {
+          "chars": 2093,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/",
+          "http_status": 200,
+          "text_sha256": "94e2af5d5f6ca2d7649dc2ca55c85c106e20b3ff7cd7a85b66ed3b923a13e5de",
+          "truncated": false,
+          "url": "https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0c09224c94c602b14a55a88055d64c64#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0c09224c94c602b14a55a88055d64c64#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:0c09224c94c602b14a55a88055d64c64#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0c09224c94c602b14a55a88055d64c64#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_1dc9ca6bfd45758f",
+      "entry_keys": [
+        "f:ade38795e7263beba6d4f56aafb5c4d5"
+      ],
+      "error": null,
+      "event_id": "res_c5266e8bf72064a8",
+      "evidence": [
+        {
+          "chars": 3629,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://openface.co/",
+          "http_status": 200,
+          "text_sha256": "d04693159ad6e3e3d3d280a4570d999a159658e9d026facfe2500b90d891f19d",
+          "truncated": false,
+          "url": "https://openface.co/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:ade38795e7263beba6d4f56aafb5c4d5#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:ade38795e7263beba6d4f56aafb5c4d5#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:ade38795e7263beba6d4f56aafb5c4d5#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:ade38795e7263beba6d4f56aafb5c4d5#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_0a831d6276d430d9",
+      "entry_keys": [
+        "f:e6b2f8549796ee289df763e7dbfc98d8"
+      ],
+      "error": null,
+      "event_id": "res_cc303740229f5aad",
+      "evidence": [
+        {
+          "chars": 4896,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/obsidianmd/obsidian-skills/readme",
+          "http_status": 200,
+          "text_sha256": "3af69c82e2e9c8fd2ff656edb6df38e3cbc4447f808c85ac672e0dfcf08f7c14",
+          "truncated": false,
+          "url": "https://github.com/obsidianmd/obsidian-skills"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:e6b2f8549796ee289df763e7dbfc98d8#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e6b2f8549796ee289df763e7dbfc98d8#1",
+          "status": "unsupported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:8b23fce33b97be4a6141215ca41d4588"
+      ],
+      "error": null,
+      "event_id": "res_d208929fc7542c14",
+      "evidence": [
+        {
+          "chars": 368,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.177.3",
+          "http_status": 200,
+          "text_sha256": "de6eee9d7e00ed89c6ea7053433926a947346d3a9e69aceeb63e097ecebffa8f",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:8b23fce33b97be4a6141215ca41d4588#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:8b23fce33b97be4a6141215ca41d4588#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8b23fce33b97be4a6141215ca41d4588#2",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_89f521a5121f142f",
+      "entry_keys": [
+        "f:daec76eb249a8a86f916a977007a4792"
+      ],
+      "error": null,
+      "event_id": "res_d90b47ee99a674df",
+      "evidence": [
+        {
+          "chars": 25517,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/hindsightai/hindsight/readme",
+          "http_status": 200,
+          "text_sha256": "7e8b56056b265cd2738c5303124c00193c8c0ee026466539e5745d65430224a6",
+          "truncated": false,
+          "url": "https://github.com/hindsightai/hindsight"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:daec76eb249a8a86f916a977007a4792#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:daec76eb249a8a86f916a977007a4792#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_29e8970b8fc93bbe",
+      "entry_keys": [
+        "f:027226c696129c6f980d36644f76682c"
+      ],
+      "error": null,
+      "event_id": "res_db081c1628bf4383",
+      "evidence": [
+        {
+          "chars": 6014,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://earendil.com/posts/radius/",
+          "http_status": 200,
+          "text_sha256": "8ab439b3dd4c95091f1fc868bc9c718cad9da53bc6f5620732cdb5e009ce73a6",
+          "truncated": false,
+          "url": "https://earendil.com/posts/radius/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:027226c696129c6f980d36644f76682c#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:027226c696129c6f980d36644f76682c#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:027226c696129c6f980d36644f76682c#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:027226c696129c6f980d36644f76682c#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:2511730fc9268187c9a84971238573a6"
+      ],
+      "error": null,
+      "event_id": "res_fa35c6b75df556cf",
+      "evidence": [
+        {
+          "chars": 35,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://grafana.com/whats-new/2026-12-10-introducing-grafana-o11y-1-flash--an-open-weight-model-for-observability/",
+          "http_status": 200,
+          "text_sha256": "832365da11afd2c6f2264cb2fc6e1a19412a16c9479c7b01a4c2a41576c78921",
+          "truncated": false,
+          "url": "https://grafana.com/whats-new/2026-12-10-introducing-grafana-o11y-1-flash--an-open-weight-model-for-observability/"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:2511730fc9268187c9a84971238573a6#0",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:2511730fc9268187c9a84971238573a6#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:2511730fc9268187c9a84971238573a6#2",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:2511730fc9268187c9a84971238573a6#3",
+          "status": "unsupported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_b1a899da269204bb",
+      "entry_keys": [
+        "github:clipy-recorder/claude-code-screen-recorder"
+      ],
+      "error": null,
+      "event_id": "res_2192a3544c346469",
+      "evidence": [
+        {
+          "chars": 16518,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/clipy-recorder/claude-code-screen-recorder/readme",
+          "http_status": 200,
+          "text_sha256": "b37479cfce139d077d1a6dd8ea83a36f9bf0531707cb01e7e1f7c08f97952ba7",
+          "truncated": false,
+          "url": "https://github.com/clipy-recorder/claude-code-screen-recorder"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:clipy-recorder/claude-code-screen-recorder#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "github:withabdul/eling"
+      ],
+      "error": null,
+      "event_id": "res_27262023f419adf2",
+      "evidence": [
+        {
+          "chars": 39890,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/withabdul/eling/readme",
+          "http_status": 200,
+          "text_sha256": "d68f81f8a288e74733c744b3609b554455935d8a57842e21f4e931ddb2248e3c",
+          "truncated": false,
+          "url": "https://github.com/withabdul/eling"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:withabdul/eling#0",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_f7d48d2a65388657",
+      "entry_keys": [
+        "github:clipy-recorder/codex-screen-recorder"
+      ],
+      "error": null,
+      "event_id": "res_2a6a87cfa5a82833",
+      "evidence": [
+        {
+          "chars": 13699,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/clipy-recorder/codex-screen-recorder/readme",
+          "http_status": 200,
+          "text_sha256": "6bfc51763fc9f9b7bae4cc400aa285ab48bfc2bee99f543b8b369f1474c963b6",
+          "truncated": false,
+          "url": "https://github.com/clipy-recorder/codex-screen-recorder"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:clipy-recorder/codex-screen-recorder#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_d56809470bdc3b0b",
+      "entry_keys": [
+        "github:ssbullock/kicad-pilot"
+      ],
+      "error": null,
+      "event_id": "res_310c92501c35f497",
+      "evidence": [
+        {
+          "chars": 20856,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/ssbullock/kicad-pilot/readme",
+          "http_status": 200,
+          "text_sha256": "255d91172464acef5c41698cf2a66793a8d90397bf4a252f11e962471a838f9a",
+          "truncated": false,
+          "url": "https://github.com/ssbullock/kicad-pilot"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:ssbullock/kicad-pilot#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_39fb4cadd41336ec",
+      "entry_keys": [
+        "github:jonnyhlkw/muse-xkit"
+      ],
+      "error": null,
+      "event_id": "res_3235bbeea253458c",
+      "evidence": [
+        {
+          "chars": 13071,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/jonnyhlkw/muse-xkit/readme",
+          "http_status": 200,
+          "text_sha256": "21bc2d5951909c3fc270988b33d3218f2da65c3f763106796fa5c3c55d4b334c",
+          "truncated": false,
+          "url": "https://github.com/jonnyhlkw/muse-xkit"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:jonnyhlkw/muse-xkit#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_c8f2ce7bf95edd66",
+      "entry_keys": [
+        "github:carm1ne6/rip-usage-limits"
+      ],
+      "error": null,
+      "event_id": "res_4206b973ae8b0b58",
+      "evidence": [
+        {
+          "chars": 8671,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/carm1ne6/rip-usage-limits/readme",
+          "http_status": 200,
+          "text_sha256": "160d4d8375a8e89aae6eb6f4d3ce015b344a2514e2e17e97c5390667587ca99e",
+          "truncated": false,
+          "url": "https://github.com/carm1ne6/rip-usage-limits"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:carm1ne6/rip-usage-limits#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_fb3075a9ac97b5c7",
+      "entry_keys": [
+        "github:0xbreadguy/dolly"
+      ],
+      "error": null,
+      "event_id": "res_4c458fc167775c5d",
+      "evidence": [
+        {
+          "chars": 16338,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/0xbreadguy/dolly/readme",
+          "http_status": 200,
+          "text_sha256": "92f079dc9941d619c43593728e85966dbdefa05208147c3e5a3bd2eeb5d3ca9d",
+          "truncated": false,
+          "url": "https://github.com/0xbreadguy/dolly"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:0xbreadguy/dolly#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_35f1d16ba9a961ad",
+      "entry_keys": [
+        "github:embeddedci-com/pcb-router"
+      ],
+      "error": null,
+      "event_id": "res_52e9953514933ae6",
+      "evidence": [
+        {
+          "chars": 33440,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/embeddedci-com/pcb-router/readme",
+          "http_status": 200,
+          "text_sha256": "a2ec785877a03e236db84b6fe51cfa263b1fb1bcfe45302a700f9fa2752152ae",
+          "truncated": false,
+          "url": "https://github.com/embeddedci-com/pcb-router"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:embeddedci-com/pcb-router#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_4d18423308dff302",
+      "entry_keys": [
+        "github:clipy-recorder/claude-watch-video"
+      ],
+      "error": null,
+      "event_id": "res_5e89aab2759095fb",
+      "evidence": [
+        {
+          "chars": 11728,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/clipy-recorder/claude-watch-video/readme",
+          "http_status": 200,
+          "text_sha256": "b21e442a727b655d0273c0a56c42e9805e2dca0ce52170a7b721f73911a65b5a",
+          "truncated": false,
+          "url": "https://github.com/clipy-recorder/claude-watch-video"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:clipy-recorder/claude-watch-video#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_5b285c3783f38391",
+      "entry_keys": [
+        "github:clipy-recorder/video-to-markdown"
+      ],
+      "error": null,
+      "event_id": "res_75f68fe45776c1d5",
+      "evidence": [
+        {
+          "chars": 12240,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/clipy-recorder/video-to-markdown/readme",
+          "http_status": 200,
+          "text_sha256": "63f7c35d76353b826eea9134154f4bd91124b5160afd095d0c3d723054a441bc",
+          "truncated": false,
+          "url": "https://github.com/clipy-recorder/video-to-markdown"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:clipy-recorder/video-to-markdown#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_25bd27e3fa32e284",
+      "entry_keys": [
+        "github:pluviobyte/claudeasy"
+      ],
+      "error": null,
+      "event_id": "res_7ff17fabf8b28a98",
+      "evidence": [
+        {
+          "chars": 5969,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/pluviobyte/claudeasy/readme",
+          "http_status": 200,
+          "text_sha256": "925e7d1603539fe7ecf6c1d7eb2b4d62701af057d44c566454d8419b202647fb",
+          "truncated": false,
+          "url": "https://github.com/pluviobyte/claudeasy"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:pluviobyte/claudeasy#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_eed0d6d14da4ad53",
+      "entry_keys": [
+        "github:gogoymh/ontology-anything"
+      ],
+      "error": null,
+      "event_id": "res_8cc77b5e342a2015",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/gogoymh/ontology-anything/readme",
+          "http_status": 200,
+          "text_sha256": "cafc1b65ccdeca29c0dbaebd4b7a90ca560bb9159a97ed6a73812bb0299f4165",
+          "truncated": true,
+          "url": "https://github.com/gogoymh/ontology-anything"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:gogoymh/ontology-anything#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:cdae80b02c1d3242abcaf5c32efea7de"
+      ],
+      "error": null,
+      "event_id": "res_d1f25bcea5a32292",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:cdae80b02c1d3242abcaf5c32efea7de#0",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_b88e7832c5ab1a3b",
+      "entry_keys": [
+        "github:phumwiwat/3d-inflate"
+      ],
+      "error": null,
+      "event_id": "res_e4d9f664c4cf809a",
+      "evidence": [
+        {
+          "chars": 12640,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/phumwiwat/3d-inflate/readme",
+          "http_status": 200,
+          "text_sha256": "8726a53028e6499d3a456d47977142a6220ef62888f4e72f6905ca0e122cf935",
+          "truncated": false,
+          "url": "https://github.com/phumwiwat/3d-inflate"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:phumwiwat/3d-inflate#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "github:spacezephyr/awesome-design-for-agents"
+      ],
+      "error": null,
+      "event_id": "res_e646f35a7d6ce044",
+      "evidence": [
+        {
+          "chars": 20660,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/spacezephyr/awesome-design-for-agents/readme",
+          "http_status": 200,
+          "text_sha256": "6a57465c8b0d1b6364dd841b4443f5614ed840238aa84bb66385a9fe07f34d68",
+          "truncated": false,
+          "url": "https://github.com/spacezephyr/awesome-design-for-agents"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:spacezephyr/awesome-design-for-agents#0",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_06bf2d7c680bad4a",
+      "entry_keys": [
+        "github:jordan-gibbs/prosode"
+      ],
+      "error": null,
+      "event_id": "res_ed31eb9df0749636",
+      "evidence": [
+        {
+          "chars": 9678,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-12T22:00:51.465892Z",
+          "final_url": "https://api.github.com/repos/jordan-gibbs/prosode/readme",
+          "http_status": 200,
+          "text_sha256": "c00f44acef1c93056b6ac3dbf14f7847de8ddd310cdd6c41bb5987fee4e96204",
+          "truncated": false,
+          "url": "https://github.com/jordan-gibbs/prosode"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:jordan-gibbs/prosode#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    }
+  ],
+  "run_id": "4a1fe7a67c164f13b3d57718f9a4e726"
+}
