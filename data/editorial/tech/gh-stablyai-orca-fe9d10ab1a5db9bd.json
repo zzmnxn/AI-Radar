@@ -14,17 +14,28 @@
       "card_id": "card_bb4ae7714851ee2c",
       "date": "2026-12-11",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_74d75dc43a610cd3",
+      "date": "2026-12-14",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_26ac52193e9e07a3",
+      "date": "2026-12-14",
+      "relation": "update"
     }
   ],
   "canonical_url": "https://github.com/stablyai/orca",
-  "display_name": "Orca 채팅 에이전트 전환",
+  "display_name": "Orca, 시작 채팅에 자동화 알림",
   "first_seen_on": "2026-11-30",
-  "last_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-14",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-6f9a3689be81e801",
       "source_id": "card_ba7c22d8d69909ee",
@@ -35,13 +46,40 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-facf058a651e531c",
       "source_id": "card_bb4ae7714851ee2c",
       "status": "verified",
       "target_id": "card_ba7c22d8d69909ee",
       "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-67a9846de010c8ed",
+      "source_id": "card_74d75dc43a610cd3",
+      "status": "verified",
+      "target_id": "card_bb4ae7714851ee2c",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.307",
+        "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-2911bdce9eb6d43b",
+      "source_id": "card_26ac52193e9e07a3",
+      "status": "verified",
+      "target_id": "card_74d75dc43a610cd3",
+      "type": "update"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -49,13 +87,16 @@
     "https://github.com/stablyai/orca/releases/tag/v1.4.281",
     "https://orca.dev/changelog/1-4-281",
     "https://github.com/stablyai/orca/releases/tag/v1.4.292",
-    "https://github.com/stablyai/orca/releases/tag/v1.4.302"
+    "https://github.com/stablyai/orca/releases/tag/v1.4.302",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.307",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.309"
   ],
   "summary": {
     "claim_ids": [
-      "f:bdd9f5da297a9db42541a72f8c6d8083#0"
+      "f:c04406e6a759f1907d273e104460b3b5#0",
+      "f:c04406e6a759f1907d273e104460b3b5#2"
     ],
-    "text": "Orca에서 입력창을 통해 진행 중인 대화를 다른 설치된 에이전트로 넘길 수 있다."
+    "text": "Orca는 자동화를 시작한 채팅에 실행이 프롬프트에서 멈추거나 조용해지면 한 번 알린다."
   },
   "technology_id": "gh:stablyai/orca"
 }

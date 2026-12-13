@@ -1,0 +1,308 @@
+{
+  "action_needed": [
+    {
+      "action": "Cowork Dispatch에 묶인 예약 작업과 필요한 메모리·채팅 데이터를 직접 백업하고, 대체 실행 경로를 새로 설정하세요.",
+      "card_id": "card_a7932fde49914ddf"
+    },
+    {
+      "action": "기본 비활성 Microsoft 365 쓰기 도구의 승인 방식이 바뀌는지 확인하고, Always allow로 둔 항목은 권한 설정을 재점검하세요.",
+      "card_id": "card_62a630f0853cb8ef"
+    },
+    {
+      "action": "GitLab MR 파이프라인이 보호 브랜치 시크릿과 러너 접근을 기대한 대로 쓰는지 확인하고, 권한 경계를 다시 점검하세요.",
+      "card_id": "card_44c8605ade147629"
+    }
+  ],
+  "date": "2026-12-14",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-e42112f1e1a264e5a80640eb089061551ae2f29a6db073a0b281ea1553d4c524",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-13T22:00:55.261994Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "73d535b379a440a0bb9ae20456c2e0d9",
+  "source_sha256": "82d2f6b959ce4e26d6e4166774b8e4717a27ec7f4b7a4615d42fde915a1bef81",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0f4e594f32dc70cd291befba6cd80819#0",
+              "f:0f4e594f32dc70cd291befba6cd80819#1"
+            ],
+            "text": "Claude Code에서 Stop 이후 이전 메시지가 다시 실행되던 문제를 수정했다. 반복 작업의 중단 지연으로 중복 작업 위험이 있었다."
+          },
+          {
+            "claim_ids": [
+              "f:39c43e7148a17314adbedd11cc6806ad#0",
+              "f:39c43e7148a17314adbedd11cc6806ad#1"
+            ],
+            "text": "10분을 넘는 타임아웃이 있는 명령의 조기 종료도 수정했다. 이 변경은 비대화형 스크립트와 에이전트 SDK에 영향을 준다."
+          },
+          {
+            "claim_ids": [
+              "f:e507360e2be711b12f277cedafd7f48c#0"
+            ],
+            "text": "MCP 도구 변경을 재연결 전 보지 못하던 문제도 바로잡았다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, 중단·타임아웃·MCP 문제를 수정하다",
+      "hook": "긴 세션 개선에 이어 이번에는 중단과 명령 타임아웃, MCP 도구 변경 감지 문제를 바로잡았다.",
+      "primary_card_id": "card_e6fb884160077765",
+      "related_card_ids": [
+        "card_d8dfb713aa707911"
+      ],
+      "source_card_ids": [
+        "card_e6fb884160077765",
+        "card_d8dfb713aa707911"
+      ],
+      "story_id": "card_e6fb884160077765",
+      "technology_id": "unresolved:card_e6fb884160077765",
+      "what": {
+        "claim_ids": [
+          "f:0f4e594f32dc70cd291befba6cd80819#0",
+          "f:39c43e7148a17314adbedd11cc6806ad#0",
+          "f:e507360e2be711b12f277cedafd7f48c#0"
+        ],
+        "text": "Claude Code에서 Stop 이후 이전 메시지가 다시 실행되던 문제를 수정했고, 10분을 넘는 타임아웃이 있는 명령이 조기 종료되던 문제도 바로잡았다. 또한 MCP 도구 변경을 재연결 전에는 보지 못하던 문제를 수정했다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:0f4e594f32dc70cd291befba6cd80819#1",
+          "f:39c43e7148a17314adbedd11cc6806ad#1"
+        ],
+        "text": "반복 작업의 중단 지연으로 중복 작업 위험이 있었고, 이 수정은 비대화형 스크립트와 에이전트 SDK에도 영향을 준다."
+      },
+      "why_reason": "Claude Code에서 반복 실행·중단 신뢰성 문제를 고쳤으니, 에이전트 루프를 매일 쓰는 사람에게 바로 체감되는 수정입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:1c6d0d0fcff24a0728f963cf762903fe#0"
+            ],
+            "text": "일부 기본 비활성 도구를 Always ask로 켭니다."
+          },
+          {
+            "claim_ids": [
+              "f:1c6d0d0fcff24a0728f963cf762903fe#1"
+            ],
+            "text": "Always allow에서는 일부 일정에서 승인을 건너뛸 수 있습니다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude M365 쓰기 기본권한 변경",
+      "hook": "기본 설정이 바뀌며 일부 도구의 승인 흐름도 달라집니다.",
+      "primary_card_id": "card_62a630f0853cb8ef",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_62a630f0853cb8ef"
+      ],
+      "story_id": "card_62a630f0853cb8ef",
+      "technology_id": "unresolved:card_62a630f0853cb8ef",
+      "what": {
+        "claim_ids": [
+          "f:1c6d0d0fcff24a0728f963cf762903fe#0"
+        ],
+        "text": "일부 기본 비활성 도구를 Always ask로 켭니다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:1c6d0d0fcff24a0728f963cf762903fe#1"
+        ],
+        "text": "Always allow에서는 일부 일정에서 승인을 건너뛸 수 있습니다."
+      },
+      "why_reason": "Claude의 Microsoft 365 쓰기 도구 기본권한이 바뀌어, 자동 쓰기 흐름을 쓰는 사람은 승인 동작을 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:2cd00af674023686289ba295e74243e9#0"
+            ],
+            "text": "Dispatch 예약 작업 실행이 중단됐다."
+          },
+          {
+            "claim_ids": [
+              "f:2cd00af674023686289ba295e74243e9#1"
+            ],
+            "text": "이전 작업 데이터를 직접 보관해야 한다."
+          },
+          {
+            "claim_ids": [
+              "f:2cd00af674023686289ba295e74243e9#2"
+            ],
+            "text": "기존 사용 기기의 데스크톱 설정에서 내보낸다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Cowork Dispatch 종료",
+      "hook": "Dispatch 예약 작업 실행이 중단됐다.",
+      "primary_card_id": "card_a7932fde49914ddf",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_a7932fde49914ddf"
+      ],
+      "story_id": "card_a7932fde49914ddf",
+      "technology_id": "unresolved:card_a7932fde49914ddf",
+      "what": {
+        "claim_ids": [
+          "f:2cd00af674023686289ba295e74243e9#0",
+          "f:2cd00af674023686289ba295e74243e9#1",
+          "f:2cd00af674023686289ba295e74243e9#2"
+        ],
+        "text": "Dispatch 예약 작업 실행이 중단됐다. 이전 작업 데이터는 직접 보관해야 하며, 기존 사용 기기의 데스크톱 설정에서 내보낸다."
+      },
+      "why": null,
+      "why_reason": "Claude Cowork Dispatch가 종료되어 기존 예약 작업이 멈추므로, 일정 작업을 쓰는 사용자는 데이터와 흐름을 즉시 옮겨야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:8bc4c4a41b46e67474bb3ce9d84bc696#0"
+            ],
+            "text": "보호 브랜치 전용 시크릿과 러너가 영향을 받았다. [f:8bc4c4a41b46e67474bb3ce9d84bc696#0]"
+          },
+          {
+            "claim_ids": [
+              "f:8bc4c4a41b46e67474bb3ce9d84bc696#1"
+            ],
+            "text": "보호 브랜치 자원에 접근하는 MR 파이프라인 권한 경계에 영향이 있다. [f:8bc4c4a41b46e67474bb3ce9d84bc696#1]"
+          },
+          {
+            "claim_ids": [
+              "f:ef615bcd7459f9282d50163f2a11e2eb#0"
+            ],
+            "text": "서비스 계정에 허용되지 않은 보호 참조가 영향을 받았다. [f:ef615bcd7459f9282d50163f2a11e2eb#0]"
+          },
+          {
+            "claim_ids": [
+              "f:ef615bcd7459f9282d50163f2a11e2eb#1"
+            ],
+            "text": "보호 참조와 서비스 계정 권한의 불일치다. [f:ef615bcd7459f9282d50163f2a11e2eb#1]"
+          },
+          {
+            "claim_ids": [
+              "f:8bc4c4a41b46e67474bb3ce9d84bc696#2"
+            ],
+            "text": "최신 패치로 업그레이드하라는 것이 공급사 권고다. [f:8bc4c4a41b46e67474bb3ce9d84bc696#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "GitLab MR·보호 브랜치 권한 수정",
+      "hook": "보호 브랜치와 MR 파이프라인 권한 경계에 영향을 주는 수정이다.",
+      "primary_card_id": "card_44c8605ade147629",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_44c8605ade147629"
+      ],
+      "story_id": "card_44c8605ade147629",
+      "technology_id": "unresolved:card_44c8605ade147629",
+      "what": {
+        "claim_ids": [
+          "f:8bc4c4a41b46e67474bb3ce9d84bc696#0",
+          "f:8bc4c4a41b46e67474bb3ce9d84bc696#1"
+        ],
+        "text": "보호 브랜치 전용 시크릿과 러너가 영향을 받았고, 보호 브랜치 자원에 접근하는 MR 파이프라인 권한 경계에 영향이 있다. [f:8bc4c4a41b46e67474bb3ce9d84bc696#0, f:8bc4c4a41b46e67474bb3ce9d84bc696#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:ef615bcd7459f9282d50163f2a11e2eb#0",
+          "f:ef615bcd7459f9282d50163f2a11e2eb#1",
+          "f:8bc4c4a41b46e67474bb3ce9d84bc696#2"
+        ],
+        "text": "서비스 계정에 허용되지 않은 보호 참조가 영향을 받았고, 보호 참조와 서비스 계정 권한의 불일치가 확인됐다. 최신 패치로 업그레이드하라는 공급사 권고가 있다. [f:ef615bcd7459f9282d50163f2a11e2eb#0, f:ef615bcd7459f9282d50163f2a11e2eb#1, f:8bc4c4a41b46e67474bb3ce9d84bc696#2]"
+      },
+      "why_reason": "GitLab MR 파이프라인의 보호 브랜치 권한 오류 수정은 CI 시크릿 경계에 직접 영향을 주는 운영 이슈입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:2891c43138a4b47b67a9b45bc0dca6d2#0"
+            ],
+            "text": "스크립트는 사전 MCP 연결 대기 없이 시작한다."
+          },
+          {
+            "claim_ids": [
+              "f:2891c43138a4b47b67a9b45bc0dca6d2#1"
+            ],
+            "text": "조회와 호출이 연결 지연을 국소화한다."
+          },
+          {
+            "claim_ids": [
+              "f:2891c43138a4b47b67a9b45bc0dca6d2#2"
+            ],
+            "text": "확장은 보류 네임스페이스를 선언할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pi 1.10.0, 호출 단위 MCP 대기 방식 도입",
+      "hook": "스크립트 시작과 MCP 연결 대기를 분리해 호출 지연을 다룬다.",
+      "primary_card_id": "card_db3be3f691e4e609",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_db3be3f691e4e609"
+      ],
+      "story_id": "card_db3be3f691e4e609",
+      "technology_id": "unresolved:card_db3be3f691e4e609",
+      "what": {
+        "claim_ids": [
+          "f:2891c43138a4b47b67a9b45bc0dca6d2#0",
+          "f:2891c43138a4b47b67a9b45bc0dca6d2#1",
+          "f:2891c43138a4b47b67a9b45bc0dca6d2#2"
+        ],
+        "text": "스크립트는 사전 MCP 연결 대기 없이 시작하며, 조회와 호출이 연결 지연을 국소화한다. 확장은 보류 네임스페이스를 선언할 수 있다."
+      },
+      "why": null,
+      "why_reason": "느린 MCP 서버 때문에 전체 대기가 막히지 않게 해, 여러 MCP를 붙여 쓰는 개발자에게 바로 유용합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_01d3ac991fe393e9": "worth_trying",
+    "card_12cb7dd07f116866": "worth_trying",
+    "card_13457c111ac9a107": "worth_trying",
+    "card_14d3401aaca1a4d3": "worth_watching",
+    "card_18eff67a7f91cad7": "worth_watching",
+    "card_26ac52193e9e07a3": "worth_trying",
+    "card_34a741bc8fa1ed32": "worth_trying",
+    "card_414532dd6a3be01a": "worth_watching",
+    "card_44c8605ade147629": "must_know",
+    "card_465b79818507f2e2": "worth_trying",
+    "card_466498f201bd511d": "worth_watching",
+    "card_545a84324491781d": "worth_watching",
+    "card_62a630f0853cb8ef": "worth_trying",
+    "card_74d75dc43a610cd3": "worth_trying",
+    "card_764408488f385d7d": "worth_trying",
+    "card_8c78abeede0d18b6": "worth_trying",
+    "card_8f71f8af97945040": "worth_trying",
+    "card_a7932fde49914ddf": "must_know",
+    "card_b45ba461b45f5f32": "worth_watching",
+    "card_bc8ba4c29599faf3": "worth_trying",
+    "card_cd356b5978eb015a": "worth_trying",
+    "card_d13c3275a4a2383f": "worth_trying",
+    "card_d48ae6c48224b80c": "worth_watching",
+    "card_da33ac97f10df519": "worth_trying",
+    "card_db3be3f691e4e609": "worth_trying",
+    "card_e5ed8c63026ccfc9": "worth_watching",
+    "card_e6fb884160077765": "must_know",
+    "card_f073179fecfca92b": "worth_watching"
+  }
+}

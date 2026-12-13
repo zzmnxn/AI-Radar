@@ -1,24 +1,24 @@
 {
   "deadline_kst": "07:00",
   "last_run": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "failed_stage": null,
-    "finished_at": "2026-12-12T22:05:09.634902Z",
-    "message": "runs=6/6 findings=72 events=50 unchanged=3 accepted=33 deferred=0 not_credible=5 what_unsupported=9",
+    "finished_at": "2026-12-13T22:05:13.645698Z",
+    "message": "runs=4/6 findings=46 events=39 unchanged=0 accepted=28 deferred=0 credibility_unchecked=1 not_credible=5 verify=2 what_unsupported=3",
     "outcome": "ok",
     "prompt_drift": [],
-    "run_id": "4a1fe7a67c164f13b3d57718f9a4e726",
+    "run_id": "73d535b379a440a0bb9ae20456c2e0d9",
     "sources": {
       "active": 6,
-      "complete": 6,
-      "failed": 0,
-      "partial": 0
+      "complete": 3,
+      "failed": 2,
+      "partial": 1
     },
-    "started_at": "2026-12-12T22:00:51.465892Z"
+    "started_at": "2026-12-13T22:00:55.261994Z"
   },
-  "last_success_at": "2026-12-12T22:00:51.465892Z",
+  "last_success_at": "2026-12-13T22:00:55.261994Z",
   "published": {
-    "date": "2026-12-13",
+    "date": "2026-12-14",
     "files": {
       "briefings/2026-11-20.json": "7373f1537869589faa0232c5a17356d232ea53bd260cbee5ee5228bef9605249",
       "briefings/2026-11-21.json": "3fa03f9adea13164b1b31576da4850ff6d633ad4ba03d8e893e2a1c023f1d489",
@@ -44,10 +44,11 @@
       "briefings/2026-12-11.json": "ad8f638d5a7a0c7ccb417c64c295276698172efd7149c9a184888b593ed62a52",
       "briefings/2026-12-12.json": "551a70ce8dbaf36480f77d1ccc406a4430778556526fc094ec9c3bc45e8663e0",
       "briefings/2026-12-13.json": "2700ac60339594db0d4146a778e8942767992a6bff3904826a764713aeda9271",
-      "index/2026.json": "15c3d22377f88f41e304b7be4269cd5418f714db09e0f113f8b2caa9859b558f"
+      "briefings/2026-12-14.json": "82d2f6b959ce4e26d6e4166774b8e4717a27ec7f4b7a4615d42fde915a1bef81",
+      "index/2026.json": "bef134a37933395ab394f0eb08259a8685f3558283ba52e72935807083b76eaf"
     },
-    "generated_at": "2026-12-12T22:00:51.465892Z",
-    "run_id": "4a1fe7a67c164f13b3d57718f9a4e726"
+    "generated_at": "2026-12-13T22:00:55.261994Z",
+    "run_id": "73d535b379a440a0bb9ae20456c2e0d9"
   },
   "schema_version": "1.0.0"
 }
