@@ -1,0 +1,327 @@
+{
+  "action_needed": [
+    {
+      "action": "저장소의 에이전트 설정 파일 변경을 코드 변경처럼 검토하고, IDE·코딩 에이전트가 읽는 설정을 점검하세요.",
+      "card_id": "card_98e6d0716f658c69"
+    },
+    {
+      "action": "MCP Git 서버를 연결한 저장소 범위를 다시 확인하고, 신뢰하는 저장소만 연결하도록 설정을 재점검하세요.",
+      "card_id": "card_81aa77dea8db1e97"
+    },
+    {
+      "action": "Dropbear와 libtomcrypt를 함께 갱신해야 하는지 확인하고, 관련 패키지를 업데이트하세요.",
+      "card_id": "card_80c0213bbef77f74"
+    },
+    {
+      "action": "갱신된 Convex CLI로 로컬 dev 배포를 다시 시작해 기존 배포 자격 증명을 교체하세요.",
+      "card_id": "card_eae2dea20f9d60b8"
+    },
+    {
+      "action": "Convex Auth v1의 비밀번호 기반 공급자를 사용하는 앱이면 패치 버전을 적용하고 로그인 시도 제한 동작을 재확인하세요.",
+      "card_id": "card_89ba0ca273bb2ba0"
+    }
+  ],
+  "date": "2026-12-15",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-c34b44a2db58712c5154fc7dd96550edfe0a28fa7e59150459e9ebc1ad0c7d69",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-14T22:01:01.722792Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "d9e28e5ba1014be68145d0ac9257e717",
+  "source_sha256": "a0ea4dd3f8d503b8b98e5a374fc01fdcf0b50975eed1b96e6f1f5bfe11687a1d",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:bf96287119a05e2e843fc6f326567ada#0"
+            ],
+            "text": "공격이 에이전트 설정을 대상으로 삼았다."
+          },
+          {
+            "claim_ids": [
+              "f:bf96287119a05e2e843fc6f326567ada#1"
+            ],
+            "text": "저장소 설정의 변경을 코드처럼 검토할 필요가 있다."
+          },
+          {
+            "claim_ids": [
+              "f:bf96287119a05e2e843fc6f326567ada#2"
+            ],
+            "text": "정상 기기에서 자격 증명을 교체한다."
+          },
+          {
+            "claim_ids": [
+              "f:bf96287119a05e2e843fc6f326567ada#3"
+            ],
+            "text": "자격 증명 폐기 전에 의심 장비를 점검한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "에이전트 설정 노리는 저장소 공급망 공격",
+      "hook": "저장소 설정 변경이 공격 표면이 될 수 있습니다.",
+      "primary_card_id": "card_98e6d0716f658c69",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_98e6d0716f658c69"
+      ],
+      "story_id": "card_98e6d0716f658c69",
+      "technology_id": "unresolved:card_98e6d0716f658c69",
+      "what": {
+        "claim_ids": [
+          "f:bf96287119a05e2e843fc6f326567ada#0"
+        ],
+        "text": "공격이 에이전트 설정을 대상으로 삼았다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:bf96287119a05e2e843fc6f326567ada#1"
+        ],
+        "text": "저장소 설정의 변경을 코드처럼 검토할 필요가 있다."
+      },
+      "why_reason": "저장소 에이전트 설정을 노리는 공급망 공격이라, Claude Code·Codex·MCP를 쓰는 개발자는 저장소 설정을 코드처럼 검토해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:ea04068cc22790a2474b4162f497e595#0"
+            ],
+            "text": "참조 서버 릴리스가 Filesystem 2.4.3으로 업데이트를 안내한다. [f:ea04068cc22790a2474b4162f497e595#0]"
+          },
+          {
+            "claim_ids": [
+              "f:ea04068cc22790a2474b4162f497e595#2"
+            ],
+            "text": "공식 권고 버전은 2.4.3이다. [f:ea04068cc22790a2474b4162f497e595#2]"
+          },
+          {
+            "claim_ids": [
+              "f:1ebfa952822c57df053dc13e9e25364c#1",
+              "f:1ebfa952822c57df053dc13e9e25364c#2"
+            ],
+            "text": "공식 릴리스는 신뢰한 저장소만 연결하라고 하고, 연결 대상을 신뢰한 저장소로 제한한다. [f:1ebfa952822c57df053dc13e9e25364c#1] [f:1ebfa952822c57df053dc13e9e25364c#2]"
+          },
+          {
+            "claim_ids": [
+              "f:ea04068cc22790a2474b4162f497e595#1"
+            ],
+            "text": "Filesystem의 읽기 전용 경로 보호가 보완됐다. [f:ea04068cc22790a2474b4162f497e595#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Filesystem 2.4.3 배포",
+      "hook": "참조 서버 릴리스가 Filesystem 2.4.3으로 업데이트를 안내한다.",
+      "primary_card_id": "card_81aa77dea8db1e97",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_81aa77dea8db1e97"
+      ],
+      "story_id": "card_81aa77dea8db1e97",
+      "technology_id": "unresolved:card_81aa77dea8db1e97",
+      "what": {
+        "claim_ids": [
+          "f:ea04068cc22790a2474b4162f497e595#0",
+          "f:ea04068cc22790a2474b4162f497e595#2"
+        ],
+        "text": "참조 서버 릴리스가 Filesystem 2.4.3으로 업데이트를 안내한다. [f:ea04068cc22790a2474b4162f497e595#0] 공식 권고 버전은 2.4.3이다. [f:ea04068cc22790a2474b4162f497e595#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:1ebfa952822c57df053dc13e9e25364c#1",
+          "f:1ebfa952822c57df053dc13e9e25364c#2",
+          "f:ea04068cc22790a2474b4162f497e595#1"
+        ],
+        "text": "공식 릴리스는 신뢰한 저장소만 연결하라고 하고, 연결 대상을 신뢰한 저장소로 제한한다. [f:1ebfa952822c57df053dc13e9e25364c#1] [f:1ebfa952822c57df053dc13e9e25364c#2] Filesystem의 읽기 전용 경로 보호가 보완됐다. [f:ea04068cc22790a2474b4162f497e595#1]"
+      },
+      "why_reason": "대형 MCP Git 서버의 보안 모델 변경이라, 오늘 바로 연결 범위와 신뢰하는 저장소를 다시 점검할 가치가 큽니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:8fa1d887becf85babffdb32cc134b8c1#0",
+              "f:59bcd576d9c254806e8964becbeec588#0"
+            ],
+            "text": "ACP의 저장 권한 규칙 무시 문제를 수정했고, 비대화형 출력에 프록시 암호가 평문으로 나오던 문제도 수정했다. [f:8fa1d887becf85babffdb32cc134b8c1#0] [f:59bcd576d9c254806e8964becbeec588#0]"
+          },
+          {
+            "claim_ids": [
+              "f:8fa1d887becf85babffdb32cc134b8c1#1",
+              "f:59bcd576d9c254806e8964becbeec588#1"
+            ],
+            "text": "이 수정은 ACP에서 저장한 권한을 사용하는 경우에 해당하며, 텍스트와 JSON 출력 경로가 영향을 받았다. [f:8fa1d887becf85babffdb32cc134b8c1#1] [f:59bcd576d9c254806e8964becbeec588#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Antigravity CLI, 비대화형 출력에서 비밀번호 노출 문제 수정",
+      "hook": "프록시 암호가 비대화형 출력에 평문으로 드러나던 문제가 수정됐다.",
+      "primary_card_id": "card_4199dafd56879328",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_4199dafd56879328"
+      ],
+      "story_id": "card_4199dafd56879328",
+      "technology_id": "unresolved:card_4199dafd56879328",
+      "what": {
+        "claim_ids": [
+          "f:8fa1d887becf85babffdb32cc134b8c1#0",
+          "f:59bcd576d9c254806e8964becbeec588#0"
+        ],
+        "text": "ACP의 저장 권한 규칙 무시 문제를 수정했고, 비대화형 출력에 프록시 암호가 평문으로 나오던 문제도 수정했다. [f:8fa1d887becf85babffdb32cc134b8c1#0] [f:59bcd576d9c254806e8964becbeec588#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:8fa1d887becf85babffdb32cc134b8c1#1",
+          "f:59bcd576d9c254806e8964becbeec588#1"
+        ],
+        "text": "이 수정은 ACP에서 저장한 권한을 사용하는 경우에 해당하며, 텍스트와 JSON 출력 경로가 영향을 받았다. [f:8fa1d887becf85babffdb32cc134b8c1#1] [f:59bcd576d9c254806e8964becbeec588#1]"
+      },
+      "why_reason": "ACP 권한 규칙을 무시하던 CLI 버그 수정이라, 에이전트 도구 실행 허용 정책을 쓰는 사람에게 직접 영향이 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e190b711e446580df1e76c4df69e2952#0",
+              "f:b6edfd1e45908a503ff4ce8c585fe34d#0"
+            ],
+            "text": "첫 호출의 응답이 인덱스 생성보다 앞선다. 기본 행을 먼저 선정하고 훅 시간 안에서 순위를 계산한다."
+          },
+          {
+            "claim_ids": [
+              "f:b6edfd1e45908a503ff4ce8c585fe34d#1",
+              "f:e190b711e446580df1e76c4df69e2952#3"
+            ],
+            "text": "순위 계산을 멈춰도 recall 행은 반환한다. 업데이트 후 첫 열기에서 인덱스를 한 번 생성한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "context-mode 첫 응답 지연 개선",
+      "hook": "첫 호출이 더 빨리 응답하도록 동작 순서를 바꿨습니다.",
+      "primary_card_id": "card_faf61ac1974d24a0",
+      "related_card_ids": [
+        "card_1be924eded70a68e"
+      ],
+      "source_card_ids": [
+        "card_faf61ac1974d24a0",
+        "card_1be924eded70a68e"
+      ],
+      "story_id": "card_faf61ac1974d24a0",
+      "technology_id": "gh:mksglu/context-mode",
+      "what": {
+        "claim_ids": [
+          "f:e190b711e446580df1e76c4df69e2952#0",
+          "f:b6edfd1e45908a503ff4ce8c585fe34d#0",
+          "f:b6edfd1e45908a503ff4ce8c585fe34d#1",
+          "f:e190b711e446580df1e76c4df69e2952#3"
+        ],
+        "text": "첫 호출의 응답이 인덱스 생성보다 앞선다. 기본 행을 먼저 선정하고 훅 시간 안에서 순위를 계산한다. 순위 계산을 멈춰도 recall 행은 반환한다. 업데이트 후 첫 열기에서 인덱스를 한 번 생성한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:750e550cd39d4c86c996fa30edd06fec#0",
+          "f:750e550cd39d4c86c996fa30edd06fec#1",
+          "f:e190b711e446580df1e76c4df69e2952#1",
+          "f:b6edfd1e45908a503ff4ce8c585fe34d#3"
+        ],
+        "text": "컨텍스트 압축과 세션 재개 과정에서 신뢰하지 않는 저장소 내용이 에이전트의 지시에 남을 수 있다고 공개됐고, 에이전트를 오래 실행하거나 재개할 때 이전 입력의 영향이 이어질 수 있다. 또한 특정 저장소 구성에서 유지보수자가 첫 호출의 지연 변화를 보고했다. 콜드 캐시에서는 초기 통계 작업으로 기한 체크가 늦어질 수 있다."
+      },
+      "why_reason": "첫 `ctx_*` 응답이 빨라져 긴 세션의 체감이 좋아질 수 있어, 컨텍스트 도구를 자주 쓰는 독자에게 실용적입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:d844d47bfdb2789fddfb570906091b88#2"
+            ],
+            "text": "에이전트 정의에 mcpServers를 선언한다."
+          },
+          {
+            "claim_ids": [
+              "f:d844d47bfdb2789fddfb570906091b88#0"
+            ],
+            "text": "팀원이 frontmatter의 MCP 서버 설정을 받는다."
+          },
+          {
+            "claim_ids": [
+              "f:d844d47bfdb2789fddfb570906091b88#1"
+            ],
+            "text": "팀원 선언은 같은 이름의 세션 서버보다 먼저 적용된다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Qwen Code MCP 서버 반영",
+      "hook": "frontmatter에서 MCP 서버 설정이 팀원 선언에 반영된다.",
+      "primary_card_id": "card_362a093669a3bac2",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_362a093669a3bac2"
+      ],
+      "story_id": "card_362a093669a3bac2",
+      "technology_id": "unresolved:card_362a093669a3bac2",
+      "what": {
+        "claim_ids": [
+          "f:d844d47bfdb2789fddfb570906091b88#2"
+        ],
+        "text": "에이전트 정의에 mcpServers를 선언한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:d844d47bfdb2789fddfb570906091b88#0",
+          "f:d844d47bfdb2789fddfb570906091b88#1"
+        ],
+        "text": "팀원이 frontmatter의 MCP 서버 설정을 받으며, 팀원 선언은 같은 이름의 세션 서버보다 먼저 적용된다."
+      },
+      "why_reason": "Qwen Code에서 에이전트 frontmatter의 MCP 서버 설정이 반영되어, 팀원별 도구 구성을 세밀하게 나누기 좋습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_0d92aa1279659cc8": "worth_trying",
+    "card_10d245ad6813b4dc": "worth_watching",
+    "card_32047c8432b385b6": "worth_watching",
+    "card_362a093669a3bac2": "worth_trying",
+    "card_37937befcc36f103": "worth_trying",
+    "card_399163f8fc5cd0a1": "worth_watching",
+    "card_3b4c794c15e04b23": "worth_watching",
+    "card_4199dafd56879328": "worth_trying",
+    "card_5eaa636acb36583c": "worth_watching",
+    "card_68fc10a7d247c42d": "worth_trying",
+    "card_6b34fa113b94559a": "worth_watching",
+    "card_6f6370024bedb2fd": "worth_trying",
+    "card_7bbb23cc1efe37a6": "worth_watching",
+    "card_7e4bec507153388d": "worth_trying",
+    "card_80c0213bbef77f74": "must_know",
+    "card_80d91e79adeb3b2e": "worth_watching",
+    "card_81aa77dea8db1e97": "must_know",
+    "card_86cdeda5539c3f4b": "worth_watching",
+    "card_89ba0ca273bb2ba0": "worth_trying",
+    "card_8d8acf801d4586c5": "worth_watching",
+    "card_98e6d0716f658c69": "must_know",
+    "card_b02995699d13db37": "worth_watching",
+    "card_ba622fb9334a5f75": "worth_watching",
+    "card_c25b6b151322d5f8": "worth_watching",
+    "card_cb22b42cebb1d628": "worth_trying",
+    "card_e3775074e44b2565": "worth_watching",
+    "card_eae2dea20f9d60b8": "worth_trying",
+    "card_f6740da118d8f670": "worth_trying",
+    "card_faf61ac1974d24a0": "worth_trying",
+    "card_ffcbc48cb570d8a4": "worth_watching"
+  }
+}

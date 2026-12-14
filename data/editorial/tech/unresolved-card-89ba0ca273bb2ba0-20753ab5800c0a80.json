@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_89ba0ca273bb2ba0",
+      "date": "2026-12-15",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Convex Auth v1 비밀번호 시도 제한 우회",
+  "first_seen_on": "2026-12-15",
+  "last_seen_on": "2026-12-15",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:9a8a8b91faff25fac381ee118cc51416#0"
+    ],
+    "text": "Convex Auth v1의 일부 비밀번호 검증 경로에서 실패한 로그인 시도 제한이 적용되지 않는다."
+  },
+  "technology_id": "unresolved:card_89ba0ca273bb2ba0"
+}

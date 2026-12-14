@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_399163f8fc5cd0a1",
+      "date": "2026-12-15",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Convex Auth SMS 취약점 수정",
+  "first_seen_on": "2026-12-15",
+  "last_seen_on": "2026-12-15",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:841981381cb30cbc4b0790731d968d6b#0"
+    ],
+    "text": "Convex Auth v1의 휴대폰(SMS) 로그인 앱에서 기존 사용자 계정을 탈취할 수 있는 문제가 확인됐다."
+  },
+  "technology_id": "unresolved:card_399163f8fc5cd0a1"
+}

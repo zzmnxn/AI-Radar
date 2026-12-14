@@ -1,0 +1,326 @@
+{
+  "active_sources": 3,
+  "date": "2026-12-15",
+  "refs": {
+    "res_32fde01c9dd31975": {
+      "event_id": "res_32fde01c9dd31975",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code, 5만 자 초과 백그라운드 MCP 결과를 파일에 저장",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.346"
+    },
+    "res_44c7813d02ea4e45": {
+      "event_id": "res_44c7813d02ea4e45",
+      "org": "air.security",
+      "published_at": null,
+      "title": "AI Hulud 캠페인이 저장소의 에이전트 설정을 공급망 공격에 이용",
+      "url": "https://www.air.security/blog-posts/ai-hulud"
+    },
+    "res_58b8dd006a4b1ced": {
+      "event_id": "res_58b8dd006a4b1ced",
+      "org": "convex",
+      "published_at": null,
+      "title": "Convex Auth v1 전화번호 로그인 계정 탈취 공지 갱신",
+      "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6"
+    },
+    "res_65ef1bf7a1ee6623": {
+      "event_id": "res_65ef1bf7a1ee6623",
+      "org": "convex",
+      "published_at": null,
+      "title": "Convex CLI 로그인 상태 로컬 개발 환경 보안 공지 갱신",
+      "url": "https://github.com/convex/convex-backend/security/advisories/GHSA-x7w9-v9f4-288p"
+    },
+    "res_731a8474c5f6b70f": {
+      "event_id": "res_731a8474c5f6b70f",
+      "org": "multica-ai",
+      "published_at": null,
+      "title": "Multica의 이슈·문서를 Claude Code와 Codex에서 MCP로 연결",
+      "url": "https://github.com/multica-ai/multica/releases/tag/v0.15.0"
+    },
+    "res_762096c5ff70cb59": {
+      "event_id": "res_762096c5ff70cb59",
+      "org": "mkj",
+      "published_at": null,
+      "title": "Dropbear SSH ECDSA 타이밍 취약점에 Debian 12 백포트",
+      "url": "https://github.com/mkj/dropbear/releases/tag/DROPBEAR_2026.95"
+    },
+    "res_79717542f4459ef5": {
+      "event_id": "res_79717542f4459ef5",
+      "org": "opensandbox-group",
+      "published_at": null,
+      "title": "OpenSandbox Fast Sandbox에서 원격 업로드 중 로컬 체크포인트 사용",
+      "url": "https://github.com/opensandbox-group/OpenSandbox/releases/tag/release-1.3.1"
+    },
+    "res_89f820f3d2916bd2": {
+      "event_id": "res_89f820f3d2916bd2",
+      "org": "convex",
+      "published_at": null,
+      "title": "Convex Auth v1 비밀번호 로그인 시도 제한 우회 공지 갱신",
+      "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-8294-qrgq-r2pw"
+    },
+    "res_8e3cc1ae9cf297ae": {
+      "event_id": "res_8e3cc1ae9cf297ae",
+      "org": "api-docs.deepseek.com",
+      "published_at": null,
+      "title": "DeepSeek Flash 1214, 기존 API 주소에서 병렬 도구 호출 지원",
+      "url": "https://api-docs.deepseek.com/news/news261214/"
+    },
+    "res_a5c245fe16f230c6": {
+      "event_id": "res_a5c245fe16f230c6",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Git 서버 2026.12.11, 신뢰하는 저장소만 연결하는 보안 모델로 전환",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.8.0"
+    },
+    "res_c3fbb00222cfdeb5": {
+      "event_id": "res_c3fbb00222cfdeb5",
+      "org": "anomalyco",
+      "published_at": null,
+      "title": "OpenCode 2.5.1, Claude Agent 한도를 재시도 없이 리셋 시각과 함께 보고",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+    },
+    "res_d0f0b1804ab2b171": {
+      "event_id": "res_d0f0b1804ab2b171",
+      "org": "qwenlm",
+      "published_at": null,
+      "title": "Qwen Code 팀원별 MCP 서버 설정이 실제 도구 목록에 반영",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+    },
+    "res_d7a90aba5aa7610f": {
+      "event_id": "res_d7a90aba5aa7610f",
+      "org": "google-antigravity",
+      "published_at": null,
+      "title": "Antigravity CLI 1.5.30, ACP에서 저장한 도구 권한 규칙 적용",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.5.30"
+    },
+    "res_e1171e46af9844e3": {
+      "event_id": "res_e1171e46af9844e3",
+      "org": "mksglu",
+      "published_at": null,
+      "title": "context-mode가 첫 도구 응답 뒤 인덱스를 만들고 후속판에서 저장소 정리 개선",
+      "url": "https://github.com/mksglu/context-mode/releases/tag/v2.2.19"
+    },
+    "res_f238b22a8ae1f6ec": {
+      "event_id": "res_f238b22a8ae1f6ec",
+      "org": "simonwillison.net",
+      "published_at": null,
+      "title": "shot-scraper로 웹 변경을 재현 가능한 데모 영상으로 남기기",
+      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_44c7813d02ea4e45"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "air.security"
+      ],
+      "tag": "agent configuration supply chain"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_32fde01c9dd31975"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "background result storage"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_762096c5ff70cb59"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "mkj"
+      ],
+      "tag": "ecdsa timing vulnerability"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_79717542f4459ef5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "opensandbox-group"
+      ],
+      "tag": "local checkpoint reuse"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_65ef1bf7a1ee6623"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "convex"
+      ],
+      "tag": "local login state"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_731a8474c5f6b70f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "multica-ai"
+      ],
+      "tag": "mcp issue linking"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_8e3cc1ae9cf297ae"
+      ],
+      "events": 1,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "api-docs.deepseek.com",
+        "developers.cloudflare.com",
+        "huggingface.co",
+        "vercel.com"
+      ],
+      "tag": "parallel tool calling"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_89f820f3d2916bd2"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "convex"
+      ],
+      "tag": "password rate limit bypass"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_d0f0b1804ab2b171"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "qwenlm"
+      ],
+      "tag": "per-user mcp config"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_58b8dd006a4b1ced"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "convex"
+      ],
+      "tag": "phone number account takeover"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_e1171e46af9844e3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "mksglu"
+      ],
+      "tag": "post-response indexing"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_c3fbb00222cfdeb5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco"
+      ],
+      "tag": "rate limit reset reporting"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_f238b22a8ae1f6ec"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "simonwillison.net"
+      ],
+      "tag": "reproducible demo video"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_d7a90aba5aa7610f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity"
+      ],
+      "tag": "tool permission rules"
+    },
+    {
+      "active_sources": 3,
+      "date": "2026-12-15",
+      "event_ids": [
+        "res_a5c245fe16f230c6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "trusted repository allowlist"
+    }
+  ]
+}
