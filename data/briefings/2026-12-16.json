@@ -1,0 +1,1248 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "에이전트가 메모리 검색, 파일·저장소 관리, 글쓰기용 지침을 받아 쓰는 공개 skills 저장소가 확인됐다. 설치 가능한 패키지 4개가 준비돼 있고, 전체 목록은 CATALOG.md에서 볼 수 있다.",
+          "title": "무엇이 확인됐나",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_58934ab4c687a777",
+      "category": "에이전트 확장",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:bubu-brain-com/skills#0"
+          ],
+          "kind": "new_feature",
+          "text": "bubu-brain-com/skills 공개 저장소"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:bubu-brain-com/skills#0",
+          "quote": "Give your agent a focused set of instructions for memory retrieval, file and repository management, or writing skills. **Four packages are ready to install.** The [full catalog](CATALOG.md) covers 38 ",
+          "status": "supported",
+          "text": "Give your agent a focused set of instructions for memory retrieval, file and repository management, or writing skills. **Four packages are ready to install.** The [full catalog](CATALOG.md) covers 38 ",
+          "url": "https://github.com/bubu-brain-com/skills"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_20d2229f0c353715",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-11T19:35:46Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 8,
+        "delta_days": 1,
+        "stars": 66,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "young_owner"
+        ]
+      },
+      "sources": [
+        {
+          "title": "bubu-brain-com/skills",
+          "url": "https://github.com/bubu-brain-com/skills"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "skills",
+        "memory retrieval",
+        "file management",
+        "writing"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "bubu-brain-com/skills 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:bubu-brain-com/skills#0"
+          ],
+          "text": "에이전트에 메모리 검색, 파일·저장소 관리, 글쓰기용 지침을 모아 쓰게 하는 skills 공개 저장소가 새로 확인됐다."
+        },
+        {
+          "claim_ids": [
+            "github:bubu-brain-com/skills#0"
+          ],
+          "text": "설치 가능한 패키지 4개가 준비돼 있고, 전체 목록은 CATALOG.md에서 38개까지 제공한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "도구",
+              "value": "three.js"
+            },
+            {
+              "label": "렌더링",
+              "value": "Remotion"
+            },
+            {
+              "label": "형태",
+              "value": "세로형 애니메이션 숏폼"
+            },
+            {
+              "label": "대상",
+              "value": "Claude 사용 제작 흐름"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_cb5e503c4b00bcbe",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:winklore/cartoon-shorts-kit#0"
+          ],
+          "kind": "new_feature",
+          "text": "Claude용 세로 숏폼 제작 킷"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:winklore/cartoon-shorts-kit#0",
+          "quote": "A free kit for making vertical animated story shorts with Claude: flat 2D \"card\" characters inside a painted 3D world, built in code with **three.js** and turned into video by **Remotion**.",
+          "status": "supported",
+          "text": "A free kit for making vertical animated story shorts with Claude: flat 2D \"card\" characters inside a painted 3D world, built in code with **three.js** and turned into video by **Remotion**.",
+          "url": "https://github.com/winklore/cartoon-shorts-kit"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "평면 2D 카드형 캐릭터를 페인팅된 3D 배경 안에 배치하는 콘셉트다. 코드로 장면을 만들고 영상으로 내보내는 구조가 핵심이다.",
+          "title": "구성",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_2883c41390ce40d1",
+      "explanation": {
+        "difference": "일반적인 영상 편집 도구가 아니라, 코드로 장면을 구성하고 렌더링하는 쪽에 가깝다. Claude를 함께 쓰는 제작 흐름을 전제로 한 점이 특징이다.",
+        "how_it_works": "three.js로 장면과 캐릭터를 구성하고, Remotion으로 이를 영상으로 변환하는 방식이다. 코드 기반으로 숏폼 영상 제작 흐름을 묶어 둔 형태다.",
+        "limits": "확인된 정보는 저장소 소개 문구뿐이다. 실제 품질, 사용 난이도, Claude 의존도, 렌더링 제약은 원문만으로 판단할 수 없다.",
+        "try_it": "원문에서 실행 방법은 확인되지 않았다. 저장소의 코드와 구조를 직접 살펴 어떤 입력을 받아 어떤 영상 결과물을 내는지 확인하면 된다.",
+        "what_is": "Claude로 세로형 애니메이션 스토리 숏폼을 만들기 위한 무료 킷이다. 평면 2D 카드형 캐릭터와 페인팅된 3D 세계를 조합하는 제작용 코드 킷으로 보인다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-12T18:06:27Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 12,
+        "delta_days": 1,
+        "stars": 84,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "winklore/cartoon-shorts-kit",
+          "url": "https://github.com/winklore/cartoon-shorts-kit"
+        }
+      ],
+      "tags": [
+        "Claude",
+        "three.js",
+        "Remotion",
+        "짧은영상",
+        "오픈소스"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Claude용 세로 숏폼 제작 킷",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:winklore/cartoon-shorts-kit#0"
+          ],
+          "text": "Claude로 세로형 애니메이션 스토리 숏폼을 만들기 위한 무료 킷이다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "WorkBuddy, Claude Desktop, Cursor, Cherry Studio, Windsurf, Claude Code, Codex, OpenClaw를 A주 실시간 정량 데이터와 글로벌 산업 시황에 직접 연결하는 오픈소스 MCP Server와 Agent Skill이 공개됐다.",
+          "title": "무엇이 공개됐나",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_6703e2145b840385",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:kevinke1203/a-share-mcp#0"
+          ],
+          "kind": "new_feature",
+          "text": "a-share-radar-mcp 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:kevinke1203/a-share-mcp#0",
+          "quote": "让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 直接连上 **A 股实时量化数据**与**全球跨市场产业行情**的开源 MCP Server & Agent Skill（npm 包：`a-share-radar-mcp` · GitHub：[`kevinke1203/a-",
+          "status": "supported",
+          "text": "让 **WorkBuddy、Claude Desktop、Cursor、Cherry Studio、Windsurf、Claude Code、Codex、OpenClaw** 直接连上 **A 股实时量化数据**与**全球跨市场产业行情**的开源 MCP Server & Agent Skill（npm 包：`a-share-radar-mcp` · GitHub：[`kevinke1203/a-",
+          "url": "https://github.com/kevinke1203/a-share-mcp"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_ae763332453536d4",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-10T09:46:09Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 2,
+        "delta_days": 1,
+        "stars": 52,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "kevinke1203/a-share-mcp",
+          "url": "https://github.com/kevinke1203/a-share-mcp"
+        }
+      ],
+      "tags": [
+        "MCP",
+        "Agent Skill",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Claude Desktop",
+        "오픈소스"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "a-share-radar-mcp 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:kevinke1203/a-share-mcp#0"
+          ],
+          "text": "WorkBuddy, Claude Desktop, Cursor, Cherry Studio 등에서 A주 실시간 정량 데이터와 글로벌 산업 시황에 연결되는 오픈소스 MCP 서버·Agent Skill이 공개됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_3e98b975edf4e263",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:jazzulu/agent-offload#0"
+          ],
+          "kind": "new_feature",
+          "text": "agent-offload 무의존 MCP 서버·CLI"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:jazzulu/agent-offload#0",
+          "quote": "`agent-offload` is a **zero-dependency** MCP server and CLI for AI coding agents (Antigravity, Claude Code, Codex, Cursor, and any MCP client), with unified multi-host `PreToolUse` hooks and a local a",
+          "status": "supported",
+          "text": "`agent-offload` is a **zero-dependency** MCP server and CLI for AI coding agents (Antigravity, Claude Code, Codex, Cursor, and any MCP client), with unified multi-host `PreToolUse` hooks and a local a",
+          "url": "https://github.com/jazzulu/agent-offload"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_d5abad36cadf04b2",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-10T04:01:15Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 8,
+        "delta_days": 1,
+        "stars": 87,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "jazzulu/agent-offload",
+          "url": "https://github.com/jazzulu/agent-offload"
+        }
+      ],
+      "tags": [
+        "MCP",
+        "CLI",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "hooks"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "agent-offload 무의존 MCP 서버·CLI",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:jazzulu/agent-offload#0"
+          ],
+          "text": "agent-offload는 Antigravity, Claude Code, Codex, Cursor 등 MCP 클라이언트를 위한 무의존 MCP 서버·CLI다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_a41fc3dbd959639d",
+      "category": "AI 개발 워크플로",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:pierridotite/web-agent-testers#0",
+          "quote": "**AI testers use your website like real people, on desktop and phone. Every path they take becomes a Playwright test.**",
+          "status": "supported",
+          "text": "**AI testers use your website like real people, on desktop and phone. Every path they take becomes a Playwright test.**",
+          "url": "https://github.com/pierridotite/web-agent-testers"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_7e414008d980fea1",
+      "explanation": {
+        "difference": "수동으로 테스트를 짜는 대신 실제 탐색 경로를 테스트로 남겨, 사용자 행동에 가까운 시나리오를 만들 수 있습니다.",
+        "how_it_works": "테스터가 데스크톱과 휴대폰 환경에서 사이트를 직접 따라가며, 그 이동 경로를 테스트 코드로 변환하는 방식입니다.",
+        "limits": "제공된 메모에는 지원 환경, 설정 방법, 제약 조건이 구체적으로 적혀 있지 않아 세부 운용은 확인이 필요합니다.",
+        "try_it": "공개 저장소를 확인해 웹사이트 탐색을 테스트로 바꾸는 흐름과 사용 방식을 살펴보면 됩니다.",
+        "what_is": "웹사이트를 사람처럼 둘러보는 AI 테스터가 탐색 경로를 Playwright 테스트로 기록하는 도구입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-09T12:49:10Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": 17,
+        "delta_days": 1,
+        "stars": 83,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "pierridotite/web-agent-testers",
+          "url": "https://github.com/pierridotite/web-agent-testers"
+        }
+      ],
+      "tags": [
+        "Playwright",
+        "웹 테스트",
+        "에이전트",
+        "자동화"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "web-agent-testers: 웹 테스트를 Playwright로 자동화",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:pierridotite/web-agent-testers#0"
+          ],
+          "text": "AI 테스터가 데스크톱과 휴대폰에서 사람처럼 웹사이트를 탐색하고, 그 경로를 Playwright 테스트로 바꿉니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "Dynamic Immunity는 웹 서비스, AI 에이전트, 엔터프라이즈 시스템을 대상으로 하는 오픈소스 런타임 방어 엔진이다. 원문은 실제 공격이 없더라도 사건을 바탕으로 새로운 방어를 시험한다고 설명한다.",
+          "title": "원문 확인된 핵심",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_c4f9a47fc8f48bf6",
+      "category": "보안·운영",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:dkssudgo112/dynamic-immunity#0",
+          "quote": "**Dynamic Immunity is an open-source runtime defense engine for web services, AI agents, and enterprise systems.** It learns from incidents and tests new defenses even when there is no live attack.",
+          "status": "supported",
+          "text": "**Dynamic Immunity is an open-source runtime defense engine for web services, AI agents, and enterprise systems.** It learns from incidents and tests new defenses even when there is no live attack.",
+          "url": "https://github.com/dkssudgo112/dynamic-immunity"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_3866a386de795eb6",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "daily",
+      "published_at": "2026-12-11T08:41:14Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": 2,
+        "delta_days": 1,
+        "stars": 53,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "dkssudgo112/dynamic-immunity",
+          "url": "https://github.com/dkssudgo112/dynamic-immunity"
+        }
+      ],
+      "tags": [
+        "오픈소스",
+        "런타임 방어",
+        "에이전트",
+        "웹서비스",
+        "엔터프라이즈"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Dynamic Immunity 런타임 방어 엔진",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:dkssudgo112/dynamic-immunity#0"
+          ],
+          "text": "Dynamic Immunity는 웹 서비스, AI 에이전트, 엔터프라이즈 시스템용 오픈소스 런타임 방어 엔진이다."
+        },
+        {
+          "claim_ids": [
+            "github:dkssudgo112/dynamic-immunity#0"
+          ],
+          "text": "이 엔진은 사건에서 학습하고, 실제 공격이 없어도 새로운 방어를 시험한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_4d90a987623fddab",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:erick-hj010/muse-self-guide#0",
+          "quote": "**把 Muse 从单聊助理，用成有总管、有分工、有记忆、有验收的个人班子。**",
+          "status": "supported",
+          "text": "**把 Muse 从单聊助理，用成有总管、有分工、有记忆、有验收的个人班子。**",
+          "url": "https://github.com/erick-hj010/muse-self-guide"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_1ec26be55bcb8a89",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-13T06:35:22Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 67,
+        "delta_days": 1,
+        "stars": 119,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "erick-hj010/muse-self-guide",
+          "url": "https://github.com/erick-hj010/muse-self-guide"
+        }
+      ],
+      "tags": [
+        "Muse",
+        "GitHub",
+        "개인용"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Muse를 개인 협업형 에이전트로 쓰는 가이드",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:erick-hj010/muse-self-guide#0"
+          ],
+          "text": "Muse를 단일 대화형 조수에서 총괄·분업·기억·검수 기능을 갖춘 개인 작업 체계로 바꿔 쓰는 가이드다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "AI trading agents"
+            },
+            {
+              "label": "환경",
+              "value": "Starknet"
+            },
+            {
+              "label": "성격",
+              "value": "post-quantum spending envelope"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_ca08455c583b0da5",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:proofofian/pq-envelope-intents#0",
+          "quote": "A post-quantum spending envelope for AI trading agents on Starknet.",
+          "status": "supported",
+          "text": "A post-quantum spending envelope for AI trading agents on Starknet.",
+          "url": "https://github.com/proofofian/pq-envelope-intents"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_58f2dee2dbc3331a",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "Starknet에서 AI 트레이딩 에이전트를 위한 양자내성 지출 봉투를 다루는 공개 저장소로 보입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-11T21:21:27Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 1,
+        "delta_days": 3,
+        "stars": 66,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "young_owner",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "proofofian/pq-envelope-intents",
+          "url": "https://github.com/proofofian/pq-envelope-intents"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "Starknet",
+        "post-quantum",
+        "AI trading agents"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Starknet용 양자내성 지출 봉투 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:proofofian/pq-envelope-intents#0"
+          ],
+          "text": "Starknet에서 AI 트레이딩 에이전트를 위한 양자내성 지출 봉투라는 저장소가 새로 확인됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_cbfd02fe16e445ac",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:drhazemali/well-architected#0",
+          "quote": "Skills, references, deterministic checks, guardrails and a CLI",
+          "status": "supported",
+          "text": "Skills, references, deterministic checks, guardrails and a CLI",
+          "url": "https://github.com/drhazemali/well-architected"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_6213ca9988eac351",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-14T11:53:41Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 41,
+        "delta_days": 1,
+        "stars": 122,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "drhazemali/well-architected",
+          "url": "https://github.com/drhazemali/well-architected"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "CLI",
+        "guardrails",
+        "skills"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "well-architected 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:drhazemali/well-architected#0"
+          ],
+          "text": "drhazemali/well-architected는 skills, references, deterministic checks, guardrails, CLI를 포함한 공개 저장소다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "x402 clients, wallets, permission systems"
+            },
+            {
+              "label": "내용",
+              "value": "spending limits conformance tests"
+            },
+            {
+              "label": "결제 자산",
+              "value": "USDC on Base"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_9163f4053b1e5b07",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:proofofian/x402-budget-conformance#0",
+          "quote": "Open conformance tests for spending limits on the x402 clients, wallets and permission systems that AI agents use to pay for APIs with USDC on Base.",
+          "status": "supported",
+          "text": "Open conformance tests for spending limits on the x402 clients, wallets and permission systems that AI agents use to pay for APIs with USDC on Base.",
+          "url": "https://github.com/proofofian/x402-budget-conformance"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_c4dbe44c4a846da8",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-09T19:59:58Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 1,
+        "delta_days": 3,
+        "stars": 57,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "young_owner",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "proofofian/x402-budget-conformance",
+          "url": "https://github.com/proofofian/x402-budget-conformance"
+        }
+      ],
+      "tags": [
+        "x402",
+        "USDC",
+        "Base",
+        "conformance tests",
+        "spending limits"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "x402 지출 한도 적합성 테스트 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:proofofian/x402-budget-conformance#0"
+          ],
+          "text": "x402 클라이언트·지갑·권한 시스템의 지출 한도 적합성 테스트가 공개 저장소로 제공됩니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_0cfe562c94ce7ae2",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:corpdock-ai/corpdock#0",
+          "quote": "很多 10～100 人的中小企业想用 AI 提效，往往会掉进以下 **三个真实大坑**：",
+          "status": "supported",
+          "text": "很多 10～100 人的中小企业想用 AI 提效，往往会掉进以下 **三个真实大坑**：",
+          "url": "https://github.com/corpdock-ai/corpdock"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_cf93f48f05c29e3e",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-09T11:25:47Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 27,
+        "delta_days": 1,
+        "stars": 172,
+        "suspect": true,
+        "suspect_reasons": [
+          "young_owner",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "corpdock-ai/corpdock",
+          "url": "https://github.com/corpdock-ai/corpdock"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "공개 저장소",
+        "중소기업",
+        "AI 효율화"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "corpdock-ai/corpdock 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:corpdock-ai/corpdock#0"
+          ],
+          "text": "10~100명 규모 중소기업이 AI로 효율을 높이려 할 때 부딪히는 실제 함정들을 다루는 공개 저장소로 보인다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_0914c3074b91405d",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:ritonchain/awesome-gpt-6.3-astra-trading#0",
+          "quote": "Everything you need to **trade smarter with OpenAI's GPT-6.3 Astra**, from your first chart question to a paper-trading agent: **37 original skills**, **109 one-click prompts**, **1,184 MCP servers**,",
+          "status": "supported",
+          "text": "Everything you need to **trade smarter with OpenAI's GPT-6.3 Astra**, from your first chart question to a paper-trading agent: **37 original skills**, **109 one-click prompts**, **1,184 MCP servers**,",
+          "url": "https://github.com/ritonchain/awesome-gpt-6.3-astra-trading"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_dd40f2aef6772940",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-12T14:45:13Z",
+      "revision": 3,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 5,
+        "delta_days": 1,
+        "stars": 67,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "ritonchain/awesome-gpt-6.3-astra-trading",
+          "url": "https://github.com/ritonchain/awesome-gpt-6.3-astra-trading"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "트레이딩",
+        "MCP",
+        "프롬프트",
+        "스킬"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "GPT-6.3 Astra 트레이딩 저장소",
+      "update_of": "card_160d9d9873801cd4",
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:ritonchain/awesome-gpt-6.3-astra-trading#0"
+          ],
+          "text": "OpenAI GPT-6.3 Astra로 차트 질문부터 페이퍼 트레이딩 에이전트까지 다루는 공개 저장소다."
+        },
+        {
+          "claim_ids": [
+            "github:ritonchain/awesome-gpt-6.3-astra-trading#0"
+          ],
+          "text": "37개 원본 스킬, 109개 원클릭 프롬프트, 1,184개 MCP 서버를 함께 모아둔다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:ritonchain/awesome-gpt-6.3-astra-trading#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소로, 트레이딩 관련 자료를 한곳에 묶은 점이 핵심이다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "애니메이션 미리보기는 전체 로컬 Markdown 디자인 분해 설명으로 이어지며, bilingual tags, highlights, techniques, pitfalls, ready-to-use Agent prompts가 포함됩니다. HD Video도 별도로 확인할 수 있습니다.",
+          "title": "원문에서 확인된 내용",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_2b2be43429341bbe",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:spacezephyr/awesome-design-for-agents#0",
+          "quote": "Click any animated preview to open its full local Markdown design breakdown (bilingual tags, highlights, techniques, pitfalls, and ready-to-use Agent prompts), or click **HD Video** to inspect the int",
+          "status": "supported",
+          "text": "Click any animated preview to open its full local Markdown design breakdown (bilingual tags, highlights, techniques, pitfalls, and ready-to-use Agent prompts), or click **HD Video** to inspect the int",
+          "url": "https://github.com/spacezephyr/awesome-design-for-agents"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_e646f35a7d6ce044",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-09T09:35:58Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 23,
+        "delta_days": 5,
+        "stars": 82,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "spacezephyr/awesome-design-for-agents",
+          "url": "https://github.com/spacezephyr/awesome-design-for-agents"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "README",
+        "디자인"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "awesome-design-for-agents 미리보기·영상 탐색",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:spacezephyr/awesome-design-for-agents#0"
+          ],
+          "text": "애니메이션 미리보기를 누르면 로컬 Markdown 디자인 설명서가 열리고, HD Video로도 내용을 확인할 수 있습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:spacezephyr/awesome-design-for-agents#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소로 소개된 항목입니다."
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "chatgpt_scheduled",
+        "slot": "C"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "C"
+      }
+    ],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 0
+  },
+  "date": "2026-12-16",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 8곳의 사건 10건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_25ca82a7f52cd11f",
+          "org": "skillsheet.kr",
+          "published_at": null,
+          "title": "스킬시트(Show GN, 베타): GitHub 공개 에이전트 스킬 약 290개를 한국어 요약·인기·4가지 점검 배지로 비교하고 gh skill install 명령 제공",
+          "url": "https://skillsheet.kr/"
+        },
+        {
+          "event_id": "res_6ae020bc06c26fb3",
+          "org": "nextjs.org",
+          "published_at": null,
+          "title": "Next.js 16.5: next upgrade --ci가 Codex·Claude Code로 매일 업그레이드 PR을 여는 GitHub Actions 워크플로 생성, 느린 요청 분석 next-performance 스킬",
+          "url": "https://nextjs.org/blog/next-16-5"
+        },
+        {
+          "event_id": "res_8813aeb3554e1320",
+          "org": "zed.dev",
+          "published_at": null,
+          "title": "Zed의 Rust UI 프레임워크 GPUI가 독립 저장소로 분리 — AGENTS.md와 에이전트 스킬 포함",
+          "url": "https://zed.dev/blog/gpui-own-repository"
+        },
+        {
+          "event_id": "res_f6c7cd4b8f82b90a",
+          "org": "justin-sky",
+          "published_at": "2026-12-07T02:05:16Z",
+          "title": "justin-sky/experience-engine-skill",
+          "url": "https://github.com/justin-sky/experience-engine-skill"
+        }
+      ],
+      "tag": "agent skills"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 11곳의 사건 8건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_0156fb8838ff6985",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi가 MCP 설정용 JSON Schema 공개",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "event_id": "res_04c587910fa16c10",
+          "org": "pingdotgg",
+          "published_at": "2026-12-05T08:55:00+09:00",
+          "title": "T3 Code에서 OAuth MCP에 한 번 로그인하고 여러 에이전트에서 사용",
+          "url": "https://github.com/pingdotgg/t3code/releases/tag/v0.1.14-nightly.20261205.5766"
+        },
+        {
+          "event_id": "res_435efd35581d676c",
+          "org": "openai",
+          "published_at": null,
+          "title": "OpenAI mcpfs: MCP 서버를 읽기 전용 파일시스템으로 마운트 — 리소스는 파일, 도구는 실행 가능한 bash 스크립트 (데모, Apache-2.0)",
+          "url": "https://github.com/openai/mcpfs"
+        },
+        {
+          "event_id": "res_57629599b2b2dfa2",
+          "org": "anthropics",
+          "published_at": "2026-12-06T02:41:00+09:00",
+          "title": "Claude Code 플러그인 검증에 클라우드 bin 제한 반영",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.336"
+        },
+        {
+          "event_id": "res_5d8d7c156a5aebec",
+          "org": "junie.jetbrains.com",
+          "published_at": null,
+          "title": "JetBrains Junie 26.11.4: 신뢰하지 않는 프로젝트의 MCP 설정을 자동 실행하지 않음, YouTrack MCP 브라우저 로그인",
+          "url": "https://junie.jetbrains.com/whats-new"
+        },
+        {
+          "event_id": "res_9039d333c2c4f548",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi에서 무상태 MCP 2026-07-28 지원",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        },
+        {
+          "event_id": "res_e7a78de20838a11c",
+          "org": "arewepostquantum.com",
+          "published_at": null,
+          "title": "Are we post-quantum?(Show HN): 도메인의 TLS 키 교환·인증서 체인·CDN/인증 공급자·서브도메인까지 PQ 준비도를 점검, 원격 MCP 서버로 코딩 에이전트가 직접 검사",
+          "url": "https://arewepostquantum.com/"
+        },
+        {
+          "event_id": "res_fdb0d2a9763d6f73",
+          "org": "earendil-works",
+          "published_at": "2026-12-03T21:41:00+09:00",
+          "title": "Pi 모델 선택기에 아직 로드하지 않은 llama.cpp 모델 표시",
+          "url": "https://github.com/earendil-works/pi/releases/tag/v1.8.0"
+        }
+      ],
+      "tag": "mcp security"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 5곳의 사건 5건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_66d7df61f7ea7d13",
+          "org": "akamai.com",
+          "published_at": null,
+          "title": "Bito AI 코드 리뷰 확장(VS Code·Cursor, 95만+ 설치) 미패치 취약점: 인증 없는 로컬 HTTP 서버로 파일 탈취·명령 실행 — 즉시 비활성화 권고",
+          "url": "https://www.akamai.com/blog/security-research/2026/dec/akamai-bito-flaw-950k-installs-command-execution"
+        },
+        {
+          "event_id": "res_6e4305dd7642f856",
+          "org": "advisories",
+          "published_at": null,
+          "title": "Mongoose CVE-2026-142596(CVSS 7.5): sanitizeProjection 우회로 select:false 필드(비밀번호 해시·리셋 토큰·API 키) 노출 — 8.24.10·9.12.2",
+          "url": "https://github.com/advisories/GHSA-xfcm-rmv3-crmq"
+        },
+        {
+          "event_id": "res_78a76b3e5287e197",
+          "org": "moxystudio",
+          "published_at": null,
+          "title": "Windows npm 의존성 cross-spawn의 인수 주입 패치",
+          "url": "https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-m6qr-m48x-3xhh"
+        },
+        {
+          "event_id": "res_988f6a3ae6ebaa54",
+          "org": "thehackernews.com",
+          "published_at": null,
+          "title": "CISA KEV 등재(12/4): Azure API Management Classic 비인증 관리 작업 결함(CVE-2026-139934, 실제 악용) — 패치는 플랫폼 적용됐지만 APIM·Key Vault 비밀 교체는 고객 몫 + PingIDM 2건",
+          "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html"
+        },
+        {
+          "event_id": "res_9bf0161a60fe2d36",
+          "org": "ubuntu.com",
+          "published_at": null,
+          "title": "Ubuntu rsyslog 로그·피어 검증 보안 백포트",
+          "url": "https://ubuntu.com/security/notices/USN-9527-1"
+        }
+      ],
+      "tag": "supply chain security"
+    }
+  ],
+  "generated_at": "2026-12-15T15:41:27.316254Z",
+  "headline_ko": "에이전트용 공개 도구·가이드가 확산된 날",
+  "run_id": "f035ab93794f48d792f67aa03a152842",
+  "schema_version": 2
+}
