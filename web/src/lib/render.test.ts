@@ -354,7 +354,7 @@ test("an automatic weekly edition says so and never invents a reason", () => {
   assert.match(out, /자동 순서 · 예산 또는 호출 상한 도달/);
   assert.ok(!out.includes("써볼 이유") && !out.includes("sparkline"));
   assert.match(out, /반응이 확인된 글이 없습니다/);
-  assert.match(out, /작은 수정이 없습니다/);
+  assert.match(out, /모은 제품 변경이 없습니다/);
 });
 
 test("the weekly page separates loading, failure, no edition yet and an unknown week", () => {

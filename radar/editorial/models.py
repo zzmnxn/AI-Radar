@@ -237,7 +237,7 @@ class EditionWeeklyV1(Contract):
     generated_at: AwareDatetime
     rising: list[WeeklyPickV1] = Field(max_length=5)
     discussed: list[WeeklyPickV1] = Field(max_length=5)
-    digest: list[WeeklyDigestV1] = Field(max_length=30)
+    digest: list[WeeklyDigestV1] = Field(max_length=100)
     fallback: bool
     fallback_reason: (
         Literal["price_unknown", "budget", "schema", "input_too_large", "call_failed"]

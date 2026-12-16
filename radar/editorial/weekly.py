@@ -6,13 +6,15 @@ so a missed Monday is retried until Sunday (J-02, E-01).
 """
 
 import json
+import re
 import sys
 from datetime import UTC, date, datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from shutil import copyfile
+from urllib.parse import urlsplit
 
-from pydantic import Field
+from pydantic import Field, TypeAdapter
 
 from ..discover.github import repo_key, star_delta
 from ..models import Contract, ResearchCard
@@ -37,6 +39,16 @@ MIN_RISING_STARS = 100
 MIN_DISCUSSED_HN = 100
 REAPPEAR_STARS = 1000
 REAPPEAR_HN = 200
+MAX_DIGEST_GROUPS = 100
+# The chief writes summaries for the largest groups only, to fit its output limit.
+MAX_DIGEST_SUMMARIES = 12
+CHIEF_CHANGES = 3
+RELEASE_URL = re.compile(
+    r"/releases?(/|$|\.|#)|change-?log|release[-_]?notes|releaselog"
+    r"|/security/advisories/",
+    re.IGNORECASE,
+)
+SHORT_TEXT = TypeAdapter(ShortEditorialText)
 PROMPT = Path(__file__).resolve().parents[2] / "prompts/editorial/chief-weekly.md"
 
 
@@ -112,36 +124,144 @@ def _signal(card, snapshots, day):
     return None, None, None, []
 
 
+def _short(text):
+    """The text cut to the public limit, or None when the edition would reject it."""
+    try:
+        return SHORT_TEXT.validate_python(text.strip()[:200])
+    except ValueError:
+        return None
+
+
+def _bare_repo(url):
+    parts = urlsplit(str(url))
+    return parts.hostname == "github.com" and len(parts.path.strip("/").split("/")) == 2
+
+
+def _is_change(card):
+    """A release, update or feature of a product, on either lane.
+
+    A card that only links repository home pages introduces a tool instead.
+    """
+    if card.digest_only:
+        return True
+    if all(_bare_repo(source.url) for source in card.sources):
+        return False
+    return bool(card.changes) or any(
+        RELEASE_URL.search(str(source.url)) for source in card.sources
+    )
+
+
 def _product(card):
-    repo = next((key for source in card.sources if (key := repo_key(source.url))), None)
-    return repo or card.title_ko[:60]
+    """Return (name, is_repository).
+
+    The repository of the first release link names the product. A later link
+    counts only when the first tag names the same tool, because a card may cite
+    another product's release.
+    """
+    first = min(
+        card.sources, key=lambda source: not RELEASE_URL.search(str(source.url))
+    )
+    if repo := repo_key(first.url):
+        return repo, True
+    tags = [
+        short
+        for tag in card.tags
+        if not tag.startswith("CVE-") and (short := _short(tag))
+    ]
+    # A tag that opens the title names the product; others are often topics.
+    opening = [tag for tag in tags if _opens(card.title_ko, tag)]
+    name = max(opening, key=len) if opening else next(iter(tags), None)
+    for source in card.sources:
+        repo = repo_key(source.url)
+        if repo and name and _slug(repo) == _slug(name):
+            return repo, True
+    return name or urlsplit(str(card.sources[0].url)).hostname, False
+
+
+def _slug(name):
+    slug = re.sub(r"[\W_]", "", name.rsplit("/", 1)[-1].lower())
+    return slug.removesuffix("cli") or slug
+
+
+def _opens(title, tag):
+    """Whether the title starts with this whole word (a Korean particle may follow)."""
+    after = title[len(tag) : len(tag) + 1]
+    return title.lower().startswith(tag.lower()) and not (
+        after.isascii() and after.isalnum()
+    )
+
+
+def _change_rows(cards):
+    """One row per changed card, with tags joined to the matching repository."""
+    rows = []
+    for card in cards:
+        texts = card.changes or card.what[:1]
+        lines = [line for text in texts if (line := _short(text.text))]
+        if lines:
+            product, is_repo = _product(card)
+            rows.append(
+                {
+                    "product": product,
+                    "is_repo": is_repo,
+                    "card_id": card.card_id,
+                    "lines": lines,
+                    "url": card.sources[0].url,
+                }
+            )
+    names = {}
+    for row in sorted(rows, key=lambda row: (not row["is_repo"], row["product"])):
+        name = names.setdefault(_slug(row["product"]), row["product"])
+        # Two repositories may share a name; only tags are folded into one.
+        if not row["is_repo"]:
+            row["product"] = name
+    return rows
+
+
+def _group(rows, *, without=frozenset(), summaries=None):
+    """Group change rows by product, busiest first."""
+    groups = {}
+    for row in rows:
+        if row["card_id"] in without:
+            continue
+        group = groups.setdefault(
+            row["product"], {"card_ids": [], "changes": [], "urls": []}
+        )
+        group["card_ids"].append(row["card_id"])
+        group["urls"].append(row["url"])
+        group["changes"] += row["lines"]
+    ordered = sorted(
+        groups.items(),
+        key=lambda item: (
+            -len(item[1]["card_ids"]),
+            -len(item[1]["changes"]),
+            item[0],
+        ),
+    )
+    return [
+        WeeklyDigestV1(product=product, summary=(summaries or {}).get(product), **group)
+        for product, group in ordered[:MAX_DIGEST_GROUPS]
+    ]
 
 
 def collect(data, research, day, *, lookup=None, ledger=None):
-    """Return (week, start, end, rising, discussed, digest) candidate rows."""
+    """Return (week, start, end, rising, discussed, change rows) candidates."""
     week, start, end = covered_week(day)
     snapshots = _stars(data, day)
     ledger = ledger or exposure.empty()
-    rising, discussed, digest = [], [], {}
-    seen = set()
+    rising, discussed, changed = [], [], {}
+    seen = set()  # Event ids also link unrelated cards, so changes go by card.
     for briefing in _briefings(data, research):
         if not start <= briefing.date <= end:
             continue
         for card in briefing.cards:
-            if (
-                not isinstance(card, ResearchCard)
-                or card.lane != "weekly"
-                or card.event_id in seen
-            ):
+            if not isinstance(card, ResearchCard):
+                continue
+            if _is_change(card):
+                changed[card.card_id] = card
+            if card.lane != "weekly" or card.event_id in seen:
                 continue
             seen.add(card.event_id)
             if card.digest_only:
-                group = digest.setdefault(
-                    _product(card), {"card_ids": [], "changes": [], "urls": []}
-                )
-                group["card_ids"].append(card.card_id)
-                group["urls"] += [source.url for source in card.sources[:1]]
-                group["changes"] += [change.text[:200] for change in card.changes]
                 continue
             stars, delta, days, history = _signal(card, snapshots, day)
             hn = None
@@ -173,17 +293,13 @@ def collect(data, research, day, *, lookup=None, ledger=None):
                 discussed.append(row)
     rising.sort(key=lambda row: (-(row["pick"].delta_7d or 0), row["card"].card_id))
     discussed.sort(key=lambda row: (-row["pick"].hn_points, row["card"].card_id))
-    groups = [
-        WeeklyDigestV1(product=product[:200], **group)
-        for product, group in sorted(digest.items())
-    ][:30]
     return (
         week,
         start,
         end,
         rising[:RISING_CANDIDATES],
         discussed[:DISCUSSED_CANDIDATES],
-        groups,
+        _change_rows(changed.values()),
     )
 
 
@@ -222,14 +338,22 @@ def _payload(rising, discussed, digest):
         "rising": [row(item) for item in rising],
         "discussed": [row(item) for item in discussed],
         "digest": [
-            {"product": group.product, "change_count": len(group.changes)}
-            for group in digest
+            {
+                "product": group.product,
+                "change_count": len(group.changes),
+                "changes": [line[:120] for line in group.changes[:CHIEF_CHANGES]],
+            }
+            for group in digest[:MAX_DIGEST_SUMMARIES]
         ],
     }
 
 
 def _fit(payload, instructions, count, limit):
-    """Drop the weakest candidates until the chief call fits its input limit."""
+    """Drop digest detail, then the weakest candidates, to fit the input limit."""
+    for group in reversed(payload["digest"]):
+        if count(instructions, payload) <= limit:
+            return payload
+        group["changes"] = []
     for name in ("discussed", "rising"):
         while payload[name] and count(instructions, payload) > limit:
             payload[name].pop()
@@ -315,9 +439,10 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
         }
         validate_editorial(data, research, cards)
         ledger = exposure.load(data)
-        week, start, end, rising, discussed, digest = collect(
+        week, start, end, rising, discussed, changed = collect(
             data, research, day, lookup=lookup, ledger=ledger
         )
+        digest = _group(changed)
         reason = None
         if evaluator_factory is None:
             picks = fallback(rising, discussed, digest)
@@ -339,6 +464,9 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
                 reason = REASONS.get(str(exc), "call_failed")
                 print(f"weekly_chief_failed {reason}", file=sys.stderr)
                 picks = fallback(rising, discussed, digest)
+        # A card featured above is not repeated in the product changes.
+        featured = {pick.card_id for pick in (*picks[0], *picks[1])}
+        summaries = {group.product: group.summary for group in picks[2]}
         edition = EditionWeeklyV1(
             schema_version="edition-weekly-1.0",
             week=week,
@@ -347,7 +475,7 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
             generated_at=datetime.now(UTC),
             rising=picks[0],
             discussed=picks[1],
-            digest=picks[2],
+            digest=_group(changed, without=featured, summaries=summaries),
             fallback=evaluator_factory is None or reason is not None,
             fallback_reason=reason,
         )
