@@ -252,7 +252,7 @@ def test_digest_collects_changes_from_every_lane(tmp_path, monkeypatch):
     [group] = weekly._group(changed)
     assert (group.product, group.card_ids) == ("openai/codex", ["card_a", "card_b"])
     assert group.changes == ["기능 추가", cards[1].what[0].text.strip()[:200]]
-    assert weekly._group(changed, without={"event_a"})[0].card_ids == ["card_b"]
+    assert weekly._group(changed, without={"card_a"})[0].card_ids == ["card_b"]
 
 
 def test_digest_keeps_the_busiest_products(tmp_path, monkeypatch):
@@ -275,6 +275,12 @@ def test_a_later_link_needs_a_matching_tag():
         tags=["CVE-2026-1", "Vercel"],
     )
     assert weekly._product(mixed) == ("Vercel", False)
+
+
+def test_the_tag_that_opens_the_title_names_the_product():
+    topic = release("a", "https://example.com/changelog", tags=["SSRF", "context-mode"])
+    topic = topic.model_copy(update={"title_ko": "context-mode의 SSRF 수정"})
+    assert weekly._product(topic) == ("context-mode", False)
 
 
 def test_fit_trims_digest_detail_before_candidates():

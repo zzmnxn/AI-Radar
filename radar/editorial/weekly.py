@@ -163,14 +163,14 @@ def _product(card):
     )
     if repo := repo_key(first.url):
         return repo, True
-    name = next(
-        (
-            short
-            for tag in card.tags
-            if not tag.startswith("CVE-") and (short := _short(tag))
-        ),
-        None,
-    )
+    tags = [
+        short
+        for tag in card.tags
+        if not tag.startswith("CVE-") and (short := _short(tag))
+    ]
+    # A tag that opens the title names the product; others are often topics.
+    opening = [tag for tag in tags if _opens(card.title_ko, tag)]
+    name = max(opening, key=len) if opening else next(iter(tags), None)
     for source in card.sources:
         repo = repo_key(source.url)
         if repo and name and _slug(repo) == _slug(name):
@@ -181,6 +181,14 @@ def _product(card):
 def _slug(name):
     slug = re.sub(r"[\W_]", "", name.rsplit("/", 1)[-1].lower())
     return slug.removesuffix("cli") or slug
+
+
+def _opens(title, tag):
+    """Whether the title starts with this whole word (a Korean particle may follow)."""
+    after = title[len(tag) : len(tag) + 1]
+    return title.lower().startswith(tag.lower()) and not (
+        after.isascii() and after.isalnum()
+    )
 
 
 def _change_rows(cards):
@@ -196,7 +204,6 @@ def _change_rows(cards):
                     "product": product,
                     "is_repo": is_repo,
                     "card_id": card.card_id,
-                    "event_id": card.event_id,
                     "lines": lines,
                     "url": card.sources[0].url,
                 }
@@ -214,7 +221,7 @@ def _group(rows, *, without=frozenset(), summaries=None):
     """Group change rows by product, busiest first."""
     groups = {}
     for row in rows:
-        if row["event_id"] in without:
+        if row["card_id"] in without:
             continue
         group = groups.setdefault(
             row["product"], {"card_ids": [], "changes": [], "urls": []}
@@ -223,7 +230,12 @@ def _group(rows, *, without=frozenset(), summaries=None):
         group["urls"].append(row["url"])
         group["changes"] += row["lines"]
     ordered = sorted(
-        groups.items(), key=lambda item: (-len(item[1]["changes"]), item[0])
+        groups.items(),
+        key=lambda item: (
+            -len(item[1]["card_ids"]),
+            -len(item[1]["changes"]),
+            item[0],
+        ),
     )
     return [
         WeeklyDigestV1(product=product, summary=(summaries or {}).get(product), **group)
@@ -236,17 +248,16 @@ def collect(data, research, day, *, lookup=None, ledger=None):
     week, start, end = covered_week(day)
     snapshots = _stars(data, day)
     ledger = ledger or exposure.empty()
-    rising, discussed, changed = [], [], []
-    seen, listed = set(), set()
+    rising, discussed, changed = [], [], {}
+    seen = set()  # Event ids also link unrelated cards, so changes go by card.
     for briefing in _briefings(data, research):
         if not start <= briefing.date <= end:
             continue
         for card in briefing.cards:
             if not isinstance(card, ResearchCard):
                 continue
-            if card.card_id not in listed and _is_change(card):
-                listed.add(card.card_id)
-                changed.append(card)
+            if _is_change(card):
+                changed[card.card_id] = card
             if card.lane != "weekly" or card.event_id in seen:
                 continue
             seen.add(card.event_id)
@@ -288,7 +299,7 @@ def collect(data, research, day, *, lookup=None, ledger=None):
         end,
         rising[:RISING_CANDIDATES],
         discussed[:DISCUSSED_CANDIDATES],
-        _change_rows(changed),
+        _change_rows(changed.values()),
     )
 
 
@@ -454,7 +465,7 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
                 print(f"weekly_chief_failed {reason}", file=sys.stderr)
                 picks = fallback(rising, discussed, digest)
         # A card featured above is not repeated in the product changes.
-        featured = {cards[pick.card_id].event_id for pick in (*picks[0], *picks[1])}
+        featured = {pick.card_id for pick in (*picks[0], *picks[1])}
         summaries = {group.product: group.summary for group in picks[2]}
         edition = EditionWeeklyV1(
             schema_version="edition-weekly-1.0",

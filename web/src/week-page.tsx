@@ -110,7 +110,8 @@ function ProductDigest({ group }: { group: WeeklyDigestV1 }) {
   return <details className="week-digest">
     <summary>
       <strong>{group.product}</strong> <span className="muted">변경 {changes.length}</span>
-      {group.summary && <span className="digest-summary">{group.summary} <small className="muted">AI 판단</small></span>}
+      {group.summary ? <span className="digest-summary">{group.summary} <small className="muted">AI 판단</small></span>
+        : changes[0] && <span className="digest-summary"><Text sentence={changes[0]} /></span>}
     </summary>
     <ul>{changes.map((change, i) => <li key={i}><Text sentence={change} /></li>)}</ul>
     {urls.length > 0 && <p className="sources">{urls.map((url, i) => <a key={url} href={url} target="_blank" rel="noreferrer">
