@@ -28,6 +28,8 @@ test("archives are loaded only for listed years and accept date routes", () => {
   assert.deepEqual(readRoute("#archive/2026-11-05"), { page: "archive", date: "2026-11-05" });
   assert.deepEqual(readRoute("#archive/../../index"), { page: "archive", date: null });
   assert.deepEqual(readRoute(""), { page: "today" });
+  assert.deepEqual(readRoute("#today"), { page: "today" });
+  assert.deepEqual(readRoute("#today/more"), { page: "today", more: true });
 });
 
 test("Explore URL round-trips filters and ignores unknown parameters", () => {

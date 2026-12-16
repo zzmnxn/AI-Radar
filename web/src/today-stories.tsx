@@ -152,6 +152,43 @@ export function ActionNeeded({ feed, cards }: { feed: EditorialFeedV1 | null; ca
   </section>;
 }
 
+/** Today's collected cards whose event is not already a story card. */
+export function restCards(cards: ResearchCard[], shown: ResearchCard[]) {
+  const events = new Set(shown.map((card) => card.event_id));
+  return cards.filter((card) => !events.has(card.event_id));
+}
+
+export function MoreLink({ count }: { count: number }) {
+  if (!count) return null;
+  return <p className="week-link"><a href="#today/more">더 보기 · 오늘 수집한 나머지 {count}건 →</a></p>;
+}
+
+/** The `#today/more` page: everything else collected today, weekly-lane cards included. */
+export function MoreNews({ date, cards, items }: {
+  date: string;
+  cards: ResearchCard[];
+  items: Map<string, EditorialArchiveItemV1>;
+}) {
+  return <section className="other-news">
+    <a className="back-link" href="#today">← 오늘</a>
+    <h2>오늘 수집한 나머지 <span>{cards.length}</span></h2>
+    <p className="muted"><time dateTime={date}>{date.replaceAll("-", ".")}</time> · 오늘 카드에 없는 소식이에요.</p>
+    {!cards.length ? <p>더 볼 소식이 없어요.</p> : <ul className="thin-list">{cards.map((card) => {
+      const item = items.get(card.card_id);
+      const url = card.sources[0]?.url;
+      const source = url && safeLink(url);
+      return <li key={card.card_id}>
+        <span className="row-title"><Text sentence={card.title_ko} /></span>
+        <p className="row-meta">
+          {source && sourceHost(source) && <span>{sourceHost(source)}</span>}
+          {source && <a href={source} target="_blank" rel="noreferrer">원문 ↗</a>}
+          {item && <a href={techHash(item.detail_key)}>기술 상세 →</a>}
+        </p>
+      </li>;
+    })}</ul>}
+  </section>;
+}
+
 /** Today's remaining cards; weekly-lane cards belong to the weekly edition. */
 export function OtherNews({ cards, shown, tiers: edited, items }: {
   cards: ResearchCard[];
@@ -159,8 +196,7 @@ export function OtherNews({ cards, shown, tiers: edited, items }: {
   tiers?: EditorialFeedV1["tiers"];
   items: Map<string, EditorialArchiveItemV1>;
 }) {
-  const events = new Set(shown.map((card) => card.event_id));
-  const rest = cards.filter((card) => card.lane !== "weekly" && !events.has(card.event_id));
+  const rest = restCards(cards, shown).filter((card) => card.lane !== "weekly");
   if (!rest.length) return null;
   return <section className="other-news">
     <h2>그 밖의 소식 <span>{rest.length}</span></h2>
