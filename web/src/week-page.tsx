@@ -174,23 +174,27 @@ export function WeekPage({ index, week, retry }: {
   const edition = result && "data" in result ? result.data : null;
   const href = (at: number) => weeks[at] && `#week/${weeks[at]}`;
 
-  if (!index || "error" in index) return <section className="week-page">
-    <LaneHeader title="이번 주" />
-    <DataMessage resource={index} />
-    {index && <button type="button" className="btn-link" onClick={retry}>다시 시도</button>}
-  </section>;
-  if (position < 0) return <section className="week-page">
-    <LaneHeader title="이번 주" />
-    {weeks.length ? <p>그 주의 호가 없습니다. <a href="#week">최신 호 보기 →</a></p>
-      : <p>아직 발행된 이번 주 호가 없습니다. 첫 호가 나오면 여기에 표시됩니다. <a href="#today">오늘 보기 →</a></p>}
-  </section>;
-  return <section className="week-page">
-    <LaneHeader title="이번 주" edition={current} older={href(position + 1)} newer={href(position - 1)}
-      range={edition ? `${shortDay(edition.range_start)}–${shortDay(edition.range_end)}` : undefined}
-      archive="#archive?lane=week" />
-    {edition && editorial ? <WeekContent key={current} edition={edition} archive={editorial.archive} /> : <>
+  let content;
+  if (!index || "error" in index) {
+    content = <>
+      <DataMessage resource={index} />
+      {index && <button type="button" className="btn-link" onClick={retry}>다시 시도</button>}
+    </>;
+  } else if (position < 0) {
+    content = weeks.length ? <p>그 주의 호가 없습니다. <a href="#week">최신 호 보기 →</a></p>
+      : <p>아직 발행된 이번 주 호가 없습니다. 첫 호가 나오면 여기에 표시됩니다. <a href="#today">오늘 보기 →</a></p>;
+  } else {
+    content = edition && editorial ? <WeekContent key={current} edition={edition} archive={editorial.archive} /> : <>
       <DataMessage resource={result && "error" in result ? result : null} />
       {result && "error" in result && <button type="button" className="btn-link" onClick={() => again((value) => value + 1)}>다시 시도</button>}
-    </>}
+    </>;
+  }
+
+  return <section className="week-page">
+    {position >= 0 ? <LaneHeader title="이번 주" edition={current} older={href(position + 1)} newer={href(position - 1)}
+      range={edition ? `${shortDay(edition.range_start)}–${shortDay(edition.range_end)}` : undefined}
+      archive="#archive?lane=week" /> : <LaneHeader title="이번 주" />}
+    <p className="muted">오늘은 매일 새로 고른 소식을 보여줍니다. 이번 주는 월요일부터 지난주(월~일)의 급상승 도구, 반응 큰 글, 제품별 변경을 한 호로 묶어 발행합니다.</p>
+    {content}
   </section>;
 }
