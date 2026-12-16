@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { DataMessage } from "./archive-page";
 import { dateTime, Text } from "./briefing";
 import { LaneHeader } from "./lane-header";
@@ -88,19 +88,46 @@ function RisingCard({ pick, archive }: { pick: WeeklyPickV1; archive: EditorialA
   </li>;
 }
 
+function DiscussedReason({ text }: { text: string }) {
+  const paragraph = useRef<HTMLParagraphElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [clipped, setClipped] = useState(false);
+  useEffect(() => {
+    const node = paragraph.current;
+    if (!node || expanded) return;
+    const observer = new ResizeObserver(() => setClipped(node.scrollHeight > node.clientHeight));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [expanded, text]);
+
+  return <div className="qa-block week-discussed-reason">
+    <span className="qa-label">왜 골랐나요 · AI 판단</span>
+    <p ref={paragraph} className={expanded ? undefined : "week-discussed-preview"}>{text}</p>
+    {clipped && <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+      {expanded ? "접기" : "이유 더 보기"}
+    </button>}
+  </div>;
+}
+
 function DiscussedRow({ pick, archive }: { pick: WeeklyPickV1; archive: EditorialArchiveV1 }) {
   const item = technologyFor(archive, pick.card_id, pick.url);
   const url = webUrl(pick.url);
   const name = pick.title ?? item?.headline ?? pick.card_id;
-  return <li>
-    {url ? <a className="row-title" href={url.href} target="_blank" rel="noreferrer"><Text sentence={name} /> <span aria-hidden="true">↗</span></a>
-      : <span className="row-title"><Text sentence={name} /></span>}
-    <p className="row-meta">
-      {url && <span>{url.hostname.replace(/^www\./, "")}</span>}
-      {pick.hn_points != null && <span>Hacker News {number.format(pick.hn_points)}점</span>}
-      {item && <a href={techHash(item.detail_key)}>기술 상세 →</a>}
-    </p>
-    <Reason label="왜 골랐나요" text={pick.reason} />
+  return <li className="week-discussed-row">
+    {pick.hn_points != null && <div className="week-discussed-score">
+      <strong>{number.format(pick.hn_points)}점</strong> Hacker News
+    </div>}
+    <div className="week-discussed-body">
+      <h3>{url ? <a className="row-title" href={url.href} target="_blank" rel="noreferrer">
+        <Text sentence={name} /> <span aria-hidden="true">↗</span>
+      </a> : <Text sentence={name} />}</h3>
+      {url && <span className="week-discussed-domain">{url.hostname.replace(/^www\./, "")}</span>}
+      {pick.reason && <DiscussedReason text={pick.reason} />}
+      {item && <div className="week-actions">
+        <a className="tech-link" href={techHash(item.detail_key)}>기술 상세 →</a>
+        <SaveButton id={item.technology_id} name={item.headline} />
+      </div>}
+    </div>
   </li>;
 }
 
@@ -147,7 +174,7 @@ export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; ar
     </section>
     <section className="week-section">
       {heading(sections[1])}
-      {edition.discussed.length ? <ul className="thin-list">{edition.discussed.map((pick) =>
+      {edition.discussed.length ? <ul className="week-discussed-list">{edition.discussed.map((pick) =>
         <DiscussedRow key={pick.card_id} pick={pick} archive={archive} />)}</ul>
         : <p>이번 주는 Hacker News 반응이 확인된 글이 없습니다.</p>}
     </section>

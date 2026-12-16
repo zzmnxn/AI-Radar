@@ -929,7 +929,40 @@ span.lane-step { color: var(--line-strong); }
 }
 .week-card h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
 .week-card > p { margin: .5rem 0 0; color: var(--body); }
-.week-card .qa-block, .thin-list .qa-block { margin-top: .75rem; }
+.week-card .qa-block, .week-discussed-reason { margin-top: .75rem; }
+.week-discussed-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.week-discussed-row {
+  display: flex;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.week-discussed-score { flex: 0 0 7.5rem; color: var(--muted); font-size: .82rem; font-weight: 600; }
+.week-discussed-score strong {
+  display: block;
+  color: var(--accent);
+  font-size: 1.85rem;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.week-discussed-body { flex: 1; min-width: 0; }
+.week-discussed-body h3 { margin: 0; font-size: 1.15rem; line-height: 1.4; }
+.week-discussed-domain { color: var(--muted); font: .82rem var(--mono); }
+.week-discussed-preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.week-discussed-reason button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: .88rem;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .week-discussed-row { flex-direction: column; gap: .65rem; }
+  .week-discussed-score { flex: auto; display: flex; align-items: baseline; gap: .5rem; }
+}
 .week-repo { font: .82rem var(--mono); }
 .week-stars { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; font: .9rem var(--mono); }
 .week-stars small { color: var(--muted); font-weight: 500; }

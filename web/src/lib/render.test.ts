@@ -347,6 +347,19 @@ test("a weekly edition shows measured days, AI labels and only safe links", () =
   assert.ok(!out.includes("javascript:") && !out.includes("자동 순서") && !out.includes("7일간"));
 });
 
+test("discussed stories lead with points and link the title, detail and save action", () => {
+  const discussed = [{ ...edition.discussed[0], card_id: "other", url: "https://www.example.org/post", hn_points: 1010 }];
+  const out = html(SavedContext.Provider, {
+    value: { has: () => false },
+    children: createElement(WeekContent, { archive: weekArchive, edition: { ...edition, rising: [], discussed } }),
+  });
+  assert.match(out, /week-discussed-score"><strong>1,010점<\/strong> Hacker News/);
+  assert.match(out, /<h3><a [^>]*href="https:\/\/www.example.org\/post"[^>]*>반응 글/);
+  for (const text of [">example.org<", "왜 골랐나요 · AI 판단", "비용을 줄인다", "#tech/gh-org-tool", 'aria-label="도구 저장"']) {
+    assert.ok(out.includes(text), text);
+  }
+});
+
 test("an automatic weekly edition says so and never invents a reason", () => {
   const pick = { card_id: "c1", stars: 400, reason: null };
   const out = html(WeekContent, { archive: { items: [] },
