@@ -42,7 +42,7 @@ VERIFICATION_LABELS = {
 MAX_STORIES = 5
 MAX_EMBEDS = 10
 MAX_EMBED_TOTAL_CHARS = 5800
-MAX_DIGEST_LINES = 10
+MAX_DIGEST_TOOLS = 3
 MAX_LINK_CHARS = 200
 # Tried in order until the weekly message fits MAX_EMBED_TOTAL_CHARS.
 WEEKLY_REASON_LIMITS = (200, 140, 90, 60)
@@ -421,16 +421,21 @@ def build_weekly_payload(
     week_url = f"{base_url}#week/{edition.week}" if base_url else None
     _, by_card = _load_archive_keys(data)
     title = f"이번 주 AI Radar · {edition.range_start:%m/%d}–{edition.range_end:%m/%d}"
-    digest_lines = [
-        _truncate(
-            f"• **{group.product}** — "
-            f"{group.summary or f'변경 {len(group.changes)}건'}",
-            120,
+    digest_lines = []
+    if edition.digest:
+        # Count change lines, the same number the week page shows per tool.
+        total = sum(len(group.changes) for group in edition.digest)
+        top = sorted(edition.digest, key=lambda group: -len(group.changes))
+        names = " · ".join(
+            f"{_truncate(group.product.rsplit('/', 1)[-1], 60)} {len(group.changes)}"
+            for group in top[:MAX_DIGEST_TOOLS]
         )
-        for group in edition.digest[:MAX_DIGEST_LINES]
-    ]
-    if extra := len(edition.digest) - len(digest_lines):
-        digest_lines.append(f"외 {extra}개 제품")
+        digest_lines = [
+            f"도구 {len(edition.digest)}곳에서 변경 {total}건.",
+            f"많이 바뀐 곳: {names}",
+        ]
+        if week_url:
+            digest_lines.append(f"[제품별 변경 전체 보기]({week_url})")
     empty = not (edition.rising or edition.discussed or edition.digest)
 
     for limit in WEEKLY_REASON_LIMITS:
