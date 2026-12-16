@@ -111,8 +111,8 @@ function ResurgingRow({ tool, archive }: { tool: WeeklyResurgingV1; archive: Edi
     <a className="row-title" href={url} target="_blank" rel="noreferrer"><Text sentence={tool.title} /> <span aria-hidden="true">↗</span></a>
     <p className="row-meta">
       <span>처음 소개 {tool.first_seen.slice(5).replace("-", "/")}</span>
-      <span>별 {tool.stars_then != null && `${number.format(tool.stars_then)} → `}{number.format(tool.stars)}</span>
-      <span>지난 7일 {signed(tool.delta_7d)} (전주 {signed(tool.prev_delta_7d)})</span>
+      <span>· 별 {tool.stars_then != null && `${number.format(tool.stars_then)} → `}{number.format(tool.stars)}</span>
+      <span>· 지난 7일 {signed(tool.delta_7d)} (전주 {signed(tool.prev_delta_7d)})</span>
       {item && <a href={techHash(item.detail_key)}>기술 상세 →</a>}
     </p>
   </li>;
