@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, type ReactNode } from "react";
 import { DataMessage } from "./archive-page";
 import { dateTime, Text } from "./briefing";
 import { LaneHeader } from "./lane-header";
@@ -104,19 +104,197 @@ function DiscussedRow({ pick, archive }: { pick: WeeklyPickV1; archive: Editoria
   </li>;
 }
 
+const SPOTLIGHT_LIMIT = 6;
+const SPOTLIGHT_CHANGES = 3;
+const MULTI_VISIBLE = 6;
+const SINGLE_VISIBLE = 10;
+
+function splitProductName(product: string): { title: string; repo: string | null } {
+  const trimmed = product.trim();
+  const match = /^([^/\s]+)\/([^/\s]+)$/.exec(trimmed);
+  if (!match) return { title: trimmed, repo: null };
+  return { title: match[2], repo: `${match[1]}/${match[2]}` };
+}
+
+function sourceLabel(rawUrl: string): string {
+  const parsed = webUrl(rawUrl);
+  if (!parsed) return "원문";
+  if (parsed.hostname === "github.com") {
+    const release = /\/releases\/tag\/([^/?#]+)/.exec(parsed.pathname);
+    if (release) {
+      try { return decodeURIComponent(release[1]); } catch { return release[1]; }
+    }
+    const advisory = /\/security\/advisories\/([^/?#]+)/.exec(parsed.pathname);
+    if (advisory) return advisory[1];
+  }
+  return parsed.hostname.replace(/^www\./, "");
+}
+
+function digestLinks(rawUrls?: string[]) {
+  const safe = [...new Set(rawUrls ?? [])].filter((url) => webUrl(url));
+  const baseLabels = safe.map(sourceLabel);
+  const counts = new Map<string, number>();
+  for (const label of baseLabels) counts.set(label, (counts.get(label) ?? 0) + 1);
+  const seen = new Map<string, number>();
+  return safe.map((url, i) => {
+    const base = baseLabels[i];
+    if ((counts.get(base) ?? 0) <= 1) return { url, label: base };
+    const n = (seen.get(base) ?? 0) + 1;
+    seen.set(base, n);
+    return { url, label: `${base} (${n})` };
+  });
+}
+
+function partitionDigest(groups: WeeklyDigestV1[]) {
+  const sorted = [...groups].sort((a, b) =>
+    (b.changes?.length ?? 0) - (a.changes?.length ?? 0) ||
+    b.card_ids.length - a.card_ids.length
+  );
+  const multi = sorted.filter((group) => (group.changes?.length ?? 0) >= 2);
+  const singles = sorted.filter((group) => (group.changes?.length ?? 0) < 2);
+  return {
+    spotlight: multi.slice(0, SPOTLIGHT_LIMIT),
+    moreMulti: multi.slice(SPOTLIGHT_LIMIT),
+    singles,
+  };
+}
+
+function ProductTitle({ product }: { product: string }) {
+  const { title, repo } = splitProductName(product);
+  return <span className="digest-name">
+    <strong>{title}</strong>
+    {repo && <span className="digest-repo">{repo}</span>}
+  </span>;
+}
+
+function DigestSources({ links }: { links: { url: string; label: string }[] }) {
+  if (!links.length) return null;
+  return <p className="digest-sources">
+    {links.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noreferrer">
+      {label} <span aria-hidden="true">↗</span>
+    </a>)}
+  </p>;
+}
+
+function SpotlightDigestCard({ group }: { group: WeeklyDigestV1 }) {
+  const changes = group.changes ?? [];
+  const preview = changes.slice(0, SPOTLIGHT_CHANGES);
+  const rest = changes.slice(SPOTLIGHT_CHANGES);
+  const links = digestLinks(group.urls);
+  const [expanded, setExpanded] = useState(false);
+
+  return <li className="digest-card">
+    <div className="digest-card-head">
+      <ProductTitle product={group.product} />
+      <span className="pill subtle digest-count">변경 {number.format(changes.length)}건</span>
+    </div>
+    {group.summary && <p className="digest-ai">
+      <span className="digest-ai-badge">AI 판단</span>
+      <span>{group.summary}</span>
+    </p>}
+    {preview.length > 0 && <ul className="digest-bullets">
+      {preview.map((change, i) => <li key={i}><Text sentence={change} /></li>)}
+    </ul>}
+    {rest.length > 0 && <details className="digest-card-more"
+      onToggle={(event) => setExpanded(event.currentTarget.open)}>
+      <summary>{expanded ? `나머지 ${number.format(rest.length)}건 접기` : `나머지 ${number.format(rest.length)}건 더 보기`}</summary>
+      <ul className="digest-bullets">
+        {rest.map((change, i) => <li key={i}><Text sentence={change} /></li>)}
+      </ul>
+    </details>}
+    <DigestSources links={links} />
+  </li>;
+}
+
 function ProductDigest({ group }: { group: WeeklyDigestV1 }) {
   const changes = group.changes ?? [];
-  const urls = [...new Set(group.urls)].filter((url) => webUrl(url));
+  const links = digestLinks(group.urls);
   return <details className="week-digest">
     <summary>
-      <strong>{group.product}</strong> <span className="muted">변경 {changes.length}</span>
-      {group.summary ? <span className="digest-summary">{group.summary} <small className="muted">AI 판단</small></span>
-        : changes[0] && <span className="digest-summary"><Text sentence={changes[0]} /></span>}
+      <span className="digest-summary-wrap">
+        <span className="digest-summary-head">
+          <ProductTitle product={group.product} />
+          <span className="pill subtle digest-count">변경 {number.format(changes.length)}건</span>
+        </span>
+        {group.summary ? <span className="digest-summary">
+          <span className="digest-ai-badge">AI 판단</span>{group.summary}
+        </span> : changes[0] && <span className="digest-summary"><Text sentence={changes[0]} /></span>}
+      </span>
     </summary>
-    <ul>{changes.map((change, i) => <li key={i}><Text sentence={change} /></li>)}</ul>
-    {urls.length > 0 && <p className="sources">{urls.map((url, i) => <a key={url} href={url} target="_blank" rel="noreferrer">
-      원문{urls.length > 1 && ` ${i + 1}`} <span aria-hidden="true">↗</span></a>)}</p>}
+    <div className="digest-detail-body">
+      <ul className="digest-bullets">{changes.map((change, i) => <li key={i}><Text sentence={change} /></li>)}</ul>
+      <DigestSources links={links} />
+    </div>
   </details>;
+}
+
+function SingleDigestRow({ group }: { group: WeeklyDigestV1 }) {
+  const changes = group.changes ?? [];
+  const links = digestLinks(group.urls);
+  return <li className="digest-single">
+    <div className="digest-single-head">
+      <ProductTitle product={group.product} />
+      {links.length > 0 && <span className="digest-single-links">
+        {links.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noreferrer">
+          {label} <span aria-hidden="true">↗</span>
+        </a>)}
+      </span>}
+    </div>
+    {changes[0] && <p className="digest-single-change"><Text sentence={changes[0]} /></p>}
+    {group.summary && <p className="digest-ai">
+      <span className="digest-ai-badge">AI 판단</span>
+      <span>{group.summary}</span>
+    </p>}
+  </li>;
+}
+
+function DigestFold({ count, label, children }: { count: number; label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return <details className="digest-fold" onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary>{open ? `${label} 접기` : `${label} ${number.format(count)}개 더 보기`}</summary>
+    {children}
+  </details>;
+}
+
+function DigestSection({ digest }: { digest: WeeklyDigestV1[] }) {
+  if (!digest.length) return <p>이번 주는 모은 제품 변경이 없습니다.</p>;
+  const { spotlight, moreMulti, singles } = partitionDigest(digest);
+  const tierCount = [spotlight.length > 0, moreMulti.length > 0, singles.length > 0].filter(Boolean).length;
+  const multiVisible = moreMulti.slice(0, MULTI_VISIBLE);
+  const multiHidden = moreMulti.slice(MULTI_VISIBLE);
+  const singleVisible = singles.slice(0, SINGLE_VISIBLE);
+  const singleHidden = singles.slice(SINGLE_VISIBLE);
+
+  return <>
+    {spotlight.length > 0 && <div className="digest-tier">
+      {tierCount > 1 && <h3 className="digest-tier-title">변경이 많은 도구 <span>{spotlight.length}</span></h3>}
+      <ol className="digest-spotlight">
+        {spotlight.map((group) => <SpotlightDigestCard key={group.product} group={group} />)}
+      </ol>
+    </div>}
+    {moreMulti.length > 0 && <div className="digest-tier">
+      {tierCount > 1 && <h3 className="digest-tier-title">그 밖의 여러 건 변경 <span>{moreMulti.length}</span></h3>}
+      <div className="digest-multi-list">
+        {multiVisible.map((group) => <ProductDigest key={group.product} group={group} />)}
+      </div>
+      {multiHidden.length > 0 && <DigestFold count={multiHidden.length} label="여러 건 변경">
+        <div className="digest-multi-list digest-fold-body">
+          {multiHidden.map((group) => <ProductDigest key={group.product} group={group} />)}
+        </div>
+      </DigestFold>}
+    </div>}
+    {singles.length > 0 && <div className="digest-tier">
+      {tierCount > 1 && <h3 className="digest-tier-title">한 건씩 바뀐 도구 <span>{singles.length}</span></h3>}
+      <ul className="digest-singles">
+        {singleVisible.map((group) => <SingleDigestRow key={group.product} group={group} />)}
+      </ul>
+      {singleHidden.length > 0 && <DigestFold count={singleHidden.length} label="한 건 변경">
+        <ul className="digest-singles digest-fold-body">
+          {singleHidden.map((group) => <SingleDigestRow key={group.product} group={group} />)}
+        </ul>
+      </DigestFold>}
+    </div>}
+  </>;
 }
 
 export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; archive: EditorialArchiveV1 }) {
@@ -153,8 +331,7 @@ export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; ar
     </section>
     <section className="week-section">
       {heading(sections[2])}
-      {edition.digest.length ? edition.digest.map((group) => <ProductDigest key={group.product} group={group} />)
-        : <p>이번 주는 모은 제품 변경이 없습니다.</p>}
+      <DigestSection digest={edition.digest} />
     </section>
   </>;
 }
