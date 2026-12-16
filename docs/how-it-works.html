@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-17</span>
-    <span>마지막 반영: Today 끝에 "더 보기"(#today/more)로 오늘 수집한 나머지 카드 목록을 추가</span>
+    <span>마지막 반영: Today 끝에 "더 보기"(#today/more)로 오늘 수집한 나머지 카드 목록을 추가(화면에 이미 보이는 항목 제외)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -479,7 +479,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>Today·날짜별 공용 카드 덱과 리서치(v2) 화면</h3>
     <p class="files"><code>web/src/today-stories.tsx</code> · <code>web/src/lib/stories.ts</code> · <code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
     <p>Today와 날짜별 v2 카드 보기는 공용 카드 덱(<code>TodayStories</code>)을 사용한다. 상단에 진행 막대(<code>deck-dots</code>)와 한눈에 목차를 두고, 각 카드 상단에는 분류·등급·소개 관계(첫 소개/업데이트/다시 소개)·검증 상태 배지를 표시한다. 제목과 1줄 훅 아래에는 Facts 4칸 스펙 스트립(블록 또는 출처 도메인·수집 에이전트·점수·관심 적합도)을 배치해 2~3초 안에 기술 정체를 파악하게 한다.</p>
-    <p>카드 본문은 세 깊이 탭으로 나뉜다: ① <b>핵심 이해</b>(무엇인가·왜 볼 만할까·대화/비교 형식·핵심 시각 블록 1개·인라인 인용 드로어), ② <b>어떻게·차이·한계</b>(사용법·나머지 블록·AI 이해하기·주의/배경 — 원문 확인 안 됨 라벨 분리 유지), ③ <b>원문·근거</b>(원문 링크·인용 근거 목록·선정 기준). 편집본이 지연되거나 없으면 안내와 함께 <code>buildFallbackStories</code>로 v2 상위 최대 5장을 같은 카드 덱에 띄운다. 오늘 화면의 카드 덱 아래 "그 밖의 소식"(<code>OtherNews</code>)은 덱에 실리지 않은 사건을 제목·등급·출처로 나열하며 <code>lane=weekly</code> 카드는 뺀다. 그 아래 "더 보기"는 <code>#today/more</code>(<code>MoreNews</code>)를 연다. 여기에는 오늘 브리핑의 카드 중 덱에 실리지 않은 사건 전부(<code>lane=weekly</code> 포함, "그 밖의 소식"과 겹침)를 제목·출처·원문 링크로 나열하고, 통합 색인에서 찾은 항목에는 기술 상세 링크를 붙인다.</p>
+    <p>카드 본문은 세 깊이 탭으로 나뉜다: ① <b>핵심 이해</b>(무엇인가·왜 볼 만할까·대화/비교 형식·핵심 시각 블록 1개·인라인 인용 드로어), ② <b>어떻게·차이·한계</b>(사용법·나머지 블록·AI 이해하기·주의/배경 — 원문 확인 안 됨 라벨 분리 유지), ③ <b>원문·근거</b>(원문 링크·인용 근거 목록·선정 기준). 편집본이 지연되거나 없으면 안내와 함께 <code>buildFallbackStories</code>로 v2 상위 최대 5장을 같은 카드 덱에 띄운다. 오늘 화면의 카드 덱 아래 "그 밖의 소식"(<code>OtherNews</code>)은 덱에 실리지 않은 사건을 제목·등급·출처로 나열하며 <code>lane=weekly</code> 카드는 뺀다. 그 아래 "더 보기"는 <code>#today/more</code>(<code>MoreNews</code>)를 연다. 여기에는 오늘 브리핑의 카드 중 오늘 화면에 보이지 않는 사건(덱, "그 밖의 소식", "조치 필요"에 없는 것. 주로 <code>lane=weekly</code>)만 <code>splitToday</code>로 골라 제목·출처·원문 링크로 나열하고, 통합 색인에서 찾은 항목에는 기술 상세 링크를 붙인다.</p>
     <p><code>schema_version</code> 2 전체 리서치 보기에서는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)과 레이더 링을 등급 기준으로 그린다. 블록 문자열은 React 텍스트로만 넣고 모르는 블록 <code>type</code>은 무시하며, 보안 권고의 내부 claim 식별자는 숨기고 <code>http(s)</code> 링크만 연다.</p>
   </article>
 </section>

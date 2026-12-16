@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, availableBriefingDates, DataMessage, WeekArchive } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { ActionNeeded, EditorialNotes, MoreLink, MoreNews, OtherNews, PromptDriftNotice, restCards, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { ActionNeeded, EditorialNotes, MoreLink, MoreNews, OtherNews, PromptDriftNotice, splitToday, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { navIcons } from "./icons";
 import { LaneHeader } from "./lane-header";
 import { WeekPage } from "./week-page";
@@ -108,7 +108,10 @@ function Today({ manifest, index, retryEditorial, more = false }: Snapshot & {
   const week = published && new Date(published.date).getUTCDay() === 1 ? previousWeek(published.date) : null;
   const weekIsOut = !!week && weeklyEditions(editorial?.manifest).includes(week);
   const items = new Map([...representatives, ...(remainingMap ?? [])]);
-  const rest = briefing?.schema_version === 2 ? restCards(briefing.cards, stories.map(({ card }) => card)) : [];
+  const rest = briefing?.schema_version === 2
+    ? splitToday(briefing.cards, stories.map(({ card }) => card),
+      hasPager ? feed.action_needed?.map(({ card_id }) => card_id) : []).more
+    : [];
 
   return (
     <>

@@ -10,7 +10,7 @@ let server: ViteDevServer;
 let TodayStories: any, EditorialNotes: any, ActionNeeded: any, PromptDriftNotice: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
-let WeekPage: any, WeekContent: any, WeekArchive: any, OtherNews: any, MoreNews: any, MoreLink: any, restCards: any;
+let WeekPage: any, WeekContent: any, WeekArchive: any, OtherNews: any, MoreNews: any, MoreLink: any, splitToday: any;
 let buildFallbackStories: any, buildFeedStories: any;
 before(async () => {
   server = await createServer({
@@ -27,7 +27,7 @@ before(async () => {
   ({ buildFallbackStories, buildFeedStories } = await server.ssrLoadModule("/src/lib/stories.ts"));
   ({ WeekPage, WeekContent } = await server.ssrLoadModule("/src/week-page.tsx"));
   ({ WeekArchive } = await server.ssrLoadModule("/src/archive-page.tsx"));
-  ({ OtherNews, MoreNews, MoreLink, restCards } = await server.ssrLoadModule("/src/today-stories.tsx"));
+  ({ OtherNews, MoreNews, MoreLink, splitToday } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
 });
 after(() => server.close());
@@ -378,18 +378,25 @@ test("other news leaves out shown events and weekly-lane cards", () => {
   assert.ok(out.includes("제목 rest") && !out.includes("제목 shown") && !out.includes("제목 week"));
 });
 
-test("the more page lists every unshown card with safe source and tech links", () => {
+test("the more page lists cards Today does not show, with safe source and tech links", () => {
   const card = (id: string, extra: object = {}) => ({ card_id: id, event_id: id, title_ko: `제목 ${id}`,
     sources: [{ url: `https://example.org/${id}`, title: "t" }], ...extra });
-  const cards = [card("shown"), card("rest"), card("week", { lane: "weekly" }),
-    card("bad", { sources: [{ url: "javascript:alert(1)", title: "t" }] })];
-  const rest = restCards(cards, [card("shown")]);
+  const weekly = { lane: "weekly" };
+  const cards = [card("shown"), card("listed"), card("rest", weekly), card("week", weekly), card("act", weekly),
+    card("twin", { ...weekly, event_id: "listed" }),
+    card("bad", { ...weekly, sources: [{ url: "javascript:alert(1)", title: "t" }] })];
+  const split = splitToday(cards, [card("shown")], ["act"]);
+  assert.deepEqual(split.other.map((c: any) => c.card_id), ["listed"]);
+  const rest = split.more;
+  assert.deepEqual(rest.map((c: any) => c.card_id), ["rest", "week", "bad"]);
+  const today = html(OtherNews, { cards, shown: [card("shown")], items: new Map() });
+  assert.ok(today.includes("제목 listed") && !today.includes("제목 week"));
   const out = html(MoreNews, { date: "2026-12-17", cards: rest, items: new Map([["rest", { detail_key: "gh-org-rest" }]]) });
-  assert.ok(!out.includes("제목 shown") && !out.includes("javascript:"));
+  assert.ok(!out.includes("제목 shown") && !out.includes("제목 listed") && !out.includes("javascript:"));
   for (const text of ["제목 rest", "제목 week", "제목 bad", "example.org", 'href="https://example.org/rest"', "#tech/gh-org-rest", 'href="#today"']) {
     assert.ok(out.includes(text), text);
   }
-  assert.match(html(MoreLink, { count: 3 }), /href="#today\/more">더 보기 · 오늘 수집한 나머지 3건/);
+  assert.match(html(MoreLink, { count: 3 }), /href="#today\/more">더 보기 · 오늘 화면에 없는 소식 3건/);
   assert.equal(html(MoreLink, { count: 0 }), "");
   assert.match(html(MoreNews, { date: "2026-12-17", cards: [], items: new Map() }), /더 볼 소식이 없어요/);
 });
