@@ -1,0 +1,250 @@
+{
+  "action_needed": [
+    {
+      "action": "Next.js 15.5.31 또는 16.5.2로 업그레이드하세요.",
+      "card_id": "card_a3dafcfe1b32f298"
+    },
+    {
+      "action": "GitLab을 ExifTool 패치가 포함된 버전으로 업그레이드하세요.",
+      "card_id": "card_008af6c3c6775941"
+    },
+    {
+      "action": "SSH 세션 삭제 전에 미커밋 작업과 마운트된 디스크 파일이 지워질 수 있는지 확인하세요.",
+      "card_id": "card_30cf92b10409e49b"
+    },
+    {
+      "action": "npm에 직접 게시하는 워크플로를 2027년 2월 28일 이전에 2FA 우회 토큰 방식에 의존하지 않도록 바꾸세요.",
+      "card_id": "card_eb9441012fa3b6f4"
+    },
+    {
+      "action": "iOS 15.0~27.3(RC) 기기는 샌드박스 탈출 공개 내용을 기준으로 노출 여부를 점검하세요.",
+      "card_id": "card_104177de614a993d"
+    }
+  ],
+  "date": "2026-12-17",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-9777c393f81479d4e88463b65a372ff2b0f4f4925dce98dd79aa35246cdf0b3d",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-16T22:01:20.413786Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "15af6d1eb8854bdc8eb20ab4de3c35f2",
+  "source_sha256": "59026cf9de40be02b7ab1de6f7ba3ce85cd9fc2441e58a101120635642014938",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:9442128408f8c9d0373a10ef212aed2b#0",
+              "f:9442128408f8c9d0373a10ef212aed2b#2",
+              "f:9442128408f8c9d0373a10ef212aed2b#3"
+            ],
+            "text": "인바운드 방화벽 포트를 열지 않고 연결한다. Claude Enterprise가 필요하고 클라이언트는 아웃바운드 연결을 사용한다. 내부 MCP 서버를 공개 주소로 직접 열지 않고 Claude와 연동할 수 있는 운영 경로가 생긴다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Enterprise 사설망 MCP 터널",
+      "hook": "방화벽 인바운드 포트를 열지 않고 내부 MCP 서버를 Claude와 연결하는 운영 경로가 제시됐다.",
+      "primary_card_id": "card_b16ab05f4e4067cd",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b16ab05f4e4067cd"
+      ],
+      "story_id": "card_b16ab05f4e4067cd",
+      "technology_id": "unresolved:card_b16ab05f4e4067cd",
+      "what": {
+        "claim_ids": [
+          "f:9442128408f8c9d0373a10ef212aed2b#0",
+          "f:9442128408f8c9d0373a10ef212aed2b#2",
+          "f:9442128408f8c9d0373a10ef212aed2b#3"
+        ],
+        "text": "인바운드 방화벽 포트를 열지 않고 연결한다. Claude Enterprise가 필요하고 클라이언트는 아웃바운드 연결을 사용한다. 내부 MCP 서버를 공개 주소로 직접 열지 않고 Claude와 연동할 수 있는 운영 경로가 생긴다."
+      },
+      "why": null,
+      "why_reason": "Claude Enterprise에서 사내 MCP 서버를 방화벽 포트 없이 연결할 수 있어, 오늘 바로 에이전트 연동 운영에 써볼 만합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:32be1d8b7fa2e683c5e9df2d2375d599#0"
+            ],
+            "text": "봇의 기본 에이전트를 바꿔도 Home Chat을 유지한다."
+          },
+          {
+            "claim_ids": [
+              "f:32be1d8b7fa2e683c5e9df2d2375d599#1"
+            ],
+            "text": "같은 봇의 기록을 남긴 채 담당 에이전트를 변경할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:32be1d8b7fa2e683c5e9df2d2375d599#2"
+            ],
+            "text": "봇의 에이전트 설정을 변경한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Orca 봇 에이전트 전환",
+      "hook": "봇의 기본 에이전트를 바꿔도 대화 흐름과 기록은 그대로 둔다.",
+      "primary_card_id": "card_076de1aba0f0038d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_076de1aba0f0038d"
+      ],
+      "story_id": "card_076de1aba0f0038d",
+      "technology_id": "gh:stablyai/orca",
+      "what": {
+        "claim_ids": [
+          "f:32be1d8b7fa2e683c5e9df2d2375d599#0",
+          "f:32be1d8b7fa2e683c5e9df2d2375d599#1",
+          "f:32be1d8b7fa2e683c5e9df2d2375d599#2"
+        ],
+        "text": "봇의 기본 에이전트를 바꿔도 Home Chat을 유지하고, 같은 봇의 기록을 남긴 채 담당 에이전트를 변경할 수 있다. 봇의 에이전트 설정도 변경한다."
+      },
+      "why": null,
+      "why_reason": "봇의 에이전트를 바꿔도 대화 이력이 유지돼, 맥락을 끊지 않고 작업 담당만 바꾸기 좋습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:b7c7e73a3a469ae7af21701077c52081#0"
+            ],
+            "text": "Orca는 폴더 프로젝트를 다른 호스트의 폴더에 연결한다."
+          },
+          {
+            "claim_ids": [
+              "f:b7c7e73a3a469ae7af21701077c52081#1"
+            ],
+            "text": "여러 머신의 기존 경로를 같은 프로젝트에 연결할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:b7c7e73a3a469ae7af21701077c52081#2"
+            ],
+            "text": "연결 대상은 다른 호스트에 있는 기존 폴더다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Orca, 폴더 프로젝트를 다른 호스트의 기존 폴더에 연결",
+      "hook": "여러 머신의 기존 경로를 한 프로젝트에 묶을 수 있습니다.",
+      "primary_card_id": "card_6e8dbf2396670593",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_6e8dbf2396670593"
+      ],
+      "story_id": "card_6e8dbf2396670593",
+      "technology_id": "gh:stablyai/orca",
+      "what": {
+        "claim_ids": [
+          "f:b7c7e73a3a469ae7af21701077c52081#0"
+        ],
+        "text": "폴더 프로젝트를 다른 호스트의 폴더에 연결한다."
+      },
+      "why": null,
+      "why_reason": "다른 호스트의 기존 폴더를 프로젝트에 연결할 수 있어, 여러 머신 작업을 한 흐름으로 묶기 좋습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:87bccca2d591c9df66eb1fca010f67ab#0"
+            ],
+            "text": "파일시스템, 터미널, 포트 포워딩, Tailscale로 환경을 확인할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot 클라우드 세션 기능 확장",
+      "hook": "클라우드 세션에서 환경 확인 수단이 넓어졌다.",
+      "primary_card_id": "card_5b890d42c3a565c7",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_5b890d42c3a565c7"
+      ],
+      "story_id": "card_5b890d42c3a565c7",
+      "technology_id": "unresolved:card_5b890d42c3a565c7",
+      "what": {
+        "claim_ids": [
+          "f:87bccca2d591c9df66eb1fca010f67ab#0"
+        ],
+        "text": "파일시스템, 터미널, 포트 포워딩, Tailscale로 환경을 확인할 수 있다."
+      },
+      "why": null,
+      "why_reason": "Copilot 클라우드 세션에서 파일시스템·터미널·포트 포워딩까지 확인할 수 있어 원격 에이전트 작업성이 좋아집니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:10e485b17a40cce3d2b6dd105c3d2942#0"
+            ],
+            "text": "채팅 이동은 되돌릴 수 없다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude 채팅 프로젝트 이동",
+      "hook": "채팅을 프로젝트로 옮기는 동작은 되돌릴 수 없다.",
+      "primary_card_id": "card_6a3df9144a2e9078",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_6a3df9144a2e9078"
+      ],
+      "story_id": "card_6a3df9144a2e9078",
+      "technology_id": "unresolved:card_6a3df9144a2e9078",
+      "what": {
+        "claim_ids": [
+          "f:10e485b17a40cce3d2b6dd105c3d2942#0"
+        ],
+        "text": "채팅 이동은 되돌릴 수 없다."
+      },
+      "why": null,
+      "why_reason": "Claude의 기존 대화를 비공개 프로젝트로 옮길 수 있어, 주제별 지식 정리와 핸드오프에 유용합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_008af6c3c6775941": "must_know",
+    "card_076de1aba0f0038d": "worth_trying",
+    "card_0dd3626d8d77fb52": "worth_watching",
+    "card_0e93f3c64d553c18": "worth_watching",
+    "card_104177de614a993d": "worth_watching",
+    "card_176eb42637b7e177": "worth_watching",
+    "card_17e9bdaef84c1216": "worth_trying",
+    "card_30cf92b10409e49b": "must_know",
+    "card_364b1d95ceaf5e36": "worth_watching",
+    "card_3c27533ae789a85d": "worth_trying",
+    "card_4a72527a728f619c": "worth_trying",
+    "card_5b890d42c3a565c7": "worth_trying",
+    "card_62739c426d03579e": "worth_watching",
+    "card_6a3df9144a2e9078": "worth_trying",
+    "card_6b95c738de8a5807": "worth_watching",
+    "card_6e8dbf2396670593": "worth_trying",
+    "card_7625ac739f29e2b6": "worth_trying",
+    "card_7e98301ab7113e58": "worth_trying",
+    "card_8db2440eef8dbe53": "worth_watching",
+    "card_a3dafcfe1b32f298": "must_know",
+    "card_a3f07dfa2b79eccc": "worth_watching",
+    "card_b16ab05f4e4067cd": "worth_trying",
+    "card_c52fc04625b95a1c": "worth_trying",
+    "card_c6576d3eb173e2d8": "worth_watching",
+    "card_c6b133a9ed211640": "worth_watching",
+    "card_d8d2c3ddf7d83776": "worth_watching",
+    "card_da914fdeda9b07b3": "worth_trying",
+    "card_eb9441012fa3b6f4": "worth_watching"
+  }
+}

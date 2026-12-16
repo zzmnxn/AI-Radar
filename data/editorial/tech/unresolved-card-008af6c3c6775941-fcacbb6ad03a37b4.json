@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_008af6c3c6775941",
+      "date": "2026-12-17",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "GitLab ExifTool 보안 패치",
+  "first_seen_on": "2026-12-17",
+  "last_seen_on": "2026-12-17",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-6-4-released/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:a443f40bd1e313eef996f0eb96e2ab06#0"
+    ],
+    "text": "GitLab 번들 ExifTool에서 조작한 이미지 메타데이터의 JSON 객체가 Perl 코드로 평가될 수 있는 취약점을 수정했다."
+  },
+  "technology_id": "unresolved:card_008af6c3c6775941"
+}

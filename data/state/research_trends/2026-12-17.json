@@ -1,0 +1,497 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-17",
+  "refs": {
+    "res_03481c4240915513": {
+      "event_id": "res_03481c4240915513",
+      "org": "platform.claude.com",
+      "published_at": null,
+      "title": "Claude API: 네트워크 제한(limited) Managed Agents 샌드박스에서 일부 API 호출 거부 시작",
+      "url": "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls"
+    },
+    "res_070ed66c10664143": {
+      "event_id": "res_070ed66c10664143",
+      "org": "xda-developers.com",
+      "published_at": "2026-12-15T12:30:00Z",
+      "title": "대형 플러그인 묶음(ECC) 실측: 토큰 최대 3배인데 순정 Claude Code가 점수 우위 (1인 실험)",
+      "url": "https://xda-developers.com/turned-claude-code-into-a-whole-engineering-department"
+    },
+    "res_0f84a8845f82ed66": {
+      "event_id": "res_0f84a8845f82ed66",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Copilot 판정 모델 공개 프리뷰: copilot -p --decision으로 분류·라우팅",
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/"
+    },
+    "res_15fa7fc050f7cff3": {
+      "event_id": "res_15fa7fc050f7cff3",
+      "org": "jonathannen.com",
+      "published_at": null,
+      "title": "루프 엔지니어링 9원칙: 열린 PR 상한, PostToolUse 린트 훅, 지시문을 고치는 루프 분리 (HN 499점)",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/"
+    },
+    "res_2a72523f36b56dd8": {
+      "event_id": "res_2a72523f36b56dd8",
+      "org": "google-antigravity",
+      "published_at": "2026-11-18T00:00:00Z",
+      "title": "Antigravity CLI: 백그라운드 작업 로그를 매초 통째로 다시 써 25MB 로그에 287GB 기록 (이슈 미해결)",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641"
+    },
+    "res_2aaa74052d37de6d": {
+      "event_id": "res_2aaa74052d37de6d",
+      "org": "go.dev",
+      "published_at": "2026-12-14T00:00:00Z",
+      "title": "Go 프로젝트의 LLM 시대 기여 규칙: 모든 줄 설명 가능해야, AI 공동저자 금지, AGENTS.md 예정",
+      "url": "https://go.dev/blog/llm-era"
+    },
+    "res_2cb091fa4df3d845": {
+      "event_id": "res_2cb091fa4df3d845",
+      "org": "anthropics",
+      "published_at": "2026-12-16T05:07:00+09:00",
+      "title": "Claude Code UserPromptSubmit 훅이 이미지·문서 첨부 메타데이터 수신",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+    },
+    "res_3f43bb0c0ad6eba5": {
+      "event_id": "res_3f43bb0c0ad6eba5",
+      "org": "fly.io",
+      "published_at": null,
+      "title": "Fly Sprites 2.0이 호스트에서 에이전트 VM의 아웃바운드 정책을 적용",
+      "url": "https://fly.io/changelog/sprites-2-0-is-generally-available/"
+    },
+    "res_4b0484dbff245357": {
+      "event_id": "res_4b0484dbff245357",
+      "org": "rfd.shared.oxide.computer",
+      "published_at": null,
+      "title": "Oxide 기술 리뷰 원칙: 사람이 읽지 않은 코드는 리뷰에 올리지 않고, LLM 리뷰 댓글 복붙 금지",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801"
+    },
+    "res_4cc6fd624be96cb2": {
+      "event_id": "res_4cc6fd624be96cb2",
+      "org": "developing.dev",
+      "published_at": null,
+      "title": "Mitchell Hashimoto의 에이전트 작업 방식: 오케스트레이터 분해 → 사람 수락 → 다른 에이전트의 적대적 리뷰",
+      "url": "https://www.developing.dev/p/e079-mitchell-hashimoto"
+    },
+    "res_52ea86de7457b4ff": {
+      "event_id": "res_52ea86de7457b4ff",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "Copilot 코드 리뷰: 1/14부터 기본값 Adaptive, Max·의존성 취약점 검사 정식화",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    "res_55680d54a08259a5": {
+      "event_id": "res_55680d54a08259a5",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Copilot 5개 모델 종료 및 Kimi K3의 12월 18일 종료 예고",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/"
+    },
+    "res_5632db67ad20ac35": {
+      "event_id": "res_5632db67ad20ac35",
+      "org": "claude.com",
+      "published_at": "2026-12-15T00:00:00Z",
+      "title": "Claude Code 음성 대화 베타: 웹·데스크톱에서 말로 지시하고 음성으로 응답",
+      "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+    },
+    "res_57564ea0c0efc413": {
+      "event_id": "res_57564ea0c0efc413",
+      "org": "rindig",
+      "published_at": null,
+      "title": "icm-architect: 폴더 구조를 오케스트레이션 대신 쓰는 워크스페이스 설계 스킬 (주간 트렌딩)",
+      "url": "https://github.com/RinDig/icm-architect"
+    },
+    "res_5be5125eb3e7927e": {
+      "event_id": "res_5be5125eb3e7927e",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Desktop 3P에서 관리형 HTTP MCP 서버로 파일 송수신",
+      "url": "https://claude.com/changelog/desktop-3p-mcp-file-transfers"
+    },
+    "res_65019aabb805c7a3": {
+      "event_id": "res_65019aabb805c7a3",
+      "org": "blog.google",
+      "published_at": null,
+      "title": "Gemini Decision 2: 출력 토큰 없는 멀티모달 판정 API, 입력 100만 토큰당 $0.10",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
+    "res_67f42fdab0a54d51": {
+      "event_id": "res_67f42fdab0a54d51",
+      "org": "platform.claude.com",
+      "published_at": null,
+      "title": "Claude Managed Agents의 제한형 샌드박스에서 Claude API 호출 차단 확대",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview#december-15-2026"
+    },
+    "res_71d702d73c86a45f": {
+      "event_id": "res_71d702d73c86a45f",
+      "org": "thedotmack",
+      "published_at": null,
+      "title": "claude-mem이 시맨틱 검색에서 비공개 표시와 기록 출처 범위를 반영",
+      "url": "https://github.com/thedotmack/claude-mem/releases/tag/v17.11.0"
+    },
+    "res_7b3c187411a2a821": {
+      "event_id": "res_7b3c187411a2a821",
+      "org": "huggingface.co",
+      "published_at": null,
+      "title": "NVIDIA Nemotron 3.5 Decision 8B: 도구 선택·라우팅·안전 판정용 오픈 웨이트 판정 모델",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+    },
+    "res_7f565414dfe75bed": {
+      "event_id": "res_7f565414dfe75bed",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Enterprise 사설망 MCP 터널 정식 출시",
+      "url": "https://claude.com/changelog/mcp-tunnels-is-generally-available"
+    },
+    "res_824d7121b5de5b35": {
+      "event_id": "res_824d7121b5de5b35",
+      "org": "code.visualstudio.com",
+      "published_at": null,
+      "title": "VS Code 1.151: 커스텀 에이전트 핸드오프(실험)와 예약 에이전트 작업(프리뷰)",
+      "url": "https://code.visualstudio.com/updates/v1_151"
+    },
+    "res_8566a174cae647c9": {
+      "event_id": "res_8566a174cae647c9",
+      "org": "glass.ramp.com",
+      "published_at": "2026-12-07T00:00:00Z",
+      "title": "Ramp Glass: CI 6분→1분50초, 매일 파이프라인을 감사해 수정 PR을 여는 에이전트 자동화",
+      "url": "https://glass.ramp.com/news/how-we-made-our-ci-3x-faster"
+    },
+    "res_9f830c5dd946aa5b": {
+      "event_id": "res_9f830c5dd946aa5b",
+      "org": "blog.github.com",
+      "published_at": "2026-12-15T00:00:00Z",
+      "title": "GitHub PR Artifacts 공개 프리뷰: 에이전트가 분석·데모를 PR에 붙이고 읽는다 (MCP 서버 2.3.0 이상)",
+      "url": "https://blog.github.com/changelog/2026-12-15-pull-request-artifacts-public-preview/"
+    },
+    "res_a428deb294287575": {
+      "event_id": "res_a428deb294287575",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "주의: Claude 데스크톱에서 SSH 세션 삭제 시 WorktreeRemove 훅이 실행돼 미커밋 작업이 지워질 수 있음",
+      "url": "https://claude.com/docs/cowork/changelog"
+    },
+    "res_cfa6f6cfbe06bb51": {
+      "event_id": "res_cfa6f6cfbe06bb51",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude: 내 채팅을 비공개 프로젝트로 이동 (베타, 되돌릴 수 없음)",
+      "url": "https://claude.com/changelog/move-chats-into-projects"
+    },
+    "res_d0113e1bc9a1ead6": {
+      "event_id": "res_d0113e1bc9a1ead6",
+      "org": "ajaychavda.com",
+      "published_at": null,
+      "title": "Opus·Sonnet이 글로 쓴 스킬 규칙을 계속 어겨, 종료 코드로 판정하는 스크립트만 남긴 사례",
+      "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models"
+    },
+    "res_d49e89c251dc4a52": {
+      "event_id": "res_d49e89c251dc4a52",
+      "org": "learn.microsoft.com",
+      "published_at": null,
+      "title": "Copilot Cowork에 Dynamics 365 Sales 플러그인 기본 설치 (12/15)",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes#december-15-2026"
+    },
+    "res_db514cb374faf521": {
+      "event_id": "res_db514cb374faf521",
+      "org": "developers.google.com",
+      "published_at": null,
+      "title": "Google Workspace: 2027년 2월 1일부터 외부 AI 에이전트는 REST 직접 호출 대신 MCP·gwscli 사용 (11/24 발표)",
+      "url": "https://developers.google.com/workspace/guides/quota-usage-tiers"
+    },
+    "res_dddc3d8520c4b518": {
+      "event_id": "res_dddc3d8520c4b518",
+      "org": "google-gemini",
+      "published_at": "2026-12-16T06:16:00+09:00",
+      "title": "Gemini CLI 기본 컨테이너 샌드박스에서 npm·npx 사전 설치 제거",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0"
+    },
+    "res_e9d69a89e5739847": {
+      "event_id": "res_e9d69a89e5739847",
+      "org": "api-docs.deepseek.com",
+      "published_at": "2026-12-14T00:00:00Z",
+      "title": "DeepSeek-V4.1-Flash-1214: deepseek-flash 이름 그대로 새 모델로 교체, 가격 동일 (HN 2,321점)",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+    },
+    "res_ea816e55a3979b4e": {
+      "event_id": "res_ea816e55a3979b4e",
+      "org": "github",
+      "published_at": "2026-12-16T22:07:00+09:00",
+      "title": "Copilot CLI가 Agent Plugins 1.1 훅·스킬과 MCP 프로필 지원",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+    },
+    "res_eadead205b9322a1": {
+      "event_id": "res_eadead205b9322a1",
+      "org": "navercorp.com",
+      "published_at": null,
+      "title": "네이버 개인 AI 에이전트 '버드' 출시: 지도·예약·캘린더·메일을 자체 API로 실행",
+      "url": "https://navercorp.com/media/pressReleasesDetail?seq=10035002"
+    },
+    "res_eec30fb2a4a7a0fe": {
+      "event_id": "res_eec30fb2a4a7a0fe",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca가 봇의 기본 에이전트를 바꿔도 Home Chat 이력을 보존",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.311"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_4cc6fd624be96cb2",
+        "res_824d7121b5de5b35",
+        "res_eec30fb2a4a7a0fe"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "code.visualstudio.com",
+        "developing.dev",
+        "stablyai"
+      ],
+      "tag": "agent handoff"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_2a72523f36b56dd8",
+        "res_824d7121b5de5b35",
+        "res_8566a174cae647c9",
+        "res_eadead205b9322a1"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "code.visualstudio.com",
+        "glass.ramp.com",
+        "google-antigravity",
+        "navercorp.com"
+      ],
+      "tag": "background agent"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_0f84a8845f82ed66",
+        "res_65019aabb805c7a3",
+        "res_7b3c187411a2a821"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "blog.google",
+        "huggingface.co"
+      ],
+      "tag": "decision routing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_db514cb374faf521",
+        "res_ea816e55a3979b4e"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "developers.google.com",
+        "github"
+      ],
+      "tag": "mcp profile"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_5be5125eb3e7927e",
+        "res_7f565414dfe75bed",
+        "res_db514cb374faf521"
+      ],
+      "events": 3,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "developers.google.com"
+      ],
+      "tag": "mcp tunnel"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_55680d54a08259a5",
+        "res_e9d69a89e5739847"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "api-docs.deepseek.com",
+        "blog.github.com"
+      ],
+      "tag": "model deprecation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_070ed66c10664143",
+        "res_d49e89c251dc4a52",
+        "res_ea816e55a3979b4e"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "github",
+        "learn.microsoft.com",
+        "xda-developers.com"
+      ],
+      "tag": "plugin bundle"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_8566a174cae647c9",
+        "res_9f830c5dd946aa5b"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "glass.ramp.com"
+      ],
+      "tag": "pr artifacts"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_71d702d73c86a45f",
+        "res_cfa6f6cfbe06bb51"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "thedotmack"
+      ],
+      "tag": "private project"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_15fa7fc050f7cff3",
+        "res_2cb091fa4df3d845",
+        "res_a428deb294287575"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "claude.com",
+        "jonathannen.com"
+      ],
+      "tag": "prompt hook"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_03481c4240915513",
+        "res_3f43bb0c0ad6eba5",
+        "res_67f42fdab0a54d51",
+        "res_dddc3d8520c4b518"
+      ],
+      "events": 4,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "fly.io",
+        "google-gemini",
+        "platform.claude.com"
+      ],
+      "tag": "sandbox policy"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_4b0484dbff245357",
+        "res_52ea86de7457b4ff"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com",
+        "rfd.shared.oxide.computer"
+      ],
+      "tag": "security review"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_57564ea0c0efc413",
+        "res_d0113e1bc9a1ead6",
+        "res_ea816e55a3979b4e"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "ajaychavda.com",
+        "github",
+        "rindig"
+      ],
+      "tag": "skill rules"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_5632db67ad20ac35",
+        "res_eadead205b9322a1"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "claude.com",
+        "navercorp.com"
+      ],
+      "tag": "voice interaction"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-17",
+      "event_ids": [
+        "res_2aaa74052d37de6d",
+        "res_57564ea0c0efc413"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "go.dev",
+        "rindig"
+      ],
+      "tag": "workspace design"
+    }
+  ]
+}

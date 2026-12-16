@@ -24,17 +24,28 @@
       "card_id": "card_26ac52193e9e07a3",
       "date": "2026-12-14",
       "relation": "update"
+    },
+    {
+      "card_id": "card_076de1aba0f0038d",
+      "date": "2026-12-17",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_6e8dbf2396670593",
+      "date": "2026-12-17",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/stablyai/orca",
-  "display_name": "Orca, 시작 채팅에 자동화 알림",
+  "display_name": "Orca 폴더 프로젝트 원격 연결",
   "first_seen_on": "2026-11-30",
-  "last_seen_on": "2026-12-14",
+  "last_seen_on": "2026-12-17",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-6f9a3689be81e801",
       "source_id": "card_ba7c22d8d69909ee",
@@ -45,7 +56,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-facf058a651e531c",
       "source_id": "card_bb4ae7714851ee2c",
@@ -56,7 +68,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-67a9846de010c8ed",
       "source_id": "card_74d75dc43a610cd3",
@@ -69,13 +82,38 @@
       "evidence_urls": [
         "https://github.com/stablyai/orca",
         "https://github.com/stablyai/orca/releases/tag/v1.4.307",
-        "https://github.com/stablyai/orca/releases/tag/v1.4.309"
+        "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-2911bdce9eb6d43b",
       "source_id": "card_26ac52193e9e07a3",
       "status": "verified",
       "target_id": "card_74d75dc43a610cd3",
       "type": "update"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-dbc0fee89e90bf68",
+      "source_id": "card_076de1aba0f0038d",
+      "status": "verified",
+      "target_id": "card_26ac52193e9e07a3",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-e95c2b3d0fd04965",
+      "source_id": "card_6e8dbf2396670593",
+      "status": "verified",
+      "target_id": "card_076de1aba0f0038d",
+      "type": "rediscovery"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -85,14 +123,15 @@
     "https://github.com/stablyai/orca/releases/tag/v1.4.292",
     "https://github.com/stablyai/orca/releases/tag/v1.4.302",
     "https://github.com/stablyai/orca/releases/tag/v1.4.307",
-    "https://github.com/stablyai/orca/releases/tag/v1.4.309"
+    "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.311",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.312"
   ],
   "summary": {
     "claim_ids": [
-      "f:c04406e6a759f1907d273e104460b3b5#0",
-      "f:c04406e6a759f1907d273e104460b3b5#2"
+      "f:b7c7e73a3a469ae7af21701077c52081#0"
     ],
-    "text": "Orca는 자동화를 시작한 채팅에 실행이 프롬프트에서 멈추거나 조용해지면 한 번 알린다."
+    "text": "Orca가 폴더 프로젝트를 다른 호스트의 기존 폴더에 연결할 수 있게 됐다."
   },
   "technology_id": "gh:stablyai/orca"
 }
