@@ -397,11 +397,14 @@ def main() -> None:
     rebuild.add_argument("--data", type=Path, default=Path("data"))
     discord = commands.add_parser(
         "notify-discord",
-        help="Send today's briefing card summary to a Discord webhook",
+        help="Send a briefing or weekly edition summary to a Discord webhook",
     )
     discord.add_argument("--data", type=Path, default=Path("data"))
     discord.add_argument(
         "--date", type=date.fromisoformat, help="Briefing date in Korea"
+    )
+    discord.add_argument(
+        "--week", help="Send this weekly edition (YYYY-Www) instead of the briefing"
     )
     discord.add_argument(
         "--page-url",
@@ -454,7 +457,7 @@ def main() -> None:
             )
 
         if arguments.publish_lanes:
-            from .editorial.weekly import publish_weekly
+            from .editorial.weekly import covered_week, publish_weekly
 
             if arguments.editorial_shadow or arguments.force:
                 parser.error("--publish-lanes cannot be combined with shadow or force")
@@ -470,6 +473,12 @@ def main() -> None:
             except (OSError, StageFailure, SnapshotConflict, ValueError) as exc:
                 parser.exit(1, f"Weekly edition failed ({type(exc).__name__})\n")
             print(f"Weekly edition: {outcome}")
+            # Set only for a new edition; the workflow announces it once.
+            if outcome in {"ok", "fallback"} and (
+                output := os.environ.get("GITHUB_OUTPUT")
+            ):
+                with Path(output).open("a", encoding="utf-8") as stream:
+                    print(f"week={covered_week(day)[0]}", file=stream)
             return
         if arguments.publish_agent_feed:
             from .editorial.curate import publish_agent_feed
@@ -568,14 +577,23 @@ def main() -> None:
     if arguments.command == "notify-discord":
         import json
 
-        from .discord import build_discord_payload, notify_discord
+        from .discord import (
+            build_discord_payload,
+            build_weekly_payload,
+            notify_discord,
+        )
 
         if arguments.dry_run:
-            payload = build_discord_payload(
-                arguments.data,
-                target_date=arguments.date,
-                page_url=arguments.page_url,
-            )
+            if arguments.week:
+                payload = build_weekly_payload(
+                    arguments.data, arguments.week, page_url=arguments.page_url
+                )
+            else:
+                payload = build_discord_payload(
+                    arguments.data,
+                    target_date=arguments.date,
+                    page_url=arguments.page_url,
+                )
             if payload is None:
                 print("discord: skipped_no_published")
             else:
@@ -587,6 +605,7 @@ def main() -> None:
                 arguments.data,
                 page_url=arguments.page_url,
                 target_date=arguments.date,
+                week=arguments.week,
             )
         except (OSError, RuntimeError, ValueError) as exc:
             parser.exit(1, f"Discord notification failed: {exc}\n")

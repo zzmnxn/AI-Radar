@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from radar.discord import build_weekly_payload
 from radar.editorial import exposure, weekly
 from radar.models import GitHubSignals, ReleaseChange, ResearchCard, load_briefing
 
@@ -348,7 +349,7 @@ def cli(data, config, *args):
     )
 
 
-def test_publish_lanes_is_disabled_then_publishes_once(tmp_path):
+def test_publish_lanes_is_disabled_then_publishes_once(tmp_path, monkeypatch):
     data, config = tmp_path / "data", tmp_path / "config"
     shutil.copytree(ROOT / "config", config)
 
@@ -366,8 +367,11 @@ def test_publish_lanes_is_disabled_then_publishes_once(tmp_path):
     for day in ("2026-11-30", "2026-12-02", "2026-12-07"):
         assert cli(data, config, "--no-llm", "--date", day).returncode == 0
 
+    output = tmp_path / "github-output"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(output))
     run = cli(data, config, "--publish-lanes", "--no-llm", "--date", "2026-12-08")
     assert run.returncode == 0 and "Weekly edition: disabled" in run.stdout
+    assert not output.exists()
 
     switch("true")
     run = cli(data, config, "--publish-lanes", "--no-llm", "--date", "2026-12-08")
@@ -378,8 +382,15 @@ def test_publish_lanes_is_disabled_then_publishes_once(tmp_path):
     manifest = json.loads((data / "editorial/manifest.json").read_bytes())
     assert key in manifest["files"]
 
+    assert output.read_text() == "week=2026-W49\n"
+    message = build_weekly_payload(data, "2026-W49", page_url="https://x.test/r")
+    assert message["embeds"][0]["url"] == "https://x.test/r/#week/2026-W49"
+    assert build_weekly_payload(data, "2026-W01") is None
+
+    output.unlink()
     again = cli(data, config, "--publish-lanes", "--no-llm", "--date", "2026-12-09")
     assert "Weekly edition: exists" in again.stdout
+    assert not output.exists()
     validate = subprocess.run(
         [
             sys.executable,

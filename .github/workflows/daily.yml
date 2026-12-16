@@ -124,6 +124,7 @@ jobs:
       head_sha: ${{ steps.commit.outputs.head_sha }}
       commit_sha: ${{ steps.commit.outputs.commit_sha }}
       commit_result: ${{ steps.commit.outcome }}
+      week: ${{ steps.lanes.outputs.week }}
     steps:
       - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
         with:
@@ -186,6 +187,7 @@ jobs:
           RADAR_OUTPUT_USD_PER_MILLION: ${{ vars.RADAR_OUTPUT_USD_PER_MILLION }}
         run: python -m radar run --publish-agent-feed
       - name: Publish lane editions
+        id: lanes
         # Weekly edition from stored cards; independent of today's Research outcome.
         if: >-
           !cancelled() && !inputs.no_llm && !inputs.deploy_only &&
@@ -281,12 +283,24 @@ jobs:
         if: >-
           (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success') &&
           (needs.pipeline.outputs.commit_sha != '' || inputs.deploy_only) &&
+          !(needs.pipeline.outputs.week != '' && needs.pipeline.outputs.data_outcome != 'ok') &&
           (github.event_name != 'workflow_dispatch' || inputs.notify)
         continue-on-error: true
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           RADAR_PAGE_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
         run: python -m radar notify-discord
+      - name: Notify Discord of the weekly edition
+        if: >-
+          (steps.deployment.outcome == 'success' || steps.deployment_retry.outcome == 'success') &&
+          needs.pipeline.outputs.commit_sha != '' && needs.pipeline.outputs.week != '' &&
+          (github.event_name != 'workflow_dispatch' || inputs.notify)
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RADAR_PAGE_URL: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
+          WEEK: ${{ needs.pipeline.outputs.week }}
+        run: python -m radar notify-discord --week "$WEEK"
 
   report:
     if: always()

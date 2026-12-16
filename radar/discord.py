@@ -1,4 +1,4 @@
-"""Format daily AI Radar briefings as Discord card messages and deliver via webhook."""
+"""Format AI Radar daily briefings and weekly editions as Discord card messages and deliver via webhook."""
 
 import json
 import os
@@ -16,8 +16,10 @@ from .editorial.models import (
     ARCHIVE_PATH,
     EditorialArchiveV1,
     EditorialFeedV1,
+    EditionWeeklyV1,
 )
 from .models import BriefingV2, Manifest, ResearchCard, load_briefing
+from .editorial.weekly import weekly_path
 from .publish import EDITORIAL_MANIFEST
 
 FIRST_ISSUE = date(2026, 11, 18)
@@ -40,6 +42,10 @@ VERIFICATION_LABELS = {
 MAX_STORIES = 5
 MAX_EMBEDS = 10
 MAX_EMBED_TOTAL_CHARS = 5800
+MAX_DIGEST_LINES = 10
+MAX_LINK_CHARS = 200
+# Tried in order until the weekly message fits MAX_EMBED_TOTAL_CHARS.
+WEEKLY_REASON_LIMITS = (200, 140, 90, 60)
 _CITATION_RE = re.compile(
     r"\s*\[(?:f:[a-zA-Z0-9_.:/#-]+(?:\s*,\s*f:[a-zA-Z0-9_.:/#-]+)*)\]"
 )
@@ -362,6 +368,111 @@ def build_discord_payload(
     return {"username": "AI Radar", "embeds": embeds}
 
 
+def _weekly_fields(picks, metric, base_url, by_card, limit):
+    fields = []
+    for index, pick in enumerate(picks, start=1):
+        link = (
+            f"{base_url}#tech/{quote(by_card[pick.card_id], safe='')}"
+            if base_url and pick.card_id in by_card
+            else str(pick.url or "")
+        )
+        reason = _strip_citations(pick.reason or pick.what or "")
+        lines = [metric(pick), _truncate(" ".join(reason.split()), limit)]
+        if link and len(link) <= MAX_LINK_CHARS:
+            lines.append(f"[자세히 보기]({link})")
+        fields.append(
+            {
+                "name": _truncate(f"{index}. {pick.title or '제목 없음'}", 100),
+                "value": "\n".join(line for line in lines if line) or "-",
+                "inline": False,
+            }
+        )
+    return fields
+
+
+def _star_line(pick):
+    if pick.delta_7d is None:
+        return ""
+    return f"⭐ 별 {pick.delta_7d:+,} ({pick.delta_days or 7}일)"
+
+
+def _reaction_line(pick):
+    return f"💬 Hacker News {pick.hn_points:,}점" if pick.hn_points else ""
+
+
+def build_weekly_payload(
+    data: Path, week: str, *, page_url: str | None = None
+) -> dict[str, Any] | None:
+    """Build the webhook payload for a published weekly edition, or None."""
+    manifest_path = data / "manifest.json"
+    if not manifest_path.is_file() or not (data / EDITORIAL_MANIFEST).is_file():
+        return None
+    published = Manifest.model_validate_json(manifest_path.read_bytes()).published
+    key = weekly_path(week)
+    try:
+        # Only announce what the site will show: an invalid set is not deployed.
+        if key not in check_editorial(data, published).files:
+            return None
+    except (OSError, ValueError):
+        return None
+    edition = EditionWeeklyV1.model_validate_json((data / key).read_bytes())
+
+    base_url = _normalize_page_url(page_url)
+    week_url = f"{base_url}#week/{edition.week}" if base_url else None
+    _, by_card = _load_archive_keys(data)
+    title = f"이번 주 AI Radar · {edition.range_start:%m/%d}–{edition.range_end:%m/%d}"
+    digest_lines = [
+        _truncate(
+            f"• **{group.product}** — "
+            f"{group.summary or f'변경 {len(group.changes)}건'}",
+            120,
+        )
+        for group in edition.digest[:MAX_DIGEST_LINES]
+    ]
+    if extra := len(edition.digest) - len(digest_lines):
+        digest_lines.append(f"외 {extra}개 제품")
+    empty = not (edition.rising or edition.discussed or edition.digest)
+
+    for limit in WEEKLY_REASON_LIMITS:
+        header: dict[str, Any] = {
+            "title": title,
+            "description": "이번 주는 새로 실린 소식이 없어요."
+            if empty
+            else "지난주 흐름을 모았어요.",
+            "color": DEFAULT_COLOR,
+            "footer": {"text": "AI Radar · 주간 호"},
+        }
+        if week_url:
+            header["url"] = week_url
+            header["description"] += f"\n[이번 주 호 열기]({week_url})"
+        embeds = [header]
+        for name, color, picks, metric in (
+            ("급상승 도구", "worth_trying", edition.rising, _star_line),
+            ("반응 큰 글", "worth_watching", edition.discussed, _reaction_line),
+        ):
+            if picks:
+                embeds.append(
+                    {
+                        "title": name,
+                        "color": TIER_COLORS[color],
+                        "fields": _weekly_fields(
+                            picks, metric, base_url, by_card, limit
+                        ),
+                    }
+                )
+        if digest_lines:
+            embeds.append(
+                {
+                    "title": "제품별 변경",
+                    "color": DEFAULT_COLOR,
+                    "description": "\n".join(digest_lines),
+                }
+            )
+        if sum(map(_embed_chars, embeds)) <= MAX_EMBED_TOTAL_CHARS:
+            break
+    return {"username": "AI Radar", "embeds": embeds}
+
+
 def send_discord_webhook(
     webhook_url: str,
     payload: dict[str, Any],
@@ -403,8 +514,9 @@ def notify_discord(
     webhook_url: str | None = None,
     page_url: str | None = None,
     target_date: date | None = None,
+    week: str | None = None,
 ) -> str:
-    """Build and send today's Discord briefing notification when configured."""
+    """Send today's briefing, or the given week's edition, when configured."""
     url = (
         webhook_url
         if webhook_url is not None
@@ -412,7 +524,12 @@ def notify_discord(
     )
     if not url or not url.strip():
         return "skipped_no_webhook"
-    payload = build_discord_payload(data, target_date=target_date, page_url=page_url)
+    if week:
+        payload = build_weekly_payload(data, week, page_url=page_url)
+    else:
+        payload = build_discord_payload(
+            data, target_date=target_date, page_url=page_url
+        )
     if payload is None:
         return "skipped_no_published"
     send_discord_webhook(url, payload)
