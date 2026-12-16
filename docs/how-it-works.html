@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-17</span>
-    <span>마지막 반영: 이번 주 화면에 오늘과 주간 호의 차이를 설명하는 문구 추가</span>
+    <span>마지막 반영: 이번 주 화면에 AI 편집장과 주간 숫자 선정 기준을 명시</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -471,7 +471,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <article class="module" id="m-week">
     <h3>이번 주 화면</h3>
     <p class="files"><code>web/src/week-page.tsx</code> · <code>web/src/lane-header.tsx</code> · <code>web/src/archive-page.tsx</code> (<code>WeekArchive</code>) · <code>web/src/lib/editorial-data.ts</code> (<code>weeklyEditions</code>, <code>loadEditorialWeekly</code>, <code>technologyFor</code>) · <code>web/src/lib/archive.ts</code></p>
-    <p>화면 상단에서 오늘은 매일 새로 고른 소식이고, 이번 주는 월요일부터 지난주(월~일)의 급상승 도구·반응 큰 글·제품별 변경을 한 호로 묶어 발행한다고 설명한다. 발행된 호가 없어도 소개 문구를 표시한다.</p>
+    <p>화면 상단에서 오늘은 AI 편집장이 그날 들어온 소식 중 중요한 것을 고르고, 이번 주는 지난주(월~일) 소식에서 GitHub 별 증가 100개 이상인 도구와 Hacker News 100점 이상인 글을 고르며 도구별 변경을 묶는다고 설명한다. 발행된 호가 없어도 소개 문구를 표시한다.</p>
     <p><code>#week</code>는 최신 호, <code>#week/YYYY-Www</code>는 그 주의 호를 연다. 호 목록과 이전·다음 이동은 Editorial 매니페스트의 <code>editorial/weekly/</code> 파일에서 만들고, 호 파일은 해시·형식 버전·주 번호를 확인한 뒤 보여준다. 발행된 호가 없거나 없는 주를 열면 최신 호로 대신하지 않고 안내를 보인다.</p>
     <p>급상승 도구는 증가량과 실제로 잰 일수, 현재 별 수, 설치 명령 복사를 보여준다. 추이 그래프는 별 기록이 3일치 이상일 때만 그린다. 반응 큰 글은 출처와 Hacker News 점수를, 제품별 변경은 접힌 목록으로 변경 문구와 원문을 보여준다. 편집장이 쓴 이유와 요약에는 "AI 판단"을 붙이고, 편집장 없이 만든 호에는 "자동 순서" 안내를 띄운다. 기술 상세와 저장은 대표 카드 ID로 찾고, 없으면 <code>gh:소유자/저장소</code>로 찾으며, 둘 다 없으면 원문 링크만 남긴다.</p>
     <p>오늘 화면은 월요일 호이고 지난주 호가 발행됐으면 이번 주 호 링크를 한 줄 보여준다.</p>

@@ -194,7 +194,11 @@ export function WeekPage({ index, week, retry }: {
     {position >= 0 ? <LaneHeader title="이번 주" edition={current} older={href(position + 1)} newer={href(position - 1)}
       range={edition ? `${shortDay(edition.range_start)}–${shortDay(edition.range_end)}` : undefined}
       archive="#archive?lane=week" /> : <LaneHeader title="이번 주" />}
-    <p className="muted">오늘은 매일 새로 고른 소식을 보여줍니다. 이번 주는 월요일부터 지난주(월~일)의 급상승 도구, 반응 큰 글, 제품별 변경을 한 호로 묶어 발행합니다.</p>
+    <p className="muted">
+      오늘은 그날 들어온 소식 가운데 AI 편집장이 중요한 것을 골라요.{" "}
+      이번 주는 지난주(월~일) 소식을 숫자로 살펴 GitHub 별이 <strong>100개 이상</strong> 늘어난 도구와
+      Hacker News에서 <strong>100점 이상</strong> 받은 글을 고르고, 도구별 변경을 묶어요.
+    </p>
     {content}
   </section>;
 }
