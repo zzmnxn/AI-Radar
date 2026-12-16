@@ -72,7 +72,7 @@ export function SavedPage({ archive, indexStatus, retry }: {
       {!archive && <p role="status">{indexStatus === "loading" ? "공개 기술을 확인하는 중이에요." : "공개 기술을 지금 확인할 수 없어요."}
         {indexStatus === "error" && <> <button type="button" onClick={retry}>다시 시도</button></>}
       </p>}
-      <ul className="explore-list">
+      <ul className="explore-list saved-shelf">
         {saved.entries.map((entry) => {
           const item = items.get(entry.technology_id);
           const name = item?.headline ?? entry.display_name ?? entry.technology_id;

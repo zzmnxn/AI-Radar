@@ -180,15 +180,16 @@ export function MoreNews({ date, cards, items }: {
     <a className="back-link" href="#today">← 오늘</a>
     <h2>오늘 화면에 없는 소식 <span>{cards.length}</span></h2>
     <p className="muted"><time dateTime={date}>{date.replaceAll("-", ".")}</time> · 오늘 수집한 소식이에요.</p>
-    {!cards.length ? <p>더 볼 소식이 없어요.</p> : <ul className="thin-list">{cards.map((card) => {
+    {!cards.length ? <p>더 볼 소식이 없어요.</p> : <ul className="thin-list more-headlines">{cards.map((card) => {
       const item = items.get(card.card_id);
       const url = card.sources[0]?.url;
       const source = url && safeLink(url);
       return <li key={card.card_id}>
-        <span className="row-title"><Text sentence={card.title_ko} /></span>
+        {source ? <a className="row-title" href={source} target="_blank" rel="noreferrer">
+          <Text sentence={card.title_ko} />&nbsp;<span aria-hidden="true">↗</span>
+        </a> : <span className="row-title"><Text sentence={card.title_ko} /></span>}
         <p className="row-meta">
           {source && sourceHost(source) && <span>{sourceHost(source)}</span>}
-          {source && <a href={source} target="_blank" rel="noreferrer">원문 ↗</a>}
           {item && <a href={techHash(item.detail_key)}>기술 상세 →</a>}
         </p>
       </li>;

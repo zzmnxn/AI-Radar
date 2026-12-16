@@ -347,7 +347,11 @@ def test_weekly_payload_fits_discord_limits(tmp_path, monkeypatch):
         "rising": picks,
         "discussed": picks,
         "digest": [
-            {"product": f"owner/{index}" + "p" * 150, "card_ids": ["card_1"]}
+            {
+                "product": f"owner/tool{index}",
+                "card_ids": ["card_1"],
+                "changes": ["변경"] * index,
+            }
             for index in range(30)
         ],
         "fallback": True,
@@ -375,11 +379,20 @@ def test_weekly_payload_fits_discord_limits(tmp_path, monkeypatch):
     assert len(embeds) <= 10
     assert sum(map(_embed_chars, embeds)) <= MAX_EMBED_TOTAL_CHARS
     assert "별 +12,345 (3일)" in embeds[1]["fields"][0]["value"]
-    assert embeds[3]["description"].endswith("외 20개 제품")
+    assert embeds[3]["description"] == (
+        "도구 30곳에서 변경 435건.\n"
+        "많이 바뀐 곳: tool29 29 · tool28 28 · tool27 27\n"
+        "[제품별 변경 전체 보기](https://x.test/#week/2026-W50)"
+    )
     for embed in embeds:
         assert len(embed.get("description", "")) <= 4096
         for field in embed.get("fields", []):
             assert len(field["name"]) <= 256 and len(field["value"]) <= 1024
+
+    edition["digest"] = []
+    (tmp_path / "editorial/weekly/2026-W50.json").write_text(json.dumps(edition))
+    without = build_weekly_payload(tmp_path, "2026-W50")["embeds"]
+    assert "제품별 변경" not in [embed["title"] for embed in without]
 
     checked.files = {}
     assert build_weekly_payload(tmp_path, "2026-W50") is None
