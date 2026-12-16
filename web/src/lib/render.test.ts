@@ -377,3 +377,43 @@ test("other news leaves out shown events and weekly-lane cards", () => {
   const out = html(OtherNews, { cards: [card("shown"), card("rest"), card("week", "weekly")], shown: [card("shown")], items: new Map() });
   assert.ok(out.includes("제목 rest") && !out.includes("제목 shown") && !out.includes("제목 week"));
 });
+
+test("Explore renders the interactive radar map with category counts and active category state", () => {
+  const archive = {
+    items: [
+      { ...technology, item_id: "i1", category: "MCP·도구 연결", briefing_date: "2026-12-16", coverage_count: 2, coverage_relation: "update", headline: "MCP 서버" },
+      { ...technology, item_id: "i2", category: "AI 코딩 도구", briefing_date: "2026-12-01", coverage_count: 1, headline: "코딩 에이전트" },
+      { ...technology, item_id: "i3", category: "보안·운영", briefing_date: "2026-11-01", coverage_count: 1, headline: "보안 스캐너" },
+    ],
+  };
+  const baseOut = html(Explore, {
+    result: { data: { archive } },
+    filters: { q: "", cat: "", sort: "latest" },
+    onFilters() {},
+    retry() {},
+  });
+  assert.match(baseOut, /explore-radar-card/);
+  assert.match(baseOut, /분야 × 최신성 레이더/);
+  assert.match(baseOut, /기준 2026-12-16 · 3건/);
+  assert.match(baseOut, /MCP·도구 연결 총 1건 \(최근 7일 1건, 최근 30일 0건, 30일 이전 0건\)/);
+  assert.match(baseOut, /최근 7일.*1.*최근 30일.*1.*30일 이전.*1/);
+
+  const activeOut = html(Explore, {
+    result: { data: { archive } },
+    filters: { q: "", cat: "MCP·도구 연결", sort: "latest" },
+    onFilters() {},
+    retry() {},
+  });
+  assert.match(activeOut, /class="radar-sector is-selected"[^>]*aria-pressed="true" aria-label="MCP·도구 연결 총 1건/);
+  assert.match(activeOut, /<strong>MCP·도구 연결<\/strong> · 총 1건 \(최근 7일 1 · 30일 0 · 이전 0\) · 업데이트·재소개 1건/);
+
+  const queryOut = html(Explore, {
+    result: { data: { archive } },
+    filters: { q: "코딩", cat: "", sort: "latest" },
+    onFilters() {},
+    retry() {},
+  });
+  assert.match(queryOut, /검색 일치 분포.*총 1건/);
+  assert.match(queryOut, /AI 코딩 도구 총 1건/);
+  assert.match(queryOut, /보안·운영 총 0건/);
+});
