@@ -37,6 +37,10 @@ on:
       rebuild_since:
         description: Drop and rebuild publications from this date through today (YYYY-MM-DD)
         type: string
+      weekly_trial:
+        description: Only write last week's edition to an artifact; publish nothing
+        type: boolean
+        default: false
       max_calls:
         description: One-off model call limit for this run
         type: string
@@ -69,10 +73,45 @@ jobs:
           fi
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
 
+  # Reads the repository only: the edition and its budget record stay on the runner.
+  weekly-trial:
+    if: inputs.weekly_trial
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install ".[postgres,editorial]"
+      - name: Write the trial edition
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RADAR_MODEL: ${{ vars.RADAR_MODEL }}
+          RADAR_DAILY_BUDGET_USD: ${{ inputs.budget_usd || vars.RADAR_DAILY_BUDGET_USD }}
+          RADAR_MAX_CALLS: ${{ inputs.max_calls || vars.RADAR_MAX_CALLS }}
+          RADAR_INPUT_USD_PER_MILLION: ${{ vars.RADAR_INPUT_USD_PER_MILLION }}
+          RADAR_OUTPUT_USD_PER_MILLION: ${{ vars.RADAR_OUTPUT_USD_PER_MILLION }}
+        run: |
+          sed -i '/^lanes:/,/^[^ ]/s/enabled: false/enabled: true/' config/pipeline.yaml
+          python -m radar run --publish-lanes
+          python -m radar validate-data --strict
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: weekly-trial
+          path: data/editorial/weekly/
+          retention-days: 7
+          if-no-files-found: error
+
   pipeline:
     needs: gate
     if: >-
-      needs.gate.outputs.publish == 'true' &&
+      needs.gate.outputs.publish == 'true' && !inputs.weekly_trial &&
       github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     timeout-minutes: 120
