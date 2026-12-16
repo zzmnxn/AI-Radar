@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TechnologyRowText } from "./technology-row";
 import { SaveButton } from "./saved-page";
 import { DataMessage } from "./archive-page";
 import { ExploreRadar } from "./explore-radar";
-import { defaultExploreFilters, techHash, type ExploreFilters } from "./lib/archive";
+import { defaultExploreFilters, readExploreSort, techHash, type ExploreFilters } from "./lib/archive";
 import {
   buildExploreRadar,
   latestAnchorDate,
@@ -12,16 +12,28 @@ import {
   type RecencyFilter,
 } from "./lib/explore-radar";
 import type { EditorialIndex } from "./lib/editorial-data";
-import type { Resource } from "./lib/resource";
+import { compareExploreItems, loadExploreScores } from "./lib/explore-sort";
+import { useResource, type Resource } from "./lib/resource";
+import type { Manifest } from "./lib/types.gen";
 
-export function Explore({ result, filters, onFilters, retry }: {
+export function Explore({ result, research, filters, onFilters, retry }: {
   result: Resource<EditorialIndex | null>;
+  research: Manifest;
   filters: ExploreFilters;
   onFilters: (filters: ExploreFilters) => void;
   retry: () => void;
 }) {
   const [recency, setRecency] = useState<RecencyFilter>("");
+  const [scoreAttempt, retryScores] = useState(0);
   const archive = result && "data" in result ? result.data?.archive : null;
+  const sortByScore = filters.sort === "score";
+  const readScores = useCallback(async (signal: AbortSignal) => {
+    return sortByScore && archive ? loadExploreScores(archive.items, research, signal) : null;
+  }, [archive, research, sortByScore, scoreAttempt]);
+  const scoreResult = useResource(readScores);
+  const scores = scoreResult && "data" in scoreResult ? scoreResult.data : null;
+  const scoresPending = sortByScore && !scoreResult;
+  const scoresFailed = sortByScore && scoreResult && "error" in scoreResult;
   const categories = [...new Set(archive?.items.map((item) => item.category))].sort((a, b) => a.localeCompare(b, "ko"));
   const terms = filters.q.normalize("NFKC").toLowerCase().trim().split(/\s+/).filter(Boolean);
   const anchorDate = archive ? latestAnchorDate(archive.items) : "";
@@ -34,13 +46,11 @@ export function Explore({ result, filters, onFilters, retry }: {
     : null;
   const matches = queryMatches?.filter((item) =>
     (!filters.cat || item.category === filters.cat) && matchesRecency(item, anchorDate, recency),
-  ).sort((a, b) => (filters.sort === "latest"
-    ? b.briefing_date.localeCompare(a.briefing_date)
-    : a.briefing_date.localeCompare(b.briefing_date)) || a.headline.localeCompare(b.headline, "ko"));
+  ).sort(compareExploreItems(filters.sort, scores ?? undefined));
 
   const list = useRef<HTMLUListElement>(null);
   useEffect(() => {
-    if (!archive) return;
+    if (!archive || scoresPending) return;
     const origin = window.history.state?.exploreOrigin;
     if (typeof origin?.href !== "string" || typeof origin.scrollY !== "number") return;
     const link = Array.from(list.current?.querySelectorAll("a") ?? [])
@@ -48,7 +58,7 @@ export function Explore({ result, filters, onFilters, retry }: {
     if (!link) return;
     window.scrollTo({ top: origin.scrollY, behavior: "instant" });
     link.focus({ preventScroll: true });
-  }, [archive]);
+  }, [archive, scoresPending]);
 
   const recencyLabel = recency ? RECENCY_RINGS.find((ring) => ring.key === recency)?.label : null;
 
@@ -77,15 +87,20 @@ export function Explore({ result, filters, onFilters, retry }: {
           {categories.map((category) => <option key={category}>{category}</option>)}
         </select></label>
         <label>정렬 <select value={filters.sort}
-          onChange={(event) => onFilters({ ...filters, sort: event.target.value === "oldest" ? "oldest" : "latest" })}>
+          onChange={(event) => onFilters({ ...filters, sort: readExploreSort(event.target.value) })}>
           <option value="latest">최신순</option>
           <option value="oldest">오래된순</option>
+          <option value="score">점수순</option>
         </select></label>
       </div>
       <p className="muted" aria-live="polite">
         결과 {matches?.length ?? 0}건{recencyLabel ? ` · ${recencyLabel}` : ""}
       </p>
-      {matches?.length ? <ul className="explore-list" ref={list}>
+      {scoresPending ? <p role="status">점수를 불러오는 중이에요.</p>
+      : scoresFailed ? <>
+        <p role="status">점수를 불러오지 못했어요.</p>
+        <button type="button" onClick={() => retryScores((value) => value + 1)}>다시 시도</button>
+      </> : matches?.length ? <ul className="explore-list" ref={list}>
         {matches.map((item) => <li key={item.item_id}>
           <a href={techHash(item.detail_key)} onClick={(event) => {
             if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
