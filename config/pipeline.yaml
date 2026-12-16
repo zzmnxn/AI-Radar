@@ -153,6 +153,6 @@ discovery:
     max_findings: 15
     max_search_calls: 20
 
-# Keep Today coverage until the first weekly edition can be published.
+# Today uses daily cards only; weekly cards go to the weekly edition.
 lanes:
-  enabled: false
+  enabled: true

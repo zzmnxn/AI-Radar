@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -274,16 +275,25 @@ def cli(data, config, *args):
 def test_publish_lanes_is_disabled_then_publishes_once(tmp_path):
     data, config = tmp_path / "data", tmp_path / "config"
     shutil.copytree(ROOT / "config", config)
+
+    def switch(value):
+        path = config / "pipeline.yaml"
+        text, count = re.subn(
+            r"(?m)^lanes:\n  enabled: \w+$",
+            f"lanes:\n  enabled: {value}",
+            path.read_text(),
+        )
+        assert count == 1
+        path.write_text(text)
+
+    switch("false")
     for day in ("2026-11-30", "2026-12-02", "2026-12-07"):
         assert cli(data, config, "--no-llm", "--date", day).returncode == 0
 
     run = cli(data, config, "--publish-lanes", "--no-llm", "--date", "2026-12-08")
     assert run.returncode == 0 and "Weekly edition: disabled" in run.stdout
 
-    text = (config / "pipeline.yaml").read_text()
-    (config / "pipeline.yaml").write_text(
-        text.replace("lanes:\n  enabled: false", "lanes:\n  enabled: true")
-    )
+    switch("true")
     run = cli(data, config, "--publish-lanes", "--no-llm", "--date", "2026-12-08")
     assert run.returncode == 0 and "Weekly edition: fallback" in run.stdout, run.stderr
     key = "editorial/weekly/2026-W49.json"

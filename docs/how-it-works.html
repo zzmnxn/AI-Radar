@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-16</span>
-    <span>마지막 반영: 찾아보기(Explore)에 분야×최신성 인터랙티브 레이더 맵 추가</span>
+    <span>마지막 반영: 이번 주 호 발행과 Today 레인 필터를 켬(lanes.enabled)</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -648,7 +648,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>20:07, 21:37 UTC (KST 05:07, 06:37)</td></tr>
       <tr><td>예약 발행 허용 시각</td><td><code>daily.yml gate</code></td><td>KST 05:00부터. 예약 실행에만 적용</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
-      <tr><td>Today 레인 필터</td><td><code>config/pipeline.yaml · lanes.enabled</code></td><td>기본 false. 켜면 편집장과 기준선 피드는 daily 카드만 사용하며 Research는 두 레인 모두 발행한다. 이번 주 호 발행도 이 값이 true일 때만 돈다.</td></tr>
+      <tr><td>Today 레인 필터</td><td><code>config/pipeline.yaml · lanes.enabled</code></td><td>현재 true(설정이 없으면 false). 켜면 편집장과 기준선 피드는 daily 카드만 사용하며 Research는 두 레인 모두 발행한다. 이번 주 호 발행도 이 값이 true일 때만 돈다.</td></tr>
       <tr><td>GitHub 발견과 감시</td><td><code>config/pipeline.yaml · discovery.github</code></td><td>신규 별 ≥50, 검색 기본 20회, 감시 500개, 신규 후보 15개, GraphQL 묶음 50개</td></tr>
       <tr><td>GitHub 별 관측</td><td><code>radar/discover/github.py</code> · <code>radar/prune.py</code></td><td>증가량 7일, 최근 발견 감시 30일, 일별 관측 90일과 월말 값 보존</td></tr>
       <tr><td>리서치 선별</td><td><code>config/pipeline.yaml</code> <code>research:</code></td><td>적합도×20, level×8, 합의 +10, 공식 +5, partial −10, must_know 75, why partial 허용, 원문 fetch 200</td></tr>
