@@ -8,7 +8,7 @@ export function readExploreSort(value: string | null): ExploreFilters["sort"] {
 }
 
 export type Route =
-  | { page: "today" }
+  | { page: "today"; more?: boolean }
   | { page: "saved" }
   | { page: "week"; week: string | null }
   | { page: "month" }
@@ -54,6 +54,7 @@ export function techHash(key: string) {
 }
 
 export function readRoute(hash: string): Route {
+  if (hash === "#today/more") return { page: "today", more: true };
   if (hash === "#saved") return { page: "saved" };
   if (hash.startsWith("#tech/") || hash === "#tech") {
     try {

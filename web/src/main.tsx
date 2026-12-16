@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Archive, availableBriefingDates, DataMessage, WeekArchive } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { ActionNeeded, EditorialNotes, OtherNews, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { ActionNeeded, EditorialNotes, MoreLink, MoreNews, OtherNews, PromptDriftNotice, splitToday, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
 import { navIcons } from "./icons";
 import { LaneHeader } from "./lane-header";
 import { WeekPage } from "./week-page";
@@ -43,7 +43,8 @@ function attachActions(
   });
 }
 
-function Today({ manifest, index, retryEditorial }: Snapshot & {
+function Today({ manifest, index, retryEditorial, more = false }: Snapshot & {
+  more?: boolean;
   index: Resource<EditorialIndex | null>;
   retryEditorial: () => void;
 }) {
@@ -107,25 +108,31 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
   const week = published && new Date(published.date).getUTCDay() === 1 ? previousWeek(published.date) : null;
   const weekIsOut = !!week && weeklyEditions(editorial?.manifest).includes(week);
   const items = new Map([...representatives, ...(remainingMap ?? [])]);
+  const rest = briefing?.schema_version === 2
+    ? splitToday(briefing.cards, stories.map(({ card }) => card),
+      hasPager ? feed.action_needed?.map(({ card_id }) => card_id) : []).more
+    : [];
 
   return (
     <>
-      {published && <div className="archive-topbar">
+      {published && !more && <div className="archive-topbar">
         <a className="back-link" href="#briefings">지난 호 전체 →</a>
         {older && <a className="day-step" href={`#archive/${older}`}>← {older.slice(5)}</a>}
       </div>}
-      {weekIsOut && <p className="week-link"><a href={`#week/${week}`}>이번 주 호가 나왔습니다 · {week} →</a></p>}
+      {weekIsOut && !more && <p className="week-link"><a href={`#week/${week}`}>이번 주 호가 나왔습니다 · {week} →</a></p>}
       {status !== "ok" && <p className="notice" role="status">
         <strong>{status === "failed" ? "오늘 브리핑 생성 실패" : "오늘 브리핑 미발행"}</strong>
         <span>마지막 성공 {success}</span>
       </p>}
       <PromptDriftNotice run={manifest.last_run} />
       {waiting ? <TodayLoading date={published?.date} />
+        : more && briefing?.schema_version === 2 ? <MoreNews date={briefing.date} cards={rest} items={items} />
         : hasPager ? <>
           <EditorialNotes feed={feed} />
           <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
           <ActionNeeded feed={feed} cards={briefing.cards} />
           <OtherNews cards={briefing.cards} shown={stories.map(({ card }) => card)} tiers={feed.tiers} items={items} />
+          <MoreLink count={rest.length} />
         </>
         : fallback ? <>
           <p className="notice" role="status">자동 순서 · 편집본 갱신 지연
@@ -134,6 +141,7 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
           <TodayStories key={`research:${briefing.run_id}`} date={briefing.date}
             fingerprint={`research:${published?.files[`briefings/${briefing.date}.json`]}`} stories={stories} />
           <OtherNews cards={briefing.cards} shown={stories.map(({ card }) => card)} items={items} />
+          <MoreLink count={rest.length} />
         </>
         : briefing ? <Edition briefing={briefing} success={status === "ok" ? success : undefined} />
         : <section className="lead"><h1>오늘의 브리핑</h1>
@@ -227,7 +235,7 @@ function App() {
       <main className="wrap" id="content" tabIndex={-1}>
         {route.page === "saved" ? <SavedPage archive={editorial?.archive}
           indexStatus={editorial ? "ready" : !index || !snapshot ? "loading" : "error" in index || "error" in snapshot ? "error" : "missing"}
-          retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} index={index} retryEditorial={retryEditorial} />
+          retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} more={route.more} index={index} retryEditorial={retryEditorial} />
           : route.page === "week" ? <WeekPage index={index} week={route.week} retry={retryEditorial} />
           : route.page === "month" ? <section className="week-page">
             <LaneHeader title="이번 달" />
