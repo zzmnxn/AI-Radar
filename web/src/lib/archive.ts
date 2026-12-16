@@ -1,7 +1,11 @@
 import type { YearIndex } from "./types.gen.ts";
 
-export type ExploreFilters = { q: string; cat: string; sort: "latest" | "oldest" };
+export type ExploreFilters = { q: string; cat: string; sort: "latest" | "oldest" | "score" };
 export const defaultExploreFilters: ExploreFilters = { q: "", cat: "", sort: "latest" };
+
+export function readExploreSort(value: string | null): ExploreFilters["sort"] {
+  return value === "oldest" || value === "score" ? value : "latest";
+}
 
 export type Route =
   | { page: "today" }
@@ -65,7 +69,7 @@ export function readRoute(hash: string): Route {
       filters: {
         q: params.get("q") ?? "",
         cat: params.get("cat") ?? "",
-        sort: params.get("sort") === "oldest" ? "oldest" : "latest",
+        sort: readExploreSort(params.get("sort")),
       },
     };
   }

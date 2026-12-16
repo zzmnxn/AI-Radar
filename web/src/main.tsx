@@ -236,7 +236,7 @@ function App() {
           : route.page === "archive" && route.lane ? <WeekArchive index={index} retry={retryEditorial} />
           : route.page === "archive" ? <Archive manifest={data.manifest} index={index} date={route.date} />
           : route.page === "tech" ? <TechPage research={data.manifest} index={index} detailKey={route.key} retryIndex={retryEditorial} />
-          : <Explore result={index} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {
+          : <Explore result={index} research={data.manifest} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {
             replaceExploreFilters(window.history, filters);
             setRoute({ page: "explore", filters });
           }} />)

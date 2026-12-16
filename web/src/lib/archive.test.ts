@@ -33,6 +33,8 @@ test("archives are loaded only for listed years and accept date routes", () => {
 test("Explore URL round-trips filters and ignores unknown parameters", () => {
   const filters = { q: "도구 + MCP", cat: "코딩 도구", sort: "oldest" as const };
   assert.deepEqual(readRoute(exploreHash(filters)), { page: "explore", filters });
+  const scoreFilters = { ...filters, sort: "score" as const };
+  assert.deepEqual(readRoute(exploreHash(scoreFilters)), { page: "explore", filters: scoreFilters });
   assert.deepEqual(readRoute("#explore?sort=invalid&utm=other"), {
     page: "explore", filters: { q: "", cat: "", sort: "latest" },
   });
@@ -42,7 +44,8 @@ test("Explore filter changes replace the current URL", () => {
   const calls: unknown[][] = [];
   const navigation = { replaceState: (...args: unknown[]) => calls.push(args) };
   replaceExploreFilters(navigation, { q: "MCP", cat: "", sort: "latest" });
-  assert.deepEqual(calls, [[null, "", "#explore?q=MCP"]]);
+  replaceExploreFilters(navigation, { q: "MCP", cat: "", sort: "score" });
+  assert.deepEqual(calls, [[null, "", "#explore?q=MCP"], [null, "", "#explore?q=MCP&sort=score"]]);
 });
 
 test("technology routes retain an encoded legacy ID without accepting invalid encoding", () => {
