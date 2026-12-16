@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-16</span>
-    <span>마지막 반영: 이번 주 호 화면과 메뉴 5개 추가, 주간 호에 제목·원문 주소·일별 별 기록 기록</span>
+    <span>마지막 반영: 밀린 예약 실행이 KST 05:00 전에 시작되면 발행하지 않도록 막음</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -369,7 +369,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <div class="mark" style="left:29.17%;color:var(--ok)">07:00 마감</div>
       <div class="tick" style="left:0%;transform:none">00</div><div class="tick" style="left:25%">06</div><div class="tick" style="left:50%">12</div><div class="tick" style="left:75%">18</div><div class="tick" style="left:100%">24</div>
     </div>
-    <div class="callout warn">수집(03~04시)보다 먼저 발행하면 빈 브리핑이 그날 것으로 굳으므로 예약을 수집 뒤에 둔다(2026-12-08 결정). GitHub 예약 실행은 몇 시간씩 늦는 일이 잦아 07:00 마감을 넘길 수 있다. 이미 발행된 날의 보조 실행은 <code>skipped</code>.</div>
+    <div class="callout warn">수집(03~04시)보다 먼저 발행하면 빈 브리핑이 그날 것으로 굳으므로 예약을 수집 뒤에 둔다(2026-12-08 결정). GitHub 예약 실행은 몇 시간씩 늦는 일이 잦아 07:00 마감을 넘길 수 있다. 자정을 넘겨 KST 05:00 전에 시작된 예약 실행은 <code>gate</code> 작업이 발행 없이 끝낸다. 수동 실행과 외부 호출(<code>workflow_dispatch</code>)은 시각과 관계없이 돈다. 이미 발행된 날의 보조 실행은 <code>skipped</code>.</div>
   </article>
 
   <article class="module" id="m-storage">
@@ -644,6 +644,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>역할별 모델과 단가</td><td><code>config/pipeline.yaml · models, prices</code></td><td>역할 설정이 비어 있으면 RADAR_MODEL을 쓴다. 기본 모델은 환경 변수 단가를 쓸 수 있다. 다른 모델에는 100만 토큰당 입력·출력 단가가 필요하며, 단가 누락 시 호출을 막는다.</td></tr>
       <tr><td>Editorial 호출 상한</td><td><code>config/pipeline.yaml · editorial_caps</code></td><td>KST 하루 7회, ISO 주 3회, 달 2회. Research와 일일 총비용·총호출 한도 공유.</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>20:07, 21:37 UTC (KST 05:07, 06:37)</td></tr>
+      <tr><td>예약 발행 허용 시각</td><td><code>daily.yml gate</code></td><td>KST 05:00부터. 예약 실행에만 적용</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>
       <tr><td>Today 레인 필터</td><td><code>config/pipeline.yaml · lanes.enabled</code></td><td>기본 false. 켜면 편집장과 기준선 피드는 daily 카드만 사용하며 Research는 두 레인 모두 발행한다. 이번 주 호 발행도 이 값이 true일 때만 돈다.</td></tr>
       <tr><td>GitHub 발견과 감시</td><td><code>config/pipeline.yaml · discovery.github</code></td><td>신규 별 ≥50, 검색 기본 20회, 감시 500개, 신규 후보 15개, GraphQL 묶음 50개</td></tr>
