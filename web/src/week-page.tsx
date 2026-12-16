@@ -65,16 +65,20 @@ function RisingCard({ pick, archive }: { pick: WeeklyPickV1; archive: EditorialA
   const url = webUrl(pick.url);
   const name = pick.title ?? item?.headline ?? pick.card_id;
   return <li className="week-card">
-    <h3><Text sentence={name} /></h3>
-    {url && <a className="week-repo" href={url.href} target="_blank" rel="noreferrer">
-      {repository(url) ?? url.hostname} <span aria-hidden="true">↗</span></a>}
-    {pick.what && <p><Text sentence={pick.what} /></p>}
-    {pick.stars != null && <p className="week-stars">
-      {pick.delta_7d != null && <strong>별 {signed(pick.delta_7d)}
-        {pick.delta_days && <small> {pick.delta_days}일간</small>}</strong>}
-      <Sparkline values={pick.star_history ?? []} days={pick.delta_days ?? 7} />
-      <span className="muted">현재 {number.format(pick.stars)}</span>
-    </p>}
+    <div className="week-tool">
+      <div>
+        <h3><Text sentence={name} /></h3>
+        {url && <a className="week-repo" href={url.href} target="_blank" rel="noreferrer">
+          {repository(url) ?? url.hostname} <span aria-hidden="true">↗</span></a>}
+        {pick.what && <p><Text sentence={pick.what} /></p>}
+      </div>
+      {pick.stars != null && <p className="week-stars">
+        {pick.delta_7d != null && <strong>별 {signed(pick.delta_7d)}
+          {pick.delta_days && <small> {pick.delta_days}일간</small>}</strong>}
+        <Sparkline values={pick.star_history ?? []} days={pick.delta_days ?? 7} />
+        <span className="muted">현재 {number.format(pick.stars)}</span>
+      </p>}
+    </div>
     {pick.try_command && <CopyCommand command={pick.try_command} />}
     <Reason label="써볼 이유" text={pick.reason} />
     {(pick.reappear || pick.suspect) && <p className="week-labels">
@@ -157,21 +161,6 @@ function sourceLabel(rawUrl: string): string {
   return parsed.hostname.replace(/^www\./, "");
 }
 
-function digestLinks(rawUrls?: string[]) {
-  const safe = [...new Set(rawUrls ?? [])].filter((url) => webUrl(url));
-  const baseLabels = safe.map(sourceLabel);
-  const counts = new Map<string, number>();
-  for (const label of baseLabels) counts.set(label, (counts.get(label) ?? 0) + 1);
-  const seen = new Map<string, number>();
-  return safe.map((url, i) => {
-    const base = baseLabels[i];
-    if ((counts.get(base) ?? 0) <= 1) return { url, label: base };
-    const n = (seen.get(base) ?? 0) + 1;
-    seen.set(base, n);
-    return { url, label: `${base} (${n})` };
-  });
-}
-
 function partitionDigest(groups: WeeklyDigestV1[]) {
   const sorted = [...groups].sort((a, b) =>
     (b.changes?.length ?? 0) - (a.changes?.length ?? 0) ||
@@ -194,20 +183,32 @@ function ProductTitle({ product }: { product: string }) {
   </span>;
 }
 
-function DigestSources({ links }: { links: { url: string; label: string }[] }) {
+function DigestSources({ urls }: { urls?: string[] }) {
+  const links = [...new Set(urls)].filter((url) => webUrl(url));
   if (!links.length) return null;
-  return <p className="digest-sources">
-    {links.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noreferrer">
-      {label} <span aria-hidden="true">↗</span>
-    </a>)}
-  </p>;
+  if (links.length === 1) return <a className="digest-link" href={links[0]} target="_blank" rel="noreferrer">
+    {sourceLabel(links[0])} <span aria-hidden="true">↗</span>
+  </a>;
+
+  return <details className="digest-sources">
+    <summary>원문 {number.format(links.length)}개</summary>
+    <ol>
+      {links.map((url) => {
+        const { hostname, pathname, hash } = new URL(url);
+        const label = sourceLabel(url);
+        const path = label === hostname.replace(/^www\./, "") ? pathname + hash : label;
+        return <li key={url}><a className="digest-link" href={url} target="_blank" rel="noreferrer">
+          <span>{hostname}</span> {path} <span aria-hidden="true">↗</span>
+        </a></li>;
+      })}
+    </ol>
+  </details>;
 }
 
 function SpotlightDigestCard({ group }: { group: WeeklyDigestV1 }) {
   const changes = group.changes ?? [];
   const preview = changes.slice(0, SPOTLIGHT_CHANGES);
   const rest = changes.slice(SPOTLIGHT_CHANGES);
-  const links = digestLinks(group.urls);
   const [expanded, setExpanded] = useState(false);
 
   return <li className="digest-card">
@@ -229,13 +230,12 @@ function SpotlightDigestCard({ group }: { group: WeeklyDigestV1 }) {
         {rest.map((change, i) => <li key={i}><Text sentence={change} /></li>)}
       </ul>
     </details>}
-    <DigestSources links={links} />
+    <DigestSources urls={group.urls} />
   </li>;
 }
 
 function ProductDigest({ group }: { group: WeeklyDigestV1 }) {
   const changes = group.changes ?? [];
-  const links = digestLinks(group.urls);
   return <details className="week-digest">
     <summary>
       <span className="digest-summary-wrap">
@@ -250,22 +250,17 @@ function ProductDigest({ group }: { group: WeeklyDigestV1 }) {
     </summary>
     <div className="digest-detail-body">
       <ul className="digest-bullets">{changes.map((change, i) => <li key={i}><Text sentence={change} /></li>)}</ul>
-      <DigestSources links={links} />
+      <DigestSources urls={group.urls} />
     </div>
   </details>;
 }
 
 function SingleDigestRow({ group }: { group: WeeklyDigestV1 }) {
   const changes = group.changes ?? [];
-  const links = digestLinks(group.urls);
   return <li className="digest-single">
     <div className="digest-single-head">
       <ProductTitle product={group.product} />
-      {links.length > 0 && <span className="digest-single-links">
-        {links.map(({ url, label }) => <a key={url} href={url} target="_blank" rel="noreferrer">
-          {label} <span aria-hidden="true">↗</span>
-        </a>)}
-      </span>}
+      <DigestSources urls={group.urls} />
     </div>
     {changes[0] && <p className="digest-single-change"><Text sentence={changes[0]} /></p>}
     {group.summary && <p className="digest-ai">
@@ -284,7 +279,7 @@ function DigestFold({ count, label, children }: { count: number; label: string; 
 }
 
 function DigestSection({ digest }: { digest: WeeklyDigestV1[] }) {
-  if (!digest.length) return <p>이번 주는 모은 제품 변경이 없습니다.</p>;
+  if (!digest.length) return <p>이번 주에 소개할 제품 변경 사항이 없습니다.</p>;
   const { spotlight, moreMulti, singles } = partitionDigest(digest);
   const tierCount = [spotlight.length > 0, moreMulti.length > 0, singles.length > 0].filter(Boolean).length;
   const multiVisible = moreMulti.slice(0, MULTI_VISIBLE);
