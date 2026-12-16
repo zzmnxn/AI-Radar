@@ -1,190 +1,224 @@
 {
-  "action_needed": [],
+  "action_needed": null,
   "date": "2026-12-16",
   "dropped_count": 0,
-  "editorial_run_id": "agent-7908de881a9146523e6fdadb017337c7323acacb51526bde264312f01c924244",
-  "fallback": false,
+  "editorial_run_id": "81a602e4277a4e4bad5235804acea009",
+  "fallback": true,
   "fallback_reason": null,
-  "generated_at": "2026-12-15T15:41:27.316254Z",
+  "generated_at": "2026-12-16T06:07:03.971560Z",
   "schema_version": "editorial-1.0",
-  "source_run_id": "f035ab93794f48d792f67aa03a152842",
-  "source_sha256": "66b5c12fc226d24c3e861c89a0ee2938eeedee8a6902c4f37072fb9c14097886",
+  "source_run_id": "e5179898f2c1432789d8c3890f7694bf",
+  "source_sha256": "b94e16adaf40fce718f32add7eb3bef79e573d91a158e1d29331193d4f7c980c",
   "stories": [
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "github:jazzulu/agent-offload#0"
+              "f:d88b8ef0391cf25b6d6efad50c9d4e43#0"
             ],
-            "text": "`agent-offload`는 AI 코딩 에이전트를 위한 **zero-dependency** MCP 서버이자 CLI이며, Antigravity, Claude Code, Codex, Cursor 등과 모든 MCP 클라이언트에서 사용할 수 있습니다."
+            "text": "Claude Code 2.1.347은 재개·압축 때 SessionStart 훅의 환경 파일 항목 중복 문제를 수정했다."
           }
         ],
         "type": "story"
       },
-      "headline": "agent-offload, 무의존 MCP 서버·CLI",
-      "hook": "AI 코딩 에이전트를 위한 무의존 MCP 서버와 CLI를 소개합니다.",
-      "primary_card_id": "card_3e98b975edf4e263",
+      "headline": "Claude Code 2.1.347 수정·기능 추가 묶음",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_28b64076459a6233",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_3e98b975edf4e263"
+        "card_28b64076459a6233"
       ],
-      "story_id": "card_3e98b975edf4e263",
-      "technology_id": "unresolved:card_3e98b975edf4e263",
+      "story_id": "baseline-card_28b64076459a6233",
+      "technology_id": "unresolved:card_28b64076459a6233",
       "what": {
         "claim_ids": [
-          "github:jazzulu/agent-offload#0"
+          "f:d88b8ef0391cf25b6d6efad50c9d4e43#0"
         ],
-        "text": "`agent-offload`는 AI 코딩 에이전트용 **zero-dependency** MCP 서버이자 CLI이며, Antigravity, Claude Code, Codex, Cursor 등과 모든 MCP 클라이언트에서 사용할 수 있습니다."
+        "text": "Claude Code 2.1.347은 재개·압축 때 SessionStart 훅의 환경 파일 항목 중복 문제를 수정했다."
       },
-      "why": null,
-      "why_reason": "Claude Code·Codex·Cursor 등에서 바로 붙여 쓸 수 있는 무의존 MCP 서버/CLI라 오늘 설치해볼 실용성이 큽니다.",
-      "why_source": "chief"
+      "why": {
+        "claim_ids": [
+          "f:d88b8ef0391cf25b6d6efad50c9d4e43#1"
+        ],
+        "text": "환경 파일을 쓰는 장시간 작업에서 중복 누적으로 Bash 명령이 실패하는 회귀를 줄인다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
     },
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "github:bubu-brain-com/skills#0"
+              "f:b937022816cd38548c8952044b90980e#0"
             ],
-            "text": "이 저장소는 에이전트에게 메모리 검색, 파일 및 저장소 관리, 작성 작업을 위한 집중형 지침을 제공한다. 지금 바로 설치할 수 있는 패키지는 네 개다."
+            "text": "PgBouncer 1.26.2 릴리스가 공개되며 CVE-2026-145678을 포함한 보안 수정이 반영됐다."
           }
         ],
         "type": "story"
       },
-      "headline": "bubu-brain-com/skills 공개 저장소",
-      "hook": "에이전트용 집중형 지침 패키지를 모아둔 공개 저장소다.",
-      "primary_card_id": "card_58934ab4c687a777",
+      "headline": "PgBouncer 1.26.2 보안 수정",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_b9110e7270f39e0c",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_58934ab4c687a777"
+        "card_b9110e7270f39e0c"
       ],
-      "story_id": "card_58934ab4c687a777",
-      "technology_id": "unresolved:card_58934ab4c687a777",
+      "story_id": "baseline-card_b9110e7270f39e0c",
+      "technology_id": "unresolved:card_b9110e7270f39e0c",
       "what": {
         "claim_ids": [
-          "github:bubu-brain-com/skills#0"
+          "f:b937022816cd38548c8952044b90980e#0"
         ],
-        "text": "이 저장소는 에이전트에게 메모리 검색, 파일 및 저장소 관리, 작성 작업을 위한 집중형 지침을 제공한다. 지금 바로 설치할 수 있는 패키지는 네 개다."
+        "text": "PgBouncer 1.26.2 릴리스가 공개되며 CVE-2026-145678을 포함한 보안 수정이 반영됐다."
       },
-      "why": null,
-      "why_reason": "메모리 검색·파일 관리·글쓰기 지침을 묶는 skills 저장소라 에이전트 작업 흐름을 바로 개선하기 좋습니다.",
-      "why_source": "chief"
+      "why": {
+        "claim_ids": [
+          "f:b937022816cd38548c8952044b90980e#1"
+        ],
+        "text": "공용 풀러에서 다른 사용자나 다른 데이터베이스의 SQL을 실행할 수 있는 계정 경계 문제가 수정됐다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
     },
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "github:kevinke1203/a-share-mcp#0"
+              "f:7329309626df858b49a3a0710040b47a#0"
             ],
-            "text": "WorkBuddy, Claude Desktop, Cursor, Cherry Studio, Windsurf, Claude Code, Codex, OpenClaw가 A주 실시간 정량 데이터와 글로벌 크로스마켓 산업 시황에 직접 연결되는 오픈 MCP Server & Agent Skill이다. [github:kevinke1203/a-share-mcp#0]"
+            "text": "Codex CLI 0.177.0은 훅이 제어한 셸·패치 인자가 모델 메타데이터에 노출되던 문제를 수정했다."
           }
         ],
         "type": "story"
       },
-      "headline": "a-share-radar-mcp 공개",
-      "hook": "A주 실시간 정량 데이터와 글로벌 산업 시황을 연결하는 오픈 MCP Server & Agent Skill이 공개됐다.",
-      "primary_card_id": "card_6703e2145b840385",
+      "headline": "Codex CLI 훅 인자 메타데이터 누출 수정",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_37323ae4ee7e3a8b",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_6703e2145b840385"
+        "card_37323ae4ee7e3a8b"
       ],
-      "story_id": "card_6703e2145b840385",
-      "technology_id": "unresolved:card_6703e2145b840385",
+      "story_id": "baseline-card_37323ae4ee7e3a8b",
+      "technology_id": "unresolved:card_37323ae4ee7e3a8b",
       "what": {
         "claim_ids": [
-          "github:kevinke1203/a-share-mcp#0"
+          "f:7329309626df858b49a3a0710040b47a#0"
         ],
-        "text": "WorkBuddy, Claude Desktop, Cursor, Cherry Studio, Windsurf, Claude Code, Codex, OpenClaw가 A주 실시간 정량 데이터와 글로벌 크로스마켓 산업 시황에 직접 연결되는 오픈 MCP Server & Agent Skill이다. [github:kevinke1203/a-share-mcp#0]"
+        "text": "Codex CLI 0.177.0은 훅이 제어한 셸·패치 인자가 모델 메타데이터에 노출되던 문제를 수정했다."
       },
-      "why": null,
-      "why_reason": "Claude Desktop·Cursor 같은 도구에서 A주 실시간 데이터와 산업 시황을 연결하는 MCP 서버라 업무 자동화에 바로 쓸 수 있습니다.",
-      "why_source": "chief"
+      "why": {
+        "claim_ids": [
+          "f:7329309626df858b49a3a0710040b47a#1"
+        ],
+        "text": "사용자 지정 훅의 인자가 모델 쪽 메타데이터로 새어 들어갈 수 있는 범위가 줄어든다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
     },
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "github:pierridotite/web-agent-testers#0"
+              "f:e00049aed480d9a415580911a1034527#0"
             ],
-            "text": "AI testers use your website like real people, on desktop and phone."
-          },
-          {
-            "claim_ids": [
-              "github:pierridotite/web-agent-testers#0"
-            ],
-            "text": "Every path they take becomes a Playwright test."
+            "text": "Copilot이 클라우드 샌드박스에서 데스크톱 앱과 브라우저를 직접 조작할 수 있게 됐다."
           }
         ],
         "type": "story"
       },
-      "headline": "web-agent-testers: 웹 테스트를 Playwright로 자동화",
-      "hook": "AI 테스터가 실제 사람처럼 웹사이트를 탐색하고, 그 경로를 Playwright 테스트로 남깁니다.",
-      "primary_card_id": "card_a41fc3dbd959639d",
+      "headline": "Copilot 클라우드의 GUI 조작",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_638790fb879856de",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_a41fc3dbd959639d"
+        "card_638790fb879856de"
       ],
-      "story_id": "card_a41fc3dbd959639d",
-      "technology_id": "unresolved:card_a41fc3dbd959639d",
+      "story_id": "baseline-card_638790fb879856de",
+      "technology_id": "unresolved:card_638790fb879856de",
       "what": {
         "claim_ids": [
-          "github:pierridotite/web-agent-testers#0"
+          "f:e00049aed480d9a415580911a1034527#0"
         ],
-        "text": "AI testers use your website like real people, on desktop and phone. Every path they take becomes a Playwright test."
+        "text": "Copilot이 클라우드 샌드박스에서 데스크톱 앱과 브라우저를 직접 조작할 수 있게 됐다."
       },
-      "why": null,
-      "why_reason": "사람처럼 웹을 탐색한 경로를 Playwright 테스트로 바꿔줘 반복적인 웹 테스트 자동화에 유용합니다.",
-      "why_source": "chief"
+      "why": {
+        "claim_ids": [
+          "f:e00049aed480d9a415580911a1034527#1"
+        ],
+        "text": "로컬 설정 없이 UI 변경을 실행하고, 그 결과를 스크린샷과 영상으로 확인할 수 있다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
     },
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "github:winklore/cartoon-shorts-kit#0"
+              "f:15386475221519ce253a41e9e3a3a570#0"
             ],
-            "text": "이 킷은 Claude로 세로형 애니메이션 스토리 숏폼을 만들기 위한 무료 도구로, 평면 2D \"카드\" 캐릭터를 페인팅된 3D 세계 안에 배치하고 three.js로 코드 기반 제작한 뒤 Remotion으로 비디오로 전환한다."
+            "text": "@convex-dev/auth v1의 전화 로그인에서 계정 탈취가 가능한 치명 어드바이저리가 게재됐다."
           }
         ],
         "type": "story"
       },
-      "headline": "Claude용 세로 숏폼 제작 킷",
-      "hook": "Claude로 세로 애니메이션 숏폼을 만드는 무료 킷이다.",
-      "primary_card_id": "card_cb5e503c4b00bcbe",
+      "headline": "Convex Auth 전화 로그인 취약점 수정",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_d74770fdd980b3ca",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_cb5e503c4b00bcbe"
+        "card_d74770fdd980b3ca"
       ],
-      "story_id": "card_cb5e503c4b00bcbe",
-      "technology_id": "unresolved:card_cb5e503c4b00bcbe",
+      "story_id": "baseline-card_d74770fdd980b3ca",
+      "technology_id": "unresolved:card_d74770fdd980b3ca",
       "what": {
         "claim_ids": [
-          "github:winklore/cartoon-shorts-kit#0"
+          "f:15386475221519ce253a41e9e3a3a570#0"
         ],
-        "text": "이 킷은 Claude로 세로형 애니메이션 스토리 숏폼을 만들기 위한 무료 도구로, 평면 2D \"카드\" 캐릭터를 페인팅된 3D 세계 안에 배치하고 three.js로 코드 기반 제작한 뒤 Remotion으로 비디오로 전환한다."
+        "text": "@convex-dev/auth v1의 전화 로그인에서 계정 탈취가 가능한 치명 어드바이저리가 게재됐다."
       },
       "why": null,
-      "why_reason": "Claude로 세로 숏폼 제작 흐름을 바로 실험할 수 있어 콘텐츠 제작 워크플로 확장에 적합합니다.",
-      "why_source": "chief"
+      "why_reason": null,
+      "why_source": "rule"
     }
   ],
   "tiers": {
-    "card_0914c3074b91405d": "worth_watching",
+    "card_0c3e65104ffbb602": "worth_watching",
     "card_0cfe562c94ce7ae2": "worth_watching",
-    "card_2b2be43429341bbe": "worth_watching",
+    "card_179743a73c7fbffb": "worth_trying",
+    "card_23371d4afe1648f1": "worth_trying",
+    "card_28b64076459a6233": "must_know",
+    "card_34716b85728139b2": "worth_trying",
+    "card_37323ae4ee7e3a8b": "must_know",
+    "card_3bfb3c7a505e0c5e": "worth_trying",
     "card_3e98b975edf4e263": "worth_trying",
-    "card_4d90a987623fddab": "worth_watching",
-    "card_58934ab4c687a777": "worth_trying",
+    "card_4d90a987623fddab": "worth_trying",
+    "card_58934ab4c687a777": "worth_watching",
+    "card_5982b2340fb2725e": "worth_watching",
+    "card_638790fb879856de": "must_know",
     "card_6703e2145b840385": "worth_trying",
-    "card_9163f4053b1e5b07": "worth_watching",
+    "card_7894950313b73ae4": "worth_trying",
+    "card_7fc7e659f14f75c4": "worth_watching",
+    "card_82876414a97cb699": "worth_trying",
+    "card_85c2c3e6276f27ff": "worth_trying",
+    "card_88dd1dee31e36bf1": "worth_trying",
+    "card_9163f4053b1e5b07": "worth_trying",
     "card_a41fc3dbd959639d": "worth_trying",
+    "card_a808e478ed6e1a1f": "worth_trying",
+    "card_a97b824ef477ec0f": "worth_trying",
+    "card_b9110e7270f39e0c": "must_know",
+    "card_bdd9be12de8761c2": "worth_trying",
     "card_c4f9a47fc8f48bf6": "worth_watching",
     "card_ca08455c583b0da5": "worth_watching",
     "card_cb5e503c4b00bcbe": "worth_trying",
-    "card_cbfd02fe16e445ac": "worth_watching"
+    "card_cbfd02fe16e445ac": "worth_watching",
+    "card_d74770fdd980b3ca": "must_know",
+    "card_da1a45fbd775105b": "worth_watching",
+    "card_f1c3ba731836c1e1": "worth_watching",
+    "card_fd15ec3279130a90": "worth_trying"
   }
 }

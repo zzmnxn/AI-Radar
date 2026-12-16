@@ -1,155 +1,323 @@
 {
-  "active_sources": 0,
+  "active_sources": 6,
   "date": "2026-12-16",
   "refs": {
-    "res_1ec26be55bcb8a89": {
-      "event_id": "res_1ec26be55bcb8a89",
-      "org": "erick-hj010",
-      "published_at": "2026-12-13T06:35:22Z",
-      "title": "erick-hj010/muse-self-guide",
-      "url": "https://github.com/erick-hj010/muse-self-guide"
+    "res_0c8fb2748c4cde5a": {
+      "event_id": "res_0c8fb2748c4cde5a",
+      "org": "google-gemini",
+      "published_at": null,
+      "title": "Gemini CLI 프리뷰가 저장소 .env의 프록시·TLS 설정 격리",
+      "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0-preview.1"
     },
-    "res_20d2229f0c353715": {
-      "event_id": "res_20d2229f0c353715",
-      "org": "bubu-brain-com",
-      "published_at": "2026-12-11T19:35:46Z",
-      "title": "bubu-brain-com/skills",
-      "url": "https://github.com/bubu-brain-com/skills"
+    "res_0d1ba5562ed2896f": {
+      "event_id": "res_0d1ba5562ed2896f",
+      "org": "pgxn.org",
+      "published_at": null,
+      "title": "pg_rowbranch 0.1.2, PostgreSQL 18 테이블 행을 세션별로 분기",
+      "url": "https://pgxn.org/dist/pg_rowbranch/0.1.2/"
     },
-    "res_58f2dee2dbc3331a": {
-      "event_id": "res_58f2dee2dbc3331a",
-      "org": "proofofian",
-      "published_at": "2026-12-11T21:21:27Z",
-      "title": "proofofian/pq-envelope-intents",
-      "url": "https://github.com/proofofian/pq-envelope-intents"
+    "res_1edf172f1b6ac538": {
+      "event_id": "res_1edf172f1b6ac538",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Enterprise Plugins API 정식 출시",
+      "url": "https://claude.com/changelog/plugins-api-is-generally-available"
     },
-    "res_7e414008d980fea1": {
-      "event_id": "res_7e414008d980fea1",
-      "org": "pierridotite",
-      "published_at": "2026-12-09T12:49:10Z",
-      "title": "pierridotite/web-agent-testers",
-      "url": "https://github.com/pierridotite/web-agent-testers"
+    "res_279ba92b26e5c651": {
+      "event_id": "res_279ba92b26e5c651",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "Copilot 클라우드의 실행 중 웹앱을 개인 URL로 확인",
+      "url": "https://blog.github.com/changelog/2026-12-15-new-ways-to-build-and-test-with-copilot-in-the-cloud/"
     },
-    "res_c4dbe44c4a846da8": {
-      "event_id": "res_c4dbe44c4a846da8",
-      "org": "proofofian",
-      "published_at": "2026-12-09T19:59:58Z",
-      "title": "proofofian/x402-budget-conformance",
-      "url": "https://github.com/proofofian/x402-budget-conformance"
+    "res_32fde01c9dd31975": {
+      "event_id": "res_32fde01c9dd31975",
+      "org": "claude.com",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "title": "Claude Code가 MCP 서버 이벤트를 구독",
+      "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code"
     },
-    "res_d5abad36cadf04b2": {
-      "event_id": "res_d5abad36cadf04b2",
-      "org": "jazzulu",
-      "published_at": "2026-12-10T04:01:15Z",
-      "title": "jazzulu/agent-offload",
-      "url": "https://github.com/jazzulu/agent-offload"
+    "res_38ab9068717802e7": {
+      "event_id": "res_38ab9068717802e7",
+      "org": "learn.chatgpt.com",
+      "published_at": null,
+      "title": "Skydive로 Mac 앱을 음성·텍스트로 조작",
+      "url": "https://learn.chatgpt.com/docs/features/skydive"
     },
-    "res_e646f35a7d6ce044": {
-      "event_id": "res_e646f35a7d6ce044",
-      "org": "spacezephyr",
-      "published_at": "2026-12-09T09:35:58Z",
-      "title": "spacezephyr/awesome-design-for-agents",
-      "url": "https://github.com/spacezephyr/awesome-design-for-agents"
+    "res_4e034d58d430b4ef": {
+      "event_id": "res_4e034d58d430b4ef",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Code VS Code에서 터미널 출력과 열린 탭 조회",
+      "url": "https://claude.com/changelog/vs-code-reads-terminal-and-tabs"
+    },
+    "res_7c76fe807db9b958": {
+      "event_id": "res_7c76fe807db9b958",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Desktop 원격 SSH 세션 정식 출시",
+      "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+    },
+    "res_91bfc36315e51d73": {
+      "event_id": "res_91bfc36315e51d73",
+      "org": "blog.python.org",
+      "published_at": null,
+      "title": "Python 3.15의 abi3t로 GIL 유무를 아우르는 네이티브 확장 휠 배포",
+      "url": "https://blog.python.org/2026/12/abi3t/"
+    },
+    "res_a619cdc4cc1b8244": {
+      "event_id": "res_a619cdc4cc1b8244",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Noodles 기술 프리뷰에서 로컬 에이전트가 기획 맥락 인계",
+      "url": "https://blog.github.com/changelog/2026-12-15-github-noodles-in-technical-preview/"
+    },
+    "res_aa8d29b2256baf6a": {
+      "event_id": "res_aa8d29b2256baf6a",
+      "org": "postgresql.org",
+      "published_at": null,
+      "title": "pg_log_streamer 1.0.0, PostgreSQL 서버 로그를 구조화해 QUIC으로 전송",
+      "url": "https://www.postgresql.org/about/news/pg_log_streamer-100-released-3490/"
+    },
+    "res_c0e6e2f1f974ea76": {
+      "event_id": "res_c0e6e2f1f974ea76",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "Copilot Adaptive 코드 리뷰 정식 출시 및 1월 기본값 전환",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-code-review-max-adaptive-security-scans-and-holiday-discount/"
+    },
+    "res_d97d68e7cfac1871": {
+      "event_id": "res_d97d68e7cfac1871",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "Copilot Automations가 이슈·PR 산출물을 직접 첨부",
+      "url": "https://blog.github.com/changelog/2026-12-15-copilot-automations-easier-sharing-and-new-tools/"
+    },
+    "res_de561995cf2eb56a": {
+      "event_id": "res_de561995cf2eb56a",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude의 기존 대화를 비공개 프로젝트로 이동",
+      "url": "https://claude.com/changelog/move-chats-into-projects"
+    },
+    "res_de93058c4bd10bd0": {
+      "event_id": "res_de93058c4bd10bd0",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex CLI가 훅의 셸·패치 인자를 모델 메타데이터에서 제외",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
     }
   },
   "rows": [
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_d5abad36cadf04b2"
+        "res_91bfc36315e51d73"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "jazzulu"
+        "blog.python.org"
       ],
-      "tag": "agent offload"
+      "tag": "abi3 wheel packaging"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_20d2229f0c353715"
+        "res_c0e6e2f1f974ea76"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "bubu-brain-com"
+        "blog.github.com"
       ],
-      "tag": "agent skills"
+      "tag": "adaptive code review"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_c4dbe44c4a846da8"
+        "res_d97d68e7cfac1871"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "proofofian"
+        "blog.github.com"
       ],
-      "tag": "budget conformance"
+      "tag": "automated issue attachment"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_e646f35a7d6ce044"
+        "res_279ba92b26e5c651"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "spacezephyr"
+        "blog.github.com"
       ],
-      "tag": "design for agents"
+      "tag": "cloud app url"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_58f2dee2dbc3331a"
+        "res_a619cdc4cc1b8244"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "proofofian"
+        "blog.github.com"
       ],
-      "tag": "intent envelope"
+      "tag": "context handoff"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_1ec26be55bcb8a89"
+        "res_de93058c4bd10bd0"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "erick-hj010"
+        "openai"
       ],
-      "tag": "self-guided agent"
+      "tag": "hook metadata filtering"
     },
     {
-      "active_sources": 0,
+      "active_sources": 6,
       "date": "2026-12-16",
       "event_ids": [
-        "res_7e414008d980fea1"
+        "res_32fde01c9dd31975"
       ],
       "events": 1,
       "independent_orgs": 1,
       "kind": "concept",
       "orgs": [
-        "pierridotite"
+        "claude.com"
       ],
-      "tag": "web agent testing"
+      "tag": "mcp server events"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_1edf172f1b6ac538"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "plugin api"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_de561995cf2eb56a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "private project migration"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_0c8fb2748c4cde5a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-gemini"
+      ],
+      "tag": "proxy tls isolation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_7c76fe807db9b958"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "remote ssh sessions"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_0d1ba5562ed2896f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "pgxn.org"
+      ],
+      "tag": "row-level branching"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_aa8d29b2256baf6a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "postgresql.org"
+      ],
+      "tag": "structured log shipping"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_4e034d58d430b4ef"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "terminal output inspection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-16",
+      "event_ids": [
+        "res_38ab9068717802e7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "learn.chatgpt.com"
+      ],
+      "tag": "voice text control"
     }
   ]
 }
