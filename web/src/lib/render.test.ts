@@ -176,6 +176,7 @@ test("Saved keeps names for removed items and waits for a verified index before 
   const page = (archive?: { items: unknown[] }) => html(SavedContext.Provider, {
     value: saved, children: createElement(SavedPage, { archive, indexStatus: archive ? "ready" : "error" }),
   });
+  assert.match(page({ items: [] }), /class="explore-list saved-shelf"/);
   assert.match(page({ items: [] }), /Removed tool.*더 이상 공개되지 않은 기술/);
   assert.match(page({ items: [] }), /목록에서 지우기/);
   assert.match(page(), /이 탭에서만 기억해요/);
@@ -367,7 +368,7 @@ test("an automatic weekly edition says so and never invents a reason", () => {
   assert.match(out, /자동 순서 · 예산 또는 호출 상한 도달/);
   assert.ok(!out.includes("써볼 이유") && !out.includes("sparkline"));
   assert.match(out, /반응이 확인된 글이 없습니다/);
-  assert.match(out, /모은 제품 변경이 없습니다/);
+  assert.match(out, /이번 주에 소개할 제품 변경 사항이 없습니다/);
 });
 
 test("weekly product digest sorts busiest first, separates repo names, and folds long lists", () => {
@@ -426,8 +427,14 @@ test("weekly product digest sorts busiest first, separates repo names, and folds
   assert.match(out, /AI 판단.*주요 기능과 안정성 개선이 함께 나왔다/);
   assert.match(out, /나머지 2건 더 보기/);
   assert.match(out, /v2\.1\.0/);
-  assert.match(out, /claude\.com \(1\)/);
-  assert.match(out, /claude\.com \(2\)/);
+  assert.match(out, /class="digest-link" href="https:\/\/example\.com\/0"/);
+  assert.match(out, /<details class="digest-sources"><summary>원문 3개<\/summary>/);
+  assert.equal(out.match(/href="https:\/\/github.com\/anthropics\/claude-code\/releases\/tag\/v2.1.0"/g)?.length, 1);
+  for (const path of ["a", "b"]) {
+    assert.ok(out.includes(`href="https://claude.com/changelog/${path}"`));
+    assert.ok(out.includes(`</span> /changelog/${path}`));
+  }
+  assert.doesNotMatch(out, /claude\.com \(\d+\)/);
   assert.doesNotMatch(out, /javascript:/);
 
   // Remaining multi-change and 1-change items fold excess rows under "N개 더 보기"
@@ -473,6 +480,7 @@ test("the more page lists cards Today does not show, with safe source and tech l
   const today = html(OtherNews, { cards, shown: [card("shown")], items: new Map() });
   assert.ok(today.includes("제목 listed") && !today.includes("제목 week"));
   const out = html(MoreNews, { date: "2026-12-17", cards: rest, items: new Map([["rest", { detail_key: "gh-org-rest" }]]) });
+  assert.match(out, /class="row-title" href="https:\/\/example.org\/rest"[^>]*>제목 rest/);
   assert.ok(!out.includes("제목 shown") && !out.includes("제목 listed") && !out.includes("javascript:"));
   for (const text of ["제목 rest", "제목 week", "제목 bad", "example.org", 'href="https://example.org/rest"', "#tech/gh-org-rest", 'href="#today"']) {
     assert.ok(out.includes(text), text);
