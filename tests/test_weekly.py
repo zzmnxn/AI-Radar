@@ -453,6 +453,51 @@ def test_resurging_window_counts_from_the_first_introduction():
     assert weekly.resurging(later, DAY, snapshots) == []
 
 
+@pytest.mark.parametrize(("first_day", "selected"), [(29, True), (30, False)])
+def test_resurging_needs_an_introduction_before_the_covered_week(first_day, selected):
+    range_start = weekly.covered_week(DAY)[1]
+    assert range_start == date(2026, 11, 30)
+    age = (DAY - date(2026, 11, first_day)).days
+    briefings = [introduced(age, card("a", repo="org/a"))]
+    assert bool(weekly.resurging(briefings, DAY, history(900, 0))) is selected
+
+
+def measured(points):
+    """Snapshots given as {days back: stars}."""
+    return {DAY - timedelta(days=back): {"org/a": n} for back, n in points.items()}
+
+
+@pytest.mark.parametrize(
+    ("points", "expected"),
+    [
+        # Six days then eight: 100 a day against 50 a day, exactly double.
+        ({0: 1000, 6: 400, 14: 0}, (700, 350)),
+        ({0: 1000, 6: 400, 14: -1}, None),
+        # The floor is 300 over seven days: 258 in six is enough, 257 is not.
+        ({0: 258, 6: 0, 14: 0}, (301, 0)),
+        ({0: 257, 6: 0, 14: 0}, None),
+        # Eight days need 343.
+        ({0: 343, 8: 0, 14: 0}, (300, 0)),
+        ({0: 342, 8: 0, 14: 0}, None),
+        # Today and two weeks ago may each be a day off.
+        ({1: 900, 7: 0, 15: 0}, (1050, 0)),
+        ({0: 900, 7: 0, 13: 0}, (900, 0)),
+        # The exact day wins over its neighbours; a tie takes the older one.
+        ({0: 900, 6: 800, 7: 0, 14: 0}, (900, 0)),
+        ({0: 800, 6: 700, 8: 0, 14: 0}, (700, 0)),
+        # Two days off is too far.
+        ({0: 900, 9: 0, 14: 0}, None),
+        ({0: 900, 7: 0, 16: 0}, None),
+        ({2: 900, 7: 0, 14: 0}, None),
+    ],
+)
+def test_resurging_reads_a_neighbouring_snapshot(points, expected):
+    briefings = [introduced(20, card("a", repo="org/a"))]
+    found = weekly.resurging(briefings, DAY, measured(points))
+    gains = [(item.delta_7d, item.prev_delta_7d) for item in found]
+    assert gains == ([expected] if expected else [])
+
+
 def test_resurging_skips_featured_and_suspect_and_keeps_the_top_three():
     briefing = introduced(20, *(card(n, repo=f"org/{n}") for n in "abcde"))
     snapshots = {}

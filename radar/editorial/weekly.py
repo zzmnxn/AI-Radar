@@ -313,12 +313,26 @@ def _repo(card):
     return next((key for source in card.sources if (key := repo_key(source.url))), None)
 
 
-def resurging(briefings, day, snapshots, *, skip_repos=frozenset(), skip_cards=()):
-    """Tools first introduced in the last eight weeks that are speeding up.
+def _near(snapshots, day, repo, back):
+    """(days back, stars) from the snapshot `back` days ago, or one day off it.
 
-    A repository's gain over the last seven days must reach the floor and twice
-    the gain of the seven days before. Both need the exact daily snapshot.
+    Snapshots after `day` are never read, and the older neighbour wins a tie.
     """
+    for offset in (back, back + 1, back - 1):
+        if offset >= 0:
+            count = snapshots.get(day - timedelta(days=offset), {}).get(repo)
+            if isinstance(count, int):
+                return offset, count
+    return None
+
+
+def resurging(briefings, day, snapshots, *, skip_repos=frozenset(), skip_cards=()):
+    """Tools introduced before the covered week that are speeding up again.
+
+    The daily gain of the last week, as seven days, must reach the floor and be
+    twice that of the week before. A missing snapshot may be a day off.
+    """
+    range_start = covered_week(day)[1]
     first, suspect = {}, set()
     for briefing in sorted(briefings, key=lambda briefing: briefing.date):
         if briefing.date > day:
@@ -332,21 +346,24 @@ def resurging(briefings, day, snapshots, *, skip_repos=frozenset(), skip_cards=(
     found = []
     for repo, (introduced, card) in first.items():
         if (
-            (day - introduced).days > RESURGING_WINDOW_DAYS
+            introduced >= range_start
+            or (day - introduced).days > RESURGING_WINDOW_DAYS
             or repo in skip_repos
             or repo in suspect
             or card.card_id in skip_cards
         ):
             continue
-        counts = [
-            snapshots.get(day - timedelta(days=back), {}).get(repo)
-            for back in (0, 7, 14)
-        ]
-        if not all(isinstance(count, int) for count in counts):
+        points = [_near(snapshots, day, repo, back) for back in (0, 7, 14)]
+        if None in points:
             continue
-        stars, week_ago, two_weeks_ago = counts
-        gain, before = stars - week_ago, week_ago - two_weeks_ago
-        if gain < MIN_RESURGING_STARS or gain < RESURGING_RATIO * before:
+        (at, stars), (mid, week_ago), (old, two_weeks_ago) = points
+        gain, days = stars - week_ago, mid - at
+        before, before_days = week_ago - two_weeks_ago, old - mid
+        # Daily averages compared by cross-multiplying, so boundaries are exact.
+        if (
+            gain * 7 < MIN_RESURGING_STARS * days
+            or gain * before_days < RESURGING_RATIO * before * days
+        ):
             continue
         signals = getattr(card, "signals", None)
         found.append(
@@ -357,8 +374,8 @@ def resurging(briefings, day, snapshots, *, skip_repos=frozenset(), skip_cards=(
                 first_seen=introduced,
                 stars_then=signals.stars if signals else None,
                 stars=stars,
-                delta_7d=gain,
-                prev_delta_7d=before,
+                delta_7d=round(gain * 7 / days),
+                prev_delta_7d=round(before * 7 / before_days),
             )
         )
     found.sort(key=lambda item: (-item.delta_7d, item.repo))
@@ -540,7 +557,7 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
             resurging=resurging(
                 briefings,
                 day,
-                _stars(data, day, days=15),
+                _stars(data, day, days=16),
                 skip_repos={_repo(card) for card in listed},
                 skip_cards=featured,
             ),
