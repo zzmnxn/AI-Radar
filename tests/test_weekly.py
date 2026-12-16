@@ -89,6 +89,39 @@ def test_weekly_uses_current_snapshot_delta(tmp_path, monkeypatch, stars):
     ]
 
 
+def test_star_history_matches_delta_and_days(tmp_path, monkeypatch, stars):
+    stars("2026-12-06", {"org/a": 100})
+    stars("2026-12-07", {"org/b": 5})
+    stars("2026-12-08", {"org/a": 250})
+    stars("2026-12-09", {"org/a": 400, "org/b": 9})
+    stars("2026-12-03", {"org/c": 7})
+    _, _, _, rising, _, _ = collect(
+        tmp_path,
+        monkeypatch,
+        [card(key, repo=f"org/{key}") for key in ("a", "b", "c")],
+    )
+    picks = {row["card"].card_id: row["pick"] for row in rising}
+    assert picks["card_a"].star_history == [100, 250, 400]
+    assert (picks["card_a"].delta_7d, picks["card_a"].delta_days) == (300, 3)
+    assert (picks["card_b"].star_history, picks["card_b"].delta_days) == ([5, 9], 2)
+    # One measurement is not a trend.
+    assert (picks["card_c"].delta_7d, picks["card_c"].delta_days) == (None, None)
+
+
+def test_weekly_items_carry_display_fields(tmp_path, monkeypatch, stars):
+    stars("2026-12-09", {"org/a": 400})
+    source = card("a", repo="org/a")
+    long_text = source.what[0].model_copy(update={"text": "Map<K, V> " * 60})
+    source = source.model_copy(update={"what": [long_text]})
+    _, _, _, rising, _, digest = collect(
+        tmp_path, monkeypatch, [source, card("b", repo="org/b", digest=True)]
+    )
+    pick = rising[0]["pick"]
+    assert (pick.title, pick.what) == (source.title_ko, source.what[0].text)
+    assert str(pick.url) == "https://github.com/org/a"
+    assert [str(url) for url in digest[0].urls] == ["https://github.com/org/b"]
+
+
 def test_weekly_fallback_excludes_suspect(tmp_path, monkeypatch, stars):
     stars("2026-12-02", {"org/a": 100, "org/b": 100})
     stars("2026-12-09", {"org/a": 5000, "org/b": 300})

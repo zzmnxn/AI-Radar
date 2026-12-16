@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Blocks } from "./blocks/blocks";
 import { Explanation, issueNumber, Text } from "./briefing";
 import type { DeckStory } from "./lib/stories";
-import type { CardClaim, EditorialFeedV1, EditorialStoryV1, LastRun, ResearchCard } from "./lib/types.gen";
+import { techHash } from "./lib/archive";
+import type { CardClaim, EditorialArchiveItemV1, EditorialFeedV1, EditorialStoryV1, LastRun, ResearchCard } from "./lib/types.gen";
 
 export type TodayStory = DeckStory & {
   actions?: ReactNode;
@@ -113,7 +114,7 @@ export function TodayLoading({ date, archived = false }: { date?: string; archiv
   );
 }
 
-const fallbackReasons = {
+export const fallbackReasons = {
   price_unknown: "모델 단가 누락",
   budget: "예산 또는 호출 상한 도달",
   schema: "편집 결과 형식 오류",
@@ -148,6 +149,33 @@ export function ActionNeeded({ feed, cards }: { feed: EditorialFeedV1 | null; ca
         <strong>{titles.get(card_id)}</strong> · {action}
       </li>)}
     </ul>
+  </section>;
+}
+
+/** Today's remaining cards; weekly-lane cards belong to the weekly edition. */
+export function OtherNews({ cards, shown, tiers: edited, items }: {
+  cards: ResearchCard[];
+  shown: ResearchCard[];
+  tiers?: EditorialFeedV1["tiers"];
+  items: Map<string, EditorialArchiveItemV1>;
+}) {
+  const events = new Set(shown.map((card) => card.event_id));
+  const rest = cards.filter((card) => card.lane !== "weekly" && !events.has(card.event_id));
+  if (!rest.length) return null;
+  return <section className="other-news">
+    <h2>그 밖의 소식 <span>{rest.length}</span></h2>
+    <ul className="thin-list">{rest.map((card) => {
+      const item = items.get(card.card_id);
+      const source = card.sources[0]?.url;
+      const href = item ? techHash(item.detail_key) : source && safeLink(source);
+      return <li key={card.card_id}>
+        {href ? <a className="row-title" href={href}><Text sentence={card.title_ko} /></a> : <span className="row-title"><Text sentence={card.title_ko} /></span>}
+        <p className="row-meta">
+          <span>{tiers[edited?.[card.card_id] ?? card.tier]}</span>
+          {source && sourceHost(source) && <span>{sourceHost(source)}</span>}
+        </p>
+      </li>;
+    })}</ul>
   </section>;
 }
 

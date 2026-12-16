@@ -36,7 +36,7 @@ export function Explore({ result, filters, onFilters, retry }: {
 
   return <>
     <section className="lead">
-      <h1>Explore</h1>
+      <h1>찾아보기</h1>
       <a href="#briefings">날짜별 브리핑 보기 →</a>
     </section>
     {archive ? <>

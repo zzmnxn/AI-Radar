@@ -202,12 +202,21 @@ WeekKey = Annotated[str, Field(pattern=r"^\d{4}-W\d{2}$")]
 
 class WeeklyPickV1(Contract):
     card_id: EditorialId
+    # Copied from the card so the page need not load the week's briefings.
+    # Research cards do not limit these, so a strict type would fail the edition.
+    title: str | None = None
+    what: str | None = None
+    url: HttpUrl | None = None
     reason: ShortEditorialText | None = None
     # Only an install command quoted verbatim in the card's evidence.
     try_command: ShortEditorialText | None = None
     reappear: bool = False
     stars: int | None = Field(default=None, ge=0)
     delta_7d: int | None = None
+    # Days the delta really covers; fewer than 7 while star records are young.
+    delta_days: int | None = Field(default=None, ge=1, le=7)
+    # Daily stars, oldest first; the last minus the first is delta_7d.
+    star_history: list[int] = Field(default_factory=list, max_length=8)
     suspect: bool = False
     hn_points: int | None = Field(default=None, ge=0)
 
@@ -216,6 +225,7 @@ class WeeklyDigestV1(Contract):
     product: ShortEditorialText
     card_ids: EditorialIds = Field(min_length=1)
     changes: list[ShortEditorialText] = Field(default_factory=list)
+    urls: list[HttpUrl] = Field(default_factory=list)
     summary: ShortEditorialText | None = None
 
 

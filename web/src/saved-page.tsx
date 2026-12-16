@@ -1,3 +1,4 @@
+import { navIcons } from "./icons";
 import { TechnologyRowText } from "./technology-row";
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { techHash } from "./lib/archive";
@@ -51,7 +52,7 @@ export function SaveButton({ id, name }: { id: string; name: string }) {
   const pressed = saved.has(id);
   return <button type="button" className="save-button" aria-pressed={pressed}
     aria-label={`${name} 저장`} onClick={() => saved.toggle(id, name)}>
-    <span aria-hidden="true">{pressed ? "★" : "☆"}</span>
+    {navIcons.saved}
   </button>;
 }
 
@@ -64,7 +65,7 @@ export function SavedPage({ archive, indexStatus, retry }: {
   const items = new Map(archive?.items.map((item) => [item.technology_id, item]));
   return <>
     <section className="lead">
-      <h1>Saved</h1>
+      <h1>저장</h1>
       <p role="status">{saved.writable ? "이 기기에만 저장돼요." : "저장소를 사용할 수 없어 이 탭에서만 기억해요."}</p>
     </section>
     {saved.entries.length ? <>
@@ -87,6 +88,6 @@ export function SavedPage({ archive, indexStatus, retry }: {
           </li>;
         })}
       </ul>
-    </> : <section><p>아직 저장한 기술이 없어요.</p><a href="#explore">Explore에서 기술 찾기 →</a></section>}
+    </> : <section><p>아직 저장한 기술이 없어요.</p><a href="#explore">찾아보기에서 기술 찾기 →</a></section>}
   </>;
 }

@@ -596,17 +596,23 @@ export type WeeklyDigestV1 = {
   "changes"?: Array<string>;
   "product": string;
   "summary"?: string | null;
+  "urls"?: Array<string>;
 };
 
 export type WeeklyPickV1 = {
   "card_id": string;
   "delta_7d"?: number | null;
+  "delta_days"?: number | null;
   "hn_points"?: number | null;
   "reappear"?: boolean;
   "reason"?: string | null;
+  "star_history"?: Array<number>;
   "stars"?: number | null;
   "suspect"?: boolean;
+  "title"?: string | null;
   "try_command"?: string | null;
+  "url"?: string | null;
+  "what"?: string | null;
 };
 
 export type YearIndex = Record<string, IndexEntry>;

@@ -19,7 +19,7 @@ export function TechMissing({ back = "#explore" }: { back?: string }) {
   return <section className="tech-page">
     <TechHeading>이 기술을 찾을 수 없어요</TechHeading>
     <p>주소가 바뀌었거나 더 이상 공개되지 않는 기술이에요.</p>
-    <a href={back}>Explore에서 찾기 →</a>
+    <a href={back}>찾아보기에서 찾기 →</a>
   </section>;
 }
 
@@ -33,7 +33,7 @@ export function TechContent({ item, detail, related = [], evidence, evidenceFail
   const sources = [...new Set([detail.canonical_url, ...detail.sources])]
     .filter((url): url is string => !!url && /^https?:\/\//i.test(url));
   return <article className="tech-page">
-    <a className="back-link" href="#explore">← Explore</a>
+    <a className="back-link" href="#explore">← 찾아보기</a>
     <header className="tech-hero">
       <div className="story-badges">
         <span className="pill">{item.category}</span>
@@ -126,7 +126,7 @@ export function TechPage({ index, detailKey, retryIndex, research }: {
   const indexError = index && "error" in index;
   const failed = indexError || (result && "error" in result);
   return <section className="tech-page">
-    <a className="back-link" href="#explore">← Explore</a>
+    <a className="back-link" href="#explore">← 찾아보기</a>
     <h1>기술 상세</h1>
     <p role="status">{editorial === null ? "아직 공개된 기술 색인이 없어요."
       : failed ? "기술 상세를 불러오지 못했어요." : "불러오는 중입니다."}</p>

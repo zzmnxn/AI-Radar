@@ -42,6 +42,16 @@
           ],
           "default": null,
           "title": "Summary"
+        },
+        "urls": {
+          "items": {
+            "format": "uri",
+            "maxLength": 2083,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Urls",
+          "type": "array"
         }
       },
       "required": [
@@ -71,6 +81,20 @@
           ],
           "default": null,
           "title": "Delta 7D"
+        },
+        "delta_days": {
+          "anyOf": [
+            {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Delta Days"
         },
         "hn_points": {
           "anyOf": [
@@ -104,6 +128,14 @@
           "default": null,
           "title": "Reason"
         },
+        "star_history": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 8,
+          "title": "Star History",
+          "type": "array"
+        },
         "stars": {
           "anyOf": [
             {
@@ -122,6 +154,18 @@
           "title": "Suspect",
           "type": "boolean"
         },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
         "try_command": {
           "anyOf": [
             {
@@ -135,6 +179,33 @@
           ],
           "default": null,
           "title": "Try Command"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "format": "uri",
+              "maxLength": 2083,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
+        "what": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "What"
         }
       },
       "required": [

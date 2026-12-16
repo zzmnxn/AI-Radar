@@ -310,6 +310,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <li class="cat-publish"><a href="#editorial-contracts"><span class="dot"></span>3 Editorial</a></li>
     <li class="cat-publish"><a href="#weekly-edition">이번 주 호</a></li>
     <li class="cat-view"><a href="#view"><span class="dot"></span>4 화면</a></li>
+    <li class="cat-view"><a href="#m-week">이번 주 화면</a></li>
     <li><a href="#observation">운영 관측</a></li>
     <li><a href="#knobs">조정 손잡이</a></li>
     <li><a href="#maintain">갱신 규칙</a></li>
@@ -323,8 +324,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">GPT·Claude 예약 리서치와 GitHub 발견 코드가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-12-10</span>
-    <span>마지막 반영: 조치 목록을 카드 아래로 옮기고, 수동 실행에 Discord 알림 끄기 입력 추가</span>
+    <span>최종 갱신 2026-12-16</span>
+    <span>마지막 반영: 이번 주 호 화면과 메뉴 5개 추가, 주간 호에 제목·원문 주소·일별 별 기록 기록</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -337,7 +338,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <a class="stage cat-analyze" href="#m-reverify"><span class="k">04 VERIFY</span><strong>근거 재검증</strong><span class="n">원문</span><span class="u">인용 · 숫자 · 의미</span><span class="chip llm">LLM judge</span></a>
   <a class="stage cat-select" href="#m-synth"><span class="k">05 CARD</span><strong>합성·선별</strong><span class="n">등급 3</span><span class="u">카드 개수 상한 없음</span><span class="chip llm">LLM 합성</span></a>
   <a class="stage cat-publish" href="#editorial-contracts"><span class="k">06 EDITORIAL</span><strong>편집·발행</strong><span class="n">≤5</span><span class="u">Today 스토리</span><span class="chip llm">LLM Curator·Editor</span></a>
-  <a class="stage cat-view" href="#view"><span class="k">07 VIEW</span><strong>화면</strong><span class="n">Pages</span><span class="u">Today · 날짜별 · Explore · Saved</span></a>
+  <a class="stage cat-view" href="#view"><span class="k">07 VIEW</span><strong>화면</strong><span class="n">Pages</span><span class="u">오늘 · 이번 주 · 이번 달 · 찾아보기 · 저장</span></a>
 </div>
 <div class="legend"><span><span class="chip llm">LLM</span> 모델 호출 지점</span><span>진입점: <code>python -m radar run</code> → <code>radar/research_slice.py</code>의 <code>run_research</code>, 이어서 <code>run --publish-agent-feed</code></span></div>
 
@@ -456,9 +457,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   </article>
 
   <article class="module" id="m-archive">
-    <h3>날짜별 보기, Explore, Saved, 기술 상세</h3>
-    <p class="files"><code>web/src/main.tsx</code> · <code>web/src/explore-page.tsx</code> · <code>web/src/tech-page.tsx</code> · <code>web/src/saved-page.tsx</code> · <code>web/src/technology-row.tsx</code> · <code>web/src/lib/saved.ts</code> · <code>web/src/lib/archive.ts</code> · <code>web/src/lib/editorial-data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
-    <p>상단 주 메뉴(<code>Today · 날짜별 · Explore · Saved</code>)는 768px 이상에서 스티키 헤더에, 그보다 좁은 화면에서는 하단에 고정한다. Explore는 검증된 Editorial 통합 색인을 읽고 기술 제목·한 줄 설명·분류·ID로 검색하며, Explore와 Saved 목록은 카드형 행에 한 줄 설명과 업데이트·재소개·소개 횟수 배지를 표시한다. 검색어·분류·정렬은 <code>#explore</code> 주소에 저장하고 상세에서 돌아오면 검색 조건과 스크롤·초점을 복원한다. 이전 <code>#archive</code> 주소는 Explore를 열고, 날짜별 목록은 <code>#briefings</code>에서 연다.</p>
+    <h3>메뉴, 날짜별 보기, 찾아보기, 저장, 기술 상세</h3>
+    <p class="files"><code>web/src/main.tsx</code> · <code>web/src/icons.tsx</code> · <code>web/src/explore-page.tsx</code> · <code>web/src/tech-page.tsx</code> · <code>web/src/saved-page.tsx</code> · <code>web/src/technology-row.tsx</code> · <code>web/src/lib/saved.ts</code> · <code>web/src/lib/archive.ts</code> · <code>web/src/lib/editorial-data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
+    <p>주 메뉴(<code>오늘 · 이번 주 · 이번 달 · 찾아보기 · 저장</code>)는 768px 이상에서 스티키 헤더에 글자로, 그보다 좁은 화면에서는 하단에 아이콘과 글자로 고정한다. 이번 달은 아직 발행하지 않는다는 안내만 보여준다. 날짜별 목록은 오늘 화면 위의 "지난 호 전체"로 연다. 찾아보기(Explore)는 검증된 Editorial 통합 색인을 읽고 기술 제목·한 줄 설명·분류·ID로 검색하며, Explore와 Saved 목록은 카드형 행에 한 줄 설명과 업데이트·재소개·소개 횟수 배지를 표시한다. 검색어·분류·정렬은 <code>#explore</code> 주소에 저장하고 상세에서 돌아오면 검색 조건과 스크롤·초점을 복원한다. 이전 <code>#archive</code> 주소는 Explore를 열고, 날짜별 목록은 <code>#briefings</code>, 지난 주간 호 목록은 <code>#archive?lane=week</code>에서 연다.</p>
     <p>기술 상세(<code>#tech/키</code>)는 통합 색인과 매니페스트 해시로 상세 파일을 확인한다. 상단에 분류·소개 횟수·저장 버튼·공개 설명을 배치하고, 대표 v2 카드가 있으면 ‘이해하기’(4문항·AI 정리 라벨), 세로 타임라인 형태의 Radar 소개 이력(각 날짜 카드 보기 링크 포함), 관련·대체 기술 칩, 근거와 원문을 차례로 표시한다. Saved는 브라우저 저장소에 기술 ID·저장일·이름을 저장하며 별칭으로 이전 ID를 자동 갱신한다.</p>
     <p>날짜별 보기(<code>#briefings</code>)는 <code>index/YYYY.json</code>을 연도·카테고리·태그·키워드로 필터링해 날짜 카드 그리드로 보여준다. 날짜를 선택해 <code>#archive/YYYY-MM-DD</code>로 들어가면 이전·다음 날짜 이동 바 및 ‘핵심 카드 / 전체 리서치’ 전환 버튼과 함께 v2 브리핑을 Today와 동일한 카드 덱으로 연다. 해당 날짜의 Editorial 피드가 있으면 편집본을, 없으면 <code>buildFallbackStories</code>로 상위 최대 5장을 카드로 구성하며, ‘전체 리서치’로 전환하면 그날 수집된 전체 카드와 커버리지 상태를 그대로 볼 수 있다.</p>
     <div class="flow">
@@ -467,11 +468,18 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <div class="step"><b>전체 리서치 (전환)</b><small>그날 <code>briefings/</code> 전체 카드와 레이더</small></div>
     </div>
   </article>
+  <article class="module" id="m-week">
+    <h3>이번 주 화면</h3>
+    <p class="files"><code>web/src/week-page.tsx</code> · <code>web/src/lane-header.tsx</code> · <code>web/src/archive-page.tsx</code> (<code>WeekArchive</code>) · <code>web/src/lib/editorial-data.ts</code> (<code>weeklyEditions</code>, <code>loadEditorialWeekly</code>, <code>technologyFor</code>) · <code>web/src/lib/archive.ts</code></p>
+    <p><code>#week</code>는 최신 호, <code>#week/YYYY-Www</code>는 그 주의 호를 연다. 호 목록과 이전·다음 이동은 Editorial 매니페스트의 <code>editorial/weekly/</code> 파일에서 만들고, 호 파일은 해시·형식 버전·주 번호를 확인한 뒤 보여준다. 발행된 호가 없거나 없는 주를 열면 최신 호로 대신하지 않고 안내를 보인다.</p>
+    <p>급상승 도구는 증가량과 실제로 잰 일수, 현재 별 수, 설치 명령 복사를 보여준다. 추이 그래프는 별 기록이 3일치 이상일 때만 그린다. 반응 큰 글은 출처와 Hacker News 점수를, 제품별 변경은 접힌 목록으로 변경 문구와 원문을 보여준다. 편집장이 쓴 이유와 요약에는 "AI 판단"을 붙이고, 편집장 없이 만든 호에는 "자동 순서" 안내를 띄운다. 기술 상세와 저장은 대표 카드 ID로 찾고, 없으면 <code>gh:소유자/저장소</code>로 찾으며, 둘 다 없으면 원문 링크만 남긴다.</p>
+    <p>오늘 화면은 월요일 호이고 지난주 호가 발행됐으면 이번 주 호 링크를 한 줄 보여준다.</p>
+  </article>
   <article class="module">
     <h3>Today·날짜별 공용 카드 덱과 리서치(v2) 화면</h3>
     <p class="files"><code>web/src/today-stories.tsx</code> · <code>web/src/lib/stories.ts</code> · <code>web/src/briefing.tsx</code> · <code>web/src/blocks/blocks.tsx</code> · <code>web/src/lib/radar.ts</code> · <code>web/src/lib/data.ts</code> · <code>web/src/archive-page.tsx</code> · <code>web/src/style.css</code></p>
     <p>Today와 날짜별 v2 카드 보기는 공용 카드 덱(<code>TodayStories</code>)을 사용한다. 상단에 진행 막대(<code>deck-dots</code>)와 한눈에 목차를 두고, 각 카드 상단에는 분류·등급·소개 관계(첫 소개/업데이트/다시 소개)·검증 상태 배지를 표시한다. 제목과 1줄 훅 아래에는 Facts 4칸 스펙 스트립(블록 또는 출처 도메인·수집 에이전트·점수·관심 적합도)을 배치해 2~3초 안에 기술 정체를 파악하게 한다.</p>
-    <p>카드 본문은 세 깊이 탭으로 나뉜다: ① <b>핵심 이해</b>(무엇인가·왜 볼 만할까·대화/비교 형식·핵심 시각 블록 1개·인라인 인용 드로어), ② <b>어떻게·차이·한계</b>(사용법·나머지 블록·AI 이해하기·주의/배경 — 원문 확인 안 됨 라벨 분리 유지), ③ <b>원문·근거</b>(원문 링크·인용 근거 목록·선정 기준). 편집본이 지연되거나 없으면 안내와 함께 <code>buildFallbackStories</code>로 v2 상위 최대 5장을 같은 카드 덱에 띄운다.</p>
+    <p>카드 본문은 세 깊이 탭으로 나뉜다: ① <b>핵심 이해</b>(무엇인가·왜 볼 만할까·대화/비교 형식·핵심 시각 블록 1개·인라인 인용 드로어), ② <b>어떻게·차이·한계</b>(사용법·나머지 블록·AI 이해하기·주의/배경 — 원문 확인 안 됨 라벨 분리 유지), ③ <b>원문·근거</b>(원문 링크·인용 근거 목록·선정 기준). 편집본이 지연되거나 없으면 안내와 함께 <code>buildFallbackStories</code>로 v2 상위 최대 5장을 같은 카드 덱에 띄운다. 오늘 화면의 카드 덱 아래 "그 밖의 소식"(<code>OtherNews</code>)은 덱에 실리지 않은 사건을 제목·등급·출처로 나열하며 <code>lane=weekly</code> 카드는 뺀다.</p>
     <p><code>schema_version</code> 2 전체 리서치 보기에서는 등급 섹션(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)과 레이더 링을 등급 기준으로 그린다. 블록 문자열은 React 텍스트로만 넣고 모르는 블록 <code>type</code>은 무시하며, 보안 권고의 내부 claim 식별자는 숨기고 <code>http(s)</code> 링크만 연다.</p>
   </article>
 </section>
@@ -608,6 +616,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p>워크플로의 "Publish lane editions" 단계가 매일 <code>python -m radar run --publish-lanes</code>를 실행한다. 그날 Research 결과와 관계없이 돌고, 실패해도 다음 단계로 넘어간다. <code>lanes.enabled</code>가 false면 아무것도 하지 않는다. 켜져 있으면 직전 ISO 주(월~일)의 호 <code>editorial/weekly/YYYY-Www.json</code>이 매니페스트에 없을 때만 만들어, 월요일을 놓쳐도 그 주 일요일까지 다시 시도한다. 별도 Editorial 트랜잭션에서 이전 매니페스트의 파일을 모두 이어 받고 이번 주 파일과 노출 장부만 바꾼다. 실패하면 단계 작업본을 버리므로 오늘 호는 그대로다.</p>
     <p>후보는 그 주 브리핑의 <code>lane=weekly</code> 카드다. 수정·기타 변경뿐인 카드(<code>digest_only</code>)는 GitHub 저장소(없으면 제목) 기준으로 제품별 변경 묶음이 된다. 나머지는 편집 시점의 별 스냅샷(<code>state/stars/</code>)으로 7일 증가량을 다시 계산해 급상승 후보(최대 40)가 되고, Hacker News 점수가 있으면 반응 큰 글 후보(최대 20)가 된다. 30일 노출 장부에 같은 revision 기록이 있으면 빼되, 7일 증가량 1,000 이상이나 HN 200점 이상이면 <code>reappear</code>로 다시 후보가 된다.</p>
     <p>이번 주 편집장(Editorial 주간 상한 3회)이 급상승 최대 5개, 반응 큰 글 최대 5개, 제품별 한 줄 요약을 고른다. 입력이 12,000토큰을 넘으면 반응 큰 글, 급상승 순으로 약한 후보부터 뺀다. 설치 명령(<code>try_command</code>)은 카드 근거 문장에 그대로 있을 때만 남긴다. 호출이 실패하거나 <code>--no-llm</code>이면 의심 지표가 붙은 저장소를 뺀 증가량 순, HN 점수 순, 요약 없는 묶음으로 발행하고 <code>fallback</code>과 실패 이유를 기록한다. 실린 항목은 노출 장부에 <code>weekly</code> 레인으로 남는다.</p>
+    <p>화면이 그 주 브리핑을 다시 읽지 않도록 고른 항목마다 카드 제목·첫 설명 문장·원문 주소를 함께 기록하고, 증가량을 실제로 잰 일수(<code>delta_days</code>, 최대 7)와 일별 별 수(<code>star_history</code>, 최대 8개)를 남긴다. 제품별 묶음에는 카드마다 첫 원문 주소(<code>urls</code>)를 남긴다.</p>
   </article>
 </section>
 

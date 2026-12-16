@@ -10,6 +10,7 @@ let server: ViteDevServer;
 let TodayStories: any, EditorialNotes: any, ActionNeeded: any, PromptDriftNotice: any;
 let SavedPage: any, SavedContext: any, Explore: any;
 let Edition: any, Blocks: any, TechContent: any, TechMissing: any, resolveTechnology: any, replaceTechnologyRoute: any;
+let WeekPage: any, WeekContent: any, WeekArchive: any, OtherNews: any;
 let buildFallbackStories: any, buildFeedStories: any;
 before(async () => {
   server = await createServer({
@@ -24,6 +25,9 @@ before(async () => {
   ({ TechContent, TechMissing } = await server.ssrLoadModule("/src/tech-page.tsx"));
   ({ resolveTechnology, replaceTechnologyRoute } = await server.ssrLoadModule("/src/lib/editorial-data.ts"));
   ({ buildFallbackStories, buildFeedStories } = await server.ssrLoadModule("/src/lib/stories.ts"));
+  ({ WeekPage, WeekContent } = await server.ssrLoadModule("/src/week-page.tsx"));
+  ({ WeekArchive } = await server.ssrLoadModule("/src/archive-page.tsx"));
+  ({ OtherNews } = await server.ssrLoadModule("/src/today-stories.tsx"));
   ({ Blocks } = await server.ssrLoadModule("/src/blocks/blocks.tsx"));
 });
 after(() => server.close());
@@ -321,4 +325,55 @@ test("Today warns about prompt drift and accepts manifests without the field", (
   assert.equal(html(PromptDriftNotice, { run: { ...run, prompt_drift: [] } }), "");
   const prompt_drift = [{ agent: "claude_scheduled", slot: "A", seen: [null], expected: "radar-research-v3.6-A" }];
   assert.match(html(PromptDriftNotice, { run: { ...run, prompt_drift } }), /role="status".*예약 프롬프트 버전 확인 필요 · 1개 작업/);
+});
+
+const weekArchive = { items: [{
+  item_id: "i", technology_id: "gh:org/tool", representative_card_id: "other", headline: "도구", detail_key: "gh-org-tool",
+}] };
+const edition = {
+  schema_version: "edition-weekly-1.0", week: "2026-W50", range_start: "2026-12-07", range_end: "2026-12-13",
+  generated_at: "2026-12-14T07:00:00+09:00", fallback: false,
+  rising: [{ card_id: "c1", title: "급상승 카드", what: "`org/tool`은 도구다.", url: "https://github.com/Org/Tool",
+    stars: 400, delta_7d: 300, delta_days: 3, star_history: [100, 250, 400], reason: "바로 써볼 수 있다",
+    try_command: "npx tool", reappear: true }],
+  discussed: [{ card_id: "c2", title: "반응 글", url: "javascript:alert(1)", hn_points: 412, reason: "비용을 줄인다" }],
+  digest: [{ product: "org/cli", card_ids: ["c3"], changes: ["경로 버그 수정"], urls: ["https://github.com/org/cli/releases"], summary: "작은 수정" }],
+};
+
+test("a weekly edition shows measured days, AI labels and only safe links", () => {
+  const out = html(WeekContent, { edition, archive: weekArchive });
+  for (const text of ["+300", "3일간", "3일 동안 별 100개에서 400개로", "npx tool", "써볼 이유 · AI 판단", "지난번 소개 이후 급상승",
+    "412점", "경로 버그 수정", "AI 판단", "#tech/gh-org-tool"]) assert.ok(out.includes(text), text);
+  assert.ok(!out.includes("javascript:") && !out.includes("자동 순서") && !out.includes("7일간"));
+});
+
+test("an automatic weekly edition says so and never invents a reason", () => {
+  const pick = { card_id: "c1", stars: 400, reason: null };
+  const out = html(WeekContent, { archive: { items: [] },
+    edition: { ...edition, fallback: true, fallback_reason: "budget", rising: [pick], discussed: [], digest: [] } });
+  assert.match(out, /자동 순서 · 예산 또는 호출 상한 도달/);
+  assert.ok(!out.includes("써볼 이유") && !out.includes("sparkline"));
+  assert.match(out, /반응이 확인된 글이 없습니다/);
+  assert.match(out, /작은 수정이 없습니다/);
+});
+
+test("the weekly page separates loading, failure, no edition yet and an unknown week", () => {
+  const page = (index: unknown, week: string | null = null) => html(WeekPage, { index, week, retry() {} });
+  const published = { data: { manifest: { files: {
+    "editorial/weekly/2026-W49.json": "a", "editorial/weekly/2026-W50.json": "b", "editorial/exposure.json": "c",
+  } }, archive: weekArchive } };
+  assert.match(page(null), /불러오는 중/);
+  assert.match(page({ error: new Error() }), /다시 시도/);
+  assert.match(page({ data: null }), /아직 발행된 이번 주 호가 없습니다/);
+  assert.match(page(published, "nope"), /그 주의 호가 없습니다/);
+  assert.match(page(published), /2026-W50/);
+  assert.match(page(published), /href="#week\/2026-W49" aria-label="이전 호"/);
+  const list = html(WeekArchive, { index: published, retry() {} });
+  assert.ok(list.indexOf("2026-W50") < list.indexOf("2026-W49"));
+});
+
+test("other news leaves out shown events and weekly-lane cards", () => {
+  const card = (id: string, lane?: string) => ({ card_id: id, event_id: id, title_ko: `제목 ${id}`, lane, tier: "worth_trying", sources: [] });
+  const out = html(OtherNews, { cards: [card("shown"), card("rest"), card("week", "weekly")], shown: [card("shown")], items: new Map() });
+  assert.ok(out.includes("제목 rest") && !out.includes("제목 shown") && !out.includes("제목 week"));
 });

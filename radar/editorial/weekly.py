@@ -86,16 +86,28 @@ def _stars(data, day):
 
 
 def _signal(card, snapshots, day):
-    """Recompute stars from the latest snapshot rather than the card's first day."""
+    """Recompute stars from the latest snapshot rather than the card's first day.
+
+    Returns (stars, delta, days covered by the delta, daily star counts).
+    """
     repo = next((key for source in card.sources if (key := repo_key(source.url))), None)
     if repo is None:
-        return None, None
+        return None, None, None, []
     for offset in range(8):
-        stars = snapshots.get(day - timedelta(days=offset), {}).get(repo)
+        latest = day - timedelta(days=offset)
+        stars = snapshots.get(latest, {}).get(repo)
         if isinstance(stars, int):
-            delta, _ = star_delta(day - timedelta(days=offset), repo, stars, snapshots)
-            return stars, delta
-    return None, None
+            delta, days = star_delta(latest, repo, stars, snapshots)
+            history = [
+                count
+                for back in range(7, -1, -1)
+                if isinstance(
+                    count := snapshots.get(latest - timedelta(days=back), {}).get(repo),
+                    int,
+                )
+            ]
+            return stars, delta, days, history
+    return None, None, None, []
 
 
 def _product(card):
@@ -123,12 +135,13 @@ def collect(data, research, day, *, lookup=None, ledger=None):
             seen.add(card.event_id)
             if card.digest_only:
                 group = digest.setdefault(
-                    _product(card), {"card_ids": [], "changes": []}
+                    _product(card), {"card_ids": [], "changes": [], "urls": []}
                 )
                 group["card_ids"].append(card.card_id)
+                group["urls"] += [source.url for source in card.sources[:1]]
                 group["changes"] += [change.text[:200] for change in card.changes]
                 continue
-            stars, delta = _signal(card, snapshots, day)
+            stars, delta, days, history = _signal(card, snapshots, day)
             hn = None
             if lookup is not None and card.sources:
                 hn = lookup.reaction(card.sources[0].url).get("hn_points")
@@ -140,9 +153,14 @@ def collect(data, research, day, *, lookup=None, ledger=None):
                 "card": card,
                 "pick": WeeklyPickV1(
                     card_id=card.card_id,
+                    title=card.title_ko,
+                    what=card.what[0].text if card.what else None,
+                    url=card.sources[0].url if card.sources else None,
                     reappear=shown,
                     stars=stars,
                     delta_7d=delta,
+                    delta_days=days,
+                    star_history=history,
                     suspect=bool(card.signals and card.signals.suspect),
                     hn_points=hn if isinstance(hn, int) and hn >= 0 else None,
                 ),

@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Archive, DataMessage } from "./archive-page";
+import { Archive, availableBriefingDates, DataMessage, WeekArchive } from "./archive-page";
 import { Edition, dateTime } from "./briefing";
-import { ActionNeeded, EditorialNotes, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { ActionNeeded, EditorialNotes, OtherNews, PromptDriftNotice, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
+import { navIcons } from "./icons";
+import { LaneHeader } from "./lane-header";
+import { WeekPage } from "./week-page";
 import { TechPage } from "./tech-page";
 import { Explore } from "./explore-page";
 import { SavedContext, SavedPage, SaveButton, useSaved } from "./saved-page";
-import { loadEditorial, loadEditorialArchive, loadEditorialFeed, loadEditorialTech, type EditorialIndex } from "./lib/editorial-data";
+import { loadEditorial, loadEditorialArchive, loadEditorialFeed, loadEditorialTech, weeklyEditions, type EditorialIndex } from "./lib/editorial-data";
 import type { EditorialArchiveItemV1 } from "./lib/types.gen";
-import { readRoute, replaceExploreFilters, techHash } from "./lib/archive";
+import { previousWeek, readRoute, replaceExploreFilters, techHash } from "./lib/archive";
 import { loadBriefing, loadSnapshot, type Snapshot } from "./lib/data";
 import { useResource, type Resource } from "./lib/resource";
 import { buildFallbackStories, buildFeedStories, type DeckStory } from "./lib/stories";
@@ -100,8 +103,18 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
     ? dateTime.format(new Date(manifest.last_success_at)) + " KST"
     : "기록 없음";
 
+  const older = availableBriefingDates(published?.files)[1];
+  const week = published && new Date(published.date).getUTCDay() === 1 ? previousWeek(published.date) : null;
+  const weekIsOut = !!week && weeklyEditions(editorial?.manifest).includes(week);
+  const items = new Map([...representatives, ...(remainingMap ?? [])]);
+
   return (
     <>
+      {published && <div className="archive-topbar">
+        <a className="back-link" href="#briefings">지난 호 전체 →</a>
+        {older && <a className="day-step" href={`#archive/${older}`}>← {older.slice(5)}</a>}
+      </div>}
+      {weekIsOut && <p className="week-link"><a href={`#week/${week}`}>이번 주 호가 나왔습니다 · {week} →</a></p>}
       {status !== "ok" && <p className="notice" role="status">
         <strong>{status === "failed" ? "오늘 브리핑 생성 실패" : "오늘 브리핑 미발행"}</strong>
         <span>마지막 성공 {success}</span>
@@ -112,6 +125,7 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
           <EditorialNotes feed={feed} />
           <TodayStories key={fingerprint} date={feed.date} fingerprint={fingerprint} stories={stories} />
           <ActionNeeded feed={feed} cards={briefing.cards} />
+          <OtherNews cards={briefing.cards} shown={stories.map(({ card }) => card)} tiers={feed.tiers} items={items} />
         </>
         : fallback ? <>
           <p className="notice" role="status">자동 순서 · 편집본 갱신 지연
@@ -119,6 +133,7 @@ function Today({ manifest, index, retryEditorial }: Snapshot & {
           </p>
           <TodayStories key={`research:${briefing.run_id}`} date={briefing.date}
             fingerprint={`research:${published?.files[`briefings/${briefing.date}.json`]}`} stories={stories} />
+          <OtherNews cards={briefing.cards} shown={stories.map(({ card }) => card)} items={items} />
         </>
         : briefing ? <Edition briefing={briefing} success={status === "ok" ? success : undefined} />
         : <section className="lead"><h1>오늘의 브리핑</h1>
@@ -177,7 +192,7 @@ function App() {
   const retryEditorial = () => retryIndex((value) => value + 1);
   const editorial = index && "data" in index ? index.data ?? undefined : undefined;
   const saved = useSaved(editorial?.archive);
-  const heading = { today: "오늘의 브리핑", explore: "Explore", archive: "날짜별 브리핑", tech: "기술 상세", saved: "Saved" }[route.page];
+  const heading = { today: "오늘의 브리핑", week: "이번 주", month: "이번 달", explore: "찾아보기", archive: "날짜별 브리핑", tech: "기술 상세", saved: "저장" }[route.page];
   const exploreActive = route.page === "explore" || route.page === "tech";
 
   useEffect(() => {
@@ -195,10 +210,12 @@ function App() {
         <div className="wrap masthead-inner">
           <a className="wordmark" href="#today" aria-label="AI Radar 오늘의 브리핑">AI <span>Radar</span></a>
           <nav aria-label="주 메뉴">
-            <a href="#today" aria-current={route.page === "today" ? "page" : undefined}>Today</a>
-            <a href="#briefings" aria-current={route.page === "archive" ? "page" : undefined}>날짜별</a>
-            <a href="#explore" aria-current={exploreActive ? "page" : undefined}>Explore</a>
-            <a href="#saved" aria-current={route.page === "saved" ? "page" : undefined}>Saved {saved.entries.length}</a>
+            <a href="#today" aria-current={route.page === "today" ? "page" : undefined}>{navIcons.today}오늘</a>
+            <a href="#week" aria-current={route.page === "week" ? "page" : undefined}>{navIcons.week}이번 주</a>
+            <a href="#month" aria-current={route.page === "month" ? "page" : undefined}>{navIcons.month}이번 달</a>
+            <a href="#explore" aria-current={exploreActive ? "page" : undefined}>{navIcons.explore}찾아보기</a>
+            <a href="#saved" aria-current={route.page === "saved" ? "page" : undefined}>{navIcons.saved}저장
+              {saved.entries.length > 0 && <span className="nav-count">{saved.entries.length}</span>}</a>
           </nav>
           <button className="theme-toggle" type="button" onClick={() => setTheme(theme === "light" ? "dark" : "light")}
             aria-label={theme === "light" ? "어두운 테마로 전환" : "밝은 테마로 전환"}>
@@ -211,6 +228,12 @@ function App() {
         {route.page === "saved" ? <SavedPage archive={editorial?.archive}
           indexStatus={editorial ? "ready" : !index || !snapshot ? "loading" : "error" in index || "error" in snapshot ? "error" : "missing"}
           retry={snapshot && "error" in snapshot ? () => retrySnapshot((value) => value + 1) : retryEditorial} /> : data ? (route.page === "today" ? <Today {...data} index={index} retryEditorial={retryEditorial} />
+          : route.page === "week" ? <WeekPage index={index} week={route.week} retry={retryEditorial} />
+          : route.page === "month" ? <section className="week-page">
+            <LaneHeader title="이번 달" />
+            <p>이번 달 호는 아직 발행하지 않습니다. <a href="#week">이번 주 보기 →</a></p>
+          </section>
+          : route.page === "archive" && route.lane ? <WeekArchive index={index} retry={retryEditorial} />
           : route.page === "archive" ? <Archive manifest={data.manifest} index={index} date={route.date} />
           : route.page === "tech" ? <TechPage research={data.manifest} index={index} detailKey={route.key} retryIndex={retryEditorial} />
           : <Explore result={index} retry={retryEditorial} filters={route.filters} onFilters={(filters) => {

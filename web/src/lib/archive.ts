@@ -6,7 +6,9 @@ export const defaultExploreFilters: ExploreFilters = { q: "", cat: "", sort: "la
 export type Route =
   | { page: "today" }
   | { page: "saved" }
-  | { page: "archive"; date: string | null }
+  | { page: "week"; week: string | null }
+  | { page: "month" }
+  | { page: "archive"; date: string | null; lane?: "week" }
   | { page: "explore"; filters: ExploreFilters }
   | { page: "tech"; key: string };
 
@@ -23,6 +25,25 @@ export function replaceExploreFilters(history: Pick<History, "replaceState">, fi
 }
 
 export const isoDay = /^\d{4}-\d{2}-\d{2}$/;
+
+const DAY_MS = 86_400_000;
+const dayText = (time: number) => new Date(time).toISOString().slice(0, 10);
+
+/** The ISO week before `day`: the one a weekly edition published on `day` covers. */
+export function previousWeek(day: string) {
+  const weekday = (new Date(day).getUTCDay() + 6) % 7;
+  const thursday = Date.parse(day) - (weekday + 4) * DAY_MS;
+  const year = new Date(thursday).getUTCFullYear();
+  const week = Math.floor((thursday - Date.UTC(year, 0, 1)) / DAY_MS / 7) + 1;
+  return `${year}-W${String(week).padStart(2, "0")}`;
+}
+
+export function weekRange(week: string) {
+  const [year, number] = week.split("-W").map(Number);
+  const fourth = Date.UTC(year, 0, 4);
+  const monday = fourth - ((new Date(fourth).getUTCDay() + 6) % 7) * DAY_MS + (number - 1) * 7 * DAY_MS;
+  return { start: dayText(monday), end: dayText(monday + 6 * DAY_MS) };
+}
 
 export function techHash(key: string) {
   return `#tech/${encodeURIComponent(key)}`;
@@ -47,6 +68,13 @@ export function readRoute(hash: string): Route {
         sort: params.get("sort") === "oldest" ? "oldest" : "latest",
       },
     };
+  }
+  if (hash === "#week") return { page: "week", week: null };
+  if (hash.startsWith("#week/")) return { page: "week", week: hash.slice("#week/".length) };
+  if (hash === "#month") return { page: "month" };
+  if (hash.startsWith("#archive?")) {
+    return new URLSearchParams(hash.slice("#archive".length)).get("lane") === "week"
+      ? { page: "archive", date: null, lane: "week" } : { page: "archive", date: null };
   }
   if (hash === "#archive") return { page: "explore", filters: defaultExploreFilters };
   if (hash === "#briefings") return { page: "archive", date: null };

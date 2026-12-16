@@ -2,9 +2,9 @@ import { useCallback, useMemo, useState } from "react";
 import { Edition, issueNumber } from "./briefing";
 import { SaveButton } from "./saved-page";
 import { ActionNeeded, EditorialNotes, TodayLoading, TodayStories, type TodayStory } from "./today-stories";
-import { archiveYears, filterArchive, techHash } from "./lib/archive";
+import { archiveYears, filterArchive, techHash, weekRange } from "./lib/archive";
 import { loadArchive, loadBriefing, SchemaVersionError } from "./lib/data";
-import { loadEditorialFeed, type EditorialIndex } from "./lib/editorial-data";
+import { loadEditorialFeed, weeklyEditions, type EditorialIndex } from "./lib/editorial-data";
 import { useResource, type Resource } from "./lib/resource";
 import { buildFallbackStories, buildFeedStories, type DeckStory } from "./lib/stories";
 import type { EditorialArchiveItemV1, Manifest, YearIndex } from "./lib/types.gen";
@@ -39,7 +39,7 @@ function attachArchiveActions(
   });
 }
 
-function availableBriefingDates(files: Record<string, string> | undefined): string[] {
+export function availableBriefingDates(files: Record<string, string> | undefined): string[] {
   return Object.keys(files ?? {})
     .flatMap((path) => {
       const match = /^briefings\/(\d{4}-\d{2}-\d{2})\.json$/.exec(path);
@@ -176,6 +176,31 @@ function ArchivedEdition({
   );
 }
 
+function LaneSwitch({ lane }: { lane: "today" | "week" }) {
+  return <nav className="mode-toggle" aria-label="지난 호 종류">
+    <a href="#briefings" aria-current={lane === "today" ? "page" : undefined}>오늘</a>
+    <a href="#archive?lane=week" aria-current={lane === "week" ? "page" : undefined}>이번 주</a>
+  </nav>;
+}
+
+export function WeekArchive({ index, retry }: { index: Resource<EditorialIndex | null>; retry: () => void }) {
+  const weeks = weeklyEditions(index && "data" in index ? index.data?.manifest : null);
+  return <section className="archive-page">
+    <header className="edition-cover"><h1>지난 주간 호</h1><LaneSwitch lane="week" /></header>
+    {!index || "error" in index ? <>
+      <DataMessage resource={index} />
+      {index && <button type="button" className="btn-link" onClick={retry}>다시 시도</button>}
+    </> : weeks.length ? <ol className="archive-grid">{weeks.map((week) => {
+      const { start, end } = weekRange(week);
+      return <li key={week}><a className="archive-card" href={`#week/${week}`}>
+        <div className="archive-card-head"><time dateTime={week}>{week}</time></div>
+        <h2>{start.replaceAll("-", ".")} – {end.slice(5).replace("-", ".")}</h2>
+        <span className="archive-card-cta">이 호 읽기 →</span>
+      </a></li>;
+    })}</ol> : <p className="muted">아직 발행된 이번 주 호가 없습니다.</p>}
+  </section>;
+}
+
 export function Archive({
   manifest,
   index: editorialIndex,
@@ -211,8 +236,9 @@ export function Archive({
       <header className="edition-cover">
         <div>
           <h1>날짜별 브리핑</h1>
-          <p className="muted cover-sub">날짜를 선택하면 Today와 같은 핵심 카드로 바로 읽을 수 있습니다.</p>
+          <p className="muted cover-sub">날짜를 선택하면 오늘 화면과 같은 핵심 카드로 바로 읽을 수 있습니다.</p>
         </div>
+        <LaneSwitch lane="today" />
       </header>
 
       {years.length > 0 ? (

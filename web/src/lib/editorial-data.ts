@@ -1,6 +1,6 @@
 import { isoDay, techHash } from "./archive.ts";
 import { readPublished } from "./data.ts";
-import type { EditorialArchiveV1, EditorialFeedV1, EditorialManifestV1, EditorialTechV1, Manifest } from "./types.gen.ts";
+import type { EditionWeeklyV1, EditorialArchiveItemV1, EditorialArchiveV1, EditorialFeedV1, EditorialManifestV1, EditorialTechV1, Manifest } from "./types.gen.ts";
 
 const base = import.meta.env?.BASE_URL ?? "/";
 const options = { cache: "no-store", headers: { Accept: "application/json" } } as const;
@@ -64,6 +64,27 @@ export async function loadEditorialFeed(
     throw new Error("Invalid Editorial feed");
   }
   return feed;
+}
+
+/** Published weekly editions, newest first. */
+export function weeklyEditions(manifest?: EditorialManifestV1 | null) {
+  return Object.keys(manifest?.files ?? {}).flatMap((path) => {
+    const match = /^editorial\/weekly\/(\d{4}-W\d{2})\.json$/.exec(path);
+    return match ? [match[1]] : [];
+  }).sort().reverse();
+}
+
+export async function loadEditorialWeekly(manifest: EditorialManifestV1, week: string, signal: AbortSignal) {
+  const edition = await readPublished<EditionWeeklyV1>(manifest.files, `editorial/weekly/${week}.json`, signal);
+  if (edition.schema_version !== "edition-weekly-1.0" || edition.week !== week) throw new Error("Invalid weekly edition");
+  return edition;
+}
+
+/** The technology page for a weekly card: by its card first, then by its repository. */
+export function technologyFor(archive: EditorialArchiveV1, cardId: string, url?: string | null): EditorialArchiveItemV1 | undefined {
+  const repo = /^https:\/\/github\.com\/([^/?#]+\/[^/?#]+)/i.exec(url ?? "")?.[1].toLowerCase();
+  return archive.items.find((item) => item.representative_card_id === cardId)
+    ?? (repo ? archive.items.find((item) => item.technology_id.toLowerCase() === `gh:${repo}`) : undefined);
 }
 
 export async function loadEditorialArchive(manifest: EditorialManifestV1, signal: AbortSignal) {
