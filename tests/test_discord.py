@@ -5,6 +5,8 @@ import subprocess
 import sys
 import urllib.error
 from datetime import date
+from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,6 +14,7 @@ from radar.discord import (
     MAX_EMBED_TOTAL_CHARS,
     _embed_chars,
     build_discord_payload,
+    build_weekly_payload,
     notify_discord,
     send_discord_webhook,
 )
@@ -25,6 +28,8 @@ from radar.models import (
     ResearchCard,
     ResearchSource,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def _make_card(
@@ -317,3 +322,64 @@ def test_notify_discord_cli_dry_run_and_missing_webhook(tmp_path):
         check=True,
     )
     assert "skipped_no_webhook" in skipped.stdout
+
+
+def test_weekly_payload_fits_discord_limits(tmp_path, monkeypatch):
+    long = "긴 문장 " * 400
+    picks = [
+        {
+            "card_id": f"card_{index:016x}",
+            "title": long,
+            "reason": long[:200],
+            "url": "https://example.com/" + "a" * 170,
+            "delta_7d": 12345,
+            "delta_days": 3,
+            "hn_points": 999,
+        }
+        for index in range(5)
+    ]
+    edition = {
+        "schema_version": "edition-weekly-1.0",
+        "week": "2026-W50",
+        "range_start": "2026-12-07",
+        "range_end": "2026-12-13",
+        "generated_at": "2026-12-14T00:00:00Z",
+        "rising": picks,
+        "discussed": picks,
+        "digest": [
+            {"product": f"owner/{index}" + "p" * 150, "card_ids": ["card_1"]}
+            for index in range(30)
+        ],
+        "fallback": True,
+    }
+    (tmp_path / "editorial/weekly").mkdir(parents=True)
+    (tmp_path / "editorial/weekly/2026-W50.json").write_text(json.dumps(edition))
+    (tmp_path / "editorial/manifest.json").write_text("{}")
+    (tmp_path / "manifest.json").write_text(
+        Manifest.model_validate_json(
+            (ROOT / "data/manifest.json").read_bytes()
+        ).model_dump_json()
+    )
+    checked = SimpleNamespace(files={"editorial/weekly/2026-W50.json": ""})
+    monkeypatch.setattr("radar.discord.check_editorial", lambda *_: checked)
+
+    payload = build_weekly_payload(tmp_path, "2026-W50", page_url="https://x.test")
+
+    embeds = payload["embeds"]
+    assert embeds[0]["title"] == "이번 주 AI Radar · 12/07–12/13"
+    assert [embed["title"] for embed in embeds[1:]] == [
+        "급상승 도구",
+        "반응 큰 글",
+        "제품별 변경",
+    ]
+    assert len(embeds) <= 10
+    assert sum(map(_embed_chars, embeds)) <= MAX_EMBED_TOTAL_CHARS
+    assert "별 +12,345 (3일)" in embeds[1]["fields"][0]["value"]
+    assert embeds[3]["description"].endswith("외 20개 제품")
+    for embed in embeds:
+        assert len(embed.get("description", "")) <= 4096
+        for field in embed.get("fields", []):
+            assert len(field["name"]) <= 256 and len(field["value"]) <= 1024
+
+    checked.files = {}
+    assert build_weekly_payload(tmp_path, "2026-W50") is None

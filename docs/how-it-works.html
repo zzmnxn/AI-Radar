@@ -324,8 +324,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">GPT·Claude 예약 리서치와 GitHub 발견 코드가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-12-16</span>
-    <span>마지막 반영: 이번 주 호 발행과 Today 레인 필터를 켬(lanes.enabled)</span>
+    <span>최종 갱신 2026-12-17</span>
+    <span>마지막 반영: 이번 주 호가 새로 발행되면 Discord로 요약을 보냄</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -355,8 +355,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <div class="job"><h4>pipeline <span class="chip">contents: write</span></h4>
         <ol><li><code>radar run</code> <span class="cond">실패해도 계속</span></li><li><code>radar run --publish-agent-feed</code> <span class="cond">Editorial · 실패해도 계속</span></li><li><code>radar validate-data</code></li><li>커밋·푸시 <span class="cond">검증 통과 + data/ 변경 시</span></li><li>로그 artifact 30일</li></ol></div>
       <div class="job"><h4>deploy <span class="chip">pages: write</span></h4>
-        <ol><li>그 HEAD checkout</li><li>다시 검증</li><li>웹 빌드</li><li>Pages 배포 <span class="cond">실패하면 30초 뒤 한 번 더</span></li><li><code>radar notify-discord</code> <span class="cond">새 커밋 또는 <code>deploy_only</code> 시 · 실패해도 계속</span></li></ol>
-        <p class="cond">검증 통과면 커밋이 없어도 배포 → 전날 배포 실패를 자동 복구. 수동 복구는 실패한 job 재실행 대신 <code>deploy_only</code>로 새 실행(재실행하면 같은 run에 artifact가 중복돼 실패). 배포가 끝나고 새 커밋이 있었거나 <code>deploy_only</code>일 때만 <code>DISCORD_WEBHOOK_URL</code>로 당일 카드뉴스(최대 5장)와 배포 링크를 보낸다(편집 피드가 없으면 Research 상위 5장으로 대체, 시크릿 미설정 시 건너뜀).</p></div>
+        <ol><li>그 HEAD checkout</li><li>다시 검증</li><li>웹 빌드</li><li>Pages 배포 <span class="cond">실패하면 30초 뒤 한 번 더</span></li><li><code>radar notify-discord</code> <span class="cond">새 커밋 또는 <code>deploy_only</code> 시 · 실패해도 계속</span></li><li><code>radar notify-discord --week</code> <span class="cond">이번 주 호를 새로 발행해 커밋한 실행만 · 실패해도 계속</span></li></ol>
+        <p class="cond">검증 통과면 커밋이 없어도 배포 → 전날 배포 실패를 자동 복구. 수동 복구는 실패한 job 재실행 대신 <code>deploy_only</code>로 새 실행(재실행하면 같은 run에 artifact가 중복돼 실패). 배포가 끝나고 새 커밋이 있었거나 <code>deploy_only</code>일 때만 <code>DISCORD_WEBHOOK_URL</code>로 당일 카드뉴스(최대 5장)와 배포 링크를 보낸다(편집 피드가 없으면 Research 상위 5장으로 대체, 시크릿 미설정 시 건너뜀). 같은 실행에서 이번 주 호만 새로 생기고 오늘 브리핑이 새로 발행되지 않았다면(<code>ok</code>가 아니면) 당일 카드뉴스는 보내지 않는다.</p></div>
       <div class="job"><h4>report</h4>
         <ol><li>data · commit · deploy 결과를 따로 표로</li><li>하나라도 실패면 exit 1 → 알림</li></ol></div>
     </div>
@@ -612,8 +612,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   </article>
   <article class="module" id="weekly-edition">
     <h3>이번 주 호</h3>
-    <p class="files"><code>radar/editorial/weekly.py</code> · <code>radar/editorial/models.py</code> · <code>prompts/editorial/chief-weekly.md</code> · <code>schemas/edition-weekly.schema.json</code> · <code>radar/__main__.py</code> · <code>.github/workflows/daily.yml</code></p>
+    <p class="files"><code>radar/editorial/weekly.py</code> · <code>radar/discord.py</code> · <code>radar/editorial/models.py</code> · <code>prompts/editorial/chief-weekly.md</code> · <code>schemas/edition-weekly.schema.json</code> · <code>radar/__main__.py</code> · <code>.github/workflows/daily.yml</code></p>
     <p>워크플로의 "Publish lane editions" 단계가 매일 <code>python -m radar run --publish-lanes</code>를 실행한다. 그날 Research 결과와 관계없이 돌고, 실패해도 다음 단계로 넘어간다. <code>lanes.enabled</code>가 false면 아무것도 하지 않는다. 켜져 있으면 직전 ISO 주(월~일)의 호 <code>editorial/weekly/YYYY-Www.json</code>이 매니페스트에 없을 때만 만들어, 월요일을 놓쳐도 그 주 일요일까지 다시 시도한다. 별도 Editorial 트랜잭션에서 이전 매니페스트의 파일을 모두 이어 받고 이번 주 파일과 노출 장부만 바꾼다. 실패하면 단계 작업본을 버리므로 오늘 호는 그대로다.</p>
+    <p>발행 결과가 <code>ok</code>나 <code>fallback</code>이면 주 번호를 단계 출력으로 넘기고, 커밋과 배포가 끝난 뒤 <code>radar notify-discord --week</code>가 Discord에 한 번 알린다(<code>exists</code>·<code>disabled</code>면 보내지 않는다). 제목은 "이번 주 AI Radar · MM/DD–MM/DD"이고 급상승 도구 최대 5개(별 증가, 이유), 반응 큰 글 최대 5개, 제품별 변경 최대 10줄, <code>#week/YYYY-Www</code> 링크를 담는다. 전체가 5,800자를 넘으면 이유 문장을 200→140→90→60자로 줄이고, 200자를 넘는 링크는 뺀다. 편집본 검증에 실패하면 보내지 않는다. 배포나 전송이 실패한 주는 자동으로 다시 보내지 않는다.</p>
     <p>수동 실행의 <code>weekly_trial</code> 입력을 켜면 <code>weekly-trial</code> 작업만 돈다. 러너 안에서만 <code>lanes.enabled</code>를 켜고 편집장까지 호출해 호를 만든 뒤 <code>weekly-trial</code> 첨부 파일로 7일 보관한다. 커밋·배포·알림은 하지 않으며, 이때 쓴 호출은 예산 장부에 남지 않는다.</p>
     <p>후보는 그 주 브리핑의 <code>lane=weekly</code> 카드다. 수정·기타 변경뿐인 카드(<code>digest_only</code>)는 GitHub 저장소(없으면 제목) 기준으로 제품별 변경 묶음이 된다. 나머지는 편집 시점의 별 스냅샷(<code>state/stars/</code>)으로 7일 증가량을 다시 계산해 100 이상이면 급상승 후보(최대 40)가 되고, Hacker News 점수가 100점 이상이면 반응 큰 글 후보(최대 20)가 된다. 급상승에 실린 항목은 반응 큰 글에 다시 싣지 않는다. 30일 노출 장부에 같은 revision 기록이 있으면 빼되, 7일 증가량 1,000 이상이나 HN 200점 이상이면 <code>reappear</code>로 다시 후보가 된다.</p>
     <p>이번 주 편집장(Editorial 주간 상한 3회)이 급상승 최대 5개, 반응 큰 글 최대 5개, 제품별 한 줄 요약을 고른다. 입력이 12,000토큰을 넘으면 반응 큰 글, 급상승 순으로 약한 후보부터 뺀다. 설치 명령(<code>try_command</code>)은 카드 근거 문장에 그대로 있을 때만 남긴다. 호출이 실패하거나 <code>--no-llm</code>이면 의심 지표가 붙은 저장소를 뺀 증가량 순, HN 점수 순, 요약 없는 묶음으로 발행하고 <code>fallback</code>과 실패 이유를 기록한다. 실린 항목은 노출 장부에 <code>weekly</code> 레인으로 남는다.</p>
@@ -655,7 +656,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>게재 기준</td><td><code>config/pipeline.yaml</code> <code>research:</code> · <code>prompts/research/</code></td><td>star 100, HN 50점, 공식 사이트·GitHub 소유자·신뢰 필자 목록, 개인 게시 사이트·재탕 사이트 목록</td></tr>
       <tr><td>헤드라인 길이·문체</td><td><code>prompts/headline.md</code>, <code>radar/llm.py Headline</code></td><td>30자</td></tr>
       <tr><td>레이더 링 경계</td><td><code>web/src/lib/radar.ts MUST_KNOW / GOOD_TO_KNOW</code></td><td>85 / 70</td></tr>
-      <tr><td>Discord 카드뉴스 알림</td><td><code>DISCORD_WEBHOOK_URL</code> 시크릿, <code>radar/discord.py</code>, <code>daily.yml</code></td><td>Today 최대 5건 + 배포 링크, 미설정 시 건너뜀. 수동 실행은 <code>notify</code> 입력(기본 켬)을 끄면 보내지 않고, 예약 실행은 항상 보낸다</td></tr>
+      <tr><td>Discord 카드뉴스 알림</td><td><code>DISCORD_WEBHOOK_URL</code> 시크릿, <code>radar/discord.py</code>, <code>daily.yml</code></td><td>Today 최대 5건 + 배포 링크, 주간 호는 급상승·반응 각 최대 5건 + 제품 최대 10줄, 미설정 시 건너뜀. 수동 실행은 <code>notify</code> 입력(기본 켬)을 끄면 보내지 않고, 예약 실행은 항상 보낸다</td></tr>
     </tbody>
   </table></div>
 </section>
