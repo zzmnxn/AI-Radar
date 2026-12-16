@@ -159,9 +159,10 @@ def test_weekly_items_carry_display_fields(tmp_path, monkeypatch, stars):
     source = card("a", repo="org/a")
     long_text = source.what[0].model_copy(update={"text": "Map<K, V> " * 60})
     source = source.model_copy(update={"what": [long_text]})
-    _, _, _, rising, _, digest = collect(
+    _, _, _, rising, _, changed = collect(
         tmp_path, monkeypatch, [source, card("b", repo="org/b", digest=True)]
     )
+    digest = weekly._group(changed)
     pick = rising[0]["pick"]
     assert (pick.title, pick.what) == (source.title_ko, source.what[0].text)
     assert str(pick.url) == "https://github.com/org/a"
@@ -202,15 +203,84 @@ def test_exposed_items_need_a_loud_signal_to_reappear(tmp_path, monkeypatch, sta
 
 
 def test_digest_groups_fix_only_releases_by_product(tmp_path, monkeypatch):
-    _, _, _, rising, _, digest = collect(
+    _, _, _, rising, _, changed = collect(
         tmp_path,
         monkeypatch,
         [card("a", repo="org/a", digest=True), card("b", repo="org/a", digest=True)],
     )
     assert rising == []
-    assert [(group.product, group.card_ids) for group in digest] == [
+    assert [(group.product, group.card_ids) for group in weekly._group(changed)] == [
         ("org/a", ["card_a", "card_b"])
     ]
+
+
+def release(key, *urls, lane="daily", changes=(), tags=("Tool",)):
+    base = card(key)
+    source = base.sources[0]
+    return base.model_copy(
+        update={
+            "lane": lane,
+            "tags": list(tags),
+            "sources": [source.model_copy(update={"url": url}) for url in urls],
+            "changes": [
+                ReleaseChange(
+                    text=text, kind="new_feature", claim_ids=[base.claims[0].claim_id]
+                )
+                for text in changes
+            ],
+        }
+    )
+
+
+def test_digest_collects_changes_from_every_lane(tmp_path, monkeypatch):
+    cards = [
+        release(
+            "a",
+            "https://learn.chatgpt.com/docs/changelog",
+            "https://github.com/openai/codex/releases/tag/v1",
+            changes=["기능 추가"],
+            tags=["Codex"],
+        ),
+        # No change list, but a changelog link; the tag names the same tool.
+        release("b", "https://example.com/changelog", tags=["Codex CLI"]),
+        release(
+            "c", "https://github.com/org/new-tool", lane="weekly", changes=["공개"]
+        ),
+        release("d", "https://example.com/post"),
+    ]
+    changed = collect(tmp_path, monkeypatch, cards)[5]
+    [group] = weekly._group(changed)
+    assert (group.product, group.card_ids) == ("openai/codex", ["card_a", "card_b"])
+    assert group.changes == ["기능 추가", cards[1].what[0].text.strip()[:200]]
+    assert weekly._group(changed, without={"event_a"})[0].card_ids == ["card_b"]
+
+
+def test_digest_keeps_the_busiest_products(tmp_path, monkeypatch):
+    cards = [
+        release(f"{n:02}", f"https://github.com/org/t{n:02}/releases", changes=["하나"])
+        for n in range(101)
+    ]
+    cards.append(
+        release("big", "https://github.com/org/z/releases", changes=["하나", "둘"])
+    )
+    groups = weekly._group(collect(tmp_path, monkeypatch, cards)[5])
+    assert len(groups) == 100 and groups[0].product == "org/z"
+
+
+def test_a_later_link_needs_a_matching_tag():
+    mixed = release(
+        "a",
+        "https://vercel.com/changelog/sdk",
+        "https://github.com/anthropics/claude-code/releases/tag/v1",
+        tags=["CVE-2026-1", "Vercel"],
+    )
+    assert weekly._product(mixed) == ("Vercel", False)
+
+
+def test_fit_trims_digest_detail_before_candidates():
+    payload = {"rising": [1], "discussed": [2], "digest": [{"changes": ["긴 글"]}]}
+    weekly._fit(payload, "", lambda _, p: 2 if p["digest"][0]["changes"] else 1, 1)
+    assert payload == {"rising": [1], "discussed": [2], "digest": [{"changes": []}]}
 
 
 def test_try_command_requires_quote(tmp_path, monkeypatch, stars):

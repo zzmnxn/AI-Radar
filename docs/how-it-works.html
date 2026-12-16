@@ -324,8 +324,8 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p class="lede">GPT·Claude 예약 리서치와 GitHub 발견 코드가 모으고 → 사건으로 묶고 → 원문으로 다시 확인하고 → 원문 인용으로 확인된 것만 보여준다.</p>
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
-    <span>최종 갱신 2026-12-16</span>
-    <span>마지막 반영: 이번 주 호 발행과 Today 레인 필터를 켬(lanes.enabled)</span>
+    <span>최종 갱신 2026-12-17</span>
+    <span>마지막 반영: 이번 주 "제품별 변경"이 모든 레인의 한 주 변경을 도구별로 묶음</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -615,8 +615,9 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <p class="files"><code>radar/editorial/weekly.py</code> · <code>radar/editorial/models.py</code> · <code>prompts/editorial/chief-weekly.md</code> · <code>schemas/edition-weekly.schema.json</code> · <code>radar/__main__.py</code> · <code>.github/workflows/daily.yml</code></p>
     <p>워크플로의 "Publish lane editions" 단계가 매일 <code>python -m radar run --publish-lanes</code>를 실행한다. 그날 Research 결과와 관계없이 돌고, 실패해도 다음 단계로 넘어간다. <code>lanes.enabled</code>가 false면 아무것도 하지 않는다. 켜져 있으면 직전 ISO 주(월~일)의 호 <code>editorial/weekly/YYYY-Www.json</code>이 매니페스트에 없을 때만 만들어, 월요일을 놓쳐도 그 주 일요일까지 다시 시도한다. 별도 Editorial 트랜잭션에서 이전 매니페스트의 파일을 모두 이어 받고 이번 주 파일과 노출 장부만 바꾼다. 실패하면 단계 작업본을 버리므로 오늘 호는 그대로다.</p>
     <p>수동 실행의 <code>weekly_trial</code> 입력을 켜면 <code>weekly-trial</code> 작업만 돈다. 러너 안에서만 <code>lanes.enabled</code>를 켜고 편집장까지 호출해 호를 만든 뒤 <code>weekly-trial</code> 첨부 파일로 7일 보관한다. 커밋·배포·알림은 하지 않으며, 이때 쓴 호출은 예산 장부에 남지 않는다.</p>
-    <p>후보는 그 주 브리핑의 <code>lane=weekly</code> 카드다. 수정·기타 변경뿐인 카드(<code>digest_only</code>)는 GitHub 저장소(없으면 제목) 기준으로 제품별 변경 묶음이 된다. 나머지는 편집 시점의 별 스냅샷(<code>state/stars/</code>)으로 7일 증가량을 다시 계산해 100 이상이면 급상승 후보(최대 40)가 되고, Hacker News 점수가 100점 이상이면 반응 큰 글 후보(최대 20)가 된다. 급상승에 실린 항목은 반응 큰 글에 다시 싣지 않는다. 30일 노출 장부에 같은 revision 기록이 있으면 빼되, 7일 증가량 1,000 이상이나 HN 200점 이상이면 <code>reappear</code>로 다시 후보가 된다.</p>
-    <p>이번 주 편집장(Editorial 주간 상한 3회)이 급상승 최대 5개, 반응 큰 글 최대 5개, 제품별 한 줄 요약을 고른다. 입력이 12,000토큰을 넘으면 반응 큰 글, 급상승 순으로 약한 후보부터 뺀다. 설치 명령(<code>try_command</code>)은 카드 근거 문장에 그대로 있을 때만 남긴다. 호출이 실패하거나 <code>--no-llm</code>이면 의심 지표가 붙은 저장소를 뺀 증가량 순, HN 점수 순, 요약 없는 묶음으로 발행하고 <code>fallback</code>과 실패 이유를 기록한다. 실린 항목은 노출 장부에 <code>weekly</code> 레인으로 남는다.</p>
+    <p>제품별 변경은 레인과 상관없이 그 주 브리핑의 모든 변경 카드를 모은다. <code>digest_only</code> 카드, <code>changes</code>가 있는 카드, 릴리스·변경 기록·보안 권고 주소를 단 카드가 대상이고, 저장소 첫 화면 주소만 단 카드(새 도구 소개)는 뺀다. 도구 이름은 첫 릴리스 주소의 GitHub 저장소, 없으면 첫 태그(<code>CVE-</code> 제외), 태그도 없으면 원문 도메인이다. 태그 이름이 저장소 이름과 같으면(끝의 <code>cli</code>는 무시) 그 저장소 묶음에 합친다. 변경 문구는 <code>changes</code>를 쓰고, 없으면 첫 설명 문장을 쓴다. 화면 계약에 맞지 않는 문장은 그 줄만 뺀다. 급상승이나 반응 큰 글에 실린 사건은 묶음에서 빼고, 묶음은 변경 줄이 많은 순으로 최대 100개다.</p>
+    <p>급상승과 반응 큰 글 후보는 그 주 브리핑의 <code>lane=weekly</code> 카드 중 <code>digest_only</code>가 아닌 것이다. 이 카드들은 편집 시점의 별 스냅샷(<code>state/stars/</code>)으로 7일 증가량을 다시 계산해 100 이상이면 급상승 후보(최대 40)가 되고, Hacker News 점수가 100점 이상이면 반응 큰 글 후보(최대 20)가 된다. 급상승에 실린 항목은 반응 큰 글에 다시 싣지 않는다. 30일 노출 장부에 같은 revision 기록이 있으면 빼되, 7일 증가량 1,000 이상이나 HN 200점 이상이면 <code>reappear</code>로 다시 후보가 된다.</p>
+    <p>이번 주 편집장(Editorial 주간 상한 3회)이 급상승 최대 5개, 반응 큰 글 최대 5개, 제품별 한 줄 요약을 고른다. 요약은 변경이 많은 12개 묶음만 받으며, 묶음마다 변경 문구 3줄(각 120자)까지 입력한다. 입력이 12,000토큰을 넘으면 뒤 묶음의 변경 문구부터 빼고, 그다음 반응 큰 글, 급상승 순으로 약한 후보를 뺀다. 설치 명령(<code>try_command</code>)은 카드 근거 문장에 그대로 있을 때만 남긴다. 호출이 실패하거나 <code>--no-llm</code>이면 의심 지표가 붙은 저장소를 뺀 증가량 순, HN 점수 순, 요약 없는 묶음으로 발행하고 <code>fallback</code>과 실패 이유를 기록한다. 실린 항목은 노출 장부에 <code>weekly</code> 레인으로 남는다.</p>
     <p>화면이 그 주 브리핑을 다시 읽지 않도록 고른 항목마다 카드 제목·첫 설명 문장·원문 주소를 함께 기록하고, 증가량을 실제로 잰 일수(<code>delta_days</code>, 최대 7)와 일별 별 수(<code>star_history</code>, 최대 8개)를 남긴다. 제품별 묶음에는 카드마다 첫 원문 주소(<code>urls</code>)를 남긴다.</p>
   </article>
 </section>
@@ -645,6 +646,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
       <tr><td>역할별 모델과 단가</td><td><code>config/pipeline.yaml · models, prices</code></td><td>역할 설정이 비어 있으면 RADAR_MODEL을 쓴다. 기본 모델은 환경 변수 단가를 쓸 수 있다. 다른 모델에는 100만 토큰당 입력·출력 단가가 필요하며, 단가 누락 시 호출을 막는다.</td></tr>
       <tr><td>Editorial 호출 상한</td><td><code>config/pipeline.yaml · editorial_caps</code></td><td>KST 하루 7회, ISO 주 3회, 달 2회. Research와 일일 총비용·총호출 한도 공유.</td></tr>
       <tr><td>이번 주 후보 하한</td><td><code>radar/editorial/weekly.py</code> <code>MIN_RISING_STARS</code>, <code>MIN_DISCUSSED_HN</code></td><td>별 증가 100, Hacker News 100점</td></tr>
+      <tr><td>이번 주 제품별 변경 크기</td><td><code>radar/editorial/weekly.py</code> <code>MAX_DIGEST_GROUPS</code>, <code>MAX_DIGEST_SUMMARIES</code>, <code>CHIEF_CHANGES</code></td><td>묶음 100개, AI 요약 12개, 요약 입력 3줄</td></tr>
       <tr><td>예약 시각</td><td><code>daily.yml cron</code></td><td>20:07, 21:37 UTC (KST 05:07, 06:37)</td></tr>
       <tr><td>예약 발행 허용 시각</td><td><code>daily.yml gate</code></td><td>KST 05:00부터. 예약 실행에만 적용</td></tr>
       <tr><td>화면 마감</td><td>manifest <code>deadline_kst</code></td><td>07:00</td></tr>

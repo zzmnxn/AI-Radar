@@ -153,7 +153,7 @@ export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; ar
     <section className="week-section">
       {heading(sections[2])}
       {edition.digest.length ? edition.digest.map((group) => <ProductDigest key={group.product} group={group} />)
-        : <p>이번 주는 묶어서 보여줄 작은 수정이 없습니다.</p>}
+        : <p>이번 주는 모은 제품 변경이 없습니다.</p>}
     </section>
   </>;
 }
