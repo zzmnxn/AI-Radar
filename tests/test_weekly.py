@@ -90,6 +90,7 @@ def test_weekly_uses_current_snapshot_delta(tmp_path, monkeypatch, stars):
 
 
 def test_star_history_matches_delta_and_days(tmp_path, monkeypatch, stars):
+    monkeypatch.setattr(weekly, "MIN_RISING_STARS", 0)
     stars("2026-12-06", {"org/a": 100})
     stars("2026-12-07", {"org/b": 5})
     stars("2026-12-08", {"org/a": 250})
@@ -104,11 +105,55 @@ def test_star_history_matches_delta_and_days(tmp_path, monkeypatch, stars):
     assert picks["card_a"].star_history == [100, 250, 400]
     assert (picks["card_a"].delta_7d, picks["card_a"].delta_days) == (300, 3)
     assert (picks["card_b"].star_history, picks["card_b"].delta_days) == ([5, 9], 2)
-    # One measurement is not a trend.
-    assert (picks["card_c"].delta_7d, picks["card_c"].delta_days) == (None, None)
+    assert "card_c" not in picks  # One measurement is not a trend.
+
+
+def test_weak_signals_are_not_candidates(tmp_path, monkeypatch, stars):
+    stars("2026-12-02", {"org/a": 19072, "org/b": 100})
+    stars("2026-12-09", {"org/a": 19171, "org/b": 200})
+    points = {"https://github.com/org/a": 99, "https://github.com/org/b": 100}
+    lookup = SimpleNamespace(reaction=lambda url: {"hn_points": points[str(url)]})
+    _, _, _, rising, discussed, _ = collect(
+        tmp_path,
+        monkeypatch,
+        [card("a", repo="org/a"), card("b", repo="org/b")],
+        lookup=lookup,
+    )
+    assert [row["card"].card_id for row in rising] == ["card_b"]
+    assert [row["card"].card_id for row in discussed] == ["card_b"]
+
+
+def test_an_item_appears_in_one_section_only(tmp_path, monkeypatch, stars):
+    stars("2026-12-02", {"org/a": 100, "org/b": 100})
+    stars("2026-12-09", {"org/a": 900, "org/b": 101})
+    lookup = SimpleNamespace(reaction=lambda url: {"hn_points": 300})
+    result = collect(
+        tmp_path,
+        monkeypatch,
+        [card("a", repo="org/a"), card("b", repo="org/b")],
+        lookup=lookup,
+    )
+
+    def call_agent(*_, **__):
+        return weekly.ChiefWeekly(
+            rising=[{"card_id": "card_a", "reason": "좋다"}],
+            discussed=[
+                {"card_id": "card_a", "reason": "좋다"},
+                {"card_id": "card_b", "reason": "좋다"},
+            ],
+            digest=[],
+        )
+
+    chosen = weekly.edit(
+        None, *result[3:], call_agent=call_agent, count=lambda *_: 1, limit=10
+    )
+    for rising, discussed, _ in (chosen, weekly.fallback(*result[3:])):
+        assert [pick.card_id for pick in rising] == ["card_a"]
+        assert [pick.card_id for pick in discussed] == ["card_b"]
 
 
 def test_weekly_items_carry_display_fields(tmp_path, monkeypatch, stars):
+    stars("2026-12-08", {"org/a": 100})
     stars("2026-12-09", {"org/a": 400})
     source = card("a", repo="org/a")
     long_text = source.what[0].model_copy(update={"text": "Map<K, V> " * 60})

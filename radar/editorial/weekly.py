@@ -33,6 +33,8 @@ from .models import (
 
 RISING_CANDIDATES = 40
 DISCUSSED_CANDIDATES = 20
+MIN_RISING_STARS = 100
+MIN_DISCUSSED_HN = 100
 REAPPEAR_STARS = 1000
 REAPPEAR_HN = 200
 PROMPT = Path(__file__).resolve().parents[2] / "prompts/editorial/chief-weekly.md"
@@ -165,9 +167,9 @@ def collect(data, research, day, *, lookup=None, ledger=None):
                     hn_points=hn if isinstance(hn, int) and hn >= 0 else None,
                 ),
             }
-            if stars is not None:
+            if delta is not None and delta >= MIN_RISING_STARS:
                 rising.append(row)
-            if row["pick"].hn_points:
+            if (row["pick"].hn_points or 0) >= MIN_DISCUSSED_HN:
                 discussed.append(row)
     rising.sort(key=lambda row: (-(row["pick"].delta_7d or 0), row["card"].card_id))
     discussed.sort(key=lambda row: (-row["pick"].hn_points, row["card"].card_id))
@@ -187,11 +189,14 @@ def collect(data, research, day, *, lookup=None, ledger=None):
 
 def fallback(rising, discussed, digest):
     """Signal order without a model: suspect repositories never rise."""
-    return (
-        [row["pick"] for row in rising if not row["pick"].suspect][:5],
-        [row["pick"] for row in discussed][:5],
-        digest,
-    )
+    picked = [row["pick"] for row in rising if not row["pick"].suspect][:5]
+    return picked, _unseen([row["pick"] for row in discussed], picked)[:5], digest
+
+
+def _unseen(discussed, rising):
+    """An item featured as rising is not repeated as discussed."""
+    shown = {pick.card_id for pick in rising}
+    return [pick for pick in discussed if pick.card_id not in shown]
 
 
 def _quoted(command, card):
@@ -240,16 +245,18 @@ def edit(evaluator, rising, discussed, digest, *, call_agent, count, limit):
     )
     if answer is None:
         raise ValueError(evaluator.last_failure or "api_error")
-    by_id = {
-        row["card"].card_id: row
-        for row in (*rising, *discussed)
-        if row["card"].card_id
-        in {item["card_id"] for item in (*payload["rising"], *payload["discussed"])}
+    by_section = {
+        name: {
+            row["card"].card_id: row
+            for row in rows
+            if row["card"].card_id in {item["card_id"] for item in payload[name]}
+        }
+        for name, rows in (("rising", rising), ("discussed", discussed))
     }
     picked_rising = []
     for entry in answer.rising:
-        row = by_id.get(entry.card_id)
-        if row is None or row["pick"].stars is None:
+        row = by_section["rising"].get(entry.card_id)
+        if row is None:
             continue
         command = entry.try_command
         if command and not _quoted(command, row["card"]):
@@ -260,16 +267,19 @@ def edit(evaluator, rising, discussed, digest, *, call_agent, count, limit):
             )
         )
     picked_discussed = [
-        by_id[entry.card_id]["pick"].model_copy(update={"reason": entry.reason})
+        by_section["discussed"][entry.card_id]["pick"].model_copy(
+            update={"reason": entry.reason}
+        )
         for entry in answer.discussed
-        if entry.card_id in by_id and by_id[entry.card_id]["pick"].hn_points
+        if entry.card_id in by_section["discussed"]
     ]
     summaries = {entry.product: entry.summary for entry in answer.digest}
     groups = [
         group.model_copy(update={"summary": summaries.get(group.product)})
         for group in digest
     ]
-    return picked_rising[:5], picked_discussed[:5], groups
+    picked_rising = picked_rising[:5]
+    return picked_rising, _unseen(picked_discussed, picked_rising)[:5], groups
 
 
 REASONS = {
