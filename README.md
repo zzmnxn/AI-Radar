@@ -187,7 +187,64 @@ flowchart TD
 
 ## 에이전트 구조
 
-소식을 찾는 **발견 에이전트**는 저장소 밖의 예약 실행이고, 읽은 것을 확인하고 편집하는 **모델 역할**은 파이프라인 안에 있습니다.
+이 저장소에서 모델을 부르는 방식은 세 가지입니다.
+
+| 구분 | 무엇 | 어디서 |
+|---|---|---|
+| **편집 에이전트** | OpenAI Agents SDK로 만든 에이전트 3개: 편집장(Curator), Editor, 주간 편집장 | [radar/editorial/sdk.py](radar/editorial/sdk.py) |
+| 모델 호출 | 사건 묶기·개념 추출·의미 판정·카드 합성·헤드라인. SDK 없이 Responses API를 직접 부릅니다 | [radar/llm.py](radar/llm.py) |
+| 발견 에이전트 | 소식을 찾아 DB에 적는 예약 실행(저장소 밖) | [prompts/research/](prompts/research/) |
+
+### 편집 에이전트 (OpenAI Agents SDK)
+
+확인이 끝난 카드 중에서 무엇을 어떻게 보여줄지 정하는 단계입니다. `openai-agents==0.26.2`를 `editorial` extra로 설치하고([pyproject.toml](pyproject.toml)), 버전이 다르면 실행하지 않습니다.
+
+| 에이전트 | 입력 | 출력(스키마) | 부르는 곳 | 프롬프트 |
+|---|---|---|---|---|
+| 편집장 (Curator) | 오늘 후보 카드 | 등급·순위·선정 이유·조치 필요 (`ChiefDaily`) | [curate.py](radar/editorial/curate.py) | [curator.md](prompts/editorial/curator.md) |
+| Editor | 고른 카드와 같은 기술의 관련 카드(최대 4장)의 확인된 주장 | 스토리 본문 (`EditorStories`) | [curate.py](radar/editorial/curate.py) | [editor.md](prompts/editorial/editor.md) |
+| 주간 편집장 | 지난주 급상승·반응 큰 글·제품별 변경 후보 | 고른 항목·이유·제품별 요약 (`ChiefWeekly`) | [weekly.py](radar/editorial/weekly.py) | [chief-weekly.md](prompts/editorial/chief-weekly.md) |
+
+세 에이전트 모두 `call_agent()` 하나를 거치며, 다음처럼 좁게 묶여 있습니다.
+
+- **한 번에 한 턴, 도구 없음**: `Agent`에 지시문과 출력 스키마만 주고 `Runner.run(max_turns=1)`로 한 번 답을 받습니다. 에이전트가 웹을 열거나 다른 도구를 부르지 않습니다.
+- **구조화 출력**: Pydantic 모델을 Structured Outputs 스키마로 보내고, 돌아온 답을 같은 모델로 다시 검증합니다.
+- **기록 남기지 않음**: `store=False`, 트레이싱 끔, 자동 재시도 없음(`max_retries=0`), 시간 제한 60초.
+- **입력 상한**: 입력이 1만 2천 토큰을 넘으면 부르지 않습니다. 그 전에 약한 후보부터 덜어내 맞춥니다(주간 호는 제품별 변경 상세 → 반응 큰 글 → 급상승 순).
+- **예산 예약**: 부르기 전에 하루 예산·호출 수와 `editorial_caps`(하루 7회, 주간 3회)에서 몫을 먼저 잡고, 끝나면 실제 사용량으로 정산합니다.
+- **실패 분류**: 거절·시간 초과·속도 제한·스키마 오류·API 오류로 나눠 기록하고, 원문이나 응답 본문은 실행 기록에 넣지 않습니다.
+
+에이전트의 답은 그대로 발행되지 않습니다. 코드가 다시 확인합니다.
+
+- 스토리가 인용한 주장 ID가 원래 카드에서 **확인된(supported) 주장**인지, 카드 ID가 넘겨준 범위 안에 있는지 봅니다.
+- 비교 스토리는 이전 카드와 새 카드의 짝이 맞는지 봅니다.
+- 주간 호의 "써 보기" 명령은 카드 주장에 실제로 있는 문구일 때만 남깁니다.
+- 걸린 스토리는 빼고 다음 후보로 한 번 채웁니다. 편집장이 실패하면 점수 순 자동 편집본을 유지합니다.
+- 진행 상황을 체크포인트로 저장해, 다시 실행하면 이미 받은 답은 재사용합니다.
+
+```mermaid
+sequenceDiagram
+    participant W as daily.yml
+    participant C as curate.py
+    participant S as sdk.call_agent
+    participant M as OpenAI 모델
+    W->>C: run --publish-agent-feed
+    C->>S: Curator(오늘 후보)
+    S->>S: 입력 상한·예산 예약
+    S->>M: Runner.run (1턴, 도구 없음)
+    M-->>S: ChiefDaily JSON
+    S-->>C: 스키마 검증된 답
+    loop 상위 후보마다
+        C->>S: Editor(카드 + 확인된 주장)
+        S->>M: Runner.run
+        M-->>S: EditorStories JSON
+        S-->>C: 답
+        C->>C: 주장 ID·카드 ID 다시 확인
+    end
+    C->>W: 편집본 발행 (실패 시 자동 편집본 유지)
+```
+
+로컬에서는 공개 데이터를 건드리지 않고 시험할 수 있습니다: `python -m radar run --editorial-shadow`는 `out/editorial-shadow/`에만 결과를 씁니다.
 
 ### 발견 에이전트
 
