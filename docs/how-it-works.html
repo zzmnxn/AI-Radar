@@ -325,7 +325,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
   <p>매일 발행은 <code>python -m radar run</code> 한 번이다. 외부 에이전트가 밤사이 적어 둔 발견을 읽어 v2 브리핑을 만들고, 편집본(Editorial)을 더해 Pages에 배포한다.</p>
   <div class="meta">
     <span>최종 갱신 2026-12-17</span>
-    <span>마지막 반영: 이번 주 호에 예전에 소개한 도구가 다시 빠르게 오르면 보여주는 "다시 뜨는 도구" 구역 추가</span>
+    <span>마지막 반영: 사건 묶기 모델의 출력 상한 표기를 코드 값(4000토큰)으로 정정</span>
     <span>모델 <code>gpt-5.4-mini</code></span>
     <span>예산 $1.00/일 · 250회 (Editorial 하루 7회 포함)</span>
   </div>
@@ -537,7 +537,7 @@ footer { margin-top: 64px; font-size: 12.5px; color: var(--muted); border-top: 1
     <h3>사건 묶기</h3>
     <p class="files"><code>radar/research_events.py</code> · <code>prompts/cluster.md</code> · <code>radar/llm.py</code> (<code>cluster</code>)</p>
     <p>먼저 GitHub 저장소와 릴리스 태그, 정규화한 문서 URL(또는 arXiv ID), GitHub 저장소 루트 키로 발견을 선합친다. <code>/releases</code> 목록과 <code>CHANGELOG.md</code>는 여러 버전의 내용을 담으므로 선합치기 키로 쓰지 않는다.</p>
-    <p>모델 호출 1회(출력 상한 5000토큰, 입력 상한 6만 토큰)에 선합친 묶음별 발견 요약과 최근 발행 사건을 넘긴다. 서로 다른 릴리스 태그·arXiv ID나 다른 GitHub 저장소를 하나로 묶은 응답은 원래 묶음으로 되돌린다. 문서 URL만 다른 발견(릴리스 페이지와 보도 기사 등)은 모델 판단대로 묶는다. 응답에서 빠진 묶음도 그대로 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓰고, 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올린다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
+    <p>모델 호출 1회(출력 상한 4000토큰, 입력 상한 6만 토큰)에 선합친 묶음별 발견 요약과 최근 발행 사건을 넘긴다. 서로 다른 릴리스 태그·arXiv ID나 다른 GitHub 저장소를 하나로 묶은 응답은 원래 묶음으로 되돌린다. 문서 URL만 다른 발견(릴리스 페이지와 보도 기사 등)은 모델 판단대로 묶는다. 응답에서 빠진 묶음도 그대로 사건이 된다. 최근 사건과 같으면 그 <code>event_id</code>를 쓰고, 새 정보가 있다고(<code>has_new_information</code>) 판정할 때만 revision을 1 올린다. 새 <code>event_id</code>는 대표 URL과 정렬한 <code>topic_key</code>의 해시다.</p>
     <p>호출이 실패하면 URL 후보군을 그대로 사건으로 쓰고 fallback을 표시한다.</p>
   </article>
   <article class="module" id="m-gate">
