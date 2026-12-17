@@ -1,0 +1,37 @@
+name: Resend weekly Discord notification
+
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: ISO week of the published edition (YYYY-Www)
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notify-weekly
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install .
+      - name: Notify Discord of the weekly edition
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RADAR_PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          WEEK: ${{ inputs.week }}
+        run: |
+          [[ "$WEEK" =~ ^[0-9]{4}-W[0-9]{2}$ ]] || { echo "week must look like 2026-W50" >&2; exit 1; }
+          python -m radar notify-discord --week "$WEEK"
