@@ -1,0 +1,329 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-18",
+  "refs": {
+    "res_19292067ff6046a7": {
+      "event_id": "res_19292067ff6046a7",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code가 비정상 종료 후 세션 재개에 이전 실행 가능성 전달",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+    },
+    "res_32fde01c9dd31975": {
+      "event_id": "res_32fde01c9dd31975",
+      "org": "code.claude.com",
+      "published_at": null,
+      "title": "Claude Code MCP events 켜는 법 공개: 환경 변수와 조건, claude.ai 커넥터는 아직 미지원",
+      "url": "https://code.claude.com/docs/en/mcp#subscribe-to-events-from-an-mcp-server"
+    },
+    "res_379d15f9b68a2ba7": {
+      "event_id": "res_379d15f9b68a2ba7",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex CLI Windows에서도 실험적 /agents로 Cloud 채팅과 스킬 선택",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    },
+    "res_4b22c99f122e684c": {
+      "event_id": "res_4b22c99f122e684c",
+      "org": "ai.google.dev",
+      "published_at": null,
+      "title": "Gemini Live 1 정식 출시와 Live Duplex 1 베타: 듣고 보며 동시에 말하는 실시간 API",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog#december-16-2026"
+    },
+    "res_5cfe6e916ece596a": {
+      "event_id": "res_5cfe6e916ece596a",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI 1.0.128: Agent Plugins 1.1 지원 — 이식 가능한 훅·스킬·MCP 프로필",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+    },
+    "res_735a08719a2900f1": {
+      "event_id": "res_735a08719a2900f1",
+      "org": "notion.com",
+      "published_at": null,
+      "title": "Notion Custom Blocks 베타: Claude Code·Codex로 만든 화면을 Notion 블록·뷰·페이지로 배포",
+      "url": "https://www.notion.com/help/custom-blocks"
+    },
+    "res_77838cdb948175fd": {
+      "event_id": "res_77838cdb948175fd",
+      "org": "developers.notion.com",
+      "published_at": null,
+      "title": "Notion MCP에 파일 내용 읽기 도구 notion-get-file-content 추가 (5 MiB까지)",
+      "url": "https://developers.notion.com/page/changelog"
+    },
+    "res_7c76fe807db9b958": {
+      "event_id": "res_7c76fe807db9b958",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Desktop의 SSH 세션 정식 출시: 내 원격 서버에서 Claude Code 실행",
+      "url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available"
+    },
+    "res_824d7121b5de5b35": {
+      "event_id": "res_824d7121b5de5b35",
+      "org": "code.visualstudio.com",
+      "published_at": null,
+      "title": "VS Code가 클라이언트 연결 없이 예약 작업 실행",
+      "url": "https://code.visualstudio.com/updates/v1_151"
+    },
+    "res_9dfcd05e842d7916": {
+      "event_id": "res_9dfcd05e842d7916",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Copilot 앱에 대화형 MCP Apps 공개 프리뷰",
+      "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/"
+    },
+    "res_af5f6e8c1dc8c972": {
+      "event_id": "res_af5f6e8c1dc8c972",
+      "org": "sakana.ai",
+      "published_at": null,
+      "title": "Sakana Code 공개: Apache-2.0 코딩 에이전트 하네스 (macOS·Linux)",
+      "url": "https://sakana.ai/code/"
+    },
+    "res_ba5bfc3b2f2a8d5e": {
+      "event_id": "res_ba5bfc3b2f2a8d5e",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub CLI 2.108의 새 OAuth 로그인에 만료 토큰 기본 적용",
+      "url": "https://blog.github.com/changelog/2026-12-16-github-cli-expiring-tokens-by-default-for-new-logins-ga/"
+    },
+    "res_e8f9e450f4bae0e1": {
+      "event_id": "res_e8f9e450f4bae0e1",
+      "org": "help.openai.com",
+      "published_at": null,
+      "title": "ChatGPT Plus에 이메일로 dot에 작업 맡기기 배포 시작",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+    },
+    "res_f2ea905ef4b40875": {
+      "event_id": "res_f2ea905ef4b40875",
+      "org": "opencode.ai",
+      "published_at": null,
+      "title": "OpenCode 2.6.0: Electron 제거, MCP 서버 스킬 기본 노출, 서브에이전트 2단계 중첩",
+      "url": "https://opencode.ai/changelog/v2.6.0"
+    },
+    "res_f5642d531ba5c2ba": {
+      "event_id": "res_f5642d531ba5c2ba",
+      "org": "cli",
+      "published_at": null,
+      "title": "GitHub CLI 2.108.0: 보안 수정 2건과 gh skill install 대폭 고속화",
+      "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_379d15f9b68a2ba7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "cloud chat"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_af5f6e8c1dc8c972"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "sakana.ai"
+      ],
+      "tag": "coding agent harness"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_735a08719a2900f1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "notion.com"
+      ],
+      "tag": "custom blocks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_e8f9e450f4bae0e1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "help.openai.com"
+      ],
+      "tag": "email task delegation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_77838cdb948175fd"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "developers.notion.com"
+      ],
+      "tag": "file content tools"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_9dfcd05e842d7916"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com"
+      ],
+      "tag": "interactive mcp apps"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_4b22c99f122e684c"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ai.google.dev"
+      ],
+      "tag": "live duplex"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_32fde01c9dd31975"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "code.claude.com"
+      ],
+      "tag": "mcp events"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_ba5bfc3b2f2a8d5e"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com"
+      ],
+      "tag": "oauth login"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_5cfe6e916ece596a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "portable hooks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_824d7121b5de5b35"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "code.visualstudio.com"
+      ],
+      "tag": "scheduled tasks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_19292067ff6046a7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "session resume"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_379d15f9b68a2ba7",
+        "res_5cfe6e916ece596a",
+        "res_f2ea905ef4b40875",
+        "res_f5642d531ba5c2ba"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "cli",
+        "github",
+        "openai",
+        "opencode.ai"
+      ],
+      "tag": "skill selection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_7c76fe807db9b958"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "ssh sessions"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-18",
+      "event_ids": [
+        "res_f2ea905ef4b40875"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "opencode.ai"
+      ],
+      "tag": "subagent nesting"
+    }
+  ]
+}

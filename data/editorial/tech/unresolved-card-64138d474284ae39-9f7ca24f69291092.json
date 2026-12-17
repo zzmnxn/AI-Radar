@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_64138d474284ae39",
+      "date": "2026-12-18",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Coder VS Code 확장 설정 취약점 수정",
+  "first_seen_on": "2026-12-18",
+  "last_seen_on": "2026-12-18",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/coder/vscode-coder/security/advisories/GHSA-9q2g-22gh-hmgg"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:69cdc29e024f72340794088b365bece9#0"
+    ],
+    "text": "Coder VS Code 확장에서 워크스페이스·폴더 설정이 보안에 민감한 Coder 설정을 덮어쓸 수 있었습니다."
+  },
+  "technology_id": "unresolved:card_64138d474284ae39"
+}

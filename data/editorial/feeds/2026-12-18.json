@@ -1,0 +1,257 @@
+{
+  "action_needed": [
+    {
+      "action": "외부에 노출된 Vite 개발 서버가 있는지 즉시 점검하고, 있으면 인터넷 접근을 차단한 뒤 업데이트/패치하세요.",
+      "card_id": "card_a3a68539ba021f0d"
+    },
+    {
+      "action": "저장소에서 최근 추가된 워크플로를 검토하고, 브랜치 보호와 승인 절차 없이 비밀값을 읽을 수 있는지 확인하세요.",
+      "card_id": "card_8cfde94b3138e0fc"
+    },
+    {
+      "action": "Zed의 외부 입력이 들어가는 에이전트 프롬프트를 최신 버전으로 업데이트해, 딥링크 기반 주입 위험을 줄이세요.",
+      "card_id": "card_ca9512e2aa76d73f"
+    },
+    {
+      "action": "PHP를 업데이트하고, 멀티바이트 로케일에서 셸 이스케이프가 필요한 코드 경로를 재점검하세요.",
+      "card_id": "card_4cd567e539198532"
+    },
+    {
+      "action": "Coder VS Code 확장을 업데이트하고, 워크스페이스 설정이 보안 민감 설정을 덮어쓰지 않는지 확인하세요.",
+      "card_id": "card_64138d474284ae39"
+    }
+  ],
+  "date": "2026-12-18",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-7de84ebe8a4b37b22cfa0d393abc3a0e7cbd4eef1fe80d2a9c8442bcd739a924",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-17T22:01:20.111976Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "c3b90a0f30884b6b93714cb67b1dc89f",
+  "source_sha256": "3aac9e3a823bcb0177cce5ed522f6dee7654e6821fae9f076ac397dd5d5f24a6",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:01c9b958b789030d649b01beaeb89aca#0"
+            ],
+            "text": "네트워크에 노출된 Vite 개발 서버에서 임의 코드 실행이 가능했다. [f:01c9b958b789030d649b01beaeb89aca#0]"
+          },
+          {
+            "claim_ids": [
+              "f:01c9b958b789030d649b01beaeb89aca#2"
+            ],
+            "text": "CISA KEV 자료에 12월 11일 실악용 기록이 있다. [f:01c9b958b789030d649b01beaeb89aca#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Vite 개발 서버 RCE, KEV 등재·실악용 확인",
+      "hook": "네트워크에 노출된 Vite 개발 서버에서 임의 코드 실행이 가능했고, CISA KEV 자료에 실악용 기록이 확인됐다.",
+      "primary_card_id": "card_a3a68539ba021f0d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_a3a68539ba021f0d"
+      ],
+      "story_id": "card_a3a68539ba021f0d",
+      "technology_id": "unresolved:card_a3a68539ba021f0d",
+      "what": {
+        "claim_ids": [
+          "f:01c9b958b789030d649b01beaeb89aca#0"
+        ],
+        "text": "네트워크에 노출된 Vite 개발 서버에서 임의 코드 실행이 가능했다. [f:01c9b958b789030d649b01beaeb89aca#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:01c9b958b789030d649b01beaeb89aca#2"
+        ],
+        "text": "CISA KEV 자료에 12월 11일 실악용 기록이 있다. [f:01c9b958b789030d649b01beaeb89aca#2]"
+      },
+      "why_reason": "외부에 노출된 Vite 개발 서버에 즉시 악용 가능한 RCE가 확인돼, 이 독자에겐 가장 먼저 점검할 사안입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f2426d4bea9bfe714c9459e7ccd864a5#0"
+            ],
+            "text": "악성 워크플로가 Redis 저장소에 추가됐다."
+          },
+          {
+            "claim_ids": [
+              "f:693406a3e9a553391b518a8281f3d520#0",
+              "f:693406a3e9a553391b518a8281f3d520#1"
+            ],
+            "text": "약 15분 만에 27개 커밋이 푸시됐고, Build 환경에 브랜치 제한과 승인이 없었다."
+          },
+          {
+            "claim_ids": [
+              "f:f2426d4bea9bfe714c9459e7ccd864a5#1"
+            ],
+            "text": "패키지 사용자는 키를 교체해야 한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Redis 저장소에 악성 워크플로가 추가됐다",
+      "hook": "짧은 시간에 다수의 커밋이 푸시됐고, Build 환경에는 브랜치 제한과 승인이 없었다.",
+      "primary_card_id": "card_8cfde94b3138e0fc",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_8cfde94b3138e0fc"
+      ],
+      "story_id": "card_8cfde94b3138e0fc",
+      "technology_id": "unresolved:card_8cfde94b3138e0fc",
+      "what": {
+        "claim_ids": [
+          "f:f2426d4bea9bfe714c9459e7ccd864a5#0"
+        ],
+        "text": "악성 워크플로가 Redis 저장소에 추가됐다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:693406a3e9a553391b518a8281f3d520#0",
+          "f:693406a3e9a553391b518a8281f3d520#1",
+          "f:f2426d4bea9bfe714c9459e7ccd864a5#1"
+        ],
+        "text": "약 15분 만에 27개 커밋이 푸시됐고, Build 환경에 브랜치 제한과 승인이 없었다. 패키지 사용자는 키를 교체해야 한다."
+      },
+      "why_reason": "공개 저장소에 악성 워크플로가 푸시돼 비밀값 탈취로 이어진 사례라, GitHub를 쓰는 개발자에게 바로 적용되는 경고입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c19e97f05350000a9f07155844457138#0"
+            ],
+            "text": "외부에서 온 에이전트 프롬프트의 정화·검토가 불충분했다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Zed, 에이전트 프롬프트 정화·검토 보강",
+      "hook": "외부에서 들어온 에이전트 프롬프트의 검토가 충분하지 않았던 점을 보완하는 내용이다.",
+      "primary_card_id": "card_ca9512e2aa76d73f",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_ca9512e2aa76d73f"
+      ],
+      "story_id": "card_ca9512e2aa76d73f",
+      "technology_id": "unresolved:card_ca9512e2aa76d73f",
+      "what": {
+        "claim_ids": [
+          "f:c19e97f05350000a9f07155844457138#0"
+        ],
+        "text": "외부에서 온 에이전트 프롬프트의 정화·검토가 불충분했다."
+      },
+      "why": null,
+      "why_reason": "Zed 에이전트가 딥링크 입력에 숨은 지시를 섞일 수 있어, 에이전트 워크플로를 쓰는 독자에게 직접 영향이 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:5ba7b7d94eaa950d98ad4caa7dd8391a#0"
+            ],
+            "text": "코딩 에이전트로 블록을 만들어 배포할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Notion 커스텀 블록 베타",
+      "hook": "코딩 에이전트로 블록을 만들어 배포할 수 있다.",
+      "primary_card_id": "card_0d784201d55a9ef3",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0d784201d55a9ef3"
+      ],
+      "story_id": "card_0d784201d55a9ef3",
+      "technology_id": "unresolved:card_0d784201d55a9ef3",
+      "what": {
+        "claim_ids": [
+          "f:5ba7b7d94eaa950d98ad4caa7dd8391a#0"
+        ],
+        "text": "코딩 에이전트로 블록을 만들어 배포할 수 있다."
+      },
+      "why": null,
+      "why_reason": "Claude Code나 Codex로 Notion 커스텀 블록을 만들어 바로 배포할 수 있어, 오늘 바로 써볼 만한 생산성 기능입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:123ca57aee2a12ead8c1fb9eb8ef89dc#0"
+            ],
+            "text": "Copilot 앱에서 MCP Apps를 공개 프리뷰로 쓸 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:5466fc2673758a545a6544e42d9de886#0"
+            ],
+            "text": "GitHub Copilot 앱에서 MCP 서버가 반환하는 대화형 화면을 열 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot 앱, MCP Apps 공개 프리뷰",
+      "hook": "GitHub Copilot 앱에서 MCP 서버가 반환하는 대화형 화면을 공개 프리뷰로 열 수 있다.",
+      "primary_card_id": "card_d3103916444e991c",
+      "related_card_ids": [
+        "card_74d75dc43a610cd3"
+      ],
+      "source_card_ids": [
+        "card_d3103916444e991c",
+        "card_74d75dc43a610cd3"
+      ],
+      "story_id": "card_d3103916444e991c",
+      "technology_id": "unresolved:card_d3103916444e991c",
+      "what": {
+        "claim_ids": [
+          "f:123ca57aee2a12ead8c1fb9eb8ef89dc#0",
+          "f:5466fc2673758a545a6544e42d9de886#0"
+        ],
+        "text": "Copilot 앱에서 MCP Apps를 공개 프리뷰로 쓸 수 있다. GitHub Copilot 앱에서 MCP 서버가 반환하는 대화형 화면을 열 수 있다."
+      },
+      "why": null,
+      "why_reason": "Copilot 앱 안에서 MCP Apps를 바로 띄워 차트·다이어그램을 볼 수 있어, 에이전트 작업 흐름에 잘 맞습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_0202225d1152b1fb": "worth_trying",
+    "card_0b6956239c556f51": "worth_trying",
+    "card_0d784201d55a9ef3": "worth_trying",
+    "card_0ee1bca930dd9ef3": "worth_watching",
+    "card_2d707a86ee10e83f": "worth_trying",
+    "card_4c97e66f75590e01": "worth_trying",
+    "card_4cd567e539198532": "worth_trying",
+    "card_4d9d7d08839aec9c": "worth_watching",
+    "card_64138d474284ae39": "worth_trying",
+    "card_6c477697971de46b": "worth_watching",
+    "card_76fffab38746987c": "worth_trying",
+    "card_831a3eb9c5632e12": "worth_trying",
+    "card_8cfde94b3138e0fc": "must_know",
+    "card_a3a68539ba021f0d": "worth_trying",
+    "card_a75cd49d4479d742": "worth_watching",
+    "card_aa5758a726849018": "worth_watching",
+    "card_ad963070f0a53a93": "worth_watching",
+    "card_ca9512e2aa76d73f": "must_know",
+    "card_cea2b39ced64e89e": "worth_trying",
+    "card_d3103916444e991c": "worth_trying",
+    "card_d6899338dcc6691a": "worth_watching",
+    "card_d75d43f7f8dcfd89": "worth_watching",
+    "card_ec7a6c041ed759f5": "worth_trying",
+    "card_ffcb7de9d18d09c9": "worth_watching"
+  }
+}

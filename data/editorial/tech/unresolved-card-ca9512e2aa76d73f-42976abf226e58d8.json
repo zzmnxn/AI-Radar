@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_ca9512e2aa76d73f",
+      "date": "2026-12-18",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Zed 에이전트 프롬프트 보강",
+  "first_seen_on": "2026-12-18",
+  "last_seen_on": "2026-12-18",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/zed-industries/zed/security/advisories/GHSA-fg2v-xgf3-rxqp"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:c19e97f05350000a9f07155844457138#0"
+    ],
+    "text": "Zed의 외부 입력 에이전트 프롬프트 정화·검토가 부족해, 딥링크로 채워진 프롬프트에 숨은 지시가 섞일 수 있었다."
+  },
+  "technology_id": "unresolved:card_ca9512e2aa76d73f"
+}

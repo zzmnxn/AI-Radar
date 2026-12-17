@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_a75cd49d4479d742",
+      "date": "2026-12-18",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "semver 범위 파싱 CPU 과다 사용 취약점",
+  "first_seen_on": "2026-12-18",
+  "last_seen_on": "2026-12-18",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:5d76ad7c452f11be9cdedf337669b8b2#0"
+    ],
+    "text": "semver 범위 파싱에서 과도한 CPU 사용이 발생할 수 있는 문제가 공개됐다."
+  },
+  "technology_id": "unresolved:card_a75cd49d4479d742"
+}
