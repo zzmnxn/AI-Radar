@@ -7,7 +7,7 @@ import { fallbackReasons } from "./today-stories";
 import { techHash } from "./lib/archive";
 import { loadEditorialWeekly, technologyFor, weeklyEditions, type EditorialIndex } from "./lib/editorial-data";
 import { useResource, type Resource } from "./lib/resource";
-import type { EditionWeeklyV1, EditorialArchiveV1, WeeklyDigestV1, WeeklyPickV1 } from "./lib/types.gen";
+import type { EditionWeeklyV1, EditorialArchiveV1, WeeklyDigestV1, WeeklyPickV1, WeeklyResurgingV1 } from "./lib/types.gen";
 
 const number = new Intl.NumberFormat("ko-KR");
 const signed = (value: number) => `${value > 0 ? "+" : ""}${number.format(value)}`;
@@ -234,6 +234,28 @@ function SpotlightDigestCard({ group }: { group: WeeklyDigestV1 }) {
   </li>;
 }
 
+function ResurgingRow({ tool, archive }: { tool: WeeklyResurgingV1; archive: EditorialArchiveV1 }) {
+  const url = `https://github.com/${tool.repo}`;
+  const item = technologyFor(archive, tool.card_id, url);
+  return <li className="week-discussed-row">
+    <div className="week-discussed-body">
+      <h3><a className="row-title" href={url} target="_blank" rel="noreferrer">
+        <Text sentence={tool.title} /> <span aria-hidden="true">↗</span>
+      </a></h3>
+      <span className="week-discussed-domain">{tool.repo}</span>
+      <p className="row-meta">
+        <span>처음 소개 {tool.first_seen.slice(5).replace("-", "/")}</span>
+        <span>별 {tool.stars_then != null && `${number.format(tool.stars_then)} → `}{number.format(tool.stars)}</span>
+        <span>지난 7일 {signed(tool.delta_7d)} (전주 {signed(tool.prev_delta_7d)})</span>
+      </p>
+      {item && <div className="week-actions">
+        <a className="tech-link" href={techHash(item.detail_key)}>기술 상세 →</a>
+        <SaveButton id={item.technology_id} name={item.headline} />
+      </div>}
+    </div>
+  </li>;
+}
+
 function ProductDigest({ group }: { group: WeeklyDigestV1 }) {
   const changes = group.changes ?? [];
   return <details className="week-digest">
@@ -320,13 +342,14 @@ function DigestSection({ digest }: { digest: WeeklyDigestV1[] }) {
 }
 
 export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; archive: EditorialArchiveV1 }) {
-  const sections = [
-    { id: "week-rising", title: "급상승 도구", count: edition.rising.length },
-    { id: "week-discussed", title: "반응 큰 글", count: edition.discussed.length },
-    { id: "week-digest", title: "제품별 변경", count: edition.digest.length },
-  ];
+  const resurging = edition.resurging ?? [];
+  const rising = { id: "week-rising", title: "급상승 도구", count: edition.rising.length };
+  const again = { id: "week-resurging", title: "다시 뜨는 도구", count: resurging.length };
+  const discussed = { id: "week-discussed", title: "반응 큰 글", count: edition.discussed.length };
+  const digest = { id: "week-digest", title: "제품별 변경", count: edition.digest.length };
+  const sections = [rising, ...(resurging.length ? [again] : []), discussed, digest];
   const short = edition.rising.some((pick) => pick.delta_days != null && pick.delta_days < 7);
-  const heading = ({ id, title, count }: typeof sections[number]) =>
+  const heading = ({ id, title, count }: typeof rising) =>
     <h2 id={id} tabIndex={-1}>{title} <span>{count}</span></h2>;
   return <>
     <p className="muted week-generated">{dateTime.format(new Date(edition.generated_at))} KST 발행</p>
@@ -339,20 +362,26 @@ export function WeekContent({ edition, archive }: { edition: EditionWeeklyV1; ar
         onClick={() => document.getElementById(id)?.focus()}>{title} <span>{count}</span></button>)}
     </nav>
     <section className="week-section">
-      {heading(sections[0])}
+      {heading(rising)}
       {short && <p className="muted">별 기록이 아직 7일보다 짧은 도구는 실제로 잰 기간을 표시합니다.</p>}
       {edition.rising.length ? <ol className="week-rising">{edition.rising.map((pick) =>
         <RisingCard key={pick.card_id} pick={pick} archive={archive} />)}</ol>
         : <p>이번 주는 기준을 넘은 급상승 도구가 없습니다.</p>}
     </section>
+    {resurging.length > 0 && <section className="week-section">
+      {heading(again)}
+      <p className="muted">예전에 소개했는데 이번 주 다시 빠르게 오르는 도구</p>
+      <ul className="week-discussed-list">{resurging.map((tool) =>
+        <ResurgingRow key={tool.repo} tool={tool} archive={archive} />)}</ul>
+    </section>}
     <section className="week-section">
-      {heading(sections[1])}
+      {heading(discussed)}
       {edition.discussed.length ? <ul className="week-discussed-list">{edition.discussed.map((pick) =>
         <DiscussedRow key={pick.card_id} pick={pick} archive={archive} />)}</ul>
         : <p>이번 주는 Hacker News 반응이 확인된 글이 없습니다.</p>}
     </section>
     <section className="week-section">
-      {heading(sections[2])}
+      {heading(digest)}
       <DigestSection digest={edition.digest} />
     </section>
   </>;

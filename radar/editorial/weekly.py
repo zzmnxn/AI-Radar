@@ -30,6 +30,7 @@ from .models import (
     ShortEditorialText,
     WeeklyDigestV1,
     WeeklyPickV1,
+    WeeklyResurgingV1,
     validate_editorial,
 )
 
@@ -39,6 +40,11 @@ MIN_RISING_STARS = 100
 MIN_DISCUSSED_HN = 100
 REAPPEAR_STARS = 1000
 REAPPEAR_HN = 200
+# A tool introduced earlier that is speeding up again.
+RESURGING_WINDOW_DAYS = 56
+MIN_RESURGING_STARS = 300
+RESURGING_RATIO = 2
+MAX_RESURGING = 3
 MAX_DIGEST_GROUPS = 100
 # The chief writes summaries for the largest groups only, to fit its output limit.
 MAX_DIGEST_SUMMARIES = 12
@@ -85,10 +91,10 @@ def weekly_path(week):
     return f"editorial/weekly/{week}.json"
 
 
-def _stars(data, day):
-    """Star counts measured on `day` and the seven days before it."""
+def _stars(data, day, days=8):
+    """Star counts measured on `day` and the days before it, `days` in all."""
     snapshots = {}
-    for offset in range(8):
+    for offset in range(days):
         when = day - timedelta(days=offset)
         try:
             value = json.loads((data / f"state/stars/{when}.json").read_bytes())
@@ -303,6 +309,79 @@ def collect(data, research, day, *, lookup=None, ledger=None):
     )
 
 
+def _repo(card):
+    return next((key for source in card.sources if (key := repo_key(source.url))), None)
+
+
+def _near(snapshots, day, repo, back):
+    """(days back, stars) from the snapshot `back` days ago, or one day off it.
+
+    Snapshots after `day` are never read, and the older neighbour wins a tie.
+    """
+    for offset in (back, back + 1, back - 1):
+        if offset >= 0:
+            count = snapshots.get(day - timedelta(days=offset), {}).get(repo)
+            if isinstance(count, int):
+                return offset, count
+    return None
+
+
+def resurging(briefings, day, snapshots, *, skip_repos=frozenset(), skip_cards=()):
+    """Tools introduced before the covered week that are speeding up again.
+
+    The daily gain of the last week, as seven days, must reach the floor and be
+    twice that of the week before. A missing snapshot may be a day off.
+    """
+    range_start = covered_week(day)[1]
+    first, suspect = {}, set()
+    for briefing in sorted(briefings, key=lambda briefing: briefing.date):
+        if briefing.date > day:
+            continue
+        for card in briefing.cards:
+            if repo := _repo(card):
+                first.setdefault(repo, (briefing.date, card))
+                signals = getattr(card, "signals", None)
+                if signals and signals.suspect:
+                    suspect.add(repo)
+    found = []
+    for repo, (introduced, card) in first.items():
+        if (
+            introduced >= range_start
+            or (day - introduced).days > RESURGING_WINDOW_DAYS
+            or repo in skip_repos
+            or repo in suspect
+            or card.card_id in skip_cards
+        ):
+            continue
+        points = [_near(snapshots, day, repo, back) for back in (0, 7, 14)]
+        if None in points:
+            continue
+        (at, stars), (mid, week_ago), (old, two_weeks_ago) = points
+        gain, days = stars - week_ago, mid - at
+        before, before_days = week_ago - two_weeks_ago, old - mid
+        # Daily averages compared by cross-multiplying, so boundaries are exact.
+        if (
+            gain * 7 < MIN_RESURGING_STARS * days
+            or gain * before_days < RESURGING_RATIO * before * days
+        ):
+            continue
+        signals = getattr(card, "signals", None)
+        found.append(
+            WeeklyResurgingV1(
+                repo=repo,
+                title=card.title_ko,
+                card_id=card.card_id,
+                first_seen=introduced,
+                stars_then=signals.stars if signals else None,
+                stars=stars,
+                delta_7d=round(gain * 7 / days),
+                prev_delta_7d=round(before * 7 / before_days),
+            )
+        )
+    found.sort(key=lambda item: (-item.delta_7d, item.repo))
+    return found[:MAX_RESURGING]
+
+
 def fallback(rising, discussed, digest):
     """Signal order without a model: suspect repositories never rise."""
     picked = [row["pick"] for row in rising if not row["pick"].suspect][:5]
@@ -432,11 +511,8 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
             return "no_editorial"
         if key in previous.files:
             return "exists"
-        cards = {
-            card.card_id: card
-            for briefing in _briefings(data, research)
-            for card in briefing.cards
-        }
+        briefings = _briefings(data, research)
+        cards = {card.card_id: card for brief in briefings for card in brief.cards}
         validate_editorial(data, research, cards)
         ledger = exposure.load(data)
         week, start, end, rising, discussed, changed = collect(
@@ -467,6 +543,9 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
         # A card featured above is not repeated in the product changes.
         featured = {pick.card_id for pick in (*picks[0], *picks[1])}
         summaries = {group.product: group.summary for group in picks[2]}
+        # Resurging tools skip this week's rising candidates and featured picks.
+        listed = [row["card"] for row in rising]
+        listed += [cards[card_id] for card_id in featured]
         edition = EditionWeeklyV1(
             schema_version="edition-weekly-1.0",
             week=week,
@@ -475,6 +554,13 @@ def publish_weekly(data, day, *, config, evaluator_factory=None, lookup=None):
             generated_at=datetime.now(UTC),
             rising=picks[0],
             discussed=picks[1],
+            resurging=resurging(
+                briefings,
+                day,
+                _stars(data, day, days=16),
+                skip_repos={_repo(card) for card in listed},
+                skip_cards=featured,
+            ),
             digest=_group(changed, without=featured, summaries=summaries),
             fallback=evaluator_factory is None or reason is not None,
             fallback_reason=reason,

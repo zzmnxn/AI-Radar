@@ -436,7 +436,14 @@ def build_weekly_payload(
         ]
         if week_url:
             digest_lines.append(f"[제품별 변경 전체 보기]({week_url})")
-    empty = not (edition.rising or edition.discussed or edition.digest)
+    empty = not (
+        edition.rising or edition.discussed or edition.digest or edition.resurging
+    )
+    resurging_lines = [
+        f"• **{_truncate(item.title, 60)}** — 지난 7일 {item.delta_7d:+,} "
+        f"(전주 {item.prev_delta_7d:+,})"
+        for item in edition.resurging
+    ]
 
     for limit in WEEKLY_REASON_LIMITS:
         header: dict[str, Any] = {
@@ -465,6 +472,16 @@ def build_weekly_payload(
                         ),
                     }
                 )
+        if resurging_lines:
+            # Right after the rising tools, when there are any.
+            embeds.insert(
+                2 if edition.rising else 1,
+                {
+                    "title": "다시 뜨는 도구",
+                    "color": TIER_COLORS["worth_trying"],
+                    "description": "\n".join(resurging_lines),
+                },
+            )
         if digest_lines:
             embeds.append(
                 {

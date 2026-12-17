@@ -221,6 +221,18 @@ class WeeklyPickV1(Contract):
     hn_points: int | None = Field(default=None, ge=0)
 
 
+class WeeklyResurgingV1(Contract):
+    repo: str
+    title: str
+    card_id: EditorialId
+    # The day of the first public card that linked the repository.
+    first_seen: date
+    stars_then: int | None = Field(default=None, ge=0)
+    stars: int = Field(ge=0)
+    delta_7d: int
+    prev_delta_7d: int
+
+
 class WeeklyDigestV1(Contract):
     product: ShortEditorialText
     card_ids: EditorialIds = Field(min_length=1)
@@ -238,6 +250,7 @@ class EditionWeeklyV1(Contract):
     rising: list[WeeklyPickV1] = Field(max_length=5)
     discussed: list[WeeklyPickV1] = Field(max_length=5)
     digest: list[WeeklyDigestV1] = Field(max_length=100)
+    resurging: list[WeeklyResurgingV1] = Field(default_factory=list, max_length=3)
     fallback: bool
     fallback_reason: (
         Literal["price_unknown", "budget", "schema", "input_too_large", "call_failed"]
@@ -247,6 +260,7 @@ class EditionWeeklyV1(Contract):
     def card_ids(self):
         return [
             *(pick.card_id for pick in (*self.rising, *self.discussed)),
+            *(item.card_id for item in self.resurging),
             *(key for group in self.digest for key in group.card_ids),
         ]
 

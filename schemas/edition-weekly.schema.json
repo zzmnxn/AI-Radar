@@ -213,6 +213,67 @@
       ],
       "title": "WeeklyPickV1",
       "type": "object"
+    },
+    "WeeklyResurgingV1": {
+      "additionalProperties": false,
+      "properties": {
+        "card_id": {
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_./:#-]+$",
+          "title": "Card Id",
+          "type": "string"
+        },
+        "delta_7d": {
+          "title": "Delta 7D",
+          "type": "integer"
+        },
+        "first_seen": {
+          "format": "date",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "prev_delta_7d": {
+          "title": "Prev Delta 7D",
+          "type": "integer"
+        },
+        "repo": {
+          "title": "Repo",
+          "type": "string"
+        },
+        "stars": {
+          "minimum": 0,
+          "title": "Stars",
+          "type": "integer"
+        },
+        "stars_then": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stars Then"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "title",
+        "card_id",
+        "first_seen",
+        "stars",
+        "delta_7d",
+        "prev_delta_7d"
+      ],
+      "title": "WeeklyResurgingV1",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -270,6 +331,14 @@
       "format": "date",
       "title": "Range Start",
       "type": "string"
+    },
+    "resurging": {
+      "items": {
+        "$ref": "#/$defs/WeeklyResurgingV1"
+      },
+      "maxItems": 3,
+      "title": "Resurging",
+      "type": "array"
     },
     "rising": {
       "items": {

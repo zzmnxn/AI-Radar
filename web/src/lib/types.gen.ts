@@ -163,6 +163,7 @@ export type EditionWeeklyV1 = {
   "generated_at": string;
   "range_end": string;
   "range_start": string;
+  "resurging"?: Array<WeeklyResurgingV1>;
   "rising": Array<WeeklyPickV1>;
   "schema_version": "edition-weekly-1.0";
   "week": string;
@@ -613,6 +614,17 @@ export type WeeklyPickV1 = {
   "try_command"?: string | null;
   "url"?: string | null;
   "what"?: string | null;
+};
+
+export type WeeklyResurgingV1 = {
+  "card_id": string;
+  "delta_7d": number;
+  "first_seen": string;
+  "prev_delta_7d": number;
+  "repo": string;
+  "stars": number;
+  "stars_then"?: number | null;
+  "title": string;
 };
 
 export type YearIndex = Record<string, IndexEntry>;

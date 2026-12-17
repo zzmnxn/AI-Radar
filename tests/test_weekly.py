@@ -4,7 +4,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -407,3 +407,156 @@ def test_publish_lanes_is_disabled_then_publishes_once(tmp_path, monkeypatch):
         check=False,
     )
     assert validate.returncode == 0, validate.stdout
+
+
+def history(last, before, *, repo="org/a"):
+    """Snapshots 14 and 7 days ago and today, giving these two weekly gains."""
+    return {
+        DAY - timedelta(days=14): {repo: 1000},
+        DAY - timedelta(days=7): {repo: 1000 + before},
+        DAY: {repo: 1000 + before + last},
+    }
+
+
+def introduced(age, *cards):
+    return SimpleNamespace(date=DAY - timedelta(days=age), cards=cards)
+
+
+@pytest.mark.parametrize(
+    ("last", "before", "selected"),
+    [(299, 0, False), (300, 0, True), (600, 300, True), (599, 300, False)],
+)
+def test_resurging_needs_the_floor_and_double_the_week_before(last, before, selected):
+    briefings = [introduced(20, card("a", repo="org/a"))]
+    found = weekly.resurging(briefings, DAY, history(last, before))
+    assert bool(found) is selected
+
+
+@pytest.mark.parametrize("missing", [0, 7, 14])
+def test_resurging_needs_both_weeks_of_records(missing):
+    snapshots = history(900, 0)
+    del snapshots[DAY - timedelta(days=missing)]
+    briefings = [introduced(20, card("a", repo="org/a"))]
+    assert weekly.resurging(briefings, DAY, snapshots) == []
+
+
+def test_resurging_window_counts_from_the_first_introduction():
+    one = card("a", repo="org/a")
+    snapshots = history(900, 100)
+    [item] = weekly.resurging([introduced(56, one)], DAY, snapshots)
+    assert (item.repo, item.first_seen) == ("org/a", DAY - timedelta(days=56))
+    assert (item.stars_then, item.stars) == (100, 2000)
+    assert (item.delta_7d, item.prev_delta_7d) == (900, 100)
+    assert weekly.resurging([introduced(57, one)], DAY, snapshots) == []
+    # A later card does not make an old tool new again.
+    later = [introduced(3, card("b", repo="org/a")), introduced(57, one)]
+    assert weekly.resurging(later, DAY, snapshots) == []
+
+
+@pytest.mark.parametrize(("first_day", "selected"), [(29, True), (30, False)])
+def test_resurging_needs_an_introduction_before_the_covered_week(first_day, selected):
+    range_start = weekly.covered_week(DAY)[1]
+    assert range_start == date(2026, 11, 30)
+    age = (DAY - date(2026, 11, first_day)).days
+    briefings = [introduced(age, card("a", repo="org/a"))]
+    assert bool(weekly.resurging(briefings, DAY, history(900, 0))) is selected
+
+
+def measured(points):
+    """Snapshots given as {days back: stars}."""
+    return {DAY - timedelta(days=back): {"org/a": n} for back, n in points.items()}
+
+
+@pytest.mark.parametrize(
+    ("points", "expected"),
+    [
+        # Six days then eight: 100 a day against 50 a day, exactly double.
+        ({0: 1000, 6: 400, 14: 0}, (700, 350)),
+        ({0: 1000, 6: 400, 14: -1}, None),
+        # The floor is 300 over seven days: 258 in six is enough, 257 is not.
+        ({0: 258, 6: 0, 14: 0}, (301, 0)),
+        ({0: 257, 6: 0, 14: 0}, None),
+        # Eight days need 343.
+        ({0: 343, 8: 0, 14: 0}, (300, 0)),
+        ({0: 342, 8: 0, 14: 0}, None),
+        # Today and two weeks ago may each be a day off.
+        ({1: 900, 7: 0, 15: 0}, (1050, 0)),
+        ({0: 900, 7: 0, 13: 0}, (900, 0)),
+        # The exact day wins over its neighbours; a tie takes the older one.
+        ({0: 900, 6: 800, 7: 0, 14: 0}, (900, 0)),
+        ({0: 800, 6: 700, 8: 0, 14: 0}, (700, 0)),
+        # Two days off is too far.
+        ({0: 900, 9: 0, 14: 0}, None),
+        ({0: 900, 7: 0, 16: 0}, None),
+        ({2: 900, 7: 0, 14: 0}, None),
+    ],
+)
+def test_resurging_reads_a_neighbouring_snapshot(points, expected):
+    briefings = [introduced(20, card("a", repo="org/a"))]
+    found = weekly.resurging(briefings, DAY, measured(points))
+    gains = [(item.delta_7d, item.prev_delta_7d) for item in found]
+    assert gains == ([expected] if expected else [])
+
+
+def test_resurging_skips_featured_and_suspect_and_keeps_the_top_three():
+    briefing = introduced(20, *(card(n, repo=f"org/{n}") for n in "abcde"))
+    snapshots = {}
+    for offset, name in enumerate("abcde"):
+        for when, counts in history(900 - offset, 0, repo=f"org/{name}").items():
+            snapshots.setdefault(when, {}).update(counts)
+
+    def picked(briefings, **skip):
+        found = weekly.resurging(briefings, DAY, snapshots, **skip)
+        return [item.card_id for item in found]
+
+    assert picked([briefing]) == ["card_a", "card_b", "card_c"]
+    assert picked([briefing], skip_repos={"org/a"}, skip_cards={"card_b"}) == [
+        "card_c",
+        "card_d",
+        "card_e",
+    ]
+    flagged = introduced(2, card("z", repo="org/a", suspect=True))
+    assert picked([briefing, flagged]) == ["card_b", "card_c", "card_d"]
+
+
+def test_published_w50_still_validates():
+    raw = (ROOT / "data/editorial/weekly/2026-W50.json").read_bytes()
+    assert weekly.EditionWeeklyV1.model_validate_json(raw).resurging == []
+
+
+@pytest.mark.parametrize("already_rising", [False, True])
+def test_publish_lists_resurging_tools(tmp_path, monkeypatch, already_rising):
+    data = tmp_path / "data"
+    shutil.copytree(ROOT / "data", data, ignore=shutil.ignore_patterns("stars"))
+    day = date(2026, 12, 24)
+    briefing = load_briefing((data / "briefings/2026-12-10.json").read_bytes())
+    one = next(
+        item
+        for item in briefing.cards
+        if isinstance(item, ResearchCard)
+        and weekly._repo(item)
+        and not (item.signals and item.signals.suspect)
+    )
+    repo = weekly._repo(one)
+    (data / "state/stars").mkdir()
+    for back, count in ((14, 1000), (7, 1000), (0, 1900)):
+        path = data / f"state/stars/{day - timedelta(days=back)}.json"
+        path.write_text(json.dumps({repo: count}))
+    if already_rising:
+        real = weekly.collect
+
+        def with_candidate(*args, **kwargs):
+            week, start, end, _, discussed, changed = real(*args, **kwargs)
+            pick = weekly.WeeklyPickV1(card_id=one.card_id, suspect=True)
+            rising = [{"card": one, "pick": pick}]
+            return week, start, end, rising, discussed, changed
+
+        monkeypatch.setattr(weekly, "collect", with_candidate)
+
+    assert weekly.publish_weekly(data, day, config=ROOT / "config") == "fallback"
+    edition = json.loads((data / "editorial/weekly/2026-W51.json").read_bytes())
+    listed = [item["repo"] for item in edition["resurging"]]
+    assert listed == ([] if already_rising else [repo])
+    message = build_weekly_payload(data, "2026-W51", page_url="https://x.test/r")
+    titles = [embed["title"] for embed in message["embeds"]]
+    assert ("다시 뜨는 도구" in titles) is not already_rising
