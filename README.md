@@ -81,7 +81,7 @@ GitHub 예약 실행은 늦을 수 있어 07:00을 넘기기도 합니다. 자�
 2. 같은 소식을 하나의 사건으로 묶고, 믿기 어려운 출처만 있는 사건은 뺍니다.
 3. 원문을 다시 가져와 인용 → 숫자 → 의미를 확인합니다.
 4. 확인한 주장으로 한국어 카드를 만들고 등급(꼭 알아야 할 것·직접 써볼 것·지켜볼 것)을 매깁니다.
-5. AI 편집장과 Editor가 오늘 화면을 구성합니다. 실패하면 자동 순서로 보여줍니다.
+5. AI 편집장과 Editor가 오늘 화면을 구성합니다. 실패하면 자동 순서로 보여줍니다. 각 단계에서 모델이 하는 일은 [에이전트 구조](#에이전트-구조)에 있습니다.
 6. `validate-data`를 통과해야 `data/`를 커밋하고 Pages에 배포합니다.
 
 ### 이번 주 호
@@ -187,39 +187,94 @@ flowchart TD
 
 ## 에이전트 구조
 
-이 저장소에서 모델을 부르는 방식은 세 가지입니다.
+모델을 쓰는 곳은 하루 흐름 순서대로 세 단계입니다.
 
-| 구분 | 무엇 | 어디서 |
+| 단계 | 누가 | 방식 | 코드 |
+|---|---|---|---|
+| 1. 발견 | 발견 에이전트 (GPT·Claude 예약 실행) | 저장소 밖에서 실행해 Research DB에 적음 | [prompts/research/](prompts/research/) |
+| 2. 검증·카드 | 사건 묶기·개념 추출·의미 판정·카드 합성·헤드라인 | Responses API 직접 호출 | [radar/llm.py](radar/llm.py) |
+| 3. 편집 | 편집 에이전트: 편집장(Curator)·Editor·주간 편집장 | OpenAI Agents SDK | [radar/editorial/sdk.py](radar/editorial/sdk.py) |
+
+```mermaid
+flowchart TD
+    subgraph s1["1. 발견 (저장소 밖)"]
+        gpt["GPT 예약 실행 (A·B·C)"]
+        claude["Claude 예약 실행 (A·B·C)"]
+    end
+    gpt --> landing[("radar_research_landing")]
+    claude --> landing
+    subgraph s2["2. 검증·카드 (llm.py)"]
+        cluster["사건 묶기"] -->|"사건의 첫 제목"| concepts["개념 추출"]
+        cluster -->|"주장과 원문 근거"| judge["의미 판정"]
+        judge -->|"확인된 주장 + 조사 메모"| synth["카드 합성"]
+        synth -->|"카드 제목"| headline["헤드라인"]
+    end
+    landing -->|"발견"| cluster
+    code["GitHub 발견 (코드)"] -->|"후보 D"| cluster
+    subgraph s3["3. 편집 (Agents SDK)"]
+        chief["편집장 (Curator)"] -->|"순위·선정 이유"| editor["Editor"]
+        weekly["주간 편집장"]
+    end
+    synth -->|"Today 후보"| chief
+    editor --> today["오늘 편집본"]
+    synth -->|"지난주 카드"| weekly
+    weekly --> week["주간 호"]
+    synth -->|"소개한 도구 + 별 기록"| resurging["다시 뜨는 도구 (코드)"]
+    resurging --> week
+```
+
+### 1. 발견 에이전트
+
+GPT와 Claude 예약 실행 2개가 각각 슬롯 A·B·C를 돌아 하루 6번 실행합니다. 지시문 기준 실행 시각은 03~04시 KST이며, 발견을 Research DB의 `radar_research_landing`에 적습니다. 예약 등록과 에이전트가 쓰는 모델은 저장소 밖에서 설정합니다.
+
+| 슬롯 | 맡는 범위 | 지시문 |
 |---|---|---|
-| **편집 에이전트** | OpenAI Agents SDK로 만든 에이전트 3개: 편집장(Curator), Editor, 주간 편집장 | [radar/editorial/sdk.py](radar/editorial/sdk.py) |
-| 모델 호출 | 사건 묶기·개념 추출·의미 판정·카드 합성·헤드라인. SDK 없이 Responses API를 직접 부릅니다 | [radar/llm.py](radar/llm.py) |
-| 발견 에이전트 | 소식을 찾아 DB에 적는 예약 실행(저장소 밖) | [prompts/research/](prompts/research/) |
+| A | AI 제품·코딩 에이전트·공식 변화 | [slot-a.md](prompts/research/slot-a.md) |
+| B | 커뮤니티 실사용·자동화 워크플로 | [slot-b.md](prompts/research/slot-b.md) |
+| C | 신흥 기술·오픈소스·개발 생태계 | [slot-c.md](prompts/research/slot-c.md) |
 
-### 편집 에이전트 (OpenAI Agents SDK)
+여기에 파이프라인의 코드([radar/discover/github.py](radar/discover/github.py), 모델 호출 없음)가 별이 늘어난 GitHub 저장소를 후보 D로 더합니다. 설정은 `config/pipeline.yaml`의 `discovery.github`입니다.
 
-확인이 끝난 카드 중에서 무엇을 어떻게 보여줄지 정하는 단계입니다. `openai-agents==0.26.2`를 `editorial` extra로 설치하고([pyproject.toml](pyproject.toml)), 버전이 다르면 실행하지 않습니다.
+### 2. 검증·카드 단계의 모델 호출
 
-| 에이전트 | 입력 | 출력(스키마) | 부르는 곳 | 프롬프트 |
+발견을 사건으로 묶고 원문으로 확인해 카드를 만드는 단계입니다. 에이전트가 아니라, 정해진 입력을 넣고 JSON 답을 받는 단순 호출입니다.
+
+| 역할 | 입력 → 출력 | 호출 | 실패하면 | 프롬프트 |
 |---|---|---|---|---|
-| 편집장 (Curator) | 오늘 후보 카드 | 등급·순위·선정 이유·조치 필요 (`ChiefDaily`) | [curate.py](radar/editorial/curate.py) | [curator.md](prompts/editorial/curator.md) |
-| Editor | 고른 카드와 같은 기술의 관련 카드(최대 4장)의 확인된 주장 | 스토리 본문 (`EditorStories`) | [curate.py](radar/editorial/curate.py) | [editor.md](prompts/editorial/editor.md) |
-| 주간 편집장 | 지난주 급상승·반응 큰 글·제품별 변경 후보 | 고른 항목·이유·제품별 요약 (`ChiefWeekly`) | [weekly.py](radar/editorial/weekly.py) | [chief-weekly.md](prompts/editorial/chief-weekly.md) |
+| 사건 묶기 | 발견 목록·최근 사건 → 사건 그룹 | 실행당 1회 | URL 규칙으로 묶은 그룹 사용 | [cluster.md](prompts/cluster.md) |
+| 개념 추출 | 사건 제목 → 개념 이름 | 제목 300개씩 최대 5회 | 그 묶음의 개념 없음 | [concepts.md](prompts/concepts.md) |
+| 의미 판정 | 주장과 원문 근거 → 판정 | 주장 10개씩, 실패하면 1회 재시도 | 판정 안 된 주장 때문에 사건이 탈락할 수 있음 | [judge.md](prompts/judge.md) |
+| 카드 합성 | 확인된 주장·조사 메모 → 한국어 카드 | 사건당 1회, 형식 오류면 1회 재시도 | 그 카드는 빠짐 | [synthesize.md](prompts/synthesize.md) |
+| 헤드라인 | 선별된 카드 제목 → 30자 이내 요약 | 실행당 1회 | "오늘의 AI 브리핑" | [headline.md](prompts/headline.md) |
 
-세 에이전트 모두 `call_agent()` 하나를 거치며, 다음처럼 좁게 묶여 있습니다.
+원문 fetch 상한과 선별 점수는 `config/pipeline.yaml`의 `research`에서 정합니다.
+
+### 3. 편집 에이전트 (OpenAI Agents SDK)
+
+확인이 끝난 카드 중에서 무엇을 어떻게 보여줄지 정합니다. `openai-agents==0.26.2`를 `editorial` extra로 설치하고([pyproject.toml](pyproject.toml)), 버전이 다르면 실행하지 않습니다.
+
+| 에이전트 | 입력 → 출력(스키마) | 호출 | 실패하면 | 프롬프트 |
+|---|---|---|---|---|
+| 편집장 (Curator) | 오늘 후보 카드 → 등급·순위·선정 이유·조치 필요 (`ChiefDaily`) | 하루 1회 | 점수 순 자동 편집본 | [curator.md](prompts/editorial/curator.md) |
+| Editor | 고른 카드와 같은 기술의 관련 카드(최대 4장)의 확인된 주장 → 스토리 (`EditorStories`) | 상위 후보마다 1회, 빠진 만큼 다음 후보 | 그 스토리 제외, 일시 오류면 자동 편집본 유지 | [editor.md](prompts/editorial/editor.md) |
+| 주간 편집장 | 지난주 급상승·반응 큰 글·제품별 변경 후보 → 고른 항목·이유·제품별 요약 (`ChiefWeekly`) | 주간 호당 1회 | 숫자 순서, 요약 없음 | [chief-weekly.md](prompts/editorial/chief-weekly.md) |
+
+편집장과 Editor는 [curate.py](radar/editorial/curate.py), 주간 편집장은 [weekly.py](radar/editorial/weekly.py)가 부릅니다. 주간 호의 "다시 뜨는 도구"는 에이전트가 아니라 `weekly.py`의 `resurging`이 저장된 카드와 별 스냅샷만으로 고릅니다.
+
+**에이전트를 묶는 제약.** 세 에이전트 모두 `call_agent()` 하나를 거칩니다.
 
 - **한 번에 한 턴, 도구 없음**: `Agent`에 지시문과 출력 스키마만 주고 `Runner.run(max_turns=1)`로 한 번 답을 받습니다. 에이전트가 웹을 열거나 다른 도구를 부르지 않습니다.
 - **구조화 출력**: Pydantic 모델을 Structured Outputs 스키마로 보내고, 돌아온 답을 같은 모델로 다시 검증합니다.
 - **기록 남기지 않음**: `store=False`, 트레이싱 끔, 자동 재시도 없음(`max_retries=0`), 시간 제한 60초.
-- **입력 상한**: 입력이 1만 2천 토큰을 넘으면 부르지 않습니다. 그 전에 약한 후보부터 덜어내 맞춥니다(주간 호는 제품별 변경 상세 → 반응 큰 글 → 급상승 순).
-- **예산 예약**: 부르기 전에 하루 예산·호출 수와 `editorial_caps`(하루 7회, 주간 3회)에서 몫을 먼저 잡고, 끝나면 실제 사용량으로 정산합니다.
+- **입력 맞추기**: 입력이 1만 2천 토큰을 넘으면 부르지 않습니다. 그 전에 약한 후보부터 덜어냅니다(주간 호는 제품별 변경 상세 → 반응 큰 글 → 급상승 순).
+- **예산 예약**: 부르기 전에 예산과 호출 수에서 몫을 먼저 잡고, 끝나면 실제 사용량으로 정산합니다.
 - **실패 분류**: 거절·시간 초과·속도 제한·스키마 오류·API 오류로 나눠 기록하고, 원문이나 응답 본문은 실행 기록에 넣지 않습니다.
 
-에이전트의 답은 그대로 발행되지 않습니다. 코드가 다시 확인합니다.
+**답을 다시 확인.** 에이전트의 답은 그대로 발행되지 않습니다.
 
 - 스토리가 인용한 주장 ID가 원래 카드에서 **확인된(supported) 주장**인지, 카드 ID가 넘겨준 범위 안에 있는지 봅니다.
 - 비교 스토리는 이전 카드와 새 카드의 짝이 맞는지 봅니다.
 - 주간 호의 "써 보기" 명령은 카드 주장에 실제로 있는 문구일 때만 남깁니다.
-- 걸린 스토리는 빼고 다음 후보로 한 번 채웁니다. 편집장이 실패하면 점수 순 자동 편집본을 유지합니다.
 - 진행 상황을 체크포인트로 저장해, 다시 실행하면 이미 받은 답은 재사용합니다.
 
 ```mermaid
@@ -246,73 +301,14 @@ sequenceDiagram
 
 로컬에서는 공개 데이터를 건드리지 않고 시험할 수 있습니다: `python -m radar run --editorial-shadow`는 `out/editorial-shadow/`에만 결과를 씁니다.
 
-### 발견 에이전트
+### 모델과 상한
 
-GPT와 Claude 예약 실행 2개가 각각 슬롯 A·B·C를 돌아 하루 6번 실행합니다. 지시문 기준 실행 시각은 03~04시 KST이며, 발견을 Research DB의 `radar_research_landing`에 적습니다. 예약 등록과 에이전트가 쓰는 모델은 저장소 밖에서 설정합니다.
+2·3단계에 공통으로 적용됩니다.
 
-| 슬롯 | 맡는 범위 | 지시문 |
-|---|---|---|
-| A | AI 제품·코딩 에이전트·공식 변화 | [slot-a.md](prompts/research/slot-a.md) |
-| B | 커뮤니티 실사용·자동화 워크플로 | [slot-b.md](prompts/research/slot-b.md) |
-| C | 신흥 기술·오픈소스·개발 생태계 | [slot-c.md](prompts/research/slot-c.md) |
-
-여기에 파이프라인의 코드([radar/discover/github.py](radar/discover/github.py), 모델 호출 없음)가 별이 늘어난 GitHub 저장소를 후보 D로 더합니다.
-
-### 역할 사이의 흐름
-
-```mermaid
-flowchart TD
-    gpt["GPT 예약 실행 (A·B·C)"] --> landing[("radar_research_landing")]
-    claude["Claude 예약 실행 (A·B·C)"] --> landing
-    landing -->|"발견"| cluster["사건 묶기"]
-    code["GitHub 발견 (코드)"] -->|"후보 D"| cluster
-    cluster -->|"사건의 첫 제목"| concepts["개념 추출"]
-    cluster -->|"사건의 주장과 원문 근거"| judge["의미 판정"]
-    judge -->|"확인된 주장 + 조사 메모"| synth["카드 합성"]
-    synth -->|"카드 제목"| headline["헤드라인"]
-    synth -->|"Today 후보"| chief["편집장 (Curator)"]
-    chief -->|"순위·선정 이유"| editor["Editor"]
-    editor --> today["오늘 편집본"]
-    synth -->|"지난주 카드"| weekly["주간 편집장"]
-    weekly --> week["주간 호"]
-    synth -->|"소개한 도구 + 별 기록"| resurging["다시 뜨는 도구 선정 (코드)"]
-    resurging --> week
-```
-
-### 파이프라인의 모델 역할
-
-| 역할 | 입력 → 출력 | 호출 | 실패하면 |
-|---|---|---|---|
-| 사건 묶기 | 발견 목록·최근 사건 → 사건 그룹 | 실행당 1회 | URL 규칙으로 묶은 그룹 사용 |
-| 개념 추출 | 사건 제목 → 개념 이름 | 제목 300개씩 최대 5회 | 그 묶음의 개념 없음 |
-| 의미 판정 | 주장과 원문 근거 → 판정 | 주장 10개씩, 실패하면 1회 재시도 | 판정 안 된 주장 때문에 사건이 탈락할 수 있음 |
-| 카드 합성 | 확인된 주장·조사 메모 → 한국어 카드 | 사건당 1회, 형식 오류면 1회 재시도 | 그 카드는 빠짐 |
-| 헤드라인 | 선별된 카드 제목 → 30자 이내 요약 | 실행당 1회 | "오늘의 AI 브리핑" |
-| 편집장 (Curator) | Today 후보 → 등급·순위·선정 이유·조치 문구 | 1회 | 점수 순 자동 편집본 |
-| Editor | 상위 후보의 확인된 주장 → 스토리 | 1회, 빠진 만큼 다음 후보 1회 | 그 스토리 제외, 일시 오류면 자동 편집본 유지 |
-| 주간 편집장 | 지난주 후보 → 급상승·반응·제품별 요약 | 주간 호당 1회 | 숫자 순서, 요약 없음 |
-
-- **모델**: 모든 역할이 `RADAR_MODEL`(운영 값 gpt-5.4-mini)을 씁니다. 편집장과 Editor는 `config/pipeline.yaml`의 `models`로 바꿀 수 있고 지금은 비어 있습니다.
-- **전체 상한**: 하루 비용 `RADAR_DAILY_BUDGET_USD`, 호출 수 `RADAR_MAX_CALLS`(없으면 101). 상한에 걸려 사건을 처리하지 못하면 남은 사건은 건너뜁니다.
+- **모델**: 모두 `RADAR_MODEL`(운영 값 gpt-5.4-mini)을 씁니다. 편집장과 Editor는 `config/pipeline.yaml`의 `models.chief`·`models.editor`로 따로 바꿀 수 있고 지금은 비어 있습니다.
+- **전체 상한**: 하루 비용 `RADAR_DAILY_BUDGET_USD`, 호출 수 `RADAR_MAX_CALLS`(없으면 101). 상한에 걸려 처리하지 못한 사건은 건너뜁니다.
 - **편집 상한**: 편집장과 Editor는 합쳐 하루 7회, 주간 편집장은 ISO 주 3회(`editorial_caps`).
-- **입출력 상한(토큰)**: 사건 묶기 입력 6만·출력 4,000, 카드 합성 입력 6만·출력 5,000, 편집 역할 입력 1만 2천, 편집장 출력 4,000, Editor 출력 1,600.
-
-주간 호의 "다시 뜨는 도구"는 모델 역할이 아닙니다. [radar/editorial/weekly.py](radar/editorial/weekly.py)의 `resurging`이 저장된 카드와 별 스냅샷만으로 고르므로 프롬프트와 호출이 없습니다.
-
-### 프롬프트와 설정 위치
-
-| 역할 | 프롬프트 | 설정 |
-|---|---|---|
-| 발견 에이전트 | [prompts/research/](prompts/research/) | 일정은 저장소 밖에서 설정 |
-| 사건 묶기 | [cluster.md](prompts/cluster.md) | Actions 변수 `RADAR_*` |
-| 개념 추출 | [concepts.md](prompts/concepts.md) | Actions 변수 `RADAR_*` |
-| 의미 판정 | [judge.md](prompts/judge.md) | `config/pipeline.yaml`의 `research` (원문 fetch 상한) |
-| 카드 합성 | [synthesize.md](prompts/synthesize.md) | `config/pipeline.yaml`의 `research` (선별 점수) |
-| 헤드라인 | [headline.md](prompts/headline.md) | Actions 변수 `RADAR_*` |
-| 편집장 (Curator) | [curator.md](prompts/editorial/curator.md) | `config/pipeline.yaml`의 `models.chief`, `editorial_caps`, `lanes` |
-| Editor | [editor.md](prompts/editorial/editor.md) | `config/pipeline.yaml`의 `models.editor`, `editorial_caps` |
-| 주간 편집장 | [chief-weekly.md](prompts/editorial/chief-weekly.md) | `config/pipeline.yaml`의 `models.chief`, `editorial_caps`, `lanes` |
-| GitHub 발견 (코드) | 없음 | `config/pipeline.yaml`의 `discovery.github` |
+- **입출력 상한(토큰)**: 사건 묶기 입력 6만·출력 4,000, 카드 합성 입력 6만·출력 5,000, 편집 에이전트 입력 1만 2천, 편집장 출력 4,000, Editor 출력 1,600.
 
 ## 파일 구조
 
@@ -403,7 +399,7 @@ npm --prefix web test
 
 ### 주요 CLI 명령
 
-`python -m radar <명령> --help`로 전체 옵션을 볼 수 있습니다. `run`의 실제 발행에는 위 표의 값이 환경 변수로 필요합니다. 관측 DB 주소의 환경 변수 이름은 `DATABASE_URL`입니다.
+`python -m radar <명령> --help`로 전체 옵션을 볼 수 있습니다. `run`의 실제 발행에는 [저장소에 필요한 값](#저장소에-필요한-값)이 환경 변수로 필요합니다. 관측 DB 주소의 환경 변수 이름은 `DATABASE_URL`입니다.
 
 | 명령 | 하는 일 |
 |---|---|
