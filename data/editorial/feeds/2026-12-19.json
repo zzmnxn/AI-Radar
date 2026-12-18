@@ -1,0 +1,243 @@
+{
+  "action_needed": [
+    {
+      "action": "Wasm 샌드박스를 안전하다고 가정하지 말고 별도 격리·권한 제한을 다시 점검하세요.",
+      "card_id": "card_4c47025454ecc933"
+    }
+  ],
+  "date": "2026-12-19",
+  "dropped_count": 1,
+  "editorial_run_id": "agent-ac90ed6727d5e8f5a2c81dfde313c88ddcd520f998a6c26ca9b78935fc78aa2e",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-18T22:01:18.073061Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "7bb1b893bf4f457bbbeaf8316d2b61d7",
+  "source_sha256": "e9dcb0605dea905d90f9d0b87948fbaec094bb9ffb6d70428205514aef7d4f79",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:b79c0cca9cdd8135508ae859a8818cec#0"
+            ],
+            "text": "큰 훅 출력은 먼저 응답한 뒤 나눠 저장한다."
+          },
+          {
+            "claim_ids": [
+              "f:b79c0cca9cdd8135508ae859a8818cec#1"
+            ],
+            "text": "저장은 후속 훅 실행으로 나뉜다."
+          },
+          {
+            "claim_ids": [
+              "f:b79c0cca9cdd8135508ae859a8818cec#2"
+            ],
+            "text": "Claude Code 플러그인을 업데이트한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Context Mode, 큰 훅 출력을 먼저 응답하고 나눠 저장",
+      "hook": "큰 훅 출력 저장을 응답 뒤로 분리해 처리한다.",
+      "primary_card_id": "card_8be75631b4f5df34",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_8be75631b4f5df34"
+      ],
+      "story_id": "card_8be75631b4f5df34",
+      "technology_id": "gh:mksglu/context-mode",
+      "what": {
+        "claim_ids": [
+          "f:b79c0cca9cdd8135508ae859a8818cec#0",
+          "f:b79c0cca9cdd8135508ae859a8818cec#1",
+          "f:b79c0cca9cdd8135508ae859a8818cec#2"
+        ],
+        "text": "큰 훅 출력은 먼저 응답한 뒤 나눠 저장하고, 저장은 후속 훅 실행으로 나뉜다. Claude Code 플러그인도 업데이트한다."
+      },
+      "why": null,
+      "why_reason": "Claude Code/에이전트 작업에서 큰 출력 저장 지연을 줄여 바로 체감할 수 있는 설정 변화입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:80148cc52b3bffa6b8f2be376ce3c20c#0"
+            ],
+            "text": "Claude 데스크톱의 Quick Write 베타가 단축키를 누르는 동안 음성을 받아 현재 다른 앱의 커서 위치에 문장을 입력한다."
+          },
+          {
+            "claim_ids": [
+              "f:80148cc52b3bffa6b8f2be376ce3c20c#1"
+            ],
+            "text": "업무일지나 PR 설명 초안을 작성하던 앱을 그대로 둔 채 말로 초안을 만들 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:80148cc52b3bffa6b8f2be376ce3c20c#2"
+            ],
+            "text": "Claude 데스크톱을 업데이트하고 Settings에서 Quick Write를 켠 뒤 입력 칸에서 단축키를 누른 채 말한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Quick Write 베타, 다른 앱에 바로 음성으로 초안 입력",
+      "hook": "Claude 데스크톱에서 단축키를 누른 채 말하면 현재 커서 위치에 문장을 입력한다.",
+      "primary_card_id": "card_e66a199e3f028aa3",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_e66a199e3f028aa3"
+      ],
+      "story_id": "card_e66a199e3f028aa3",
+      "technology_id": "unresolved:card_e66a199e3f028aa3",
+      "what": {
+        "claim_ids": [
+          "f:80148cc52b3bffa6b8f2be376ce3c20c#0"
+        ],
+        "text": "Claude 데스크톱의 Quick Write 베타가 단축키를 누르는 동안 음성을 받아 현재 다른 앱의 커서 위치에 문장을 입력한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:80148cc52b3bffa6b8f2be376ce3c20c#1"
+        ],
+        "text": "업무일지나 PR 설명 초안을 작성하던 앱을 그대로 둔 채 말로 초안을 만들 수 있다."
+      },
+      "why_reason": "말로 초안을 바로 현재 앱 커서 위치에 입력해 문서 작성과 PR 코멘트 초안을 빠르게 만들 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f81c94a78bc24d66759265c32c3eb792#0"
+            ],
+            "text": "Claude Code는 내장 LSP를 제공자로 지원한다. [f:f81c94a78bc24d66759265c32c3eb792#0]"
+          },
+          {
+            "claim_ids": [
+              "f:f81c94a78bc24d66759265c32c3eb792#1"
+            ],
+            "text": "존재하지 않는 도구를 안내하던 문제도 고쳤다. [f:f81c94a78bc24d66759265c32c3eb792#1]"
+          },
+          {
+            "claim_ids": [
+              "f:f81c94a78bc24d66759265c32c3eb792#2"
+            ],
+            "text": "마켓플레이스 설치 명령이 있다. [f:f81c94a78bc24d66759265c32c3eb792#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code가 내장 LSP와 설치 명령을 지원한다",
+      "hook": "Claude Code가 내장 LSP를 제공자로 인식하고, 잘못된 도구 안내 문제도 고쳤다.",
+      "primary_card_id": "card_dd2676acfa1d257e",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_dd2676acfa1d257e"
+      ],
+      "story_id": "card_dd2676acfa1d257e",
+      "technology_id": "unresolved:card_dd2676acfa1d257e",
+      "what": {
+        "claim_ids": [
+          "f:f81c94a78bc24d66759265c32c3eb792#0",
+          "f:f81c94a78bc24d66759265c32c3eb792#1",
+          "f:f81c94a78bc24d66759265c32c3eb792#2"
+        ],
+        "text": "Claude Code는 내장 LSP를 제공자로 지원한다. [f:f81c94a78bc24d66759265c32c3eb792#0] 존재하지 않는 도구를 안내하던 문제도 고쳤다. [f:f81c94a78bc24d66759265c32c3eb792#1] 마켓플레이스 설치 명령이 있다. [f:f81c94a78bc24d66759265c32c3eb792#2]"
+      },
+      "why": null,
+      "why_reason": "Claude Code에서 실제 존재하는 내장 LSP 도구를 제대로 인식하게 해 에이전트 도구 호출 오류를 줄입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:95896f34143051b2b376d423cd0dd6d9#0"
+            ],
+            "text": "빈 프롬프트 전송 호환성 문제를 수정했다. [f:95896f34143051b2b376d423cd0dd6d9#0]"
+          },
+          {
+            "claim_ids": [
+              "f:7dd70a295d1dee2d9033b6f2b597bfb4#0"
+            ],
+            "text": "Codex가 스키마를 거절하던 오류를 수정했다. [f:7dd70a295d1dee2d9033b6f2b597bfb4#0]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Codex 연결 호환성 문제 수정",
+      "hook": "빈 프롬프트와 스키마 거절 문제를 고쳐 Codex 연결 호환성을 높였다.",
+      "primary_card_id": "card_ceb57f193c08481a",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_ceb57f193c08481a"
+      ],
+      "story_id": "card_ceb57f193c08481a",
+      "technology_id": "unresolved:card_ceb57f193c08481a",
+      "what": {
+        "claim_ids": [
+          "f:95896f34143051b2b376d423cd0dd6d9#0",
+          "f:7dd70a295d1dee2d9033b6f2b597bfb4#0"
+        ],
+        "text": "빈 프롬프트 전송 호환성 문제를 수정했다. [f:95896f34143051b2b376d423cd0dd6d9#0] Codex가 스키마를 거절하던 오류를 수정했다. [f:7dd70a295d1dee2d9033b6f2b597bfb4#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:95896f34143051b2b376d423cd0dd6d9#1",
+          "f:95896f34143051b2b376d423cd0dd6d9#2",
+          "f:95896f34143051b2b376d423cd0dd6d9#3"
+        ],
+        "text": "기존 Codex 구독을 사용해 모델에 접근하고, LLM 플러그인을 설치하며, Codex CLI 설치와 인증이 필요하다. [f:95896f34143051b2b376d423cd0dd6d9#1] [f:95896f34143051b2b376d423cd0dd6d9#2] [f:95896f34143051b2b376d423cd0dd6d9#3]"
+      },
+      "why_reason": "Codex를 쓰는 플러그인의 빈 프롬프트 버그를 고쳐 기존 구독 기반 워크플로를 안정화합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:24c624fecb326380ed14f074db6fe95d#0"
+            ],
+            "text": "저자는 샌드박스라고 해서 자동으로 안전한 것은 아니라고 강조한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Wasm 샌드박스는 자동 안전 아님",
+      "hook": "샌드박스라는 이름만으로 안전이 보장되지는 않는다는 점을 짚습니다.",
+      "primary_card_id": "card_4c47025454ecc933",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_4c47025454ecc933"
+      ],
+      "story_id": "card_4c47025454ecc933",
+      "technology_id": "unresolved:card_4c47025454ecc933",
+      "what": {
+        "claim_ids": [
+          "f:24c624fecb326380ed14f074db6fe95d#0"
+        ],
+        "text": "저자는 샌드박스라고 해서 자동으로 안전한 것은 아니라고 강조한다."
+      },
+      "why": null,
+      "why_reason": "Wasm 샌드박스도 자동 안전이 아니어서 에이전트 실행 환경을 설계할 때 기본 가정부터 점검해야 합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_1637671b00ead416": "worth_trying",
+    "card_2a2fcd0ea26a72f5": "worth_watching",
+    "card_4c47025454ecc933": "must_know",
+    "card_8be75631b4f5df34": "worth_trying",
+    "card_aeed08334641f163": "worth_watching",
+    "card_ceb57f193c08481a": "worth_trying",
+    "card_dd2676acfa1d257e": "worth_trying",
+    "card_e66a199e3f028aa3": "worth_trying"
+  }
+}

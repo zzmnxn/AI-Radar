@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_aeed08334641f163",
+      "date": "2026-12-19",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "PHP 레거시 문자셋 이스케이프 수정",
+  "first_seen_on": "2026-12-19",
+  "last_seen_on": "2026-12-19",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:aa891af025b3d5fe6d84d5b0b7dcec5d#0"
+    ],
+    "text": "PHP의 레거시 문자셋 셸 이스케이프 우회가 명령 주입으로 이어질 수 있는 결함을 수정했다."
+  },
+  "technology_id": "unresolved:card_aeed08334641f163"
+}
