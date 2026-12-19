@@ -24,19 +24,25 @@
       "card_id": "card_86cdeda5539c3f4b",
       "date": "2026-12-15",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_59a102f65a6828b4",
+      "date": "2026-12-20",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/anomalyco/opencode",
-  "display_name": "OpenCode Claude 한도 오류 보고",
+  "display_name": "OpenCode GUI 플러그인 SDK 확장",
   "first_seen_on": "2026-11-28",
-  "last_seen_on": "2026-12-15",
+  "last_seen_on": "2026-12-20",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
         "https://github.com/anomalyco/opencode",
         "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
-        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2"
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-3932ebb5e8dfcfc6",
       "source_id": "card_9bcbdfd9d98ab22b",
@@ -47,7 +53,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-bc6836679adb96b7",
       "source_id": "card_bc4090c83645932c",
@@ -58,7 +65,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-81df14c581988ee8",
       "source_id": "card_71da7ba3129a6294",
@@ -69,12 +77,25 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-4a6f85e9e04b70b9",
       "source_id": "card_86cdeda5539c3f4b",
       "status": "verified",
       "target_id": "card_71da7ba3129a6294",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-c5d016efbeb2fb4d",
+      "source_id": "card_59a102f65a6828b4",
+      "status": "verified",
+      "target_id": "card_86cdeda5539c3f4b",
       "type": "rediscovery"
     }
   ],
@@ -87,13 +108,14 @@
     "https://github.com/anomalyco/opencode/pull/68034",
     "https://opencode.ai/changelog",
     "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
-    "https://github.com/anomalyco/opencode/releases/tag/v2.5.1"
+    "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.6.4"
   ],
   "summary": {
     "claim_ids": [
-      "f:cac9326a1971162fa908886141125478#0"
+      "f:630c562cc47e7491250389c42c931072#0"
     ],
-    "text": "OpenCode는 Claude Agent 플랜 한도 도달 시 재시도 대신 리셋 시각이 포함된 쿼터 오류를 보고합니다."
+    "text": "OpenCode가 실험 GUI 플러그인 SDK에 빌드 없는 TypeScript와 JSX를 추가했다."
   },
   "technology_id": "gh:anomalyco/opencode"
 }

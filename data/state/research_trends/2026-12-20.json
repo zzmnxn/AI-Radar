@@ -1,0 +1,332 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-20",
+  "refs": {
+    "res_010003c71966c45e": {
+      "event_id": "res_010003c71966c45e",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Messages API가 원격 MCP 도구 결과 이미지를 직접 읽음",
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+    },
+    "res_090c84ab042c8a19": {
+      "event_id": "res_090c84ab042c8a19",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude 커넥터 지원 앱 간 파일 전송 정식 출시",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors"
+    },
+    "res_42cf051fc8a7e408": {
+      "event_id": "res_42cf051fc8a7e408",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Code auto mode, 2027년 2월 16일부터 서버 측 검사 필수",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16"
+    },
+    "res_44543652657c9559": {
+      "event_id": "res_44543652657c9559",
+      "org": "relai.ai",
+      "published_at": null,
+      "title": "범용 스킬 6종을 실제 버그 수정에 적용한 RELAI 비교",
+      "url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse"
+    },
+    "res_4873ecdeb6a0e1c1": {
+      "event_id": "res_4873ecdeb6a0e1c1",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Python SDK 2.4.0에 내장 OAuth 클라이언트",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
+    },
+    "res_6e8055de35939819": {
+      "event_id": "res_6e8055de35939819",
+      "org": "google-antigravity",
+      "published_at": null,
+      "title": "Antigravity CLI 1.6.1이 Agent Plugins의 공용 훅 형식 실행",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.1"
+    },
+    "res_6f7d2e7a4572a5e1": {
+      "event_id": "res_6f7d2e7a4572a5e1",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub Actions에서 GitHub App 개인 키를 OIDC로 대체",
+      "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+    },
+    "res_753fd94ce0fcec8b": {
+      "event_id": "res_753fd94ce0fcec8b",
+      "org": "kubernetes.io",
+      "published_at": null,
+      "title": "Kubernetes 1.38, Secret·ConfigMap 파일의 소유 UID 직접 설정",
+      "url": "https://kubernetes.io/blog/2026/12/18/kubernetes-v1-38-atomic-write-volume-user-fields-beta/"
+    },
+    "res_9f76b9c750c3529a": {
+      "event_id": "res_9f76b9c750c3529a",
+      "org": "v3sr",
+      "published_at": null,
+      "title": "chonk.cpp, 큰 MoE 모델의 자주 쓰는 expert를 GPU에 캐시",
+      "url": "https://github.com/V3sr/chonk.cpp"
+    },
+    "res_a7561a0052dfdc8a": {
+      "event_id": "res_a7561a0052dfdc8a",
+      "org": "openai",
+      "published_at": "2026-12-15T00:00:00Z",
+      "title": "Codex CLI 0.178.0: /goal 명령과 Persistent 모드로 긴 작업 유지",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    },
+    "res_b4a79e2bdc1ce300": {
+      "event_id": "res_b4a79e2bdc1ce300",
+      "org": "anomalyco",
+      "published_at": null,
+      "title": "OpenCode Desktop 실험 GUI 플러그인 SDK 확장",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.4"
+    },
+    "res_b52136feb35f34e1": {
+      "event_id": "res_b52136feb35f34e1",
+      "org": "anthropics",
+      "published_at": "2026-12-18T00:00:00Z",
+      "title": "Claude Code에서 MCP 서버가 제공하는 스킬 정식 지원",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    },
+    "res_b5e7be480f8edaf5": {
+      "event_id": "res_b5e7be480f8edaf5",
+      "org": "github",
+      "published_at": "2026-12-19T07:51:00+09:00",
+      "title": "GitHub PR에 에이전트 리뷰 근거를 아티팩트로 게시",
+      "url": "https://github.com/github/gh-aw/releases/tag/v1.5.0"
+    },
+    "res_c631e700ea09740a": {
+      "event_id": "res_c631e700ea09740a",
+      "org": "anthropics",
+      "published_at": "2026-12-18T03:35:00+09:00",
+      "title": "Claude Code가 macOS 샌드박스에서 지정한 localhost 포트만 허용",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    "res_cf96a416f6585872": {
+      "event_id": "res_cf96a416f6585872",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex CLI에서 자주 보는 Cloud 작업 고정",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+    },
+    "res_fa7dfe06a7f6fff6": {
+      "event_id": "res_fa7dfe06a7f6fff6",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude Code 셀프호스트 러너용 Agent Proxy 베타",
+      "url": "https://claude.com/changelog/proxy-for-self-hosted-claude-code"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_fa7dfe06a7f6fff6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "agent proxy"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_b5e7be480f8edaf5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "artifact-based review"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_cf96a416f6585872"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "cloud task pinning"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_4873ecdeb6a0e1c1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "embedded oauth client"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_9f76b9c750c3529a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "v3sr"
+      ],
+      "tag": "expert caching"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_090c84ab042c8a19"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "file transfer connectors"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_b4a79e2bdc1ce300"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco"
+      ],
+      "tag": "gui plugin sdk"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_44543652657c9559",
+        "res_b52136feb35f34e1"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "relai.ai"
+      ],
+      "tag": "mcp skills"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_6f7d2e7a4572a5e1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com"
+      ],
+      "tag": "oidc keyless auth"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_a7561a0052dfdc8a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "persistent mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_6e8055de35939819"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity"
+      ],
+      "tag": "plugin hook format"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_010003c71966c45e"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "remote tool output"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_c631e700ea09740a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "sandbox localhost access"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_753fd94ce0fcec8b"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "kubernetes.io"
+      ],
+      "tag": "secret uid assignment"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-20",
+      "event_ids": [
+        "res_42cf051fc8a7e408"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "server-side checks"
+    }
+  ]
+}

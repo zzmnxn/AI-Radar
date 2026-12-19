@@ -1,0 +1,44 @@
+{
+  "articles": [
+    {
+      "card_id": "card_7051cfff96f4dd23",
+      "date": "2026-12-20",
+      "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_d261834fb064505f",
+      "date": "2026-12-20",
+      "relation": "rediscovery"
+    }
+  ],
+  "canonical_url": "https://github.com/relai-ai/agent-eval-loop",
+  "display_name": "RELAI의 PR 평가 플러그인",
+  "first_seen_on": "2026-12-20",
+  "last_seen_on": "2026-12-20",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/relai-ai/agent-eval-loop",
+        "https://relai.ai/"
+      ],
+      "relation_id": "identity-621f4fdda4dbff9d",
+      "source_id": "card_d261834fb064505f",
+      "status": "verified",
+      "target_id": "card_7051cfff96f4dd23",
+      "type": "rediscovery"
+    }
+  ],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse",
+    "https://github.com/relai-ai/agent-eval-loop"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:81748f792bc6900a17280f8c2ca35c90#0"
+    ],
+    "text": "RELAI 공개 플러그인은 병합된 PR을 수정 전 상태와 숨겨 둔 테스트가 있는 평가 과제로 바꿉니다."
+  },
+  "technology_id": "gh:relai-ai/agent-eval-loop"
+}

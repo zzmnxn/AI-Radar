@@ -1,0 +1,27 @@
+{
+  "articles": [
+    {
+      "card_id": "card_d3fd4e6119a6abfb",
+      "date": "2026-12-20",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Drupal JSON:API 정보노출 취약점 악용",
+  "first_seen_on": "2026-12-20",
+  "last_seen_on": "2026-12-20",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.drupal.org/sa-core-2026-020",
+    "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276",
+    "https://classic.drupal.org/sa-core-2026-020"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:10ff0abd9aa6ae0f088910a669e2cc33#0"
+    ],
+    "text": "Drupal JSON:API 모듈이 제한 데이터와 값에 대한 접근 검사를 충분히 하지 않아 정보가 노출될 수 있습니다."
+  },
+  "technology_id": "unresolved:card_d3fd4e6119a6abfb"
+}

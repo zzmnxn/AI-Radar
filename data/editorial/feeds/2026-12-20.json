@@ -1,0 +1,288 @@
+{
+  "action_needed": [
+    {
+      "action": "Copilot에서 Kimi K3와 MAI-Code-1.1-Flash를 쓰는 워크플로를 지원 중인 대체 모델로 교체하세요.",
+      "card_id": "card_1b53fdbe0607ed78"
+    },
+    {
+      "action": "Kubernetes 1.38로 올리기 전 GangScheduling 플러그인 설정에서 Permit 의존 여부를 제거하세요.",
+      "card_id": "card_858dc5b9fcbcef43"
+    }
+  ],
+  "date": "2026-12-20",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-9774ed1c8ebdfa13467e1e2c7157b08cfcf37a146c8300c22758ea75ce9b3d73",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-19T22:01:06.138167Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "0fef96a0f9814b66bec1ec6b2cbddb19",
+  "source_sha256": "1256cd0f0ff3a7de1453dcae959cc8568620f6e52ab1a0fcf70d4370a0b23799",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:7d357e6ce41856e50ffcc48909f6164d#0"
+            ],
+            "text": "Copilot 전체에서 해당 모델이 종료됐다."
+          },
+          {
+            "claim_ids": [
+              "f:7d357e6ce41856e50ffcc48909f6164d#3",
+              "f:7d357e6ce41856e50ffcc48909f6164d#4"
+            ],
+            "text": "워크플로와 연동의 변경이 필요하다. 관리자는 대체 모델을 활성화할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot에서 Kimi K3·MAI 종료",
+      "hook": "Copilot 전체에서 해당 모델이 종료됐고, 워크플로와 연동 조정이 필요하다.",
+      "primary_card_id": "card_1b53fdbe0607ed78",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_1b53fdbe0607ed78"
+      ],
+      "story_id": "card_1b53fdbe0607ed78",
+      "technology_id": "unresolved:card_1b53fdbe0607ed78",
+      "what": {
+        "claim_ids": [
+          "f:7d357e6ce41856e50ffcc48909f6164d#0"
+        ],
+        "text": "Copilot 전체에서 해당 모델이 종료됐다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:7d357e6ce41856e50ffcc48909f6164d#3",
+          "f:7d357e6ce41856e50ffcc48909f6164d#4"
+        ],
+        "text": "워크플로와 연동의 변경이 필요하다. 관리자는 대체 모델을 활성화할 수 있다."
+      },
+      "why_reason": "Copilot에서 쓰던 Kimi K3·MAI 모델이 종료돼, 해당 워크플로를 쓰는 사람은 바로 대체 모델로 갈아타야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0039b962b365d6a24bdd5f47add7bc8a#0"
+            ],
+            "text": "$.mcp.call에 asApp 옵션이 추가되어 앱 전용 MCP 도구를 호출할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:be74ef2678461663a3757165e76cf92b#0"
+            ],
+            "text": "earlier_results는 백그라운드 작업이 다른 턴을 시작할 때 이전 턴의 답변을 담는다."
+          },
+          {
+            "claim_ids": [
+              "f:600bee1e2156ebdbc2d2a7c550e5083e#0"
+            ],
+            "text": "ctrl+x d는 차단된 사이트나 명령을 거부하고 다음 프롬프트로 넘어간다."
+          },
+          {
+            "claim_ids": [
+              "f:5059411ca277028ee383792a2cec7b99#1"
+            ],
+            "text": "훅 실패가 도구 실행에 영향을 줄 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:ff5f0cb6e36e12daa053c5888b7e38f0#0"
+            ],
+            "text": "정리 작업이 공유 메모리까지 삭제하는 문제를 수정했다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, MCP 앱 전용 호출을 지원한다",
+      "hook": "$.mcp.call에 asApp 옵션이 추가됐다.",
+      "primary_card_id": "card_8dd40ee5a869d097",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_8dd40ee5a869d097"
+      ],
+      "story_id": "card_8dd40ee5a869d097",
+      "technology_id": "unresolved:card_8dd40ee5a869d097",
+      "what": {
+        "claim_ids": [
+          "f:0039b962b365d6a24bdd5f47add7bc8a#0"
+        ],
+        "text": "$.mcp.call에 asApp 옵션이 추가되어 앱 전용 MCP 도구를 호출할 수 있다."
+      },
+      "why": null,
+      "why_reason": "Claude Code의 MCP 도구 호출 방식이 바뀌어, 에이전트 훅/도구 실행 흐름에 직접 영향을 줍니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e376c643540d12a1549e04108c36b49c#0"
+            ],
+            "text": "Markdown 혹은 HTML 리뷰 자료를 버전별로 게시한다."
+          },
+          {
+            "claim_ids": [
+              "f:d804fefe30860215d211e2e1ed7034d8#0"
+            ],
+            "text": "브랜치 글로브가 경로 한 구간을 기준으로 일치한다."
+          },
+          {
+            "claim_ids": [
+              "f:e376c643540d12a1549e04108c36b49c#1"
+            ],
+            "text": "에이전트에 PR 쓰기 자격 증명을 주지 않아도 된다."
+          },
+          {
+            "claim_ids": [
+              "f:e376c643540d12a1549e04108c36b49c#2"
+            ],
+            "text": "검증 모드에서는 실제 게시 없이 검사할 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "브랜치 글로브 일치 변경",
+      "hook": "버전별 리뷰 게시와 검증만으로도 브랜치 글로브 규칙을 맞출 수 있습니다.",
+      "primary_card_id": "card_1d35c7d54b50dd47",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_1d35c7d54b50dd47"
+      ],
+      "story_id": "card_1d35c7d54b50dd47",
+      "technology_id": "unresolved:card_1d35c7d54b50dd47",
+      "what": {
+        "claim_ids": [
+          "f:e376c643540d12a1549e04108c36b49c#0",
+          "f:d804fefe30860215d211e2e1ed7034d8#0",
+          "f:e376c643540d12a1549e04108c36b49c#1",
+          "f:e376c643540d12a1549e04108c36b49c#2"
+        ],
+        "text": "Markdown 혹은 HTML 리뷰 자료를 버전별로 게시하고, 브랜치 글로브가 경로 한 구간을 기준으로 일치하도록 바꿉니다. 이 방식은 에이전트에 PR 쓰기 자격 증명을 주지 않아도 되며, 검증 모드에서는 실제 게시 없이 검사할 수 있습니다."
+      },
+      "why": null,
+      "why_reason": "GitHub Agentic Workflows가 PR 검증 아티팩트를 남겨, 에이전트 PR 리뷰 방식을 더 안전하게 바꿔볼 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:07b3dc3b37dbbe57293ba516a0ef3e9b#0"
+            ],
+            "text": "새 설정으로 macOS 샌드박스에서 localhost 포트를 지정한다."
+          },
+          {
+            "claim_ids": [
+              "f:07b3dc3b37dbbe57293ba516a0ef3e9b#1"
+            ],
+            "text": "포트 범위를 좁혀 직접 접속할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:07b3dc3b37dbbe57293ba516a0ef3e9b#2"
+            ],
+            "text": "설정은 포트 정수 배열이다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, macOS 샌드박스에서 로컬 포트 허용",
+      "hook": "새 설정으로 localhost 포트를 지정해 더 좁은 범위로 직접 접속할 수 있다.",
+      "primary_card_id": "card_78818618a34a9e49",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_78818618a34a9e49"
+      ],
+      "story_id": "card_78818618a34a9e49",
+      "technology_id": "unresolved:card_78818618a34a9e49",
+      "what": {
+        "claim_ids": [
+          "f:07b3dc3b37dbbe57293ba516a0ef3e9b#0",
+          "f:07b3dc3b37dbbe57293ba516a0ef3e9b#2"
+        ],
+        "text": "Claude Code는 macOS 샌드박스에서 localhost 포트를 지정하는 새 설정을 제공하며, 이 설정은 포트 정수 배열이다."
+      },
+      "why": null,
+      "why_reason": "Claude Code가 macOS에서 localhost 접속 포트를 좁혀 샌드박스 연결을 더 안전하게 제어할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:ba70f3bc5b71b5081a1d66e7ff5440e2#0"
+            ],
+            "text": "커넥터가 이미지 자체를 전달한다."
+          },
+          {
+            "claim_ids": [
+              "f:ba70f3bc5b71b5081a1d66e7ff5440e2#1"
+            ],
+            "text": "모델이 이미지 자체를 받는다."
+          },
+          {
+            "claim_ids": [
+              "f:ba70f3bc5b71b5081a1d66e7ff5440e2#2"
+            ],
+            "text": "지정 값만 MCP 베타 헤더로 보낸다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Messages API가 원격 MCP로 이미지를 직접 전달한다",
+      "hook": "커넥터가 이미지를 넘기고 모델도 그 이미지를 그대로 받는다.",
+      "primary_card_id": "card_ff14c5a612584381",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_ff14c5a612584381"
+      ],
+      "story_id": "card_ff14c5a612584381",
+      "technology_id": "unresolved:card_ff14c5a612584381",
+      "what": {
+        "claim_ids": [
+          "f:ba70f3bc5b71b5081a1d66e7ff5440e2#0",
+          "f:ba70f3bc5b71b5081a1d66e7ff5440e2#1"
+        ],
+        "text": "커넥터가 이미지 자체를 전달하고, 모델이 이미지 자체를 받는다."
+      },
+      "why": null,
+      "why_reason": "원격 MCP가 이미지 결과를 직접 넘겨줘, 도구가 만든 시각 자료를 바로 해석하는 흐름을 만들 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_1b53fdbe0607ed78": "worth_trying",
+    "card_1d35c7d54b50dd47": "worth_trying",
+    "card_2a6b347eb1f3fade": "worth_trying",
+    "card_2f8ec6f1284927db": "worth_watching",
+    "card_3baedfdcd98d5c32": "worth_trying",
+    "card_59a102f65a6828b4": "worth_trying",
+    "card_5adb57f0371789c7": "worth_watching",
+    "card_5f94dbd48f19c236": "worth_trying",
+    "card_69e2365038d8bd18": "worth_watching",
+    "card_74d8ed8f752b381f": "worth_trying",
+    "card_78818618a34a9e49": "worth_trying",
+    "card_7d971d8837d21449": "worth_trying",
+    "card_858dc5b9fcbcef43": "must_know",
+    "card_875d7b90e6d686dd": "worth_watching",
+    "card_8dd40ee5a869d097": "worth_trying",
+    "card_986597cf2ea355e6": "worth_watching",
+    "card_995a4cc9ffb85cd7": "worth_trying",
+    "card_b8e99f90cabfbe4a": "worth_trying",
+    "card_c192428a46c7b7fc": "worth_trying",
+    "card_c33cbe1733f0c193": "worth_trying",
+    "card_d261834fb064505f": "worth_trying",
+    "card_d3fd4e6119a6abfb": "worth_watching",
+    "card_e59d351a0e2593cc": "worth_trying",
+    "card_ff14c5a612584381": "worth_trying"
+  }
+}
