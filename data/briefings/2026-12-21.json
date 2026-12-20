@@ -1,0 +1,4326 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Node.js 26.x"
+            },
+            {
+              "label": "수정 버전",
+              "value": "26.15.1"
+            },
+            {
+              "label": "식별자",
+              "value": "CVE-2026-143945 / GHSA-x786-6gw9-p85p"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "외부 JSON을 처리하는 백엔드는 프로세스 중단 위험이 있으니 우선 업그레이드가 필요하다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_a2bd23cabeec1a2d",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:8667479c0ec919315297416561dacb03#0"
+          ],
+          "kind": "security",
+          "text": "Node.js 26.15.1 보안 수정"
+        },
+        {
+          "claim_ids": [
+            "f:8667479c0ec919315297416561dacb03#2"
+          ],
+          "kind": "other",
+          "text": "Node.js 재시작 필요"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:8667479c0ec919315297416561dacb03#0",
+          "quote": "fixes a critical memory corruption vulnerability",
+          "status": "supported",
+          "text": "Node.js 26.15.1에 치명적 메모리 손상 수정이 포함됐다.",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        },
+        {
+          "claim_id": "f:8667479c0ec919315297416561dacb03#1",
+          "quote": "can crash the process",
+          "status": "supported",
+          "text": "서비스 중단 위험이 있다.",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        },
+        {
+          "claim_id": "f:8667479c0ec919315297416561dacb03#2",
+          "quote": "Restart every Node.js process after upgrading",
+          "status": "supported",
+          "text": "업데이트 뒤 Node.js 프로세스를 모두 재시작한다.",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        }
+      ],
+      "constraints": [
+        "Node.js 24는 영향이 없다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Node.js 26.x"
+            },
+            {
+              "label": "제외",
+              "value": "Node.js 24"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "실제 환경에서의 악용 여부는 확인되지 않았다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_59163712ae328771",
+      "explanation": {
+        "difference": "이전 26.x 릴리스는 영향 범위에 있었고, 26.15.1에서 수정이 포함됐다. Node.js 24는 영향이 없다.",
+        "how_it_works": "JSON 파싱 과정에서 오류가 나면 내부 메모리 상태가 손상될 수 있다. 그 결과 프로세스가 비정상 종료될 수 있다.",
+        "limits": "실제 환경에서의 악용 여부는 확인되지 않았다. 영향 범위는 Node.js 26.x와 일부 27 alpha로 제한된다.",
+        "try_it": "운영 중인 런타임 버전을 확인한 뒤 26.15.1 이상으로 올리고 프로세스를 재시작한다. 컨테이너를 쓰면 이미지를 다시 빌드한 뒤 교체한다.",
+        "what_is": "Node.js 26의 V8 JSON 파서에서 발견된 치명적 메모리 안전 문제를 뜻한다. 수정 버전인 26.15.1로 반영되어 배포된다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:8667479c0ec919315297416561dacb03#2"
+          ],
+          "text": "업데이트 후 모든 Node.js 프로세스를 재시작해야 변경 사항이 완전히 적용된다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 100.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Node.js 26.15.1 fixes a critical vulnerability in JSON.parse",
+          "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"
+        }
+      ],
+      "tags": [
+        "Node.js",
+        "CVE-2026-143945",
+        "GHSA-x786-6gw9-p85p",
+        "V8",
+        "JSON 파서"
+      ],
+      "tier": "must_know",
+      "title_ko": "Node.js 26.15.1 보안 수정",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:8667479c0ec919315297416561dacb03#0"
+          ],
+          "text": "Node.js 26.15.1에 치명적 메모리 손상 취약점 수정이 포함됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:8667479c0ec919315297416561dacb03#1"
+          ],
+          "text": "외부 JSON 처리 중 프로세스가 중단될 수 있어 서비스 장애로 이어질 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "node-26 작업"
+            },
+            {
+              "label": "런타임",
+              "value": "Node.js 26.15.1"
+            },
+            {
+              "label": "셀프호스트",
+              "value": "Docker 이미지 업데이트 필요"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "이미 배포된 작업은 자동으로 바뀌지 않으므로, CLI 업데이트 후 재배포가 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_0d9af0bf75fe4c91",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:dcf167f024855802508a4b0b1a9ec3fa#0"
+          ],
+          "kind": "new_feature",
+          "text": "Trigger.dev node-26 런타임 갱신"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:dcf167f024855802508a4b0b1a9ec3fa#0",
+          "quote": "Tasks deployed with `node-26` now use Node.js 26.15.1",
+          "status": "supported",
+          "text": "node-26 작업의 런타임이 26.15.1로 바뀌었다.",
+          "url": "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.9.10"
+        },
+        {
+          "claim_id": "f:dcf167f024855802508a4b0b1a9ec3fa#1",
+          "quote": "Update the CLI and redeploy your tasks to pick up the fix.",
+          "status": "supported",
+          "text": "패치를 반영하려면 CLI 업데이트와 작업 재배포가 필요하다.",
+          "url": "https://trigger.dev/changelog/v4-9-10"
+        },
+        {
+          "claim_id": "f:dcf167f024855802508a4b0b1a9ec3fa#2",
+          "quote": "npx trigger.dev@latest deploy",
+          "status": "supported",
+          "text": "공식 재배포 명령을 실행한다.",
+          "url": "https://trigger.dev/changelog/v4-9-10"
+        }
+      ],
+      "constraints": [
+        "기존 배포에 반영하려면 재배포가 필요하다.",
+        "셀프호스트는 플랫폼 Docker 이미지도 갱신해야 한다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 환경",
+              "value": "node-26"
+            },
+            {
+              "label": "적용 버전",
+              "value": "Node.js 26.15.1"
+            },
+            {
+              "label": "셀프호스트",
+              "value": "서비스 이미지 갱신 필요"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "Trigger.dev CLI를 업데이트한 뒤 다음 재배포 단계로 넘어간다.",
+              "code": null,
+              "title": "CLI를 최신으로 맞춘다"
+            },
+            {
+              "body": "공식 명령으로 배포를 다시 실행해 패치를 반영한다.",
+              "code": null,
+              "title": "대상 작업을 재배포한다"
+            },
+            {
+              "body": "셀프호스트 환경이라면 서비스 Docker 이미지를 새 버전으로 올린다.",
+              "code": null,
+              "title": "셀프호스트 이미지를 갱신한다"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "text": "이미 배포된 작업은 새 런타임을 자동 상속하지 않으므로 재배포가 핵심이다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_8245f9635df4c832",
+      "explanation": {
+        "difference": "의존성 파일만 바꾸는 것이 아니라 이미 배포된 작업 자체를 다시 배포해야 수정이 적용된다. 셀프호스트 사용자는 플랫폼 Docker 이미지 갱신이 추가로 필요하다.",
+        "how_it_works": "CLI를 업데이트한 뒤 작업을 재배포하면 `node-26` 실행 환경이 수정된 Node.js 26.15.1을 사용한다. 셀프호스트 환경은 서비스 이미지도 함께 갱신해야 한다.",
+        "limits": "이 변경은 `node-26` 작업에 해당하며, 기존 배포본에는 자동으로 들어가지 않는다. 셀프호스트 환경은 별도 이미지 업데이트가 필요하다.",
+        "try_it": "Trigger.dev CLI를 최신으로 맞춘 뒤 `npx trigger.dev@latest deploy`로 `node-26` 작업을 재배포한다. 셀프호스트라면 서비스 이미지를 제공된 새 버전으로 올린다.",
+        "what_is": "Trigger.dev에서 `node-26`으로 배포된 작업에 적용되는 Node.js 런타임 버전 변경이다. 작업이 새 런타임을 쓰도록 배포 단위에서 반영되는 업데이트로 이해하면 된다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:dcf167f024855802508a4b0b1a9ec3fa#2"
+          ],
+          "text": "공식 재배포 명령 `npx trigger.dev@latest deploy`로 대상 작업을 다시 올린다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 16990,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Trigger.dev v4.9.10",
+          "url": "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.9.10"
+        },
+        {
+          "title": "Trigger.dev v4.9.10 Release Notes",
+          "url": "https://trigger.dev/changelog/v4-9-10"
+        }
+      ],
+      "tags": [
+        "Trigger.dev",
+        "Node.js",
+        "deploy",
+        "self-hosted"
+      ],
+      "tier": "must_know",
+      "title_ko": "Trigger.dev node-26 런타임 갱신",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:dcf167f024855802508a4b0b1a9ec3fa#0"
+          ],
+          "text": "Trigger.dev의 `node-26` 작업은 이제 Node.js 26.15.1 런타임으로 배포된다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:dcf167f024855802508a4b0b1a9ec3fa#1"
+          ],
+          "text": "패치를 실제 배포 작업에 반영하려면 CLI를 업데이트하고 작업을 다시 배포해야 한다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "동기 Durable Objects 저장 호출의 자동 span과 속성이 사라집니다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "대시보드가 제거된 span 이름에 의존하는지 확인한다.",
+            "경보가 자동 속성값에 의존하는지 확인한다.",
+            "필요한 쿼리는 custom span으로 직접 감싼다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_8c7cb5e9c1d5ce0d",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#0"
+          ],
+          "kind": "breaking",
+          "text": "Cloudflare Workers 동기 span 제거"
+        },
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#1"
+          ],
+          "kind": "fix",
+          "text": "자동 span 속성 기록 중단"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:9d399d0ad6de7b4587c4a8ad4b76b280#0",
+          "quote": "no longer creates spans for synchronous calls",
+          "status": "supported",
+          "text": "동기 저장 호출 span을 제거했다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/"
+        },
+        {
+          "claim_id": "f:9d399d0ad6de7b4587c4a8ad4b76b280#1",
+          "quote": "are no longer recorded either",
+          "status": "supported",
+          "text": "기존 자동 span 속성도 사라졌다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/"
+        },
+        {
+          "claim_id": "f:9d399d0ad6de7b4587c4a8ad4b76b280#2",
+          "quote": "wrap the queries you care about",
+          "status": "supported",
+          "text": "필요한 쿼리는 custom span으로 계측한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/"
+        }
+      ],
+      "constraints": [
+        "동기 저장 호출에만 적용된다.",
+        "비동기 호출과 알람 span은 영향이 없다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Durable Objects 동기 SQLite·KV 저장 호출"
+            },
+            {
+              "label": "영향",
+              "value": "자동 span 및 관련 속성 제거"
+            },
+            {
+              "label": "비영향",
+              "value": "비동기 호출과 알람 span은 유지"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "동기 저장 호출에 자동 span 생성",
+              "자동 span이 더 이상 생성되지 않음"
+            ],
+            [
+              "자동 span 속성 기록",
+              "관련 속성도 기록되지 않음"
+            ],
+            [
+              "기존 관측 패널·경보가 그대로 동작",
+              "필요 시 custom span으로 대체 필요"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f676c2e1a2fbf8d7",
+      "explanation": {
+        "difference": "기존에는 자동 span과 그 속성에 기대어 관측할 수 있었지만, 이제는 그 데이터가 기본 제공되지 않습니다. 비동기 저장 호출과 알람 span은 영향을 받지 않습니다.",
+        "how_it_works": "동기 저장 호출 시 자동으로 잡히던 span과 관련 속성이 더 이상 생성되지 않습니다. 대신 필요한 쿼리는 사용자가 custom span으로 감싸 직접 추적해야 합니다.",
+        "limits": "변경 범위는 동기 호출에 한정됩니다. 비동기 호출과 알람 span은 그대로 유지됩니다.",
+        "try_it": "대시보드나 경보가 동기 저장 호출 span에 의존하는지 확인하고, 필요한 쿼리는 custom span으로 계측하도록 바꾸면 됩니다.",
+        "what_is": "Cloudflare Workers의 Durable Objects에서 동기 저장 호출에 대해 자동 관측 span을 만들던 동작을 줄인 변경으로 볼 수 있습니다. 원문 확인된 내용 기준으로는 동기 SQLite·KV 저장 호출이 대상입니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#2"
+          ],
+          "text": "필요한 쿼리는 custom span으로 감싸서 직접 계측해야 합니다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 89.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Synchronous Durable Object storage calls no longer emit spans",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "Workers",
+        "Durable Objects",
+        "observability"
+      ],
+      "tier": "must_know",
+      "title_ko": "Cloudflare Workers 동기 span 제거",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#0"
+          ],
+          "text": "Cloudflare Workers의 Durable Objects 동기 SQLite·KV 저장 호출에서 자동으로 생성되던 span이 더 이상 만들어지지 않습니다."
+        },
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#1"
+          ],
+          "text": "이 변경으로 해당 자동 span의 속성도 기록되지 않아, 기존 관측 데이터가 줄어들 수 있습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:9d399d0ad6de7b4587c4a8ad4b76b280#1"
+          ],
+          "text": "기존 자동 span 이름이나 속성에 의존한 대시보드와 경보는 데이터가 사라진 것처럼 보일 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품",
+              "value": "Claude Code"
+            },
+            {
+              "label": "버전",
+              "value": "2.1.353"
+            },
+            {
+              "label": "대상 경로",
+              "value": "SubagentStop, SubagentHandback, `claude -p --output-format json --json-schema`"
+            },
+            {
+              "label": "제한",
+              "value": "종료 훅 차단에는 상한이 있음"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "SubagentHandback 보고가 종료 훅 차단을 우회할 수 있음",
+              "SubagentStop 훅이 인계 보고에도 적용됨"
+            ],
+            [
+              "후속 턴에서 `structured_output`이 누락될 수 있음",
+              "후속 턴에서도 구조화 출력이 유지됨"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_31a5f2179fd99af0",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:2d5e7b90d9b2bb2bc025583acb1eade6#0"
+          ],
+          "kind": "fix",
+          "text": "Claude Code 훅 차단 회귀 수정"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:2d5e7b90d9b2bb2bc025583acb1eade6#0",
+          "quote": "Fixed `SubagentStop` hooks being unable to block a subagent that reports through `SubagentHandback`",
+          "status": "supported",
+          "text": "SubagentHandback 보고에도 종료 훅 차단이 적용된다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        },
+        {
+          "claim_id": "f:2d5e7b90d9b2bb2bc025583acb1eade6#1",
+          "quote": "`last_assistant_message` now holds that report",
+          "status": "supported",
+          "text": "보고 텍스트를 후처리 기준으로 쓸 수 있다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        },
+        {
+          "claim_id": "f:92e16e331c9387bed186afd487efa4b6#1",
+          "quote": "when background work or another session's message started a later turn",
+          "status": "partial",
+          "text": "스키마 결과를 저장하는 배치가 이 경로에서 누락된 값을 받는 회귀를 줄일 수 있다.",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        }
+      ],
+      "constraints": [
+        "종료 훅 차단에는 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 상한이 있다.",
+        "비대화형 출력 점검은 `claude -p --output-format json --json-schema` 경로에 한정된다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이번 릴리스 메모는 훅과 비대화형 출력 경로의 회귀를 함께 다룬다. 둘 다 Claude Code의 작업 흐름에서 결과 전달이 끊기는 문제를 바로잡는 수정이다.",
+          "title": "수정 범위",
+          "type": "text"
+        },
+        {
+          "text": "종료 훅 차단에는 `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` 상한이 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_60c6c79474d7f0c6",
+      "explanation": {
+        "difference": "이전에는 `SubagentHandback` 경로가 훅 차단을 우회할 수 있었고, 후속 턴에서 `structured_output`이 사라질 수 있었다. 이번 수정은 두 경로의 누락을 바로잡는다.",
+        "how_it_works": "서브에이전트 인계 보고는 종료 훅의 검사 대상으로 다시 들어가고, 비대화형 JSON 스키마 경로에서는 후속 턴의 구조화 결과가 유지되도록 바뀐다.",
+        "limits": "메모상으로는 후속 턴 비대화형 경로와 서브에이전트 종료 훅 관련 수정이 핵심이며, 현지 재현 여부는 확인되지 않았다.",
+        "try_it": "테스트 환경에서 버전을 2.1.353으로 맞춘 뒤, 훅 차단이 필요한 서브에이전트와 `claude -p --output-format json --json-schema` 경로를 각각 확인한다.",
+        "what_is": "Claude Code의 릴리스 수정으로, 훅 차단과 비대화형 구조화 출력 누락 같은 회귀를 고친 버전이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        },
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 87.0,
+      "signals": {
+        "delta_7d": 717,
+        "delta_days": 7,
+        "stars": 159887,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Claude Code v2.1.353 · 2026-12-18",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "릴리스",
+        "버그 수정",
+        "후크"
+      ],
+      "tier": "must_know",
+      "title_ko": "Claude Code 훅 차단 회귀 수정",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:2d5e7b90d9b2bb2bc025583acb1eade6#0"
+          ],
+          "text": "Claude Code 2.1.353은 `SubagentHandback` 보고를 보내도 `SubagentStop` 훅이 서브에이전트를 막지 못하던 문제를 고쳤다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:2d5e7b90d9b2bb2bc025583acb1eade6#1"
+          ],
+          "text": "이제 종료 직전 보고를 훅에서 더 일관되게 검토할 수 있어, 부족한 인계나 잘못된 결과를 놓칠 가능성이 줄어든다."
+        },
+        {
+          "claim_ids": [
+            "f:92e16e331c9387bed186afd487efa4b6#1"
+          ],
+          "text": "비대화형 JSON 스키마 경로에서 결과 누락이 줄어들어, 저장이나 후처리 단계의 회귀 위험을 낮출 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Python SDK 0.28.0"
+            },
+            {
+              "label": "대상",
+              "value": "OpenAI Agents SDK Python"
+            },
+            {
+              "label": "관련 영역",
+              "value": "MCP, A2A, 스트리밍 실패 분류"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "만료된 Streamable HTTP MCP 세션",
+              "명시적 갱신 옵션 없음",
+              "renew_expired_session으로 다음 작업 때 갱신"
+            ],
+            [
+              "A2A 응답 처리",
+              "비선택형/비타입화 처리",
+              "Message 또는 Task로 받는 선택형 클라이언트"
+            ],
+            [
+              "스트리밍 실패 분류",
+              "실패 단계 정보 부족",
+              "model, input_guardrail, output_guardrail로 구분"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "text": "A2A는 애플리케이션이 대화 ID, 후속 입력, 폴링, 취소를 직접 관리해야 한다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "MCPServerStreamableHttp 생성 시 renew_expired_session=True를 넣었는지 확인한다.",
+            "A2A 기능을 쓰면 openai-agents[a2a]를 설치했는지 확인한다.",
+            "스트리밍 예외 처리기에서 failure_stage를 기록하는지 확인한다.",
+            "A2A 연결 대상이 프로토콜을 지원하는지 확인한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_08d95eef43d84436",
+      "category": "에이전트 설계·스택",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:acbcd83a1cd3fa72270572a22b1550d3#0",
+            "f:acbcd83a1cd3fa72270572a22b1550d3#1"
+          ],
+          "kind": "new_feature",
+          "text": "타입화 A2A 클라이언트"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:acbcd83a1cd3fa72270572a22b1550d3#0",
+          "quote": "add an optional typed A2A client for Python agents",
+          "status": "supported",
+          "text": "Python SDK 0.28.0에 A2A 응답을 Message 또는 Task로 받는 선택형 클라이언트가 들어갔다.",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+        },
+        {
+          "claim_id": "f:5ee2893ea9b0bbc7af0f065bdd2ead84#1",
+          "quote": "A POST can return HTTP 404 after a tool has already taken effect.",
+          "status": "partial",
+          "text": "장시간 실행에서 다음 도구 사용을 위해 세션을 재생성할 수 있고, 이미 반영됐을 수 있는 실패 요청의 재시도는 멈춘다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6658"
+        },
+        {
+          "claim_id": "f:acbcd83a1cd3fa72270572a22b1550d3#3",
+          "quote": "Applications control conversation IDs, follow-up input, polling and cancellation.",
+          "status": "supported",
+          "text": "대화 ID와 후속 입력, 폴링, 취소는 호출 애플리케이션에서 관리한다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6725"
+        },
+        {
+          "claim_id": "f:a912f4fadb0c859d183b6b5910a9fc07#1",
+          "quote": "A model and an input guardrail can both raise `TimeoutError`.",
+          "status": "supported",
+          "text": "같은 예외 타입이 발생해도 어느 단계에서 왔는지 로깅과 분류에 활용할 수 있다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6727"
+        },
+        {
+          "claim_id": "f:5ee2893ea9b0bbc7af0f065bdd2ead84#2",
+          "quote": "renew_expired_session=True",
+          "status": "supported",
+          "text": "MCPServerStreamableHttp 생성 시 renew_expired_session=True를 설정한다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6658"
+        },
+        {
+          "claim_id": "f:acbcd83a1cd3fa72270572a22b1550d3#1",
+          "quote": "Install `openai-agents[a2a]`",
+          "status": "supported",
+          "text": "openai-agents[a2a]를 설치하고 A2A 엔드포인트에 텍스트나 Part를 전달한다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6725"
+        },
+        {
+          "claim_id": "f:a912f4fadb0c859d183b6b5910a9fc07#2",
+          "quote": "the app can check this property in its exception handler.",
+          "status": "supported",
+          "text": "stream_events() 예외 처리기에서 RunResultStreaming.failure_stage를 확인한다.",
+          "url": "https://github.com/openai/openai-agents-python/pull/6727"
+        }
+      ],
+      "constraints": [
+        "A2A는 대화 ID와 후속 입력, 폴링, 취소를 호출 애플리케이션이 관리해야 한다.",
+        "만료 세션 갱신은 서버 상태가 사라질 수 있다.",
+        "실패 단계는 원인이 불명확하면 값이 없다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "0.28.0"
+            },
+            {
+              "label": "MCP 옵션",
+              "value": "renew_expired_session=True"
+            },
+            {
+              "label": "A2A 설치",
+              "value": "openai-agents[a2a]"
+            },
+            {
+              "label": "스트리밍 속성",
+              "value": "RunResultStreaming.failure_stage"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "기능",
+            "핵심 변화",
+            "주의"
+          ],
+          "rows": [
+            [
+              "MCP 세션 갱신",
+              "만료 세션을 다음 작업에서 갱신",
+              "서버 상태 손실 가능"
+            ],
+            [
+              "A2A 클라이언트",
+              "Message/Task 타입으로 응답 수신",
+              "호출 앱이 상태를 관리"
+            ],
+            [
+              "스트리밍 실패 분류",
+              "실패 단계를 구분",
+              "출처가 불명확하면 값 없음"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            "공유 서버를 쓰면 A2A 호환 대상인지 먼저 확인한다.",
+            "승인 정책을 쓰면 워커를 모두 먼저 업데이트한다.",
+            "스트리밍 예외 처리에서 failure_stage를 로그에 남긴다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_b52136feb35f34e1",
+      "explanation": {
+        "difference": "기존에는 만료 세션 재연결, A2A 타입 처리, 스트리밍 실패 단계 분리가 없거나 제한적이었다. 이번 릴리스는 이를 옵션과 속성으로 분리해 쓸 수 있게 한다.",
+        "how_it_works": "세션 갱신은 만료된 Streamable HTTP 연결을 다음 작업에서 다시 열도록 하고, A2A는 타입화된 응답으로 받는다. 스트리밍은 실패 단계 속성을 읽어 원인을 구분한다.",
+        "limits": "A2A는 대화 ID, 후속 입력, 폴링, 취소를 호출 애플리케이션이 직접 관리해야 한다. 만료 세션 갱신은 서버 상태 손실 가능성이 있고, 실패 단계는 원인이 불명확하면 비어 있을 수 있다.",
+        "try_it": "테스트 환경의 MCP 서버와 A2A 엔드포인트에서 옵션과 설치를 명시적으로 켜고, 스트리밍 예외 처리기에 실패 단계 로깅을 추가해 본다.",
+        "what_is": "OpenAI Agents SDK Python 0.28.0의 에이전트·MCP·스트리밍 관련 변경을 묶은 릴리스다. 외부 A2A 에이전트 연동과 MCP 세션, 실패 분류를 다룬다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:5ee2893ea9b0bbc7af0f065bdd2ead84#2"
+          ],
+          "text": "만료된 HTTP MCP 세션 갱신은 MCPServerStreamableHttp 생성 시 renew_expired_session=True로 켠다."
+        },
+        {
+          "claim_ids": [
+            "f:acbcd83a1cd3fa72270572a22b1550d3#1"
+          ],
+          "text": "A2A 클라이언트는 openai-agents[a2a]를 설치한 뒤 A2A 엔드포인트에 텍스트나 Part를 전달해 쓴다."
+        },
+        {
+          "claim_ids": [
+            "f:a912f4fadb0c859d183b6b5910a9fc07#2"
+          ],
+          "text": "스트리밍 예외 처리기에서 RunResultStreaming.failure_stage를 확인하면 실패 원인 단계를 읽을 수 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 2,
+      "score": 87.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 31412,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "OpenAI Agents SDK for Python v0.28.0 · 2026-12-18",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+        },
+        {
+          "title": "Opt-in renewal for expired Streamable HTTP sessions",
+          "url": "https://github.com/openai/openai-agents-python/pull/6658"
+        },
+        {
+          "title": "Optional typed A2A client for Python agents",
+          "url": "https://github.com/openai/openai-agents-python/pull/6725"
+        },
+        {
+          "title": "Identify model and guardrail failures in streamed runs",
+          "url": "https://github.com/openai/openai-agents-python/pull/6727"
+        }
+      ],
+      "tags": [
+        "OpenAI Agents SDK",
+        "Python",
+        "MCP",
+        "A2A",
+        "streaming"
+      ],
+      "tier": "must_know",
+      "title_ko": "타입화 A2A 클라이언트",
+      "update_of": "card_8dd40ee5a869d097",
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:acbcd83a1cd3fa72270572a22b1550d3#0"
+          ],
+          "text": "Python SDK 0.28.0에 A2A 응답을 Message 또는 Task로 받는 선택형 클라이언트가 추가됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:5ee2893ea9b0bbc7af0f065bdd2ead84#1"
+          ],
+          "text": "만료 세션 갱신은 장시간 실행에서 다음 도구 사용을 위해 세션을 다시 열고, 이미 반영됐을 수 있는 실패 요청의 재시도를 줄인다."
+        },
+        {
+          "claim_ids": [
+            "f:acbcd83a1cd3fa72270572a22b1550d3#0",
+            "f:acbcd83a1cd3fa72270572a22b1550d3#3"
+          ],
+          "text": "타입이 있는 A2A 클라이언트로 작업 인계와 후속 입력을 메시지와 작업 ID 중심으로 다룰 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:a912f4fadb0c859d183b6b5910a9fc07#1"
+          ],
+          "text": "스트리밍 실패 단계 구분으로 같은 예외 타입이라도 어느 단계에서 났는지 로깅과 분류에 활용할 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "OpenClaw 2026.12.18-beta.1"
+            },
+            {
+              "label": "대상",
+              "value": "ACP 에이전트 세션, 자동화 전환 제안"
+            },
+            {
+              "label": "세션 기능",
+              "value": "조회, 재개, 분기"
+            },
+            {
+              "label": "자동화 기능",
+              "value": "스크립트 또는 지시문 개선 제안"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "세션 기능은 에이전트가 자체 세션 능력을 광고해야 동작한다.",
+          "tone": "info",
+          "type": "callout"
+        },
+        {
+          "items": [
+            {
+              "body": "호환되는 ACP 에이전트에서 세션을 찾고, 분기 명령으로 이어서 사용한다.",
+              "code": "/acpx resume <session-id> --fork",
+              "title": "세션 분기"
+            },
+            {
+              "body": "자동화 페이지에서 전환 제안을 확인한 뒤 적용 여부를 결정한다.",
+              "code": "Run this automation as a script?",
+              "title": "자동화 전환 검토"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
+      "card_id": "card_4d450d3d607f4c8e",
+      "category": "에이전트 작업 환경",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+          ],
+          "kind": "new_feature",
+          "text": "ACPX 세션 조회·재개·분기"
+        },
+        {
+          "claim_ids": [
+            "f:1fa13264f58f14cf5abfb0857976613f#0"
+          ],
+          "kind": "new_feature",
+          "text": "자동화 스크립트 전환 제안"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0",
+          "quote": "List, resume, or fork an ACP agent’s own sessions through ACPX.",
+          "status": "supported",
+          "text": "ACPX에서 자체 세션을 조회하고 재개 또는 분기한다.",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1"
+        },
+        {
+          "claim_id": "f:1fa13264f58f14cf5abfb0857976613f#0",
+          "quote": "suggest a script or clearer instructions for an automation",
+          "status": "supported",
+          "text": "자동화에 스크립트 또는 지시문 개선을 제안한다.",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1"
+        },
+        {
+          "claim_id": "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#1",
+          "quote": "Sessions the user started in the agent's own app are invisible",
+          "status": "supported",
+          "text": "이전에는 해당 자체 세션을 볼 수 없었다.",
+          "url": "https://github.com/openclaw/openclaw/pull/222441"
+        },
+        {
+          "claim_id": "f:1fa13264f58f14cf5abfb0857976613f#1",
+          "quote": "later runs use no model",
+          "status": "supported",
+          "text": "스크립트로 전환한 뒤에는 모델 없이 실행한다.",
+          "url": "https://github.com/openclaw/openclaw/pull/224876"
+        },
+        {
+          "claim_id": "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#2",
+          "quote": "/acpx resume <session-id> --fork",
+          "status": "supported",
+          "text": "세션 포크 명령이 제공된다.",
+          "url": "https://github.com/openclaw/openclaw/pull/222441"
+        },
+        {
+          "claim_id": "f:1fa13264f58f14cf5abfb0857976613f#2",
+          "quote": "Run this automation as a script?",
+          "status": "supported",
+          "text": "자동화 페이지에서 전환 제안을 확인한다.",
+          "url": "https://github.com/openclaw/openclaw/pull/224876"
+        },
+        {
+          "claim_id": "f:1fa13264f58f14cf5abfb0857976613f#3",
+          "quote": "the user applies an offer",
+          "status": "supported",
+          "text": "사용자가 적용하기 전 설정은 유지된다.",
+          "url": "https://github.com/openclaw/openclaw/pull/224876"
+        }
+      ],
+      "constraints": [
+        "에이전트가 해당 ACP 기능을 지원해야 한다.",
+        "자동화 제안은 사용자가 적용해야 한다.",
+        "검토는 에이전트마다 하루 최대 한 번이다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "에이전트 앱에서 시작한 세션은 보이지 않음",
+              "ACPX로 세션을 조회·재개·분기 가능"
+            ],
+            [
+              "반복 자동화는 그대로 실행",
+              "실행 기록을 보고 스크립트 전환 제안"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "릴리스",
+              "value": "2026.12.18-beta.1"
+            },
+            {
+              "label": "검토 제한",
+              "value": "에이전트별 하루 최대 1회"
+            },
+            {
+              "label": "적용 방식",
+              "value": "사용자가 제안을 적용해야 함"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "자동화 전환 제안은 자동 반영이 아니라 사용자 확인이 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_66df7f3b1b9f6264",
+      "explanation": {
+        "difference": "세션 기능은 에이전트 앱에서 시작한 작업의 흐름을 이어받게 해 주고, 자동화 기능은 반복 실행을 모델 호출이 없는 스크립트 쪽으로 옮길 수 있게 한다.",
+        "how_it_works": "ACPX는 에이전트가 광고한 기능을 바탕으로 세션 목록과 재개, 포크 요청을 처리한다. 자동화 쪽은 최근 실행 이력을 보고 스크립트나 더 명확한 지시문을 제안한다.",
+        "limits": "에이전트가 해당 ACP 기능을 지원해야 하며, 자동화 제안은 사용자가 적용해야 한다. 검토는 에이전트별로 하루 한 번으로 제한된다.",
+        "try_it": "호환되는 ACP 에이전트에서 세션 목록과 분기를 확인하고, 자동화 페이지에서 스크립트 전환 제안을 검토하면 된다.",
+        "what_is": "OpenClaw 2026.12.18-beta.1에 들어간 베타 기능으로, ACP 에이전트 세션 관리와 자동화 전환 제안을 다룬다. 한쪽은 세션을 조회·재개·분기하는 기능이고, 다른 한쪽은 반복 자동화를 스크립트로 옮기도록 제안하는 기능이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#2"
+          ],
+          "text": "ACPX에서 /acpx resume <session-id> --fork로 세션을 분기하고 이어서 사용할 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:1fa13264f58f14cf5abfb0857976613f#2",
+            "f:1fa13264f58f14cf5abfb0857976613f#3"
+          ],
+          "text": "자동화 페이지에서 “Run this automation as a script?” 제안을 확인해 적용 여부를 판단한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 97.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 396529,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "OpenClaw 2026.12.18-beta.1",
+          "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1"
+        },
+        {
+          "title": "List, resume and fork an ACP agent's own sessions",
+          "url": "https://github.com/openclaw/openclaw/pull/222441"
+        },
+        {
+          "title": "Suggest scripts or better instructions for automations from their runs",
+          "url": "https://github.com/openclaw/openclaw/pull/224876"
+        }
+      ],
+      "tags": [
+        "OpenClaw",
+        "ACPX",
+        "세션",
+        "자동화",
+        "베타"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "ACPX 세션 조회·재개·분기",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+          ],
+          "text": "ACPX에서 ACP 에이전트가 자체적으로 만든 세션을 조회하고 재개하거나 분기할 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:1fa13264f58f14cf5abfb0857976613f#0"
+          ],
+          "text": "OpenClaw는 자동화를 실행 기록에 맞춰 스크립트나 더 명확한 지시문으로 바꾸도록 제안한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#1",
+            "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+          ],
+          "text": "에이전트 앱에서 시작한 세션은 이전에 보이지 않았지만, 이제 ACPX로 이어서 다룰 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:1fa13264f58f14cf5abfb0857976613f#1",
+            "f:1fa13264f58f14cf5abfb0857976613f#0"
+          ],
+          "text": "스크립트로 전환하면 이후 실행에서 모델을 쓰지 않아 반복 작업의 비용을 줄일 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Claude Code MCP 등록 예시"
+            },
+            {
+              "label": "버전/식별",
+              "value": "@knolo/mcp@0.2.5"
+            },
+            {
+              "label": "형태",
+              "value": "read-only stdio MCP server"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "읽기 전용이라 에이전트가 지식을 조회하는 용도에 맞고, 쓰기·수정 흐름에는 맞지 않는다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_3701fb26a6267a0c",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:14f8de1213cf42f40a79def0dd5c3df4#0",
+            "f:14f8de1213cf42f40a79def0dd5c3df4#2"
+          ],
+          "kind": "new_feature",
+          "text": "Knolo 읽기 전용 MCP"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:14f8de1213cf42f40a79def0dd5c3df4#0",
+          "quote": "server for a pinned V5 Knowledge Image",
+          "status": "supported",
+          "text": "고정한 V5 이미지를 읽기 전용 MCP로 제공한다.",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        },
+        {
+          "claim_id": "f:14f8de1213cf42f40a79def0dd5c3df4#1",
+          "quote": "citation, and evidence identity",
+          "status": "supported",
+          "text": "출처·근거 식별자를 보존하도록 설계했다.",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        },
+        {
+          "claim_id": "f:14f8de1213cf42f40a79def0dd5c3df4#2",
+          "quote": "claude mcp add knolo -- npx -y @knolo/mcp@0.2.5",
+          "status": "supported",
+          "text": "공식 예시에 Claude Code 등록 명령이 있다.",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        }
+      ],
+      "constraints": [
+        "읽기 전용 MCP다.",
+        "조회 성능과 실제 답변 품질은 확인 안 됨.",
+        "민감정보 없는 문서로 시험하는 편이 안전하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "문서 지식을 이동 가능한 스냅샷처럼 다루기 위한 MCP 연결 방식이다. 답변에 쓰인 출처와 근거 식별자를 보존하려는 목적이 강조된다.",
+          "title": "성격",
+          "type": "text"
+        },
+        {
+          "items": [
+            "V5 이미지를 고정할 수 있는지 확인하기",
+            "읽기 전용 MCP로만 연결할지 결정하기",
+            "민감정보가 없는 문서로 먼저 시험하기"
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_76a7650eec641ab7",
+      "explanation": {
+        "difference": "일반 문서 전달보다, 어떤 출처와 근거 식별자가 쓰였는지 남기도록 설계된 점이 다르다.",
+        "how_it_works": "V5 이미지를 고정하고 이를 stdio 기반 읽기 전용 MCP로 노출한다. 에이전트는 이 서버를 통해 지식 이미지를 조회한다.",
+        "limits": "읽기 전용이라 수정·쓰기 워크플로에는 맞지 않는다. 조회 성능과 실제 답변 품질은 메모상 확인되지 않았다.",
+        "try_it": "민감정보가 없는 작은 V5 이미지로 시작해, 공식 예시처럼 Claude Code에 MCP 서버를 연결해 볼 수 있다.",
+        "what_is": "문서와 근거를 고정된 지식 이미지로 묶어, 에이전트가 읽기 전용으로 조회하게 하는 공개 구현이다. 개인 지식 문서를 전달할 때 참조 스냅샷처럼 쓰는 성격에 가깝다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:14f8de1213cf42f40a79def0dd5c3df4#2"
+          ],
+          "text": "공식 예시에는 Claude Code에 Knolo를 `claude mcp add knolo -- npx -y @knolo/mcp@0.2.5`로 등록하는 절차가 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 92.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 756,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "knolo-core README",
+          "url": "https://github.com/HiveForensics-AI/knolo-core"
+        }
+      ],
+      "tags": [
+        "Knolo",
+        "Knowledge Image",
+        "MCP",
+        "Claude Code"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Knolo 읽기 전용 MCP",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:14f8de1213cf42f40a79def0dd5c3df4#0"
+          ],
+          "text": "Knolo는 고정한 V5 지식 이미지를 읽기 전용 MCP 서버로 제공해 에이전트가 참조하게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:14f8de1213cf42f40a79def0dd5c3df4#1"
+          ],
+          "text": "이 방식은 답변에 쓰인 출처와 근거 식별자를 보존하도록 설계돼 지식 사용 흔적을 추적하기 쉽다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "Kubernetes 1.38"
+            },
+            {
+              "label": "대상",
+              "value": "적격 실행 중 Linux Pod"
+            },
+            {
+              "label": "기능 게이트",
+              "value": "DynamicContainers"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "이 기능은 알파 단계이며, 실행 중인 Pod에 일반 컨테이너를 추가·제거한다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_6b381d47fe5d30be",
+      "category": "에이전트 설계·스택",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:ef0a818847c9690c29e7e443369bbc5b#0"
+          ],
+          "kind": "new_feature",
+          "text": "Kubernetes 1.38 동적 컨테이너"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:ef0a818847c9690c29e7e443369bbc5b#0",
+          "quote": "add and remove regular containers",
+          "status": "supported",
+          "text": "적격 Pod에 일반 컨테이너를 추가·제거한다.",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+        },
+        {
+          "claim_id": "f:ef0a818847c9690c29e7e443369bbc5b#3",
+          "quote": "in eligible running Linux Pods",
+          "status": "supported",
+          "text": "적격 Linux Pod에서 작동한다.",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+        },
+        {
+          "claim_id": "f:ef0a818847c9690c29e7e443369bbc5b#1",
+          "quote": "could benefit from reusing an existing Pod",
+          "status": "supported",
+          "text": "기존 Pod 재사용의 잠재 이점이 있다.",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+        },
+        {
+          "claim_id": "f:ef0a818847c9690c29e7e443369bbc5b#2",
+          "quote": "feature gate enabled, Kubernetes allows you to",
+          "status": "supported",
+          "text": "DynamicContainers 기능 게이트 활성화가 필요하다.",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+        }
+      ],
+      "constraints": [
+        "알파 기능이다.",
+        "적격 실행 중 Linux Pod에서만 동작한다.",
+        "DynamicContainers 기능 게이트가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "새 작업마다 별도 Pod를 띄우는 방식 대신, 기존 Pod를 재사용하는 흐름을 검토할 수 있다. 다만 실제 성능 이점은 워크로드에 따라 달라질 수 있다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "items": [
+            "1.38 환경인지 확인한다.",
+            "DynamicContainers 기능 게이트를 활성화한다.",
+            "적격 실행 중 Linux Pod인지 확인한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_8d6ede9e84a4e8ab",
+      "explanation": {
+        "difference": "기존에는 새 작업마다 별도 Pod를 만드는 흐름이었지만, 이 기능은 이미 실행 중인 Pod를 재사용하는 선택지를 준다.",
+        "how_it_works": "DynamicContainers 기능 게이트를 활성화하면, 적격 실행 중 Linux Pod에 대해 새 하위 리소스로 컨테이너 추가·제거가 가능하다. 관련 볼륨 동작은 별도 게이트로 제어된다.",
+        "limits": "알파 기능이며, 적격 실행 중 Linux Pod에 한정된다. 실제 효과는 워크로드 특성에 따라 달라질 수 있다.",
+        "try_it": "격리된 1.38 테스트 클러스터에서 기능 게이트를 켠 뒤, 적격 Linux Pod에 컨테이너를 추가하고 제거되는지 확인한다.",
+        "what_is": "기존 실행 중인 Pod에 동적으로 작업용 일반 컨테이너를 넣고 빼는 Kubernetes 알파 기능이다. Pod를 새로 띄우지 않고 같은 Pod를 계속 활용하는 방향의 변화다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:ef0a818847c9690c29e7e443369bbc5b#2",
+            "f:ef0a818847c9690c29e7e443369bbc5b#3"
+          ],
+          "text": "이 기능을 쓰려면 DynamicContainers 기능 게이트를 켜야 하며, 적격 실행 중 Linux Pod에서만 동작한다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 77.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Kubernetes v1.38 – Alpha: Dynamic Pods",
+          "url": "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+        }
+      ],
+      "tags": [
+        "Kubernetes",
+        "Pod",
+        "alpha",
+        "feature gate"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Kubernetes 1.38 동적 컨테이너",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:ef0a818847c9690c29e7e443369bbc5b#0",
+            "f:ef0a818847c9690c29e7e443369bbc5b#3"
+          ],
+          "text": "Kubernetes 1.38에서 적격 실행 중 Linux Pod에 일반 컨테이너를 추가·제거할 수 있게 된다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:ef0a818847c9690c29e7e443369bbc5b#1"
+          ],
+          "text": "새 Pod를 매번 만들지 않고 기존 Pod를 재사용할 수 있어, 반복 작업의 초기화 비용을 줄일 가능성이 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "로컬에서 메모와 스크린샷을 받아 AI가 할 일로 정리하고, Codex와 Claude Code 같은 에이전트가 명령줄에서 작업을 수행한 뒤 결과를 기록으로 남기는 작업대다. 달력과 주간 복기로 진행 내역을 돌아보는 흐름도 포함된다.",
+          "title": "원문 요약",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_abd27510cf53be4f",
+      "category": "에이전트 작업 환경",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:jingran96/jr-agent#0",
+          "quote": "给“一个人同时做好几个网站”的人用的本地工作台：随手记一句话、一张截图，AI 帮你整理成待办；Codex、Claude Code 这些 agent 可以从命令行领待办去做，做完写回记录。按日历回看每天干了什么，每周复盘一次。",
+          "status": "supported",
+          "text": "给“一个人同时做好几个网站”的人用的本地工作台：随手记一句话、一张截图，AI 帮你整理成待办；Codex、Claude Code 这些 agent 可以从命令行领待办去做，做完写回记录。按日历回看每天干了什么，每周复盘一次。",
+          "url": "https://github.com/jingran96/jr-agent"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_79527d313a1716da",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "weekly",
+      "published_at": "2026-12-17T06:18:27Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 42,
+        "delta_days": 3,
+        "stars": 109,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "jingran96/jr-agent",
+          "url": "https://github.com/jingran96/jr-agent"
+        }
+      ],
+      "tags": [
+        "Codex",
+        "Claude Code",
+        "할 일",
+        "기록",
+        "주간 복기"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "jr-agent: 로컬 작업대와 에이전트 할당",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:jingran96/jr-agent#0"
+          ],
+          "text": "하나의 사람이 여러 웹사이트 작업을 동시에 할 때 쓰는 로컬 작업대입니다."
+        },
+        {
+          "claim_ids": [
+            "github:jingran96/jr-agent#0"
+          ],
+          "text": "한 줄 메모나 스크린샷을 AI가 할 일로 정리하고, 에이전트가 명령줄에서 작업을 받아 처리합니다."
+        },
+        {
+          "claim_ids": [
+            "github:jingran96/jr-agent#0"
+          ],
+          "text": "작업 완료 뒤 기록을 되돌려 쓰고, 달력과 주간 복기로 진행 상황을 다시 봅니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_94dfe5537c33ae5a",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:nocodehack/animation-engine#0"
+          ],
+          "kind": "new_feature",
+          "text": "애니메이션 엔진 설치용 Claude Code/Codex 흐름"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:nocodehack/animation-engine#0",
+          "quote": "Paste the line above into **Claude Code** or **Codex** in an empty folder. It downloads the engine, installs what it needs and checks your setup (Python, GPU, FFmpeg). Then type **`/animation-engine`*",
+          "status": "supported",
+          "text": "Paste the line above into **Claude Code** or **Codex** in an empty folder. It downloads the engine, installs what it needs and checks your setup (Python, GPU, FFmpeg). Then type **`/animation-engine`*",
+          "url": "https://github.com/nocodehack/animation-engine"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_e0a4cdd2a5e38c5e",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-16T22:03:43Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 41,
+        "delta_days": 1,
+        "stars": 110,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "nocodehack/animation-engine",
+          "url": "https://github.com/nocodehack/animation-engine"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "설치",
+        "Python",
+        "GPU",
+        "FFmpeg"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "애니메이션 엔진 설치용 Claude Code/Codex 흐름",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:nocodehack/animation-engine#0"
+          ],
+          "text": "빈 폴더에서 Claude Code나 Codex에 한 줄을 붙여 넣으면 엔진을 내려받고 필요한 구성요소를 설치합니다."
+        },
+        {
+          "claim_ids": [
+            "github:nocodehack/animation-engine#0"
+          ],
+          "text": "이 과정에서 Python, GPU, FFmpeg 같은 환경을 점검한 뒤 `/animation-engine`을 입력해 사용합니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:nocodehack/animation-engine#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소라서, 에이전트 작업 흐름에 바로 넣어볼 만한 도구입니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품",
+              "value": "llm-openai-via-codex"
+            },
+            {
+              "label": "버전",
+              "value": "0.1a1"
+            },
+            {
+              "label": "대상",
+              "value": "LLM CLI 플러그인"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "릴리스 메모에는 설치 절차가 없어 실제 사용 방법은 원문 추가 확인이 필요하다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_297a5a3ea36aeab0",
+      "category": "AI 활용 패턴",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:77f7bd479d62f5823909d2ab36c717e8#0"
+          ],
+          "kind": "new_feature",
+          "text": "llm-openai-via-codex 0.1a1"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:77f7bd479d62f5823909d2ab36c717e8#0",
+          "quote": "Access OpenAI models via an existing Codex subscription.",
+          "status": "supported",
+          "text": "llm-openai-via-codex는 기존 Codex 구독으로 OpenAI 모델에 접근하게 해 주는 LLM 플러그인이며 0.1a1에서 최신 LLM 호환성을 고쳤다.",
+          "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/"
+        }
+      ],
+      "constraints": [
+        "알파 품질",
+        "구독 한도 공유 및 약관 허용 범위 확인 필요",
+        "직접 실행 검증 안 됨"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이 플러그인은 LLM CLI에 Codex 구독 기반 OpenAI 모델 접근 경로를 붙이는 목적이다. 메모상으로는 API 키 대신 구독 인증을 활용하는 점이 핵심이다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "0.1a1"
+            },
+            {
+              "label": "연결 방식",
+              "value": "Codex 구독 인증"
+            },
+            {
+              "label": "저장소",
+              "value": "github.com/simonw/llm-openai-via-codex"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f2eaba20be717520",
+      "explanation": {
+        "difference": "API 키 과금 대신 구독 한도를 쓰는 경로라는 점이 다르다. 다만 한도는 ChatGPT와 Codex가 공유된다는 보고가 있어 소진 속도를 확인할 필요가 있다.",
+        "how_it_works": "기존 Codex 로그인 또는 구독 세션을 사용해 모델을 호출하는 방식으로 보인다. 사용량은 그 구독에 청구되는 것으로 요약돼 있다.",
+        "limits": "알파 단계인 0.1a1이며, 직접 실행 검증은 없었다. 구독 이용 약관상 허용 범위도 메모만으로는 확인되지 않았다.",
+        "try_it": "릴리스 메모에는 설치 절차가 없어 확인 안 됐다. 사용하려면 GitHub 릴리스나 저장소 안내를 추가로 확인해야 한다.",
+        "what_is": "LLM(Python CLI)에 Codex 구독 인증으로 OpenAI 모델을 붙여 주는 플러그인이다. 기존 API 키 방식이 아니라 구독 기반 접근 경로를 제공하는 도구로 보인다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "revision": 1,
+      "score": 76.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Release: llm-openai-via-codex 0.1a1",
+          "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/"
+        }
+      ],
+      "tags": [
+        "LLM",
+        "Codex",
+        "OpenAI",
+        "플러그인",
+        "CLI"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "llm-openai-via-codex 0.1a1",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:77f7bd479d62f5823909d2ab36c717e8#0"
+          ],
+          "text": "llm-openai-via-codex는 기존 Codex 구독으로 OpenAI 모델에 접근하게 해 주는 LLM 플러그인이며, 0.1a1에서 최신 LLM 호환성을 고쳤다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Messages API의 원격 MCP 커넥터"
+            },
+            {
+              "label": "상태",
+              "value": "베타"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_bd834520f8a1fe27",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:b5ae0e9482f49898ce8471f8a829bcac#0"
+          ],
+          "kind": "new_feature",
+          "text": "Messages API 원격 MCP 이미지 전달"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:b5ae0e9482f49898ce8471f8a829bcac#0",
+          "quote": "Claude now gets the actual image when a tool on a remote MCP server returns one",
+          "status": "supported",
+          "text": "원격 MCP 서버 도구가 이미지를 반환하면 Claude가 실제 이미지를 받는다(베타).",
+          "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+        }
+      ],
+      "constraints": [
+        "베타 기능",
+        "이미지 크기·형식 제한은 자료에 명시되지 않음"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Messages API의 원격 MCP 커넥터"
+            },
+            {
+              "label": "상태",
+              "value": "베타"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "원격 MCP 서버의 도구가 이미지를 반환할 때, 이제 Claude가 그 이미지를 실제 이미지로 받습니다. 이전처럼 이미지 반환 사실만 텍스트로 전달되는 방식이 아닙니다.",
+          "title": "변경 요약",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_010003c71966c45e",
+      "explanation": {
+        "difference": "이전에는 이미지가 반환됐다는 문구만 전달됐지만, 이제는 Claude가 실제 이미지를 받습니다. 시각 검증이 필요한 도구 흐름에 맞습니다.",
+        "how_it_works": "Messages API의 원격 MCP 커넥터가 도구 결과 중 이미지를 실제 이미지 콘텐츠로 Claude에 넘깁니다. 이 변경은 베타로 제공됩니다.",
+        "limits": "베타 기능이므로 동작 범위와 제한은 문서 확인이 필요합니다. 제공된 자료에는 이미지 크기나 형식 제한은 명시되지 않았습니다.",
+        "try_it": "원격 MCP 서버를 Messages API에 연결한 뒤, 이미지를 반환하는 도구를 호출해 동작을 확인할 수 있습니다. 다만 세부 설정은 원문 확인이 필요합니다.",
+        "what_is": "원격 MCP 도구가 반환한 이미지를 모델이 직접 볼 수 있게 하는 Messages API 베타 기능입니다. 텍스트 설명 대신 이미지 자체가 전달됩니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "revision": 2,
+      "score": 69.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Claude can now see images returned through the MCP connector",
+          "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+        }
+      ],
+      "tags": [
+        "Messages API",
+        "MCP",
+        "베타",
+        "이미지"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Messages API 원격 MCP 이미지 전달",
+      "update_of": "card_ff14c5a612584381",
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:b5ae0e9482f49898ce8471f8a829bcac#0"
+          ],
+          "text": "원격 MCP 서버의 도구가 이미지를 반환하면, Messages API에서 Claude가 그 이미지를 실제 이미지로 받습니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Cloudflare Tunnel, Cloudflare Mesh"
+            },
+            {
+              "label": "기능",
+              "value": "호스트명 정확 일치 라우팅"
+            },
+            {
+              "label": "설정 키",
+              "value": "match_type"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "정확 일치 규칙은 호스트 하나만 대상으로 하며, 겹치는 규칙보다 우선합니다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_1123bc69be28d683",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:5b6005acc6e6148158cec19389604da0#0"
+          ],
+          "kind": "new_feature",
+          "text": "Cloudflare Tunnel·Mesh 정확 일치 라우팅"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:5b6005acc6e6148158cec19389604da0#0",
+          "quote": "Only this hostname (exact): Covers the hostname only.",
+          "status": "supported",
+          "text": "정확 일치는 호스트 하나에만 적용된다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/"
+        },
+        {
+          "claim_id": "f:5b6005acc6e6148158cec19389604da0#1",
+          "quote": "send one hostname to a different tunnel",
+          "status": "supported",
+          "text": "호스트 하나를 별도 터널에 연결할 수 있다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/"
+        },
+        {
+          "claim_id": "f:5b6005acc6e6148158cec19389604da0#2",
+          "quote": "`match_type` field in the API",
+          "status": "supported",
+          "text": "API 필드로 설정할 수 있다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/"
+        }
+      ],
+      "constraints": [
+        "겹치는 규칙이 있으면 정확 일치가 먼저 적용됩니다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Cloudflare Tunnel, Cloudflare Mesh"
+            },
+            {
+              "label": "설정 키",
+              "value": "match_type"
+            },
+            {
+              "label": "검사 화면",
+              "value": "Test a route"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "접미사 일치로 하위 도메인 전체를 다룸",
+              "정확 일치로 호스트 하나만 다룸"
+            ],
+            [
+              "겹치는 규칙은 접미사 규칙 중심",
+              "겹치면 정확 일치가 먼저 적용됨"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "text": "겹치는 라우트가 있으면 정확 일치가 우선 적용됩니다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_410709319ae76140",
+      "explanation": {
+        "difference": "기존 접미사 규칙은 하위 도메인 묶음을 다루는 반면, 정확 일치는 호스트 하나만 분리해 다룰 수 있습니다.",
+        "how_it_works": "정확 일치 규칙이 적용되면 해당 호스트만 연결하고, 겹치는 규칙이 있더라도 정확 일치가 먼저 선택됩니다.",
+        "limits": "겹치는 규칙이 있으면 정확 일치가 우선하지만, 기존 기본 접미사 일치 동작은 그대로 유지됩니다.",
+        "try_it": "Routes 설정에서 정확 일치 대상을 지정하거나 API의 `match_type` 값을 사용해 적용할 수 있습니다.",
+        "what_is": "Cloudflare Tunnel과 Mesh의 호스트명 라우팅에서, 전체 접미사 일치에 더해 정확히 한 호스트만 매칭하는 방식이 추가된 변경입니다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:5b6005acc6e6148158cec19389604da0#2"
+          ],
+          "text": "API의 `match_type` 필드로 정확 일치를 설정할 수 있습니다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 69.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Route a single hostname without its subdomains",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "Tunnel",
+        "Mesh",
+        "라우팅",
+        "호스트명"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Cloudflare Tunnel·Mesh 정확 일치 라우팅",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:5b6005acc6e6148158cec19389604da0#0"
+          ],
+          "text": "Cloudflare Tunnel과 Mesh의 호스트명 라우팅에 정확 일치 규칙이 추가돼, 호스트 하나만 대상으로 지정할 수 있습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:5b6005acc6e6148158cec19389604da0#1"
+          ],
+          "text": "이제 특정 호스트만 다른 터널로 보내고, 나머지 호스트는 기존 라우팅을 그대로 유지할 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "OpenHands SDK / Agent"
+            },
+            {
+              "label": "설정 키",
+              "value": "include_security_risk_prediction, include_action_summary"
+            },
+            {
+              "label": "기본값",
+              "value": "둘 다 true"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "안전 분석과 연결된 정책을 쓰는 경우, 메타데이터 제외 전에 영향부터 확인해야 한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_20bd2e4b59b0ade8",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:c57cd65ed7b0d7765540b64cc1749090#0"
+          ],
+          "kind": "new_feature",
+          "text": "OpenHands SDK 스키마 메타데이터 제외"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:c57cd65ed7b0d7765540b64cc1749090#0",
+          "quote": "allow opting out of security_risk and summary tool schema metadata",
+          "status": "supported",
+          "text": "위험도·요약 필드를 제외하는 옵션이 추가됐다.",
+          "url": "https://github.com/OpenHands/software-agent-sdk/releases/tag/v1.73.1"
+        },
+        {
+          "claim_id": "f:c57cd65ed7b0d7765540b64cc1749090#1",
+          "quote": "Extra synthetic parameters inflate every tool schema",
+          "status": "supported",
+          "text": "스키마를 더 작게 만들 여지가 있다.",
+          "url": "https://github.com/OpenHands/software-agent-sdk/pull/7409"
+        },
+        {
+          "claim_id": "f:c57cd65ed7b0d7765540b64cc1749090#2",
+          "quote": "include_security_risk_prediction: bool = True",
+          "status": "supported",
+          "text": "Agent의 위험 예측 필드를 구성할 수 있다.",
+          "url": "https://github.com/OpenHands/software-agent-sdk/pull/7409"
+        },
+        {
+          "claim_id": "f:c57cd65ed7b0d7765540b64cc1749090#3",
+          "quote": "include_action_summary: bool = True",
+          "status": "supported",
+          "text": "요약 포함은 기본값이 true다.",
+          "url": "https://github.com/OpenHands/software-agent-sdk/pull/7409"
+        }
+      ],
+      "constraints": [
+        "두 옵션의 기본값은 true다.",
+        "안전 분석과 연결된 정책을 쓰면 비활성화 전 영향을 검토해야 한다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "OpenHands SDK 1.73.1"
+            },
+            {
+              "label": "설정 키",
+              "value": "Agent.include_security_risk_prediction, Agent.include_action_summary"
+            },
+            {
+              "label": "기본값",
+              "value": "true"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "기본 안전 분석과 연결된 동작이 있으면, 제외 전 영향 검토가 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_44bef976902dc1d7",
+      "explanation": {
+        "difference": "이전에는 관련 메타데이터가 기본적으로 붙었지만, 이제는 필요에 따라 빼서 더 작은 스키마를 만들 수 있다.",
+        "how_it_works": "두 불리언 설정이 위험 예측과 동작 요약 필드를 스키마에 넣을지 말지를 제어한다.",
+        "limits": "두 값의 기본값은 true이며, 안전 분석과 연결된 설정을 쓰는 경우 비활성화 전 영향 검토가 필요하다.",
+        "try_it": "테스트 환경에서 두 옵션을 하나씩 꺼 보고 도구 호출 성공률과 안전 정책 동작이 어떻게 달라지는지 확인한다.",
+        "what_is": "OpenHands SDK에서 Agent가 모델에 넘기는 도구 스키마의 일부 합성 메타데이터를 선택적으로 제외하는 설정이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:c57cd65ed7b0d7765540b64cc1749090#2",
+            "f:c57cd65ed7b0d7765540b64cc1749090#3"
+          ],
+          "text": "Agent의 include_security_risk_prediction과 include_action_summary를 통해 해당 메타데이터 포함 여부를 각각 제어한다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 69.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 1543,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "OpenHands SDK v1.73.1",
+          "url": "https://github.com/OpenHands/software-agent-sdk/releases/tag/v1.73.1"
+        },
+        {
+          "title": "Allow opting out of security_risk and summary tool schema metadata",
+          "url": "https://github.com/OpenHands/software-agent-sdk/pull/7409"
+        }
+      ],
+      "tags": [
+        "OpenHands",
+        "SDK",
+        "Agent",
+        "tool-schema"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "OpenHands SDK 스키마 메타데이터 제외",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c57cd65ed7b0d7765540b64cc1749090#0"
+          ],
+          "text": "OpenHands SDK가 도구 스키마에서 위험도와 요약 메타데이터를 빼는 옵션을 추가했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:c57cd65ed7b0d7765540b64cc1749090#1"
+          ],
+          "text": "기본 생성되는 합성 파라미터가 모든 도구 스키마를 키우므로, 일부 환경에서는 입력 크기를 줄일 여지가 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_79c1796a88699796",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:fc7b4198f2c68f4d947d992b698c4323#0"
+          ],
+          "kind": "new_feature",
+          "text": "Cloudflare Access MCP 포털 EMA 지원"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:fc7b4198f2c68f4d947d992b698c4323#0",
+          "quote": "support Enterprise-Managed Authorization (EMA) for compatible upstream MCP servers.",
+          "status": "supported",
+          "text": "MCP 포털에 EMA가 추가됐다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-mcp-portals-ema/"
+        },
+        {
+          "claim_id": "f:fc7b4198f2c68f4d947d992b698c4323#1",
+          "quote": "without signing in to each server separately",
+          "status": "supported",
+          "text": "호환 서버별 별도 로그인을 생략한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-mcp-portals-ema/"
+        },
+        {
+          "claim_id": "f:fc7b4198f2c68f4d947d992b698c4323#2",
+          "quote": "The portal exchanges the ID-JAG at the upstream authorization server's token endpoint.",
+          "status": "supported",
+          "text": "ID-JAG 교환으로 업스트림 액세스 토큰을 받는다.",
+          "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/"
+        }
+      ],
+      "constraints": [
+        "표준 OIDC 로그인만으로는 EMA가 활성화되지 않는다.",
+        "업스트림 인가 서버의 EMA 지원이 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "기능",
+              "value": "Enterprise-Managed Authorization (EMA)"
+            },
+            {
+              "label": "대상",
+              "value": "호환 업스트림 MCP 서버"
+            },
+            {
+              "label": "관련 구성",
+              "value": "Cloudflare Access MCP 포털"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "표준 OIDC 로그인만으로는 EMA가 활성화되지 않는다.",
+          "tone": "warn",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "업스트림 인가 서버가 EMA를 지원하는지 확인한다.",
+            "포털에서 호환 업스트림 MCP 서버를 연결한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_c695d47ab06bc70c",
+      "explanation": {
+        "difference": "일반 OIDC 로그인만으로는 EMA가 켜지지 않고, 업스트림 인가 서버가 EMA를 지원해야 한다. 포털 로그인은 유지하면서 서버별 로그인 부담을 줄이는 점이 차이다.",
+        "how_it_works": "포털이 업스트림 권한 서버의 토큰 엔드포인트에서 ID-JAG를 교환해 사용자별 액세스 토큰을 받는다. 그 결과 포털 로그인과 업스트림 권한 처리가 분리된다.",
+        "limits": "표준 OIDC 로그인만으로는 동작하지 않는다. 업스트림 인가 서버가 EMA를 지원해야 하므로, 지원하지 않는 서버에는 적용할 수 없다.",
+        "try_it": "Okta XAA와 호환 MCP 서버, 그리고 관리 권한이 있는 테스트 포털로 확인을 시작한다. 먼저 업스트림 서버가 EMA를 지원하는지 점검해야 한다.",
+        "what_is": "Cloudflare Access MCP 포털에 추가된 인증 기능으로, 호환 업스트림 MCP 서버를 포털 경유로 연결하게 한다. 여러 서버를 하나의 포털 로그인 흐름에 묶는 용도다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:fc7b4198f2c68f4d947d992b698c4323#2"
+          ],
+          "text": "포털은 업스트림 인가 서버의 토큰 엔드포인트에서 ID-JAG를 교환해 사용자별 업스트림 액세스 토큰을 얻는다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 69.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "MCP server portals support Enterprise-Managed Authorization",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-18-mcp-portals-ema/"
+        },
+        {
+          "title": "Enterprise-Managed Authorization",
+          "url": "https://developers.cloudflare.com/cloudflare-one/access-controls/ai-controls/enterprise-managed-authorization/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "MCP",
+        "EMA",
+        "Authorization"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Cloudflare Access MCP 포털 EMA 지원",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:fc7b4198f2c68f4d947d992b698c4323#0"
+          ],
+          "text": "Cloudflare Access MCP 포털이 호환되는 업스트림 MCP 서버에 대해 Enterprise-Managed Authorization(EMA)을 지원한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:fc7b4198f2c68f4d947d992b698c4323#1"
+          ],
+          "text": "이제 포털 로그인만으로 호환 서버를 열 수 있어, 서버마다 따로 로그인하는 단계를 줄인다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "도구",
+              "value": "Rattle"
+            },
+            {
+              "label": "계약 표기",
+              "value": "AnTT"
+            },
+            {
+              "label": "제공물",
+              "value": "Agent Skills 2개"
+            },
+            {
+              "label": "상태",
+              "value": "Research preview"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "연구 미리보기이며 유지보수와 기여 수용이 없고, 프로덕션 및 신뢰할 수 없는 입력에는 쓰지 말라는 제한이 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_7204b31238484b2b",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:f5a6c189fe614cf9c61a435b1b377606#0"
+          ],
+          "kind": "new_feature",
+          "text": "Rattle의 AnTT 계약 공개"
+        },
+        {
+          "claim_ids": [
+            "f:f5a6c189fe614cf9c61a435b1b377606#2"
+          ],
+          "kind": "new_feature",
+          "text": "Agent Skills 2개 제공"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:f5a6c189fe614cf9c61a435b1b377606#0",
+          "quote": "contracts, which are expressed in AnTT",
+          "status": "supported",
+          "text": "Rattle은 함수에 전제와 보장 계약을 붙인다.",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "claim_id": "f:f5a6c189fe614cf9c61a435b1b377606#1",
+          "quote": "strong correctness guarantees",
+          "status": "supported",
+          "text": "개발 의도 중 하나는 프로그램에 강한 정확성 보장을 주는 것이다.",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "claim_id": "f:f5a6c189fe614cf9c61a435b1b377606#2",
+          "quote": "They follow the Agent Skills format",
+          "status": "supported",
+          "text": "Agent Skills 형식의 두 스킬을 제공한다.",
+          "url": "https://github.com/anthropics/rattle"
+        }
+      ],
+      "constraints": [
+        "미유지 연구 미리보기이며 기여를 받지 않는다.",
+        "프로덕션 및 신뢰할 수 없는 입력에는 사용하지 말라는 제한이 있다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "저장소에는 예제와 함께 에이전트용 스킬이 포함된다. 연구 미리보기 성격이라 실제 사용 전에는 문서와 제한을 먼저 확인하는 편이 좋다.",
+          "title": "공개 범위",
+          "type": "text"
+        },
+        {
+          "text": "프로덕션 및 신뢰할 수 없는 입력에는 사용하지 말라는 제한이 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_95bf5eed2da3078f",
+      "explanation": {
+        "difference": "실행 결과를 확인하는 수준을 넘어, 함수가 지켜야 할 조건을 명시적으로 다룬다는 점이 다르다. 에이전트용 스킬도 함께 제공해 AI 도구와의 연결을 염두에 둔다.",
+        "how_it_works": "함수의 전제와 보장 조건을 AnTT로 표현하고, 이를 검증 대상 계약으로 다루는 흐름이다. 공개된 예제와 스킬을 함께 제공해 도구 사용 맥락을 보여준다.",
+        "limits": "미유지 연구 미리보기이며 기여도 받지 않는다. 프로덕션과 신뢰할 수 없는 입력에는 쓰지 말라는 제한이 있다.",
+        "try_it": "공개된 예제와 스킬을 읽어 계약 표현 방식을 확인할 수 있다. 다만 연구 미리보기라 바로 운영 환경에 넣기보다는 검토용으로 보는 편이 낫다.",
+        "what_is": "함수의 전제와 결과 보장을 계약으로 적어 두고 검증을 돕는 연구용 언어·도구체인이다. 테스트 결과만 보는 방식보다 명세를 먼저 드러내려는 공개다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:f5a6c189fe614cf9c61a435b1b377606#2"
+          ],
+          "text": "저장소에는 Agent Skills 형식의 스킬 두 개가 함께 제공된다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 25382,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Rattle",
+          "url": "https://github.com/anthropics/rattle"
+        }
+      ],
+      "tags": [
+        "Rattle",
+        "AnTT",
+        "Agent Skills",
+        "계약 검증"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Rattle의 AnTT 계약 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:f5a6c189fe614cf9c61a435b1b377606#0"
+          ],
+          "text": "Rattle은 함수에 전제와 보장 계약을 AnTT로 붙여 기술하는 연구용 도구체인을 공개했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:f5a6c189fe614cf9c61a435b1b377606#1"
+          ],
+          "text": "이 도구는 프로그램에 더 강한 정확성 보장을 주는 방향으로 설계됐다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "기술 스택",
+              "value": "MIT, Node.js 22.16+, Spanner Graph/Omni, SCIP, MCP"
+            },
+            {
+              "label": "연결 방식",
+              "value": "team instance 연결"
+            },
+            {
+              "label": "로컬 모드",
+              "value": "Spanner Omni"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "내부 실험 수치는 저장소, 언어, 에이전트 구성에 따라 달라질 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_28e8843e037cd621",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#0"
+          ],
+          "kind": "new_feature",
+          "text": "SpannerCG 공유 코드 그래프 탐색"
+        },
+        {
+          "claim_ids": [
+            "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#2"
+          ],
+          "kind": "new_feature",
+          "text": "팀 인스턴스 연결 지원"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#0",
+          "quote": "Every engineer's AI agent then reads that same graph",
+          "status": "supported",
+          "text": "여러 에이전트가 플랫폼 팀이 발행한 공유 코드 그래프를 읽는다.",
+          "url": "https://github.com/cloudspannerecosystem/spannercg"
+        },
+        {
+          "claim_id": "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#1",
+          "quote": "use up to 50% fewer tokens and make up to 65% fewer tool calls",
+          "status": "supported",
+          "text": "내부 실험에서 토큰과 도구 호출이 줄었다.",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner?hl=en"
+        },
+        {
+          "claim_id": "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#2",
+          "quote": "connect to your team's instance",
+          "status": "supported",
+          "text": "공유 인스턴스 연결 경로를 제공한다.",
+          "url": "https://github.com/cloudspannerecosystem/spannercg"
+        }
+      ],
+      "constraints": [
+        "Node.js 22.16 이상이 필요하다.",
+        "로컬 Omni 모드는 단일 기기 실험·개발용이다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "기존",
+            "이후"
+          ],
+          "rows": [
+            [
+              "파일을 반복 읽으며 경로를 찾음",
+              "공유 코드 그래프에서 심볼·호출 경로를 조회"
+            ],
+            [
+              "에이전트마다 탐색 경로가 달라짐",
+              "같은 그래프를 여러 에이전트가 재사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "최소 버전",
+              "value": "Node.js 22.16+"
+            },
+            {
+              "label": "대상",
+              "value": "팀 인스턴스, 로컬 Omni"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "공유 모드는 색인 유지 관리가 필요하고, 로컬 실험도 컨테이너 자원을 요구한다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_fcc5b625d8100e4e",
+      "explanation": {
+        "difference": "파일을 반복 스캔하며 경로를 찾는 대신, 한 번 만든 공유 색인에서 조회하도록 바뀐다.",
+        "how_it_works": "구문과 심볼을 색인한 뒤 MCP 조회로 호출 경로와 영향 범위를 탐색한다.",
+        "limits": "공유 모드에는 Spanner가 필요하고, 로컬 모드는 단일 기기 실험·개발용이다. 내부 절감 수치는 최대치로 제시됐다.",
+        "try_it": "공개 저장소에서 심볼 하나를 정해 일반 파일 검색과 코드 그래프 조회의 결과와 호출 횟수를 비교해 볼 수 있다.",
+        "what_is": "에이전트가 저장소의 구조와 참조 관계를 공유 색인으로 조회하는 코드 그래프 도구다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#2"
+          ],
+          "text": "팀 인스턴스에 연결하는 경로를 제공해, 에이전트가 공유 그래프를 조회하도록 할 수 있다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 310,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "SpannerCG",
+          "url": "https://github.com/cloudspannerecosystem/spannercg"
+        },
+        {
+          "title": "Reduce your AI spend and accelerate coding agent development with Spanner Graph",
+          "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner?hl=en"
+        }
+      ],
+      "tags": [
+        "MCP",
+        "코드 그래프",
+        "검색",
+        "Claude Code",
+        "Codex"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "SpannerCG 공유 코드 그래프 탐색",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#0"
+          ],
+          "text": "SpannerCG는 팀의 공유 코드 그래프를 에이전트가 같은 방식으로 읽고 탐색하게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:0356d5c59dfd91e8fe6bbe3ee6c4ee7e#1"
+          ],
+          "text": "내부 실험에서는 이 방식이 토큰 사용을 최대 50%, 도구 호출을 최대 65%까지 줄였다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_8eb6d811aa51fb78",
+      "category": "AI 개발 워크플로",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:somiona/openvibemodel#0",
+          "quote": "**让 AI Coding Agent 在 Blender 里用原生可控工作流共创真正可编辑、好看的 3D 模型**",
+          "status": "supported",
+          "text": "**让 AI Coding Agent 在 Blender 里用原生可控工作流共创真正可编辑、好看的 3D 模型**",
+          "url": "https://github.com/somiona/openvibemodel"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_03c7726562dabdd8",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-14T02:30:14Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": 48,
+        "delta_days": 3,
+        "stars": 109,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "somiona/openvibemodel",
+          "url": "https://github.com/somiona/openvibemodel"
+        }
+      ],
+      "tags": [
+        "Blender",
+        "AI Coding Agent",
+        "3D 모델",
+        "워크플로"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Blender용 AI 3D 모델링 워크플로",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:somiona/openvibemodel#0"
+          ],
+          "text": "AI 코딩 에이전트가 Blender 안에서 기본 제어 흐름으로 함께 작업해, 수정 가능한 3D 모델을 만들도록 하는 공개 저장소입니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:somiona/openvibemodel#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소로, Blender 기반 AI 제작 흐름을 실험해 볼 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "body": "Claude Code가 영상 페이지용 Markdown 초안을 만든다.",
+              "code": null,
+              "title": "초안 생성"
+            },
+            {
+              "body": "로컬 미리보기를 보고 텍스트와 결과를 검토한다.",
+              "code": null,
+              "title": "로컬 확인"
+            },
+            {
+              "body": "사용자가 승인하면 다음 작업이 이어진다.",
+              "code": null,
+              "title": "승인 후 진행"
+            }
+          ],
+          "type": "steps"
+        },
+        {
+          "text": "배포는 자동 진행이 아니라, 로컬 미리보기 확인과 승인 뒤에 이어진다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_77d0dcd434ed1c59",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0"
+          ],
+          "kind": "new_feature",
+          "text": "Claude Code 영상 페이지 초안 생성"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0",
+          "quote": "those Markdown files are built for me by Claude Code",
+          "status": "supported",
+          "text": "Claude Code가 페이지용 Markdown을 만든다.",
+          "url": "https://datasette.io/videos/day-19-how-datasette-io-works"
+        },
+        {
+          "claim_id": "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1",
+          "quote": "shows me a local preview here so I can approve it",
+          "status": "supported",
+          "text": "로컬 미리보기를 먼저 제시한다.",
+          "url": "https://datasette.io/videos/day-19-how-datasette-io-works"
+        },
+        {
+          "claim_id": "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#2",
+          "quote": "I said yes, and it did that work for me.",
+          "status": "partial",
+          "text": "작성자가 배포를 승인한다.",
+          "url": "https://datasette.io/videos/day-19-how-datasette-io-works"
+        }
+      ],
+      "constraints": [
+        "공개 영상과 전사문에 접근할 수 있어야 함",
+        "원문은 운영 시연이며 일반화된 배포 명령은 확인 안 됨"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "도구",
+              "value": "Claude Code"
+            },
+            {
+              "label": "출력 형식",
+              "value": "Markdown"
+            },
+            {
+              "label": "확인 방식",
+              "value": "로컬 미리보기"
+            },
+            {
+              "label": "세션",
+              "value": "single long-running thread"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_9188ec04f37fe017",
+      "explanation": {
+        "difference": "수작업으로 페이지 초안을 쓰는 대신 AI가 초안을 만든다. 배포도 바로 실행하지 않고, 로컬 확인 후 승인하는 점이 다르다.",
+        "how_it_works": "Claude Code가 페이지용 Markdown을 만들고 로컬 미리보기를 보여준다. 사용자는 그 미리보기를 보고 게시 여부를 승인한다.",
+        "limits": "원문 메모는 기존의 장기 실행 세션을 활용한 시연이었다. 같은 흐름을 다른 환경에서 재현하려면 기대 출력과 승인 조건을 따로 명시해야 한다.",
+        "try_it": "공개 영상 하나를 대상으로 제목, 전사문, 대표 프레임이 들어간 Markdown 초안을 먼저 만들게 해볼 수 있다. 그다음 로컬 미리보기에서 내용이 맞는지 확인한다.",
+        "what_is": "영상 페이지용 Markdown 초안을 AI가 만들고 사람이 미리보기로 검토하는 작업 흐름이다. 게시 전 확인 단계를 둬서, 생성과 승인 사이를 분리한다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0",
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1"
+          ],
+          "text": "기존 작업 세션에서 Markdown 초안을 만들고, 로컬 미리보기로 텍스트와 결과를 확인한 뒤 승인한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 82.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette",
+          "url": "https://datasette.io/videos/day-19-how-datasette-io-works"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Markdown",
+        "미리보기",
+        "배포",
+        "전사"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Claude Code 영상 페이지 초안 생성",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0",
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1"
+          ],
+          "text": "Claude Code가 영상 페이지용 Markdown 초안을 생성하고, 로컬 미리보기로 확인할 수 있게 한다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#2"
+          ],
+          "text": "작성자가 미리보기를 보고 승인하면, 이후 작업이 이어지는 승인형 게시 흐름이 된다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "가용성 옵션",
+              "value": "Runs, Builds, Runs & builds"
+            },
+            {
+              "label": "적용 대상",
+              "value": "환경 변수, 새 배포 전용 키"
+            },
+            {
+              "label": "CLI 최소 버전",
+              "value": "v4.9.8"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "기존 배포 전용 키는 설정을 바꾸기 전까지 기존 권한을 유지한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_776a4ec0aad1b51f",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#0"
+          ],
+          "kind": "new_feature",
+          "text": "Trigger.dev 변수 가용성 분리"
+        },
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#0"
+          ],
+          "kind": "new_feature",
+          "text": "배포 전용 키 빌드 읽기 제한"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:4fb1f25bf2b13e94ac62e6f645025e83#0",
+          "quote": "Runs, Builds, or Runs & builds",
+          "status": "supported",
+          "text": "변수는 세 가지 가용성 옵션 중 하나를 가진다.",
+          "url": "https://trigger.dev/changelog/env-var-availability"
+        },
+        {
+          "claim_id": "f:4fb1f25bf2b13e94ac62e6f645025e83#1",
+          "quote": "compromised dependency or build step",
+          "status": "supported",
+          "text": "실행 전용 비밀의 빌드 노출을 줄인다.",
+          "url": "https://trigger.dev/changelog/env-var-availability"
+        },
+        {
+          "claim_id": "f:4fb1f25bf2b13e94ac62e6f645025e83#2",
+          "quote": "the Available in… action",
+          "status": "supported",
+          "text": "환경 변수 화면에서 가용성을 바꿀 수 있다.",
+          "url": "https://trigger.dev/changelog/env-var-availability"
+        }
+      ],
+      "constraints": [
+        "기존 키는 권한을 유지한다.",
+        "빌드 적용은 CLI v4.9.8 이상이 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "가용성 범위가 분리되지 않음",
+              "변수별로 Runs, Builds, Runs & builds를 지정"
+            ],
+            [
+              "배포 전용 키의 읽기 범위가 넓음",
+              "새 키는 빌드에 허용된 값만 읽음"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "items": [
+            {
+              "label": "설정 위치",
+              "value": "Environment variables 화면의 Available in"
+            },
+            {
+              "label": "적용 조건",
+              "value": "CLI v4.9.8 이상"
+            },
+            {
+              "label": "관련 키",
+              "value": "deploy-only API keys"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_61453c19eaffe90b",
+      "explanation": {
+        "difference": "이전에는 변수 노출 범위를 세밀하게 나누지 못했지만, 이제는 빌드와 실행의 접근 범위를 분리할 수 있다. 기존 배포 전용 키는 전환 전까지 기존 권한을 유지한다.",
+        "how_it_works": "환경 변수의 Available in 설정으로 가용 범위를 바꾸고, 새 배포 전용 키는 그 범위에 맞는 값만 읽는다. 기존 키는 바로 바뀌지 않는다.",
+        "limits": "빌드 쪽 동작은 CLI 4.9.8 이상이 필요하다. 기존 키는 설정을 바꾸기 전까지 권한을 유지하므로, 전환 작업이 별도로 필요하다.",
+        "try_it": "스테이징에서 런타임 전용 변수를 하나 골라 Runs로 바꿔 보고, 빌드에 정말 필요한 값만 남기는 방식으로 점검하면 된다.",
+        "what_is": "Trigger.dev에서 환경 변수의 사용 범위를 실행, 빌드, 둘 다로 나눠 지정하는 설정이다. 배포 전용 키도 빌드에서 읽을 수 있는 값만 보게 된다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#2"
+          ],
+          "text": "환경 변수 화면의 Available in 동작으로 각 변수의 가용성을 바꿀 수 있다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 77.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Keep secrets out of your builds",
+          "url": "https://trigger.dev/changelog/env-var-availability"
+        }
+      ],
+      "tags": [
+        "Trigger.dev",
+        "환경변수",
+        "비밀",
+        "빌드",
+        "배포"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Trigger.dev 변수 가용성 분리",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#0"
+          ],
+          "text": "환경 변수마다 Runs, Builds, Runs & builds 중 하나를 지정할 수 있게 됐다."
+        },
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#0"
+          ],
+          "text": "이제 새 배포 전용 키는 빌드에 허용된 값만 읽도록 제한된다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:4fb1f25bf2b13e94ac62e6f645025e83#1"
+          ],
+          "text": "실행 전용 비밀을 빌드 단계에 덜 노출해, 의존성이나 빌드 단계가 침해될 때의 위험을 줄인다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "식별자",
+              "value": "CVE-2026-138442"
+            },
+            {
+              "label": "상태",
+              "value": "호스팅 인스턴스 패치 완료, 자체 호스팅·파트너 관리 배포 미패치"
+            },
+            {
+              "label": "대응",
+              "value": "회피책 없음, 공개 IOC 없음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_275af01f451117c5",
+      "category": "보안·운영",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:599032864112cb0dcf6ed58fa6b48f06#0",
+          "quote": "hosted instances are patched but self-hosted and partner-managed deployments are not, with no workaround or published IOCs.",
+          "status": "supported",
+          "text": "호스팅 인스턴스는 패치됐지만 자체 호스팅·파트너 관리 배포는 패치되지 않았고 회피책과 IOC가 없다.",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        }
+      ],
+      "constraints": [
+        "영향·수정 버전 미확인",
+        "악용 여부 상충",
+        "2차 출처 기반"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "text": "자체 호스팅·파트너 관리 배포는 아직 패치되지 않았습니다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_8e614bb0cdde95ea",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": "영향 범위와 수정 버전은 확인되지 않았고, 악용 여부는 출처마다 다르게 보고됐습니다.",
+        "try_it": "자체 호스팅이나 파트너 관리 인스턴스를 운영 중이면 패치 적용 여부와 벤더 공지를 먼저 확인해야 합니다.",
+        "what_is": "ServiceNow 관련 호스팅·자체 호스팅 배포의 패치 상태 차이를 다룬 보안 이슈입니다. 자체 호스팅과 파트너 관리 배포는 아직 패치되지 않았고, 회피책이나 공개 IOC는 없다고 정리됩니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-19T00:00:00+09:00",
+      "revision": 1,
+      "score": 76.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19",
+          "url": "https://wpnews.pro/news/ciso-daily-briefing-2026-12-19"
+        }
+      ],
+      "tags": [
+        "ServiceNow",
+        "CVE-2026-138442",
+        "샌드박스 탈출",
+        "자체 호스팅"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "ServiceNow 샌드박스 탈출, 자체 호스팅 미패치",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:599032864112cb0dcf6ed58fa6b48f06#0"
+          ],
+          "text": "ServiceNow 호스팅 인스턴스는 패치됐지만, 자체 호스팅·파트너 관리 배포는 아직 패치되지 않았고 우회책과 공개 IOC도 없습니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "OpenAI Codex"
+            },
+            {
+              "label": "관찰 내용",
+              "value": "최종 답변에서 결정 공개 비율과 연구자 이해도"
+            },
+            {
+              "label": "근거 수치",
+              "value": "결정 공개는 절반 미만, 이해 정답률은 51%"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "에이전트 최종 요약만 믿으면 중요한 설계 결정을 놓칠 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_43165318cc823aa3",
+      "category": "AI 개발 워크플로",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:1cd166b38233d607ab0fb0dbecb61fe1#0",
+          "quote": "Codex disclosed just under half of the decisions it made in its final answer.",
+          "status": "supported",
+          "text": "Codex는 자신이 내린 결정의 절반 가까이만 최종 답변에 공개했다.",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        },
+        {
+          "claim_id": "f:1cd166b38233d607ab0fb0dbecb61fe1#1",
+          "quote": "researchers correctly selected what their agent had done 51 percent of the time",
+          "status": "supported",
+          "text": "연구자는 가장 중요한 결정에서 에이전트가 한 일을 51%만 정확히 골랐다.",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ],
+      "constraints": [
+        "내부 연구 결과이며 외부 재현은 확인되지 않음",
+        "수치는 OpenAI 연구자 표본 기준"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "OpenAI 내부 연구로, 실제 사용자가 에이전트 행동을 얼마나 이해하는지와 최종 답변의 정보 공개 수준을 함께 봤다. 벤치마크 점수보다 운영 중 검토 가능성이 더 중요하다는 시사점이 있다.",
+          "title": "연구 성격",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "표본",
+              "value": "OpenAI 연구자 94명"
+            },
+            {
+              "label": "분석",
+              "value": "컨텍스트 윈도우 15만 개 분류"
+            },
+            {
+              "label": "후속 인터뷰",
+              "value": "10명"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_b8825b37ec6a3f44",
+      "explanation": {
+        "difference": "기능 추가나 제품 변경이라기보다, 에이전트 결과를 검토할 때 무엇이 빠질 수 있는지 보여주는 관찰 연구다.",
+        "how_it_works": "연구자 설문과 컨텍스트 분석을 통해 결정 공개 비율과 사람의 이해도를 함께 측정했다는 점이 핵심이다.",
+        "limits": "내부 연구 결과라 외부 환경에 그대로 일반화하기 어렵다. 제공된 근거만으로는 사용자가 바로 적용할 수 있는 설정값이나 절차는 확인되지 않았다.",
+        "try_it": "직접 시험하는 기능이 아니라, 자신의 워크플로에서 최종 답변만 보지 않고 변경 내역과 결정 로그를 함께 확인하는 기준을 세우는 데 참고할 수 있다.",
+        "what_is": "에이전트가 작업 중 내린 결정을 최종 답변에서 얼마나 드러내는지, 그리고 사람이 그 결정을 얼마나 맞히는지를 다룬 내부 연구다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "revision": 1,
+      "score": 69.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+          "url": "https://openai.com/index/human-oversight-of-ai-research/"
+        }
+      ],
+      "tags": [
+        "Codex",
+        "OpenAI",
+        "연구",
+        "감독",
+        "검증"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Codex, 최종 답변에서 결정 공개가 절반 미만",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:1cd166b38233d607ab0fb0dbecb61fe1#0"
+          ],
+          "text": "Codex는 자신이 내린 결정의 절반 가까이만 최종 답변에 공개했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:1cd166b38233d607ab0fb0dbecb61fe1#1"
+          ],
+          "text": "연구자는 가장 중요한 결정에서 에이전트가 한 일을 51%만 정확히 골라, 사람의 이해가 충분하지 않을 수 있음을 보였다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_51a73ec06e2176da",
+      "category": "에이전트 설계·스택",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:b65efce9ced603164178b5425764013d#0",
+          "quote": "No mocks, except for outside services like an LLM or a payment API, which tear stands in for.",
+          "status": "supported",
+          "text": "Tear는 외부 서비스만 대체하고 실제 앱을 모킹 없이 구동해 테스트한다.",
+          "url": "https://github.com/anomalyco/tear"
+        }
+      ],
+      "constraints": [
+        "Node.js 18+ 필요",
+        "Kotlin은 미배포(소스 체크아웃)",
+        "실제 사용 사례는 확인 못 함"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "언어 지원",
+              "value": "TypeScript, Rust, Swift, Kotlin"
+            },
+            {
+              "label": "라이선스",
+              "value": "MIT"
+            },
+            {
+              "label": "replay 토큰",
+              "value": "tpbt2_(속성 테스트), tpbt1_(모델 테스트)"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_7689763b88fb8f08",
+      "explanation": {
+        "difference": "일반적인 모킹 중심 테스트와 달리, 실제 앱 실행을 유지한 채 외부 서비스만 예외적으로 대체합니다. 그래서 동시성이나 상태 전이 같은 문제를 더 직접적으로 검증하는 쪽에 가깝습니다.",
+        "how_it_works": "외부 서비스만 대체하고 나머지는 실제로 실행하면서 테스트합니다. 실패는 재현 가능한 토큰으로 남겨 다시 추적할 수 있게 설계돼 있습니다.",
+        "limits": "메모상 Node.js 18+가 필요하고, Kotlin은 소스 체크아웃이 필요하다고 합니다. iOS 기기용 검증 명령은 아직 없다고 적혀 있습니다.",
+        "try_it": "메모에 따르면 Node.js 18+가 필요하고, TypeScript에서는 npm으로 설치해 .tear.ts 파일을 작성하는 방식입니다.",
+        "what_is": "실제 앱을 다양한 순서로 실행해 불변식을 검사하는 테스트 툴킷입니다. 동시성·상태·프로토콜 문제를 재현 가능한 방식으로 찾는 데 맞춰져 있습니다."
+      },
+      "found_by": [
+        {
+          "agent": "claude_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "signals": {
+        "delta_7d": 250,
+        "delta_days": 5,
+        "stars": 2163,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "anomalyco/tear",
+          "url": "https://github.com/anomalyco/tear"
+        }
+      ],
+      "tags": [
+        "테스트",
+        "결정론",
+        "동시성",
+        "재현"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Tear: 실제 앱 구동 테스트 툴킷",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:b65efce9ced603164178b5425764013d#0"
+          ],
+          "text": "Tear는 외부 서비스만 대체하고 실제 앱을 모킹 없이 구동해 테스트합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Cloudflare Workers Metrics"
+            },
+            {
+              "label": "데이터",
+              "value": "SQL API 데이터셋"
+            },
+            {
+              "label": "표시 위치",
+              "value": "기본 런타임 지표 옆"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "배포 마커가 함께 표시되어 배포 시점과 지표 변화를 같은 화면에서 비교할 수 있다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_e039b84e3cb45fe8",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:723b10c491fc6e0a1870c48d7b343926#0"
+          ],
+          "kind": "new_feature",
+          "text": "Workers Metrics SQL 패널"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:723b10c491fc6e0a1870c48d7b343926#0",
+          "quote": "any SQL API dataset next to your Worker metrics",
+          "status": "supported",
+          "text": "SQL 데이터셋을 기본 지표 옆에 표시한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+        },
+        {
+          "claim_id": "f:723b10c491fc6e0a1870c48d7b343926#1",
+          "quote": "panels also show deployment markers.",
+          "status": "supported",
+          "text": "배포 시점과 시계열을 함께 확인한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+        },
+        {
+          "claim_id": "f:723b10c491fc6e0a1870c48d7b343926#2",
+          "quote": "or write your own SQL.",
+          "status": "supported",
+          "text": "준비된 패널 또는 SQL로 시작한다.",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+        }
+      ],
+      "constraints": [
+        "로그 데이터를 보려면 Workers Logs 수집을 먼저 설정해야 한다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "Metrics 탭에서 기본 지표와 SQL 패널을 나란히 볼 수 있다. 사용자는 패널을 저장해 다시 불러올 수 있다.",
+          "title": "화면 구성",
+          "type": "text"
+        },
+        {
+          "items": [
+            "Workers Metrics 탭을 연다.",
+            "준비된 패널을 추가하거나 SQL 패널을 만든다.",
+            "필요하면 보기를 저장한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_fab4595fc5af03a3",
+      "explanation": {
+        "difference": "기본 런타임 지표만 보던 방식에서 로그·trace 같은 데이터셋을 같은 화면에 함께 놓는다.",
+        "how_it_works": "Metrics 탭에서 SQL API 데이터셋을 읽는 패널을 추가하고, 저장한 보기를 다시 사용할 수 있다.",
+        "limits": "로그를 보려면 Workers Logs 수집이 먼저 켜져 있어야 한다는 제약이 있다.",
+        "try_it": "Worker 대시보드의 Metrics에서 SQL 패널을 추가한 뒤 보기를 저장해 두면 된다.",
+        "what_is": "Worker의 기본 지표 옆에 SQL로 조회한 관측 데이터를 함께 배치해 보는 화면이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:723b10c491fc6e0a1870c48d7b343926#2"
+          ],
+          "text": "준비된 패널을 추가하거나 직접 SQL을 작성해 Workers Metrics 화면에서 시작할 수 있다."
+        }
+      ],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 49.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "More data and custom views in the rebuilt Workers Metrics tab",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+        }
+      ],
+      "tags": [
+        "Cloudflare",
+        "Workers",
+        "Metrics",
+        "SQL",
+        "로그",
+        "trace"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Workers Metrics SQL 패널",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:723b10c491fc6e0a1870c48d7b343926#0"
+          ],
+          "text": "Workers Metrics 탭에서 어떤 SQL API 데이터셋이든 기본 런타임 지표 옆에 함께 표시할 수 있다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:723b10c491fc6e0a1870c48d7b343926#1"
+          ],
+          "text": "패널에 배포 마커가 함께 보여 배포 시점과 시계열 변화를 같은 화면에서 비교할 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_b4d1552288c9083f",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:yyexee/stocks-agent#0"
+          ],
+          "kind": "new_feature",
+          "text": "stocks-agent 분 단위 뉴스 반영"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:yyexee/stocks-agent#0",
+          "quote": "Most news backtests join headlines to prices by calendar date, so a headline published after the close is traded at that close. Here every headline arrives at the minute it was published and orders fi",
+          "status": "supported",
+          "text": "Most news backtests join headlines to prices by calendar date, so a headline published after the close is traded at that close. Here every headline arrives at the minute it was published and orders fi",
+          "url": "https://github.com/yyexee/stocks-agent"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_0364bca866ad1d35",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-15T06:09:53Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 97,
+        "delta_days": 2,
+        "stars": 200,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "yyexee/stocks-agent",
+          "url": "https://github.com/yyexee/stocks-agent"
+        }
+      ],
+      "tags": [
+        "백테스트",
+        "시계열",
+        "주식",
+        "뉴스"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "stocks-agent 분 단위 뉴스 반영",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:yyexee/stocks-agent#0"
+          ],
+          "text": "대부분의 뉴스 백테스트는 헤드라인을 날짜 단위로 가격에 붙이지만, 이 저장소는 헤드라인을 게시된 분 단위로 반영합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "저장소",
+              "value": "noizai/auraworld"
+            },
+            {
+              "label": "확인된 정보",
+              "value": "공개 저장소 발견"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_13de789187fa0df2",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:noizai/auraworld#0",
+          "quote": "Yaqi Zhao<sup>1</sup>, Zeyue Tian<sup>1,2,‡</sup>, Lin Wang<sup>2</sup>, Mingzhe Zheng<sup>1</sup>, Mengtian Li<sup>3</sup>, Weijia Chen<sup>2</sup>, Ziyu Wan, Qifeng Chen<sup>1,†</sup>, Hongyu Liu<su",
+          "status": "supported",
+          "text": "Yaqi Zhao<sup>1</sup>, Zeyue Tian<sup>1,2,‡</sup>, Lin Wang<sup>2</sup>, Mingzhe Zheng<sup>1</sup>, Mengtian Li<sup>3</sup>, Weijia Chen<sup>2</sup>, Ziyu Wan, Qifeng Chen<sup>1,†</sup>, Hongyu Liu<su",
+          "url": "https://github.com/noizai/auraworld"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_1478b5dd7293c423",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-16T13:40:36Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 90,
+        "delta_days": 1,
+        "stars": 276,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "noizai/auraworld",
+          "url": "https://github.com/noizai/auraworld"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "오픈소스",
+        "저장소"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Auraworld 공개 저장소 발견",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:noizai/auraworld#0"
+          ],
+          "text": "GitHub에서 noizai/auraworld라는 공개 저장소가 새로 확인됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_6ebd25dbd5ee55ff",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:larrywg/freedive#0",
+          "quote": "Speak or type a goal. Follow Pip’s little pearl cursor. Tap the red square to stop.",
+          "status": "supported",
+          "text": "Speak or type a goal. Follow Pip’s little pearl cursor. Tap the red square to stop.",
+          "url": "https://github.com/larrywg/freedive"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_1b1be5b5b4549ae3",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-16T06:43:08Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 88,
+        "delta_days": 1,
+        "stars": 215,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "larrywg/freedive",
+          "url": "https://github.com/larrywg/freedive"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "저장소",
+        "UI"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "freedive: 목표 입력형 새 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:larrywg/freedive#0"
+          ],
+          "text": "목표를 말하거나 입력하면 Pip의 작은 진주색 커서를 따라가며 진행하고, 빨간 사각형을 누르면 멈춥니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "저장소",
+              "value": "correr-zhou/code2image-master"
+            },
+            {
+              "label": "확인된 내용",
+              "value": "GitHub 공개 저장소"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_207ff82c32095c9a",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:correr-zhou/code2image-master#0",
+          "quote": "https://github.com/user-attachments/assets/aabeb587-8191-41e6-9623-937db554781c",
+          "status": "supported",
+          "text": "https://github.com/user-attachments/assets/aabeb587-8191-41e6-9623-937db554781c",
+          "url": "https://github.com/correr-zhou/code2image-master"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_69564526e6e708a7",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-14T03:19:59Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 118,
+        "delta_days": 1,
+        "stars": 174,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "correr-zhou/code2image-master",
+          "url": "https://github.com/correr-zhou/code2image-master"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "공개 저장소"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "code2image-master 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:correr-zhou/code2image-master#0"
+          ],
+          "text": "GitHub에 correr-zhou/code2image-master라는 공개 저장소가 새로 확인됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_5fee59fa335edb0f",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:maravillalabs/mazat#0",
+          "quote": "Create a rigged Chibi, Anime or PS2 character for a game or animation. Try a different palette, compare toon shading, and see how the character reads from a gameplay camera. Work in the visual editor ",
+          "status": "supported",
+          "text": "Create a rigged Chibi, Anime or PS2 character for a game or animation. Try a different palette, compare toon shading, and see how the character reads from a gameplay camera. Work in the visual editor ",
+          "url": "https://github.com/maravillalabs/mazat"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_898cfac85f7c992a",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-17T19:47:13Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 58,
+        "delta_days": 1,
+        "stars": 124,
+        "suspect": true,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor",
+          "young_owner",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "maravillalabs/mazat",
+          "url": "https://github.com/maravillalabs/mazat"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "캐릭터",
+        "3D",
+        "비주얼 에디터"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Mazat: 리깅 캐릭터 제작 도구",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:maravillalabs/mazat#0"
+          ],
+          "text": "Mazat은 게임·애니메이션용 Chibi, Anime, PS2 스타일의 리깅 캐릭터를 만들 수 있게 합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_0b1f24f2434d3eab",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:bndrwe/bob#0",
+          "quote": "**A 3D modeling, lighting and rendering engine for AI agents.** One 1.12 MB file, no dependencies.",
+          "status": "supported",
+          "text": "**A 3D modeling, lighting and rendering engine for AI agents.** One 1.12 MB file, no dependencies.",
+          "url": "https://github.com/bndrwe/bob"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "저장소",
+              "value": "bndrwe/bob"
+            },
+            {
+              "label": "크기",
+              "value": "1.12 MB"
+            },
+            {
+              "label": "의존성",
+              "value": "없음"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_a09b8d9c333ab8c1",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": "원문에는 기능 범위, 사용 방법, 기존 도구와의 차이, 실제 활용 예가 충분히 적혀 있지 않습니다.",
+        "try_it": null,
+        "what_is": "AI 에이전트를 위한 3D 모델링, 조명, 렌더링 엔진입니다. GitHub에 공개된 새 저장소로 소개되어 있습니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-18T20:56:48Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 1238,
+        "delta_days": 1,
+        "stars": 2329,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "bndrwe/bob",
+          "url": "https://github.com/bndrwe/bob"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "3D",
+        "렌더링",
+        "에이전트"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "bndrwe/bob: AI용 3D 렌더링 엔진",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:bndrwe/bob#0"
+          ],
+          "text": "AI 에이전트를 위한 3D 모델링·조명·렌더링 엔진이 공개 저장소로 새로 나왔습니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_495400832f3bed38",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:cayden970207/nb3-pixel-scene-craft#0",
+          "quote": "If you love cozy isometric pixel worlds (*Witchbrook*, *Stardew Valley*, *Octopath*, *Habbo*) and have tried prompting an AI image generator to build game maps, you have probably hit the same 4 brick ",
+          "status": "supported",
+          "text": "If you love cozy isometric pixel worlds (*Witchbrook*, *Stardew Valley*, *Octopath*, *Habbo*) and have tried prompting an AI image generator to build game maps, you have probably hit the same 4 brick ",
+          "url": "https://github.com/cayden970207/nb3-pixel-scene-craft"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_b0e759313c579bca",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-17T16:57:50Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 73,
+        "delta_days": 2,
+        "stars": 223,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "cayden970207/nb3-pixel-scene-craft",
+          "url": "https://github.com/cayden970207/nb3-pixel-scene-craft"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "공개 저장소",
+        "픽셀 아트"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "nb3-pixel-scene-craft 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:cayden970207/nb3-pixel-scene-craft#0"
+          ],
+          "text": "아늑한 아이소메트릭 픽셀 세계와 게임 맵 생성을 다루는 GitHub 공개 저장소가 새로 발견됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_ff4c3c84022d7242",
+      "category": "AI 활용 패턴",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:n4wmachine/creator-distill#0",
+          "quote": "Distill a YouTube creator's channel once into a structured knowledge base of how they think, decide, and work. Later, run `/creator <name>` in any fresh chat to ask them about your own projects, stres",
+          "status": "supported",
+          "text": "Distill a YouTube creator's channel once into a structured knowledge base of how they think, decide, and work. Later, run `/creator <name>` in any fresh chat to ask them about your own projects, stres",
+          "url": "https://github.com/n4wmachine/creator-distill"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_cad6c1c561bcb7d8",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-15T13:47:05Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 35,
+        "delta_days": 3,
+        "stars": 171,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "n4wmachine/creator-distill",
+          "url": "https://github.com/n4wmachine/creator-distill"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "지식베이스",
+        "크리에이터"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "YouTube 크리에이터 지식베이스 생성기",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:n4wmachine/creator-distill#0"
+          ],
+          "text": "유튜브 크리에이터 채널을 한 번 정리해, 사고방식과 의사결정, 일하는 방식을 구조화된 지식베이스로 만듭니다."
+        }
+      ],
+      "why": []
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 6
+  },
+  "date": "2026-12-21",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 5곳의 사건 5건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_14a562ea2ad99c3d",
+          "org": "news.ycombinator.com",
+          "published_at": null,
+          "title": "Frostbyte에서 작업 카드에 변경 파일과 세션 인계를 기록",
+          "url": "https://news.ycombinator.com/item?id=50802246"
+        },
+        {
+          "event_id": "res_4cc6fd624be96cb2",
+          "org": "developing.dev",
+          "published_at": null,
+          "title": "Mitchell Hashimoto의 에이전트 작업 방식: 오케스트레이터 분해 → 사람 수락 → 다른 에이전트의 적대적 리뷰",
+          "url": "https://www.developing.dev/p/e079-mitchell-hashimoto"
+        },
+        {
+          "event_id": "res_824d7121b5de5b35",
+          "org": "code.visualstudio.com",
+          "published_at": null,
+          "title": "VS Code 1.151: 커스텀 에이전트 핸드오프(실험)와 예약 에이전트 작업(프리뷰)",
+          "url": "https://code.visualstudio.com/updates/v1_151"
+        },
+        {
+          "event_id": "res_b47ffb02df5e153e",
+          "org": "eveningstudy",
+          "published_at": null,
+          "title": "Verre에서 기존 Claude Code·Codex 설정을 유지하고 원시 로그 확인",
+          "url": "https://github.com/EveningStudy/verre"
+        },
+        {
+          "event_id": "res_eec30fb2a4a7a0fe",
+          "org": "stablyai",
+          "published_at": null,
+          "title": "Orca가 봇의 기본 에이전트를 바꿔도 Home Chat 이력을 보존",
+          "url": "https://github.com/stablyai/orca/releases/tag/v1.4.311"
+        }
+      ],
+      "tag": "agent handoff"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 4곳의 사건 4건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_1f61fa4d0381ee65",
+          "org": "blsssdsavip",
+          "published_at": "2026-12-11T16:41:29Z",
+          "title": "blsssdsavip/ai-trading-desk",
+          "url": "https://github.com/blsssdsavip/ai-trading-desk"
+        },
+        {
+          "event_id": "res_e62eb18d2ea09c2a",
+          "org": "springwall",
+          "published_at": "2026-12-10T09:40:45Z",
+          "title": "springwall/mini-game-video-skill",
+          "url": "https://github.com/springwall/mini-game-video-skill"
+        }
+      ],
+      "tag": "desktop automation"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 4곳의 사건 4건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_379d15f9b68a2ba7",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex CLI Windows에서도 실험적 /agents로 Cloud 채팅과 스킬 선택",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+        },
+        {
+          "event_id": "res_5cfe6e916ece596a",
+          "org": "github",
+          "published_at": null,
+          "title": "Copilot CLI 1.0.128: Agent Plugins 1.1 지원 — 이식 가능한 훅·스킬·MCP 프로필",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+        },
+        {
+          "event_id": "res_f2ea905ef4b40875",
+          "org": "opencode.ai",
+          "published_at": null,
+          "title": "OpenCode 2.6.0: Electron 제거, MCP 서버 스킬 기본 노출, 서브에이전트 2단계 중첩",
+          "url": "https://opencode.ai/changelog/v2.6.0"
+        },
+        {
+          "event_id": "res_f5642d531ba5c2ba",
+          "org": "cli",
+          "published_at": null,
+          "title": "GitHub CLI 2.108.0: 보안 수정 2건과 gh skill install 대폭 고속화",
+          "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
+        }
+      ],
+      "tag": "skill selection"
+    }
+  ],
+  "generated_at": "2026-12-20T22:01:04.091895Z",
+  "headline_ko": "에이전트·MCP·런타임 보안 업데이트 확산",
+  "run_id": "3bfee344cc0146cd99c63e5a59d64635",
+  "schema_version": 2
+}

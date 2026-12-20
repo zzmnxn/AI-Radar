@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_31a5f2179fd99af0",
+      "date": "2026-12-21",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Claude Code 훅 차단 회귀 수정",
+  "first_seen_on": "2026-12-21",
+  "last_seen_on": "2026-12-21",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:2d5e7b90d9b2bb2bc025583acb1eade6#0"
+    ],
+    "text": "Claude Code 2.1.353은 `SubagentHandback` 보고를 보내도 `SubagentStop` 훅이 서브에이전트를 막지 못하던 문제를 고쳤다."
+  },
+  "technology_id": "unresolved:card_31a5f2179fd99af0"
+}

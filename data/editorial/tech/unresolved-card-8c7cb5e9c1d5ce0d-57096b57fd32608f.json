@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_8c7cb5e9c1d5ce0d",
+      "date": "2026-12-21",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Cloudflare Workers 동기 span 제거",
+  "first_seen_on": "2026-12-21",
+  "last_seen_on": "2026-12-21",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:9d399d0ad6de7b4587c4a8ad4b76b280#0"
+    ],
+    "text": "Cloudflare Workers의 Durable Objects 동기 SQLite·KV 저장 호출에서 자동으로 생성되던 span이 더 이상 만들어지지 않습니다."
+  },
+  "technology_id": "unresolved:card_8c7cb5e9c1d5ce0d"
+}

@@ -1,0 +1,332 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-21",
+  "refs": {
+    "res_010003c71966c45e": {
+      "event_id": "res_010003c71966c45e",
+      "org": "claude.com",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "title": "Messages API MCP 커넥터: 원격 MCP 도구가 반환한 이미지를 Claude가 직접 본다 (베타)",
+      "url": "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+    },
+    "res_090c84ab042c8a19": {
+      "event_id": "res_090c84ab042c8a19",
+      "org": "claude.com",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "title": "Claude 커넥터 파일 전송 GA: 연결된 앱으로 파일 보내기·앱에서 파일 저장",
+      "url": "https://claude.com/changelog/files-now-work-with-connectors"
+    },
+    "res_1ed554599af56b11": {
+      "event_id": "res_1ed554599af56b11",
+      "org": "lukstei.com",
+      "published_at": null,
+      "title": "DeepSeek Harness 플러그인: 칸반·핸드오프·사이드카·YAML 워크플로 (Show HN 84점)",
+      "url": "https://lukstei.com/dsh-plugins/"
+    },
+    "res_60c6c79474d7f0c6": {
+      "event_id": "res_60c6c79474d7f0c6",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 비대화형 실행에서 후속 턴의 구조화 출력 누락 수정",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    },
+    "res_61453c19eaffe90b": {
+      "event_id": "res_61453c19eaffe90b",
+      "org": "trigger.dev",
+      "published_at": null,
+      "title": "Trigger.dev, 작업 실행 전용 비밀을 빌드 환경에서 분리",
+      "url": "https://trigger.dev/changelog/env-var-availability"
+    },
+    "res_66df7f3b1b9f6264": {
+      "event_id": "res_66df7f3b1b9f6264",
+      "org": "openclaw",
+      "published_at": null,
+      "title": "OpenClaw ACPX, 에이전트에서 직접 시작한 세션도 이어서 사용",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1"
+    },
+    "res_7689763b88fb8f08": {
+      "event_id": "res_7689763b88fb8f08",
+      "org": "anomalyco",
+      "published_at": null,
+      "title": "Tear: OpenCode 팀의 결정론적 시뮬레이션 테스트 도구 (에이전트 스킬 포함)",
+      "url": "https://github.com/anomalyco/tear"
+    },
+    "res_76a7650eec641ab7": {
+      "event_id": "res_76a7650eec641ab7",
+      "org": "hiveforensics-ai",
+      "published_at": null,
+      "title": "Knolo, 같은 지식 스냅샷을 읽기 전용 MCP로 에이전트에 전달",
+      "url": "https://github.com/HiveForensics-AI/knolo-core"
+    },
+    "res_77bee177bc20c3ff": {
+      "event_id": "res_77bee177bc20c3ff",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex가 지원 모델에서 MCP 리소스 도구를 필요할 때 발견하도록 전환",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+    },
+    "res_82ae9229e4a9d7da": {
+      "event_id": "res_82ae9229e4a9d7da",
+      "org": "aistudio.google.com",
+      "published_at": null,
+      "title": "Gemini API, 영상 길이에 따라 정적 또는 에이전트 처리를 자동 선택",
+      "url": "https://aistudio.google.com/docs/changelog#12-18-2026"
+    },
+    "res_8e614bb0cdde95ea": {
+      "event_id": "res_8e614bb0cdde95ea",
+      "org": "labs.cloudsecurityalliance.org",
+      "published_at": "2026-12-19T00:00:00+09:00",
+      "title": "ServiceNow 스크립트 샌드박스 탈출 CVE-2026-138442 (자체 호스팅 인스턴스 미패치)",
+      "url": "https://labs.cloudsecurityalliance.org/research/alt-ciso-briefing-2026-12-19/"
+    },
+    "res_94f2d1142fb4aa16": {
+      "event_id": "res_94f2d1142fb4aa16",
+      "org": "claude.com",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "title": "Claude Code auto mode: 2027-02-16부터 서버측 안전 검사 필수, 게이트웨이·CI 점검 필요",
+      "url": "https://claude.com/changelog/auto-mode-changes-february-16"
+    },
+    "res_95bf5eed2da3078f": {
+      "event_id": "res_95bf5eed2da3078f",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Rattle이 함수 계약 검증 예제와 에이전트용 스킬 두 개를 공개",
+      "url": "https://github.com/anthropics/rattle"
+    },
+    "res_98e82a082486c551": {
+      "event_id": "res_98e82a082486c551",
+      "org": "claude.com",
+      "published_at": null,
+      "title": "Claude API OpenTelemetry 내보내기 정식 출시와 응답 필드 이전",
+      "url": "https://claude.com/resources/articles/agent-observability-on-the-claude-platform"
+    },
+    "res_b52136feb35f34e1": {
+      "event_id": "res_b52136feb35f34e1",
+      "org": "openai",
+      "published_at": null,
+      "title": "Agents SDK에서 만료된 HTTP MCP 세션을 다음 작업 때 갱신",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0"
+    },
+    "res_fab4595fc5af03a3": {
+      "event_id": "res_fab4595fc5af03a3",
+      "org": "developers.cloudflare.com",
+      "published_at": null,
+      "title": "Cloudflare Workers Metrics에서 로그·trace와 기본 지표를 SQL로 한 화면에",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_1ed554599af56b11"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "lukstei.com"
+      ],
+      "tag": "agent handoff workflow"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_98e82a082486c551"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "api telemetry export"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_090c84ab042c8a19"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "connector file transfer"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_7689763b88fb8f08"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco"
+      ],
+      "tag": "deterministic simulation testing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_77bee177bc20c3ff"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "dynamic tool discovery"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_95bf5eed2da3078f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "function contract validation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_66df7f3b1b9f6264",
+        "res_b52136feb35f34e1"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "openai",
+        "openclaw"
+      ],
+      "tag": "mcp session renewal"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_76a7650eec641ab7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "hiveforensics-ai"
+      ],
+      "tag": "read-only snapshot delivery"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_010003c71966c45e"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "remote tool image input"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_8e614bb0cdde95ea"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "labs.cloudsecurityalliance.org"
+      ],
+      "tag": "sandbox escape"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_61453c19eaffe90b"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "trigger.dev"
+      ],
+      "tag": "secret environment isolation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_94f2d1142fb4aa16"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "server-side safety checks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_fab4595fc5af03a3"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "developers.cloudflare.com"
+      ],
+      "tag": "sql metrics views"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_82ae9229e4a9d7da"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aistudio.google.com"
+      ],
+      "tag": "static or agentic routing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-21",
+      "event_ids": [
+        "res_60c6c79474d7f0c6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "structured output retention"
+    }
+  ]
+}

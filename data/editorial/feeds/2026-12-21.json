@@ -1,0 +1,256 @@
+{
+  "action_needed": [
+    {
+      "action": "Node.js를 26.15.1로 업데이트해 치명적 메모리 손상 취약점을 제거하세요.",
+      "card_id": "card_a2bd23cabeec1a2d"
+    },
+    {
+      "action": "Trigger.dev의 `node-26` 작업을 새 Node.js 26.15.1 런타임으로 재배포하세요.",
+      "card_id": "card_0d9af0bf75fe4c91"
+    }
+  ],
+  "date": "2026-12-21",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-c4ca8c9b4ee1fc5a8bed718b1b015df45f8a127a57930a4be27843626ae5f58f",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-20T22:01:04.091895Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "3bfee344cc0146cd99c63e5a59d64635",
+  "source_sha256": "730c301f41f8b433615d38ca28e607f17215e1cd125697070c6cb908327dac99",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:8667479c0ec919315297416561dacb03#0",
+              "f:8667479c0ec919315297416561dacb03#1"
+            ],
+            "text": "Node.js 26.15.1에 치명적 메모리 손상 수정이 포함됐다. 서비스 중단 위험이 있다."
+          },
+          {
+            "claim_ids": [
+              "f:8667479c0ec919315297416561dacb03#2"
+            ],
+            "text": "업데이트 뒤 Node.js 프로세스를 모두 재시작한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Node.js 26.15.1, 치명적 메모리 손상 수정 포함",
+      "hook": "업데이트 후에는 모든 Node.js 프로세스를 재시작해야 합니다.",
+      "primary_card_id": "card_a2bd23cabeec1a2d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_a2bd23cabeec1a2d"
+      ],
+      "story_id": "card_a2bd23cabeec1a2d",
+      "technology_id": "unresolved:card_a2bd23cabeec1a2d",
+      "what": {
+        "claim_ids": [
+          "f:8667479c0ec919315297416561dacb03#0",
+          "f:8667479c0ec919315297416561dacb03#1"
+        ],
+        "text": "Node.js 26.15.1에 치명적 메모리 손상 수정이 포함됐다. 서비스 중단 위험이 있다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:8667479c0ec919315297416561dacb03#2"
+        ],
+        "text": "업데이트 뒤 Node.js 프로세스를 모두 재시작한다."
+      },
+      "why_reason": "Node.js를 매일 쓰는 개발자라면 치명적 메모리 손상 패치는 오늘 바로 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:dcf167f024855802508a4b0b1a9ec3fa#0"
+            ],
+            "text": "node-26 작업의 런타임이 26.15.1로 바뀌었다."
+          },
+          {
+            "claim_ids": [
+              "f:dcf167f024855802508a4b0b1a9ec3fa#1"
+            ],
+            "text": "패치를 반영하려면 CLI 업데이트와 작업 재배포가 필요하다."
+          },
+          {
+            "claim_ids": [
+              "f:dcf167f024855802508a4b0b1a9ec3fa#2"
+            ],
+            "text": "공식 재배포 명령을 실행한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Trigger.dev node-26 런타임이 26.15.1로 갱신됐다",
+      "hook": "node-26 작업의 런타임이 26.15.1로 바뀌었다.",
+      "primary_card_id": "card_0d9af0bf75fe4c91",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0d9af0bf75fe4c91"
+      ],
+      "story_id": "card_0d9af0bf75fe4c91",
+      "technology_id": "gh:triggerdotdev/trigger.dev",
+      "what": {
+        "claim_ids": [
+          "f:dcf167f024855802508a4b0b1a9ec3fa#0"
+        ],
+        "text": "node-26 작업의 런타임이 26.15.1로 바뀌었다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:dcf167f024855802508a4b0b1a9ec3fa#1"
+        ],
+        "text": "패치를 반영하려면 CLI 업데이트와 작업 재배포가 필요하다."
+      },
+      "why_reason": "Trigger.dev의 node-26 작업을 쓰면 런타임 패치 반영을 위해 재배포가 필요합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:2d5e7b90d9b2bb2bc025583acb1eade6#0"
+            ],
+            "text": "SubagentHandback 보고에도 종료 훅 차단이 적용된다."
+          },
+          {
+            "claim_ids": [
+              "f:2d5e7b90d9b2bb2bc025583acb1eade6#1"
+            ],
+            "text": "보고 텍스트를 후처리 기준으로 쓸 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code 훅 차단 회귀 수정",
+      "hook": "SubagentHandback 보고에도 종료 훅 차단이 적용된다.",
+      "primary_card_id": "card_31a5f2179fd99af0",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_31a5f2179fd99af0"
+      ],
+      "story_id": "card_31a5f2179fd99af0",
+      "technology_id": "unresolved:card_31a5f2179fd99af0",
+      "what": {
+        "claim_ids": [
+          "f:2d5e7b90d9b2bb2bc025583acb1eade6#1"
+        ],
+        "text": "보고 텍스트를 후처리 기준으로 쓸 수 있다."
+      },
+      "why": null,
+      "why_reason": "Claude Code 훅이 더 일관되게 서브에이전트 종료 직전 보고를 차단할 수 있어, 훅 기반 워크플로를 쓰는 사람에게 유용합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+            ],
+            "text": "ACPX에서 자체 세션을 조회하고 재개 또는 분기한다."
+          },
+          {
+            "claim_ids": [
+              "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#2"
+            ],
+            "text": "세션 포크 명령이 제공된다."
+          },
+          {
+            "claim_ids": [
+              "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#1"
+            ],
+            "text": "이전에는 해당 자체 세션을 볼 수 없었다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "ACPX에서 세션을 조회하고 재개·분기한다",
+      "hook": "자체 세션을 보고, 재개하거나 포크할 수 있다.",
+      "primary_card_id": "card_4d450d3d607f4c8e",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_4d450d3d607f4c8e"
+      ],
+      "story_id": "card_4d450d3d607f4c8e",
+      "technology_id": "gh:openclaw/openclaw",
+      "what": {
+        "claim_ids": [
+          "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+        ],
+        "text": "ACPX에서 자체 세션을 조회하고 재개 또는 분기한다."
+      },
+      "why": null,
+      "why_reason": "ACP 에이전트 세션을 조회·재개·분기할 수 있어, 에이전트 작업을 이어서 관리하는 흐름에 바로 쓸 만합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:14f8de1213cf42f40a79def0dd5c3df4#0"
+            ],
+            "text": "고정한 V5 이미지를 읽기 전용 MCP로 제공한다. [f:14f8de1213cf42f40a79def0dd5c3df4#0]"
+          },
+          {
+            "claim_ids": [
+              "f:14f8de1213cf42f40a79def0dd5c3df4#1"
+            ],
+            "text": "출처·근거 식별자를 보존하도록 설계했다. [f:14f8de1213cf42f40a79def0dd5c3df4#1]"
+          },
+          {
+            "claim_ids": [
+              "f:14f8de1213cf42f40a79def0dd5c3df4#2"
+            ],
+            "text": "공식 예시에 Claude Code 등록 명령이 있다. [f:14f8de1213cf42f40a79def0dd5c3df4#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Knolo 읽기 전용 MCP",
+      "hook": "고정한 V5 이미지를 읽기 전용으로 제공하고, 출처 식별자도 보존하도록 설계했다.",
+      "primary_card_id": "card_3701fb26a6267a0c",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3701fb26a6267a0c"
+      ],
+      "story_id": "card_3701fb26a6267a0c",
+      "technology_id": "unresolved:card_3701fb26a6267a0c",
+      "what": {
+        "claim_ids": [
+          "f:14f8de1213cf42f40a79def0dd5c3df4#0"
+        ],
+        "text": "고정한 V5 이미지를 읽기 전용 MCP로 제공한다. [f:14f8de1213cf42f40a79def0dd5c3df4#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:14f8de1213cf42f40a79def0dd5c3df4#1"
+        ],
+        "text": "출처·근거 식별자를 보존하도록 설계했다. [f:14f8de1213cf42f40a79def0dd5c3df4#1]"
+      },
+      "why_reason": "읽기 전용 MCP로 지식 출처를 보존해, 에이전트가 근거를 남기며 참조하도록 만들 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_08d95eef43d84436": "worth_trying",
+    "card_0d9af0bf75fe4c91": "must_know",
+    "card_275af01f451117c5": "worth_watching",
+    "card_297a5a3ea36aeab0": "worth_trying",
+    "card_31a5f2179fd99af0": "worth_trying",
+    "card_3701fb26a6267a0c": "worth_trying",
+    "card_4d450d3d607f4c8e": "worth_trying",
+    "card_77d0dcd434ed1c59": "worth_watching",
+    "card_8c7cb5e9c1d5ce0d": "must_know",
+    "card_94dfe5537c33ae5a": "worth_trying",
+    "card_a2bd23cabeec1a2d": "must_know"
+  }
+}
