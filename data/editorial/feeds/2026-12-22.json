@@ -1,0 +1,284 @@
+{
+  "action_needed": [
+    {
+      "action": "공유 관리 클러스터에서 사용자 할당 관리 ID의 권한 경계가 기대대로 분리되는지 점검하세요.",
+      "card_id": "card_5c29ec590b768922"
+    },
+    {
+      "action": "커스텀 BASE_URL과 AUTH_TOKEN 조합을 쓰는 Claude Code 설정에서 x-api-key 헤더 설정 방식을 확인하세요.",
+      "card_id": "card_da77f466e1814b11"
+    },
+    {
+      "action": "Gemini 웹 채팅 제목 피드 노출 여부를 점검하고, 계정·링크 없이 접근되지 않도록 관련 설정을 확인하세요.",
+      "card_id": "card_496a90a644b16efa"
+    }
+  ],
+  "date": "2026-12-22",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-e1f3405ed1fd855c10e6614b2c268d097ab7a21b3d84045130b75fded2670d3c",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-21T22:01:08.002582Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "5f2ff5f163294587b18442794b95af39",
+  "source_sha256": "141f720dd927e2da9ce25af8bc5f22a2887f6b5b8b82e4fb495c81f11487f43a",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:cd5ecf9acef396dbfeda564e9625dee6#0"
+            ],
+            "text": "커스텀 BASE_URL과 AUTH_TOKEN 조합에서는 x-api-key가 명시 설정으로만 채워진다."
+          },
+          {
+            "claim_ids": [
+              "f:c372e5f289752b8d5bee440338486715#0"
+            ],
+            "text": "auto mode는 settings의 차단 규칙을 Claude에게 보여준다."
+          },
+          {
+            "claim_ids": [
+              "f:2d5e7b90d9b2bb2bc025583acb1eade6#0",
+              "f:2d5e7b90d9b2bb2bc025583acb1eade6#1"
+            ],
+            "text": "이전 변경에서는 SubagentHandback 보고에도 종료 훅 차단이 적용되고, 보고 텍스트를 후처리 기준으로 사용할 수 있었다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, 인증 헤더 처리와 자동 모드 차단 규칙 표시를 조정",
+      "hook": "커스텀 환경과 자동 모드에서 헤더와 차단 규칙 표시가 달라진다.",
+      "primary_card_id": "card_da77f466e1814b11",
+      "related_card_ids": [
+        "card_31a5f2179fd99af0"
+      ],
+      "source_card_ids": [
+        "card_da77f466e1814b11",
+        "card_31a5f2179fd99af0"
+      ],
+      "story_id": "card_da77f466e1814b11",
+      "technology_id": "unresolved:card_da77f466e1814b11",
+      "what": {
+        "claim_ids": [
+          "f:cd5ecf9acef396dbfeda564e9625dee6#0",
+          "f:c372e5f289752b8d5bee440338486715#0"
+        ],
+        "text": "커스텀 BASE_URL과 AUTH_TOKEN 조합에서는 x-api-key가 명시 설정으로만 채워진다. auto mode는 settings의 차단 규칙을 Claude에게 보여준다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:2d5e7b90d9b2bb2bc025583acb1eade6#0",
+          "f:2d5e7b90d9b2bb2bc025583acb1eade6#1"
+        ],
+        "text": "이전 변경에서는 SubagentHandback 보고에도 종료 훅 차단이 적용되고, 보고 텍스트를 후처리 기준으로 사용할 수 있었다."
+      },
+      "why_reason": "Claude Code를 매일 쓰는 개발자라면 인증 헤더 처리 변경이 바로 설정 호환성에 닿아 오늘 확인할 가치가 큽니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f92b50859269f880aded563a12628b8d#0"
+            ],
+            "text": "CAPZ에서 사용자 할당 관리 ID의 자격 증명 참조가 의도한 권한 경계를 벗어날 수 있는 문제가 수정됐다. [f:f92b50859269f880aded563a12628b8d#0]"
+          },
+          {
+            "claim_ids": [
+              "f:f92b50859269f880aded563a12628b8d#1"
+            ],
+            "text": "공유 관리 클러스터에서 테넌트와 Azure 관리 자격 증명의 분리에 영향을 준다. [f:f92b50859269f880aded563a12628b8d#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "CAPZ 관리 ID 권한 경계 수정",
+      "hook": "사용자 할당 관리 ID의 자격 증명 참조가 의도한 권한 경계를 벗어날 수 있던 문제가 수정됐다.",
+      "primary_card_id": "card_5c29ec590b768922",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_5c29ec590b768922"
+      ],
+      "story_id": "card_5c29ec590b768922",
+      "technology_id": "unresolved:card_5c29ec590b768922",
+      "what": {
+        "claim_ids": [
+          "f:f92b50859269f880aded563a12628b8d#0"
+        ],
+        "text": "CAPZ에서 사용자 할당 관리 ID의 자격 증명 참조가 의도한 권한 경계를 벗어날 수 있는 문제가 수정됐다. [f:f92b50859269f880aded563a12628b8d#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:f92b50859269f880aded563a12628b8d#1"
+        ],
+        "text": "이 문제는 공유 관리 클러스터에서 테넌트와 Azure 관리 자격 증명의 분리에 영향을 줬다. [f:f92b50859269f880aded563a12628b8d#1]"
+      },
+      "why_reason": "CAPZ를 쓰는 경우 공유 관리 클러스터의 권한 경계 문제는 직접적인 보안 조치라 놓치면 안 됩니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:9c443fdc689ff718d681d2d180ced7ca#0",
+              "f:9c443fdc689ff718d681d2d180ced7ca#1",
+              "f:9c443fdc689ff718d681d2d180ced7ca#2"
+            ],
+            "text": "Copilot은 run_program을 통해 도구를 연결하고, 최종 결과만 대화 문맥에 추가하며, 프리뷰 설정을 직접 켤 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:d9874de29d65e3b42b1ec87f57382624#0",
+              "f:913170d3e3042e0dce48efe83c5af128#1"
+            ],
+            "text": "공유된 GitHub 환경 호스트에서 실행하는 예약 작업은 다른 VS Code 클라이언트에서 관리할 수 있고, 개발 PC에서 반복 검사를 운영할 때 편집기 화면에 연결을 유지할 필요가 줄어든다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot 프로그램형 도구 호출",
+      "hook": "Copilot의 도구 연결과 결과 반영 방식을 한눈에 정리합니다.",
+      "primary_card_id": "card_685b4d7f1be3d70e",
+      "related_card_ids": [
+        "card_2d707a86ee10e83f"
+      ],
+      "source_card_ids": [
+        "card_685b4d7f1be3d70e",
+        "card_2d707a86ee10e83f"
+      ],
+      "story_id": "card_685b4d7f1be3d70e",
+      "technology_id": "unresolved:card_685b4d7f1be3d70e",
+      "what": {
+        "claim_ids": [
+          "f:9c443fdc689ff718d681d2d180ced7ca#0",
+          "f:9c443fdc689ff718d681d2d180ced7ca#1",
+          "f:9c443fdc689ff718d681d2d180ced7ca#2"
+        ],
+        "text": "Copilot은 run_program을 통해 도구를 연결하고, 최종 결과만 대화 문맥에 추가하며, 프리뷰 설정을 직접 켤 수 있다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:d9874de29d65e3b42b1ec87f57382624#0",
+          "f:913170d3e3042e0dce48efe83c5af128#1"
+        ],
+        "text": "공유된 GitHub 환경 호스트에서 실행하는 예약 작업은 다른 VS Code 클라이언트에서 관리할 수 있고, 개발 PC에서 반복 검사를 운영할 때 편집기 화면에 연결을 유지할 필요가 줄어든다."
+      },
+      "why_reason": "VS Code Copilot의 프로그램형 도구 호출은 반복 작업을 묶어 문맥 부담을 줄여줘 바로 써볼 만합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e8bbf412059d25ad6f991fe6468313b0#0"
+            ],
+            "text": "OpenCode Web과 원격 Desktop에서 GUI 플러그인이 실행된다."
+          },
+          {
+            "claim_ids": [
+              "f:e8bbf412059d25ad6f991fe6468313b0#1"
+            ],
+            "text": "클라이언트는 서버에 있는 플러그인의 파일을 가져올 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:e8bbf412059d25ad6f991fe6468313b0#2"
+            ],
+            "text": "Desktop에서 원격 opencode serve 서버를 대상으로 한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "OpenCode GUI 플러그인 원격 지원",
+      "hook": "OpenCode Web과 원격 Desktop에서 GUI 플러그인이 실행된다.",
+      "primary_card_id": "card_43469bf256dda4af",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_43469bf256dda4af"
+      ],
+      "story_id": "card_43469bf256dda4af",
+      "technology_id": "gh:anomalyco/opencode",
+      "what": {
+        "claim_ids": [
+          "f:e8bbf412059d25ad6f991fe6468313b0#0"
+        ],
+        "text": "OpenCode Web과 원격 Desktop에서 GUI 플러그인이 실행된다."
+      },
+      "why": null,
+      "why_reason": "OpenCode의 GUI 플러그인 원격 지원은 에이전트 환경에서 원격 실행 흐름을 넓혀 실전성이 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0a93edeb6318671008b50d0d933ed8c3#0",
+              "f:0a93edeb6318671008b50d0d933ed8c3#1",
+              "f:0a93edeb6318671008b50d0d933ed8c3#2"
+            ],
+            "text": "공개 구현은 로컬 Claude Code·Codex 전사를 읽어 세션을 표시하고, 반복 작업을 찾아 세션 단위로 다시 볼 수 있게 하며, Node 환경에서 저장소의 시작 명령으로 로컬 화면을 연다. [f:0a93edeb6318671008b50d0d933ed8c3#0][f:0a93edeb6318671008b50d0d933ed8c3#1][f:0a93edeb6318671008b50d0d933ed8c3#2]"
+          },
+          {
+            "claim_ids": [
+              "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0",
+              "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1"
+            ],
+            "text": "이전에는 Claude Code가 페이지용 Markdown을 만들고 로컬 미리보기를 먼저 제시했다. [f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0][f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Patchbay가 로컬 세션 재생으로 바뀌었다",
+      "hook": "Claude Code가 만든 페이지 초안에서, 이제는 로컬 전사를 읽어 세션 단위로 다시 보는 방식으로 옮겨간다.",
+      "primary_card_id": "card_5d7e6aa042584ec0",
+      "related_card_ids": [
+        "card_77d0dcd434ed1c59"
+      ],
+      "source_card_ids": [
+        "card_5d7e6aa042584ec0",
+        "card_77d0dcd434ed1c59"
+      ],
+      "story_id": "card_5d7e6aa042584ec0",
+      "technology_id": "unresolved:card_5d7e6aa042584ec0",
+      "what": {
+        "claim_ids": [
+          "f:0a93edeb6318671008b50d0d933ed8c3#0",
+          "f:0a93edeb6318671008b50d0d933ed8c3#1",
+          "f:0a93edeb6318671008b50d0d933ed8c3#2"
+        ],
+        "text": "공개 구현은 로컬 Claude Code·Codex 전사를 읽어 세션을 표시하고, 반복 작업을 찾아 세션 단위로 다시 볼 수 있게 하며, Node 환경에서 저장소의 시작 명령으로 로컬 화면을 연다. [f:0a93edeb6318671008b50d0d933ed8c3#0][f:0a93edeb6318671008b50d0d933ed8c3#1][f:0a93edeb6318671008b50d0d933ed8c3#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0",
+          "f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1"
+        ],
+        "text": "이전에는 Claude Code가 페이지용 Markdown을 만들고 로컬 미리보기를 먼저 제시했다. [f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#0][f:6b01a4b2bf58ffe03eb9d055cf0b2f7e#1]"
+      },
+      "why_reason": "Claude Code와 Codex 전사를 읽어 세션 진행을 보여줘, 에이전트 작업을 자주 하는 독자에게 유용합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_09878124778675de": "worth_trying",
+    "card_27cf869055760b41": "worth_watching",
+    "card_43469bf256dda4af": "worth_trying",
+    "card_496a90a644b16efa": "must_know",
+    "card_4bd8c1a19ff3089e": "worth_watching",
+    "card_5c29ec590b768922": "worth_trying",
+    "card_5d7e6aa042584ec0": "worth_trying",
+    "card_65f843193166155d": "worth_trying",
+    "card_6853bc61d201539c": "worth_trying",
+    "card_685b4d7f1be3d70e": "worth_trying",
+    "card_879c89e7a2fef5fc": "worth_trying",
+    "card_d79fb477daaf3437": "worth_watching",
+    "card_d9b4f14a927edc22": "worth_watching",
+    "card_da77f466e1814b11": "worth_trying"
+  }
+}

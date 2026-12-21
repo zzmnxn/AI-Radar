@@ -29,19 +29,25 @@
       "card_id": "card_59a102f65a6828b4",
       "date": "2026-12-20",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_43469bf256dda4af",
+      "date": "2026-12-22",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/anomalyco/opencode",
-  "display_name": "OpenCode GUI 플러그인 SDK 확장",
+  "display_name": "OpenCode GUI 플러그인 원격 지원",
   "first_seen_on": "2026-11-28",
-  "last_seen_on": "2026-12-20",
+  "last_seen_on": "2026-12-22",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
         "https://github.com/anomalyco/opencode",
         "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
-        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2"
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-3932ebb5e8dfcfc6",
       "source_id": "card_9bcbdfd9d98ab22b",
@@ -52,7 +58,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-bc6836679adb96b7",
       "source_id": "card_bc4090c83645932c",
@@ -63,7 +70,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-81df14c581988ee8",
       "source_id": "card_71da7ba3129a6294",
@@ -74,7 +82,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-4a6f85e9e04b70b9",
       "source_id": "card_86cdeda5539c3f4b",
@@ -85,12 +94,25 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-c5d016efbeb2fb4d",
       "source_id": "card_59a102f65a6828b4",
       "status": "verified",
       "target_id": "card_86cdeda5539c3f4b",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-5f62513896ef3114",
+      "source_id": "card_43469bf256dda4af",
+      "status": "verified",
+      "target_id": "card_59a102f65a6828b4",
       "type": "rediscovery"
     }
   ],
@@ -104,13 +126,15 @@
     "https://opencode.ai/changelog",
     "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
     "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
-    "https://github.com/anomalyco/opencode/releases/tag/v2.6.4"
+    "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+    "https://github.com/anomalyco/opencode/pull/73679"
   ],
   "summary": {
     "claim_ids": [
-      "f:630c562cc47e7491250389c42c931072#0"
+      "f:e8bbf412059d25ad6f991fe6468313b0#0"
     ],
-    "text": "OpenCode가 실험 GUI 플러그인 SDK에 빌드 없는 TypeScript와 JSX를 추가했다."
+    "text": "OpenCode는 실험적 GUI 플러그인을 Web과 Desktop의 원격 서버 연결에서 실행한다."
   },
   "technology_id": "gh:anomalyco/opencode"
 }

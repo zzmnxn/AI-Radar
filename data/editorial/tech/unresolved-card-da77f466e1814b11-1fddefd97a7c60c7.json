@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_da77f466e1814b11",
+      "date": "2026-12-22",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Claude Code 인증 헤더 처리 변경",
+  "first_seen_on": "2026-12-22",
+  "last_seen_on": "2026-12-22",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://code.claude.com/docs/en/changelog"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:cd5ecf9acef396dbfeda564e9625dee6#0"
+    ],
+    "text": "커스텀 BASE_URL과 AUTH_TOKEN 조합에서 x-api-key는 ANTHROPIC_API_KEY, apiKeyHelper, 커스텀 헤더로만 설정된다."
+  },
+  "technology_id": "unresolved:card_da77f466e1814b11"
+}

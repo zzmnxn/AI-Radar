@@ -1,0 +1,327 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-22",
+  "refs": {
+    "res_0a71cf79a26dc989": {
+      "event_id": "res_0a71cf79a26dc989",
+      "org": "anthropics",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "title": "Claude Code 2.1.348: auto memory의 MEMORY.md는 더 이상 '반드시 따를 지침'으로 주입되지 않음 — 엄격한 규칙은 CLAUDE.md로",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+    },
+    "res_4873ecdeb6a0e1c1": {
+      "event_id": "res_4873ecdeb6a0e1c1",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Python SDK에 클라이언트와 서버 미들웨어 추가",
+      "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
+    },
+    "res_4b7929a86b5e7810": {
+      "event_id": "res_4b7929a86b5e7810",
+      "org": "posthog",
+      "published_at": null,
+      "title": "PostHog TasteLab에서 UI 시안을 비교한 뒤 선택과 문구 수정을 에이전트에 전달",
+      "url": "https://github.com/posthog/tastelab"
+    },
+    "res_70c5c75e671464fb": {
+      "event_id": "res_70c5c75e671464fb",
+      "org": "github",
+      "published_at": null,
+      "title": "Copilot CLI가 저장소별 스킬과 MCP 설정을 로드",
+      "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
+    },
+    "res_79527d313a1716da": {
+      "event_id": "res_79527d313a1716da",
+      "org": "thedotmack",
+      "published_at": null,
+      "title": "claude-mem: 훅으로 도구 활동을 기록·압축해 다음 세션에 주입하는 코딩 에이전트용 영속 메모리 (Claude Code·Codex·Cursor 등 지원)",
+      "url": "https://github.com/thedotmack/claude-mem"
+    },
+    "res_824d7121b5de5b35": {
+      "event_id": "res_824d7121b5de5b35",
+      "org": "code.visualstudio.com",
+      "published_at": null,
+      "title": "VS Code Copilot이 도구 호출 묶음을 JavaScript로 실행",
+      "url": "https://code.visualstudio.com/updates/v1_151#_programmatic-tool-calling-preview"
+    },
+    "res_9188ec04f37fe017": {
+      "event_id": "res_9188ec04f37fe017",
+      "org": "ktataa",
+      "published_at": null,
+      "title": "Patchbay로 에이전트 세션과 도구 대기를 로컬에서 재생",
+      "url": "https://github.com/ktataa/patchbay"
+    },
+    "res_9c3351062ce5158e": {
+      "event_id": "res_9c3351062ce5158e",
+      "org": "nvidia",
+      "published_at": null,
+      "title": "NVIDIA NOCA, 에이전트·모델 자격 증명·실행 대상을 분리",
+      "url": "https://github.com/NVIDIA/NOCA"
+    },
+    "res_b52136feb35f34e1": {
+      "event_id": "res_b52136feb35f34e1",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP TypeScript SDK에 이벤트 구독 실험 기능 추가",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0"
+    },
+    "res_c9d2fb8f60ed91f2": {
+      "event_id": "res_c9d2fb8f60ed91f2",
+      "org": "discuss.ai.google.dev",
+      "published_at": "2026-12-21T15:16:00+09:00",
+      "title": "Antigravity CLI 1.6: agy agentview 병렬 에이전트 뷰와 공유 로컬 서버(agy server)",
+      "url": "https://discuss.ai.google.dev/t/antigravity-updates-from-last-week-dec-14-18/216617"
+    },
+    "res_e0a4cdd2a5e38c5e": {
+      "event_id": "res_e0a4cdd2a5e38c5e",
+      "org": "developers.cloudflare.com",
+      "published_at": null,
+      "title": "Cloudflare에 배포된 Worker에서 로컬 프로젝트 복구",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-17-import-a-deployed-worker/"
+    },
+    "res_e7bcf7e1a565d9be": {
+      "event_id": "res_e7bcf7e1a565d9be",
+      "org": "paul.koeck.dev",
+      "published_at": null,
+      "title": "Gemini 웹의 접근 제어 결함: 비인증 클라이언트가 다른 사용자들의 채팅 제목·ID 실시간 피드를 구독할 수 있었음 (수정됨)",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+    },
+    "res_f1d4408e6172fd46": {
+      "event_id": "res_f1d4408e6172fd46",
+      "org": "qwenlm",
+      "published_at": null,
+      "title": "Qwen Code가 로컬 관리형 워커에 일회용 사전 예열 도입",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9"
+    },
+    "res_f75c059ea808f841": {
+      "event_id": "res_f75c059ea808f841",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex CLI가 Cloud 스레드 재연결 시 중복·불완전 응답 수정",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+    },
+    "res_fa7dfe06a7f6fff6": {
+      "event_id": "res_fa7dfe06a7f6fff6",
+      "org": "claude.com",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "title": "Claude 브라우저의 웹사이트 로그인 저장 베타",
+      "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_fa7dfe06a7f6fff6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "claude.com"
+      ],
+      "tag": "browser login storage"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_4873ecdeb6a0e1c1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "client middleware"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_9c3351062ce5158e"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "nvidia"
+      ],
+      "tag": "credential separation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_b52136feb35f34e1",
+        "res_e7bcf7e1a565d9be"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol",
+        "paul.koeck.dev"
+      ],
+      "tag": "event subscription"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_e0a4cdd2a5e38c5e"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "developers.cloudflare.com"
+      ],
+      "tag": "local project restore"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_f1d4408e6172fd46"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "qwenlm"
+      ],
+      "tag": "managed workers"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_c9d2fb8f60ed91f2"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "discuss.ai.google.dev"
+      ],
+      "tag": "parallel agent views"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_0a71cf79a26dc989",
+        "res_79527d313a1716da"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "thedotmack"
+      ],
+      "tag": "persistent memory"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_70c5c75e671464fb"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "github"
+      ],
+      "tag": "repository skills"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_4873ecdeb6a0e1c1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "server middleware"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_9188ec04f37fe017"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ktataa"
+      ],
+      "tag": "session replay"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_c9d2fb8f60ed91f2"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "discuss.ai.google.dev"
+      ],
+      "tag": "shared local server"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_f75c059ea808f841"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "thread reconnection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_824d7121b5de5b35"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "code.visualstudio.com"
+      ],
+      "tag": "tool call batching"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-22",
+      "event_ids": [
+        "res_4b7929a86b5e7810"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "posthog"
+      ],
+      "tag": "ui critique loop"
+    }
+  ]
+}
