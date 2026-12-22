@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_a6ed53c1c7d9f868",
+      "date": "2026-12-23",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "@vitejs/plugin-legacy 보안 수정",
+  "first_seen_on": "2026-12-23",
+  "last_seen_on": "2026-12-23",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/vitejs/vite/security/advisories/GHSA-5wmx-27cc-3x7g"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:1b670aa00081bc3f291a0df6acedbebf#0"
+    ],
+    "text": "Vite의 @vitejs/plugin-legacy 공지가 DOM 클로버링으로 인해 XSS나 앱 시작 실패가 날 수 있다고 알렸다."
+  },
+  "technology_id": "unresolved:card_a6ed53c1c7d9f868"
+}

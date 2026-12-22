@@ -1,0 +1,280 @@
+{
+  "action_needed": [
+    {
+      "action": "@vitejs/plugin-legacy를 사용하는 앱은 최신 패치로 업데이트하고, 레거시 번들 동작과 XSS/시작 실패 여부를 검증하세요.",
+      "card_id": "card_a6ed53c1c7d9f868"
+    },
+    {
+      "action": "Claude Sonnet 5.6을 쓰는 코드나 에이전트 워크플로는 thinking 기본 활성화를 전제로 프롬프트와 품질 기준을 다시 확인하세요.",
+      "card_id": "card_1f083e32715e91d8"
+    },
+    {
+      "action": "JSON 출력이나 strict tool use에 스키마 일치를 기대하던 파이프라인은 모델 교체 전후로 응답 검증과 폴백 처리를 추가하세요.",
+      "card_id": "card_11f5dbbe60947b61"
+    }
+  ],
+  "date": "2026-12-23",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-a5b3ba99cf4e3def600e4120d86a898f54653715b341bfccdfafd49219ed7bfa",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-22T22:01:07.422710Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "09fbaafaf2c2495cbc6e383c09564013",
+  "source_sha256": "8e1d3c63bde460f80dd00d127389490fd5b69cfadcfb864a55fe53169c86c103",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:1b670aa00081bc3f291a0df6acedbebf#0"
+            ],
+            "text": "공지는 XSS 또는 앱 시작 실패가 가능하다고 설명한다. [f:1b670aa00081bc3f291a0df6acedbebf#0]"
+          },
+          {
+            "claim_ids": [
+              "f:1b670aa00081bc3f291a0df6acedbebf#1"
+            ],
+            "text": "플러그인이 로더를 삽입한다. [f:1b670aa00081bc3f291a0df6acedbebf#1]"
+          },
+          {
+            "claim_ids": [
+              "f:1b670aa00081bc3f291a0df6acedbebf#2"
+            ],
+            "text": "공급사가 각 계열의 수정판을 게시했다. [f:1b670aa00081bc3f291a0df6acedbebf#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "@vitejs/plugin-legacy 보안 수정",
+      "hook": "공급사가 수정판을 게시했다.",
+      "primary_card_id": "card_a6ed53c1c7d9f868",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_a6ed53c1c7d9f868"
+      ],
+      "story_id": "card_a6ed53c1c7d9f868",
+      "technology_id": "unresolved:card_a6ed53c1c7d9f868",
+      "what": {
+        "claim_ids": [
+          "f:1b670aa00081bc3f291a0df6acedbebf#0"
+        ],
+        "text": "공지는 XSS 또는 앱 시작 실패가 가능하다고 설명한다. [f:1b670aa00081bc3f291a0df6acedbebf#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:1b670aa00081bc3f291a0df6acedbebf#1"
+        ],
+        "text": "플러그인이 로더를 삽입한다. [f:1b670aa00081bc3f291a0df6acedbebf#1]"
+      },
+      "why_reason": "@vitejs/plugin-legacy를 쓰는 프로젝트는 배포 코드에 직접 영향이 있어 오늘 바로 점검해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:162ed1a87178c17abc7494d81265b0e6#0"
+            ],
+            "text": "Sonnet 5.6은 thinking을 항상 사용한다. [f:162ed1a87178c17abc7494d81265b0e6#0]"
+          },
+          {
+            "claim_ids": [
+              "f:162ed1a87178c17abc7494d81265b0e6#2"
+            ],
+            "text": "대표 요청에서는 여러 수준을 시험한 뒤 명시할 수 있다. [f:162ed1a87178c17abc7494d81265b0e6#2]"
+          },
+          {
+            "claim_ids": [
+              "f:c11953965a9f1c14555f269ccebaf62f#2",
+              "f:c11953965a9f1c14555f269ccebaf62f#1"
+            ],
+            "text": "전환 전에 공식 이전 체크리스트를 검토하고, 호환성 검증이 필요하다. [f:c11953965a9f1c14555f269ccebaf62f#2] [f:c11953965a9f1c14555f269ccebaf62f#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Sonnet 5.6, thinking을 기본으로 사용한다",
+      "hook": "새 버전에서 기본 동작과 전환 관련 안내가 함께 제시됐다.",
+      "primary_card_id": "card_1f083e32715e91d8",
+      "related_card_ids": [
+        "card_da77f466e1814b11"
+      ],
+      "source_card_ids": [
+        "card_1f083e32715e91d8",
+        "card_da77f466e1814b11"
+      ],
+      "story_id": "card_1f083e32715e91d8",
+      "technology_id": "unresolved:card_1f083e32715e91d8",
+      "what": {
+        "claim_ids": [
+          "f:162ed1a87178c17abc7494d81265b0e6#0"
+        ],
+        "text": "Sonnet 5.6은 thinking을 항상 사용한다. [f:162ed1a87178c17abc7494d81265b0e6#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:c11953965a9f1c14555f269ccebaf62f#2",
+          "f:c11953965a9f1c14555f269ccebaf62f#1"
+        ],
+        "text": "전환 전에는 공식 이전 체크리스트를 검토하고, 호환성 검증이 필요하다. [f:c11953965a9f1c14555f269ccebaf62f#2] [f:c11953965a9f1c14555f269ccebaf62f#1]"
+      },
+      "why_reason": "Claude Sonnet 5.6의 thinking 기본화는 Claude를 자동화에 붙여 쓴 개발자의 출력과 동작을 바꿀 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:31a402f83b47facc98e552c7dbe4decf#0"
+            ],
+            "text": "Pi Roam은 데스크톱 앱 또는 서버로 실행할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:31a402f83b47facc98e552c7dbe4decf#1"
+            ],
+            "text": "개인 서버가 사용자 장치에 데이터를 저장한다."
+          },
+          {
+            "claim_ids": [
+              "f:31a402f83b47facc98e552c7dbe4decf#2"
+            ],
+            "text": "공식 설정 가이드에서 초기 설정을 시작할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:0015b3c13c3dcfca358793bc583d349a#1"
+            ],
+            "text": "Pi Roam은 알파 단계이며 변경이 예상된다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Pi Roam 공개 알파",
+      "hook": "Pi CLI의 가변성을 터미널 밖으로 옮긴 공개 알파가 나왔다.",
+      "primary_card_id": "card_5fde19762fe34e81",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_5fde19762fe34e81"
+      ],
+      "story_id": "card_5fde19762fe34e81",
+      "technology_id": "unresolved:card_5fde19762fe34e81",
+      "what": {
+        "claim_ids": [
+          "f:0015b3c13c3dcfca358793bc583d349a#0"
+        ],
+        "text": "Pi Roam은 Pi CLI의 가변성을 터미널 밖의 데스크톱과 브라우저로 옮긴다."
+      },
+      "why": null,
+      "why_reason": "Pi Roam은 데스크톱·브라우저에서 이어서 쓰는 개인 작업 환경으로 바로 써볼 가치가 큽니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:4fbb0ee4e344602537d02644f5218b79#0"
+            ],
+            "text": "커넥터로 채운 탭을 새로고칠 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:4fbb0ee4e344602537d02644f5218b79#1"
+            ],
+            "text": "반복 내보내기 절차를 줄일 수 있다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Sheets 탭 새로고침",
+      "hook": "커넥터로 채운 탭을 다시 불러오고, 반복 내보내기 절차를 줄일 수 있습니다.",
+      "primary_card_id": "card_0f175ee4bf04fc7d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0f175ee4bf04fc7d"
+      ],
+      "story_id": "card_0f175ee4bf04fc7d",
+      "technology_id": "unresolved:card_0f175ee4bf04fc7d",
+      "what": {
+        "claim_ids": [
+          "f:4fbb0ee4e344602537d02644f5218b79#0",
+          "f:4fbb0ee4e344602537d02644f5218b79#1"
+        ],
+        "text": "커넥터로 채운 탭을 새로고칠 수 있다. 반복 내보내기 절차를 줄일 수 있다."
+      },
+      "why": null,
+      "why_reason": "Claude Sheets 탭 새로고침은 반복 내보내기 없이 원천 데이터 갱신을 할 수 있어 실용적입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:a0b286e5ae7fe73da49b19f0b70aadb2#0"
+            ],
+            "text": "Anthropic은 다음 Opus 모델부터 LLM 사전학습 연구를 차단한다."
+          },
+          {
+            "claim_ids": [
+              "f:a0b286e5ae7fe73da49b19f0b70aadb2#1"
+            ],
+            "text": "Opus 5.6 제품 페이지는 안전장치가 사전학습 연구로 확대됐다고 명시한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Opus 안전장치 범위 확대",
+      "hook": "Anthropic이 다음 Opus 모델부터 사전학습 연구를 차단한다고 밝혔다.",
+      "primary_card_id": "card_24c42c51a3c283fb",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_24c42c51a3c283fb"
+      ],
+      "story_id": "card_24c42c51a3c283fb",
+      "technology_id": "unresolved:card_24c42c51a3c283fb",
+      "what": {
+        "claim_ids": [
+          "f:a0b286e5ae7fe73da49b19f0b70aadb2#0"
+        ],
+        "text": "Anthropic은 다음 Opus 모델부터 LLM 사전학습 연구를 차단한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:a0b286e5ae7fe73da49b19f0b70aadb2#1"
+        ],
+        "text": "Opus 5.6 제품 페이지는 안전장치가 사전학습 연구로 확대됐다고 명시한다."
+      },
+      "why_reason": "Anthropic의 Opus 연구 제한은 모델 호출 전략에 영향을 주므로 Claude 의존 워크플로에 중요합니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_0f175ee4bf04fc7d": "worth_trying",
+    "card_11f5dbbe60947b61": "worth_trying",
+    "card_1f083e32715e91d8": "must_know",
+    "card_24c42c51a3c283fb": "must_know",
+    "card_30599509b141d72e": "worth_trying",
+    "card_49810c0e98478db9": "worth_trying",
+    "card_4d13f238b08c6883": "worth_watching",
+    "card_5fde19762fe34e81": "worth_trying",
+    "card_7145f87ecb48511c": "worth_trying",
+    "card_75b5d02a161eaf34": "worth_watching",
+    "card_81f661890c6d7202": "worth_watching",
+    "card_9200bc531a2b97b4": "worth_trying",
+    "card_93cfbc7788a2ad4a": "worth_watching",
+    "card_a6ed53c1c7d9f868": "must_know",
+    "card_ad0870a915ab18e1": "worth_watching",
+    "card_cddc3f20ae6ecfc6": "worth_watching",
+    "card_d5d612b3c229157e": "worth_trying",
+    "card_dfa77a1589810759": "worth_watching",
+    "card_e672f95489c896d3": "worth_trying",
+    "card_ea316928d6264905": "worth_trying",
+    "card_fe1806b6942fe268": "worth_trying"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_fd68b5c5d2263358",
+      "date": "2026-12-23",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": "https://ftooling.dev/",
+  "display_name": "fcode: 단일 Rust 데몬 구조",
+  "first_seen_on": "2026-12-23",
+  "last_seen_on": "2026-12-23",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/ftooling/fcode"
+  ],
+  "summary": {
+    "claim_ids": [
+      "github:ftooling/fcode#0"
+    ],
+    "text": "fcode는 Node.js·Python 루프 대신 하나의 네이티브 Rust 워크스페이스로 컴파일되며, 단일 데몬이 append-only SQLite 저널을 관리합니다."
+  },
+  "technology_id": "gh:ftooling/fcode"
+}
