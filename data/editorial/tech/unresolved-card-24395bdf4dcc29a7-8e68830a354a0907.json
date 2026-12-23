@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_24395bdf4dcc29a7",
+      "date": "2026-12-24",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Hono AWS Lambda 어댑터 호스트 검증 수정",
+  "first_seen_on": "2026-12-24",
+  "last_seen_on": "2026-12-24",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:bc5d0a8f1ec7f47e28dc9931323b1866#0"
+    ],
+    "text": "Hono AWS Lambda 및 Lambda@Edge 어댑터가 유효하지 않은 호스트 요청을 거절하도록 바뀌었다."
+  },
+  "technology_id": "unresolved:card_24395bdf4dcc29a7"
+}

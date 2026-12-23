@@ -1,0 +1,30 @@
+{
+  "articles": [
+    {
+      "card_id": "card_6bfd5ae5deaefd51",
+      "date": "2026-12-24",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Codex MCP 진행률 표시",
+  "first_seen_on": "2026-12-24",
+  "last_seen_on": "2026-12-24",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+    "https://learn.chatgpt.com/docs/changelog?date=2026-09-04&index=1",
+    "https://github.com/openai/codex/pull/68972",
+    "https://github.com/openai/codex/pull/68884",
+    "https://github.com/openai/codex/pull/68370",
+    "https://github.com/openai/codex/pull/68947"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:216f440fa568f47fa6a02b51c132b410#0"
+    ],
+    "text": "Codex는 장시간 MCP 작업을 완료까지 추적하고, TUI와 `codex exec`에서 진행률을 보여준다."
+  },
+  "technology_id": "unresolved:card_6bfd5ae5deaefd51"
+}

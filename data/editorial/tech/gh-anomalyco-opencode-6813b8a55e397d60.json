@@ -34,12 +34,17 @@
       "card_id": "card_43469bf256dda4af",
       "date": "2026-12-22",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_a83b3a5f63d55bca",
+      "date": "2026-12-24",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/anomalyco/opencode",
-  "display_name": "OpenCode GUI 플러그인 원격 지원",
+  "display_name": "OpenCode 세션 Markdown 내보내기",
   "first_seen_on": "2026-11-28",
-  "last_seen_on": "2026-12-22",
+  "last_seen_on": "2026-12-24",
   "related": [
     {
       "decision_version": "identity-v1",
@@ -114,6 +119,18 @@
       "status": "verified",
       "target_id": "card_59a102f65a6828b4",
       "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-7ddf401dd2dea22e",
+      "source_id": "card_a83b3a5f63d55bca",
+      "status": "verified",
+      "target_id": "card_43469bf256dda4af",
+      "type": "rediscovery"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -128,13 +145,14 @@
     "https://github.com/anomalyco/opencode/releases/tag/v2.5.1",
     "https://github.com/anomalyco/opencode/releases/tag/v2.6.4",
     "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
-    "https://github.com/anomalyco/opencode/pull/73679"
+    "https://github.com/anomalyco/opencode/pull/73679",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
   ],
   "summary": {
     "claim_ids": [
-      "f:e8bbf412059d25ad6f991fe6468313b0#0"
+      "f:21179d8408443435aeb306a6090a1c8a#0"
     ],
-    "text": "OpenCode는 실험적 GUI 플러그인을 Web과 Desktop의 원격 서버 연결에서 실행한다."
+    "text": "OpenCode 2.6.7에서 Desktop과 Web의 전체 세션을 Markdown이나 JSON으로 내보낼 수 있다."
   },
   "technology_id": "gh:anomalyco/opencode"
 }
