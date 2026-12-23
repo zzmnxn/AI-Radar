@@ -527,7 +527,14 @@ def test_published_w50_still_validates():
 @pytest.mark.parametrize("already_rising", [False, True])
 def test_publish_lists_resurging_tools(tmp_path, monkeypatch, already_rising):
     data = tmp_path / "data"
-    shutil.copytree(ROOT / "data", data, ignore=shutil.ignore_patterns("stars"))
+    # The real W51 edition is published by now; this test builds its own.
+    shutil.copytree(
+        ROOT / "data", data, ignore=shutil.ignore_patterns("stars", "2026-W51.json")
+    )
+    manifest = data / weekly.EDITORIAL_MANIFEST
+    entries = json.loads(manifest.read_bytes())
+    entries["files"].pop(weekly.weekly_path("2026-W51"), None)
+    manifest.write_text(json.dumps(entries))
     day = date(2026, 12, 24)
     briefing = load_briefing((data / "briefings/2026-12-10.json").read_bytes())
     one = next(

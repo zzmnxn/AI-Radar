@@ -237,3 +237,33 @@ def test_fix_only_security_or_deprecation_stays_daily():
     for extra in ({"category": "보안·운영"}, {"change_kind": "deprecation"}):
         card = build(checked(claim()), answer(changes=fix, **extra))
         assert card.lane == "daily" and not card.digest_only, extra
+
+
+def test_security_fits_the_reader_only_through_a_named_tool():
+    security = dict(category="보안·운영", interest_fit=3)
+    assert build(checked(claim()), answer(**security)).interest_fit == 2
+    named = answer(**security, affected_tool="Codex")
+    codex = checked(claim(text="Codex 저장소가 공격받았다."))
+    assert build(codex, named).interest_fit == 3
+    # The evidence has to name the tool too; an advisory URL on GitHub does not.
+    assert build(checked(claim()), named).interest_fit == 2
+    # Only security cards depend on the tool.
+    assert build(checked(claim()), answer(interest_fit=3)).interest_fit == 3
+
+
+def test_the_most_important_finding_is_read_first():
+    result = checked(claim())
+    minor = result.event.members[0]
+    major = minor.model_copy(deep=True, update={"entry_key": "f:2"})
+    major.finding.importance.level = 5
+    result = run([result.event.model_copy(update={"members": [minor, major]})])[0]
+    major.finding.title = "새 모델 출시"
+    seen = []
+
+    def synthesize(payload):
+        seen.append(payload)
+        return answer()
+
+    build_card(result, synthesize, allow_partial_why=True)
+    assert seen[0]["members"][0]["title"] == "새 모델 출시"
+    assert [row["id"] for row in seen[0]["claims"]] == ["f:2#0", "f:1#0"]

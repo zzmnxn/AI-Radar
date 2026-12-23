@@ -18,7 +18,7 @@ from ..research_select import SECURITY, _tier, load_research_settings
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
 from . import exposure
-from .build import _briefings, _today_cards, check_editorial
+from .build import _briefings, _today_cards, bare_repo, check_editorial
 from .models import (
     ARCHIVE_PATH,
     MANIFEST_PATH,
@@ -151,7 +151,8 @@ def _candidates(cards, lookup):
         )
         if lookup and url:
             row.update(trusted=lookup(url) is True, **lookup.reaction(url))
-        if card.signals:
+        # Stars say something only when the repository itself is the news.
+        if card.signals and bare_repo(url):
             row.update(card.signals.model_dump(exclude_none=True))
         rows.append(row)
     return rows

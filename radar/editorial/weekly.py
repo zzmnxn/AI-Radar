@@ -22,7 +22,7 @@ from ..publish import EDITORIAL_MANIFEST, transaction
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
 from . import exposure
-from .build import _briefings, lane_filter_enabled
+from .build import _briefings, bare_repo, lane_filter_enabled
 from .models import (
     EditionWeeklyV1,
     EditorialId,
@@ -138,11 +138,6 @@ def _short(text):
         return None
 
 
-def _bare_repo(url):
-    parts = urlsplit(str(url))
-    return parts.hostname == "github.com" and len(parts.path.strip("/").split("/")) == 2
-
-
 def _is_change(card):
     """A release, update or feature of a product, on either lane.
 
@@ -150,7 +145,7 @@ def _is_change(card):
     """
     if card.digest_only:
         return True
-    if all(_bare_repo(source.url) for source in card.sources):
+    if all(bare_repo(source.url) for source in card.sources):
         return False
     return bool(card.changes) or any(
         RELEASE_URL.search(str(source.url)) for source in card.sources

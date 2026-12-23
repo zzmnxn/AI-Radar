@@ -142,3 +142,38 @@ def test_lookalike_host_is_not_reddit():
     fetch = Fetch()
     run([event(claim(url="https://notreddit.com/x"))], fetch)
     assert fetch.calls == ["https://notreddit.com/x"]
+
+
+def test_a_wrong_number_of_verdicts_is_asked_again_in_halves():
+    sizes = []
+
+    def judge(rows):
+        sizes.append(len(rows))
+        # The model skips one verdict whenever it gets more than two rows.
+        return ["supported"] * (len(rows) if len(rows) <= 2 else len(rows) - 1)
+
+    (result,) = run([event(*[claim() for _ in range(7)])], judge=judge)
+    assert statuses(result) == ["supported"] * 7
+    assert result.rejection is None and result.verification == "verified"
+    assert sizes == [7, 3, 1, 2, 4, 2, 2]
+
+
+def test_one_unjudgeable_claim_does_not_drop_the_event():
+    def judge(rows):
+        return (
+            []
+            if any(row["claim"] == "이상한 주장" for row in rows)
+            else supported(rows)
+        )
+
+    (result,) = run([event(claim(), claim(text="이상한 주장"))], judge=judge)
+    assert statuses(result) == ["supported", "nei"]
+    assert result.rejection is None and result.verification == "partial"
+
+
+def test_a_failed_call_is_retried_once_and_not_split():
+    calls = []
+    (result,) = run(
+        [event(*[claim() for _ in range(7)])], judge=lambda rows: calls.append(rows)
+    )
+    assert len(calls) == 2 and result.rejection == "judge_failed"

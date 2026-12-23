@@ -40,6 +40,11 @@ class SynthCard(Contract):
     blocks: list[Block] = Field(max_length=4)
     detail_blocks: list[Block] = Field(max_length=6)
     interest_fit: int = Field(ge=0, le=3)
+    # The reader's tool a security story hits; naming it is what earns fit 3.
+    affected_tool: (
+        Literal["Claude", "Claude Code", "Codex", "ChatGPT", "MCP", "GitHub", "Notion"]
+        | None
+    ) = None
     actively_exploited: bool
     change_kind: Literal["deprecation", "breaking", "new_feature"] | None = None
     changes: list[ReleaseChange] = Field(default_factory=list)
@@ -65,6 +70,10 @@ def _explanation_note(explanation):
 
 
 def _payload(checked, usable):
+    # The model leads with what it reads first, so the biggest news goes first.
+    members = sorted(checked.event.members, key=lambda m: -m.finding.importance.level)
+    order = {m.entry_key: index for index, m in enumerate(members)}
+    claims = sorted(usable.items(), key=lambda item: order[item[0].rsplit("#", 1)[0]])
     return {
         "community": checked.verification == "community",
         "members": [
@@ -92,7 +101,7 @@ def _payload(checked, usable):
                 "constraints": m.finding.constraints[:10],
                 "proposed_categories": m.finding.proposed_categories[:5],
             }
-            for m in checked.event.members
+            for m in members
         ],
         "claims": [
             {
@@ -102,7 +111,7 @@ def _payload(checked, usable):
                 "claim": claim.claim,
                 "quote": claim.quote,
             }
-            for ref, (claim, status) in usable.items()
+            for ref, (claim, status) in claims
         ],
     }
 
@@ -165,6 +174,19 @@ def _lane(answer, members, community, kinds):
         return "daily"
     slots = {member.slot for member in members}
     return "weekly" if slots and slots <= {"B", "C", "D"} else "daily"
+
+
+def _interest_fit(answer, claims):
+    """A security story fits only through a tool its own evidence names."""
+    if answer.category != SECURITY:
+        return answer.interest_fit
+    tool = (answer.affected_tool or "").casefold()
+    evidence = " ".join(f"{claim.text} {claim.quote}" for claim in claims).casefold()
+    return (
+        answer.interest_fit
+        if tool and tool in evidence
+        else min(answer.interest_fit, 2)
+    )
 
 
 def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
@@ -240,7 +262,7 @@ def build_card(checked: CheckedEvent, synthesize, *, allow_partial_why):
         ),
         claims=claims,
         verification=checked.verification,
-        interest_fit=answer.interest_fit,
+        interest_fit=_interest_fit(answer, claims),
         # Exploitation is only believed when the sources could be checked.
         actively_exploited=answer.actively_exploited and not community,
         score=0,

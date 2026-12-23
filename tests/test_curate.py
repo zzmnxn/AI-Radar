@@ -473,3 +473,44 @@ def test_call_agent_flags_oversized_input(monkeypatch):
     evaluator = SimpleNamespace(last_failure=None, last_error=None)
     assert sdk.call_agent(evaluator, "chief", "x", {}, dict) is None
     assert evaluator.last_failure == "input_too_large"
+
+
+def _fixture_cards(shadow):
+    from radar.models import load_briefing
+
+    return load_briefing((shadow[0] / "briefings/2026-12-01.json").read_bytes())
+
+
+def test_today_leaves_out_security_news_about_other_products(shadow):
+    from radar.editorial.build import _today_cards
+
+    briefing = _fixture_cards(shadow)
+    cards = [
+        briefing.cards[index].model_copy(
+            update={"category": "보안·운영", "interest_fit": fit, "lane": "daily"}
+            | {"actively_exploited": True}
+        )
+        for index, fit in enumerate((3, 2, None))
+    ]
+    other = briefing.cards[3].model_copy(update={"interest_fit": 0, "lane": "daily"})
+    briefing = briefing.model_copy(update={"cards": [*cards, other]})
+    kept = [card.card_id for card in _today_cards(briefing, True)]
+    assert kept == [cards[0].card_id, other.card_id]
+
+
+def test_curator_sees_stars_only_when_the_repository_is_the_news(shadow):
+    from radar.editorial.curate import _candidates
+    from radar.models import GitHubSignals, ResearchSource
+
+    card = _fixture_cards(shadow).cards[0]
+
+    def row(url):
+        source = ResearchSource(url=url, title="t")
+        signals = GitHubSignals(stars=84755, delta_7d=225, delta_days=5)
+        update = {"sources": [source], "signals": signals}
+        return _candidates([card.model_copy(update=update)], None)[0]
+
+    assert row("https://github.com/o/tool")["stars"] == 84755
+    advisory = row("https://github.com/vitejs/vite/security/advisories/GHSA-1")
+    release = row("https://github.com/openai/codex/releases/tag/v1")
+    assert not {"stars", "delta_7d"} & (advisory.keys() | release.keys())

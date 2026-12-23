@@ -354,8 +354,8 @@ class OpenAIEvaluator:
         if result is None:
             return None
         if len(result.verdicts) != len(evidence):
+            # The caller asks again in smaller batches.
             self.last_failure = "schema_error"
-            return None
         return result.verdicts
 
     def cluster(self, findings, recent):

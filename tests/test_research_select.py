@@ -80,7 +80,13 @@ def test_must_know_needs_a_direct_taste_fit():
 def test_security_is_must_know_for_my_tools_or_real_exploitation():
     security = dict(category="보안·운영", tier="worth_trying")
     assert tiers(
-        item("mine", interest_fit=3, **security),
+        item(
+            "mine",
+            claim(text="Codex 취약점"),
+            interest_fit=3,
+            affected_tool="Codex",
+            **security,
+        ),
         item("exploited", interest_fit=0, level=1, actively_exploited=True, **security),
         item("other", interest_fit=2, level=5, **security),
     ) == {"mine": "must_know", "exploited": "must_know", "other": "worth_watching"}

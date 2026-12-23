@@ -1,5 +1,6 @@
 """Publish one briefing from the previous night's scheduled research."""
 
+import json
 import re
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
@@ -227,6 +228,34 @@ def _with_discovery(data, day, now, batch, published, discover, stats):
     return batch.model_copy(update={"findings": [*batch.findings, *findings]})
 
 
+def _retries(data, day, load, stats):
+    """Yesterday's findings whose event failed on our side, not on its evidence.
+
+    They were in yesterday's batch only, so without this the news is lost. A second
+    failure is final: tomorrow looks these keys up in today's batch.
+    """
+    stats["retried"] = 0
+    path = data / f"state/research/{day - timedelta(days=1)}.json"
+    if not path.exists():
+        return []
+    keys = {
+        key
+        for row in json.loads(path.read_bytes())["events"]
+        if row.get("rejection") == "judge_failed" or row.get("error")
+        for key in row["entry_keys"]
+    }
+    if not keys:
+        return []
+    try:
+        batch = load(day - timedelta(days=2))
+    except Exception:  # Retrying is a bonus; today's research goes on.
+        stats["warnings"].append("retry batch unavailable")
+        return []
+    found = [row for row in batch.findings if row.entry_key in keys]
+    stats["retried"] = len(found)
+    return found
+
+
 def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, discover):
     def enter(name):
         stats["stage"] = name
@@ -303,6 +332,9 @@ def _run(data, now, load, evaluator, fetch, settings, allow, force, stats, disco
     summary = f"runs={coverage.runs_seen}/{coverage.runs_expected}"
     if not batch.findings:
         return finish("failed", "research", message=summary)
+    batch = batch.model_copy(
+        update={"findings": [*batch.findings, *_retries(data, day, load, stats)]}
+    )
 
     enter("cluster")
     shown = recent_shown(data, day, published)

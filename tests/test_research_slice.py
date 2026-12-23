@@ -408,3 +408,63 @@ def test_prompt_drift_reads_canonical_header_and_survives_missing_file(
     assert manifest.last_run.outcome == "ok"
     assert manifest.last_run.prompt_drift == []
     assert "slot A: canonical prompt version unavailable" in stats["warnings"]
+
+
+def _two_findings(load):
+    """One finding that verifies and one, `f:late`, that the first judge fails."""
+
+    def loader(day):
+        batch = load(day)
+        other = batch.findings[0].model_copy(deep=True)
+        other.entry_key = "f:late"
+        other.finding.original_url = HttpUrl("https://other.example.net/post")
+        other.finding.claims[0].claim = "늦게 확인된 소식"
+        batch.findings.append(other)
+        return batch
+
+    return loader
+
+
+def test_an_event_the_judge_failed_on_is_tried_again_the_next_day(tmp_path):
+    load, evaluator, _ = demo_research(NOW)
+    evaluator.judge = lambda rows: (
+        None if rows[0]["claim"] == "늦게 확인된 소식" else ["supported"] * len(rows)
+    )
+    first = run(tmp_path, load=_two_findings(load), evaluator=evaluator)
+    assert len(briefing(tmp_path, first).cards) == 1
+
+    later = NOW + timedelta(days=1)
+    asked, stats = [], {}
+
+    def next_load(day):
+        asked.append(day)
+        if day == date(2026, 11, 29):
+            return _two_findings(load)(day)
+        return load(day)
+
+    second = run(tmp_path, later, load=next_load, stats=stats)
+    assert asked == [date(2026, 11, 30), date(2026, 11, 29)]
+    assert stats["retried"] == 1
+    cards = briefing(tmp_path, second).cards
+    assert [str(card.sources[0].url) for card in cards] == [
+        "https://example.org/radar-demo"
+    ]
+    assert cards[0].claims[0].text == "늦게 확인된 소식"
+
+
+def test_a_failed_reload_never_blocks_the_day(tmp_path):
+    load, evaluator, _ = demo_research(NOW)
+    evaluator.judge = lambda rows: (
+        None if rows[0]["claim"] == "늦게 확인된 소식" else ["supported"] * len(rows)
+    )
+    run(tmp_path, load=_two_findings(load), evaluator=evaluator)
+
+    def next_load(day):
+        if day == date(2026, 11, 29):
+            raise RuntimeError("database is away")
+        return load(day)
+
+    stats = {}
+    manifest = run(tmp_path, NOW + timedelta(days=1), load=next_load, stats=stats)
+    assert manifest.last_run.outcome == "ok"
+    assert stats["retried"] == 0 and "retry batch unavailable" in stats["warnings"]

@@ -5,12 +5,14 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from hashlib import sha256
 from pathlib import Path
+from urllib.parse import urlsplit
 from uuid import uuid4
 
 import yaml
 
 from ..models import MARKUP, ResearchCard, load_briefing
 from ..publish import EDITORIAL_MANIFEST, injection, transaction
+from ..research_select import SECURITY
 from ..slice import validate_snapshot
 from ..storage import write_json_atomic
 from . import exposure
@@ -185,11 +187,19 @@ def lane_filter_enabled(config):
     return (document.get("lanes") or {}).get("enabled") is True
 
 
+def bare_repo(url):
+    parts = urlsplit(str(url))
+    return parts.hostname == "github.com" and len(parts.path.strip("/").split("/")) == 2
+
+
 def _today_cards(briefing, filter_lanes):
+    """Security news about products the reader does not use stays in the card list."""
     return [
         card
         for card in briefing.cards
-        if isinstance(card, ResearchCard) and (not filter_lanes or card.lane == "daily")
+        if isinstance(card, ResearchCard)
+        and (not filter_lanes or card.lane == "daily")
+        and (card.category != SECURITY or card.interest_fit == 3)
     ]
 
 

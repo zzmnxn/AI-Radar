@@ -108,6 +108,24 @@ def _event_verdict(pairs, statuses):
     return None, "what_unsupported"
 
 
+def _ask(judge, rows):
+    """One status per row; None where the judge gave no usable answer."""
+    # A failed call would drop a good event, so ask once more.
+    for _ in range(2):
+        answers = judge(rows)
+        if answers is not None:
+            break
+    if answers is None:
+        return [None] * len(rows)
+    if len(answers) == len(rows):
+        return answers
+    # The model skipped or added a verdict, and the same batch tends to fail again.
+    if len(rows) == 1:
+        return [None]
+    half = len(rows) // 2
+    return _ask(judge, rows[:half]) + _ask(judge, rows[half:])
+
+
 def _verify(event, judge, sources):
     pairs = claim_refs(event)
     statuses, pending, evidence = {}, [], {}
@@ -126,15 +144,11 @@ def _verify(event, judge, sources):
     failed = False
     for start in range(0, len(pending), JUDGE_BATCH):
         batch = pending[start : start + JUDGE_BATCH]
-        # A failed call would drop a good event, so ask once more.
-        for _ in range(2):
-            answers = judge([row for _, row in batch])
-            if answers is not None and len(answers) == len(batch):
-                break
-        if answers is None or len(answers) != len(batch):
-            failed = True
-            answers = ["nei"] * len(batch)
-        statuses.update({ref: answer for (ref, _), answer in zip(batch, answers)})
+        answers = _ask(judge, [row for _, row in batch])
+        failed = failed or None in answers
+        statuses.update(
+            {ref: answer or "nei" for (ref, _), answer in zip(batch, answers)}
+        )
     verification, rejection = _event_verdict(pairs, statuses)
     if failed and rejection:
         rejection = "judge_failed"

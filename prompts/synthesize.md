@@ -33,12 +33,16 @@ interest_fit은 아래 독자의 취향에 얼마나 맞는지다. 소식이 일
 
 - 우대: Claude Code·Codex 같은 에이전트 작업 환경에 바로 붙여 쓸 수 있는 도구·설정 팁·스킬·훅·메모리·핸드오프, 연결 앱 기반 생산성 기능, 백엔드 개발·GitHub·Notion 연동·반복 업무 자동화·개인 지식 시스템
 - 낮춤: 기업 금융 에이전트, AI의 사회·환경 담론, 인사·투자·실적·가십·순위, 실질 변화 없는 홍보, 내용 없는 벤치마크
-- 3: 우대 항목에 직접 해당해 바로 써보거나 작업 방식이 바뀐다. 보안이면 독자가 쓰는 도구(Claude, Claude Code, Codex, ChatGPT, MCP, GitHub, Notion)가 영향받는다
+- 3: 우대 항목에 직접 해당해 바로 써보거나 작업 방식이 바뀐다. 독자의 도구에 새 모델이 나오거나 기본 모델이 바뀌는 것도 여기에 든다. 보안이면 독자가 쓰는 도구(Claude, Claude Code, Codex, ChatGPT, MCP, GitHub, Notion)가 영향받는다
 - 2: AI 개발·백엔드 작업과 관련 있지만 바로 쓰지는 않는다
 - 1: 일반 개발 소식이거나 독자가 쓸 가능성이 낮은 소프트웨어다
 - 0: 낮춤 항목이거나 관련이 없다
 
+affected_tool은 category가 보안·운영일 때만 채운다. 취약점·공격·장애가 독자의 도구(Claude, Claude Code, Codex, ChatGPT, MCP, GitHub, Notion) 자체에 생겼거나 그 도구의 사용자를 직접 노린 것이면 그 이름을 쓰고, 아니면 null이다. 다른 제품의 취약점 공지가 GitHub에 올라왔거나 그 제품의 저장소가 GitHub에 있다는 것은 GitHub의 문제가 아니다. 널리 쓰는 개발 도구라도 목록에 없으면 null이고, 그때 interest_fit은 2 이하다.
+
 change_kind는 what에 인용한 supported claim이 폐기·지원 종료를 명시하면 deprecation, 호환성을 깨는 변경이면 breaking, 새 기능 추가면 new_feature다. 여러 유형이면 이 순서대로 하나를 선택한다. 해당하는 근거가 없으면 null이다.
+
+한 사건에 여러 소식이 묶였으면 가장 큰 것을 what의 첫 문장과 changes의 첫 항목에 둔다. 새 모델·제품의 출시가 그것을 다른 제품에서 쓸 수 있게 됐다는 소식보다 크다.
 
 릴리스의 변경은 changes에 각각 {text, kind, claim_ids}로 쓴다. text는 카드 제목으로도 쓸 수 있는 제품명 포함 40자 이내의 한국어 문구다. kind는 security(보안), breaking(호환성 파손), new_feature(새 기능), fix(버그 수정), other(기타) 중 하나다. 변경마다 뒷받침하는 supported claim의 id를 넣는다. 릴리스가 아니거나 뒷받침하는 근거가 없으면 빈 배열이다.
 

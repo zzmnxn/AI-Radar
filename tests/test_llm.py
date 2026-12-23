@@ -170,3 +170,9 @@ def test_lane_caps_reset_on_week_and_month_boundaries(tmp_path):
     december = evaluator(2026, 12, 1)
     assert december.budget_state().weekly_calls == 1
     assert december.reserve_editorial(1, 1, lane="monthly") is not None
+
+
+def test_judge_returns_a_short_answer_so_the_caller_can_split(tmp_path):
+    evaluator = _adapter(tmp_path, _respond('{"verdicts":["supported"]}'))
+    assert evaluator.judge([{}, {}]) == ["supported"]
+    assert evaluator.last_failure == "schema_error"
