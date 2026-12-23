@@ -1,206 +1,50 @@
 {
-  "action_needed": [
-    {
-      "action": "비Windows 환경도 영향 범위에 들어갔는지 새 변종 기준으로 다시 검토하세요.",
-      "card_id": "card_e92ee522642027a5"
-    },
-    {
-      "action": "Hono AWS Lambda 및 Lambda@Edge 어댑터를 업데이트해 유효하지 않은 호스트 요청 거절 동작을 반영하세요.",
-      "card_id": "card_24395bdf4dcc29a7"
-    },
-    {
-      "action": "Public monitoring에서 일반 시크릿 경고가 추가되었는지 확인하고 알림 기준을 재조정하세요.",
-      "card_id": "card_285e6b4afeca9850"
-    }
-  ],
+  "action_needed": null,
   "date": "2026-12-24",
   "dropped_count": 0,
-  "editorial_run_id": "agent-8b1d423fe51307514108313bef2ea8c1d3560ae753ac7a93e20d0a748395ff8b",
-  "fallback": false,
+  "editorial_run_id": "2b9b1ec6026f4908bfbcd0f6f46150fc",
+  "fallback": true,
   "fallback_reason": null,
-  "generated_at": "2026-12-23T22:01:11.774922Z",
+  "generated_at": "2026-12-23T23:14:22.135409Z",
   "schema_version": "editorial-1.0",
-  "source_run_id": "fe7196676b06433b987e9d8eee1508fd",
-  "source_sha256": "24fbc1f4a7e9fea961d47141c8e546805402fd5fbd9a7588097714f496ec04a3",
+  "source_run_id": "f6986a3fe22f4dc489507dba9cac1d4a",
+  "source_sha256": "1197fe6709d426e84c9728d76c1693ddf6daf7eaf85ac876a5ac317f6d3f98dd",
   "stories": [
     {
       "content": {
         "paragraphs": [
           {
             "claim_ids": [
-              "f:cab3e7b040737800ac26e2c43a9c625c#0"
+              "f:2e3a01a7032475961f97aabacd240e2f#0"
             ],
-            "text": "새 변종은 Linux와 macOS에서도 동작한다. [f:cab3e7b040737800ac26e2c43a9c625c#0]"
-          },
-          {
-            "claim_ids": [
-              "f:cab3e7b040737800ac26e2c43a9c625c#1"
-            ],
-            "text": "초기 비Windows 영향 평가는 새 변종에 그대로 적용되지 않는다. [f:cab3e7b040737800ac26e2c43a9c625c#1]"
-          },
-          {
-            "claim_ids": [
-              "f:cab3e7b040737800ac26e2c43a9c625c#2"
-            ],
-            "text": "셸 기록에서 설치 출처를 확인한다. [f:cab3e7b040737800ac26e2c43a9c625c#2]"
-          },
-          {
-            "claim_ids": [
-              "f:cab3e7b040737800ac26e2c43a9c625c#3"
-            ],
-            "text": "목록 삭제 후에도 로컬 사본은 남는다. [f:cab3e7b040737800ac26e2c43a9c625c#3]"
+            "text": "Claude Code 2.1.354는 대부분의 플랜과 공급자에서 Sonnet 5.6을 기본값으로 바꿨다."
           }
         ],
         "type": "story"
       },
-      "headline": "악성 스킬, Linux·macOS 동작 추가",
-      "hook": "이제 새 변종은 Windows 밖에서도 동작합니다.",
-      "primary_card_id": "card_e92ee522642027a5",
+      "headline": "Claude Code 2.1.354 기본 모델 전환",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_546fe94ddc7fb30c",
       "related_card_ids": [],
       "source_card_ids": [
-        "card_e92ee522642027a5"
+        "card_546fe94ddc7fb30c"
       ],
-      "story_id": "card_e92ee522642027a5",
-      "technology_id": "unresolved:card_e92ee522642027a5",
+      "story_id": "baseline-card_546fe94ddc7fb30c",
+      "technology_id": "unresolved:card_546fe94ddc7fb30c",
       "what": {
         "claim_ids": [
-          "f:cab3e7b040737800ac26e2c43a9c625c#0"
+          "f:2e3a01a7032475961f97aabacd240e2f#0"
         ],
-        "text": "새 변종은 Linux와 macOS에서도 동작한다. [f:cab3e7b040737800ac26e2c43a9c625c#0]"
+        "text": "Claude Code 2.1.354는 대부분의 플랜과 공급자에서 Sonnet 5.6을 기본값으로 바꿨다."
       },
       "why": {
         "claim_ids": [
-          "f:cab3e7b040737800ac26e2c43a9c625c#1"
+          "f:2e3a01a7032475961f97aabacd240e2f#1"
         ],
-        "text": "초기 비Windows 영향 평가는 새 변종에 그대로 적용되지 않는다. [f:cab3e7b040737800ac26e2c43a9c625c#1]"
+        "text": "Opus 5.6·Sonnet 5.6의 추론 강도는 medium에서 시작해, 기존에 저장한 실행 감각과 달라질 수 있다."
       },
-      "why_reason": "Claude Code/AI 스킬이 Linux·macOS까지 번져서, 오늘 바로 영향 범위를 다시 점검해야 하는 독자형 이슈입니다.",
-      "why_source": "chief"
-    },
-    {
-      "content": {
-        "paragraphs": [
-          {
-            "claim_ids": [
-              "f:216f440fa568f47fa6a02b51c132b410#0"
-            ],
-            "text": "MCP 장시간 작업 진행률이 TUI와 exec에 표시된다. [f:216f440fa568f47fa6a02b51c132b410#0]"
-          },
-          {
-            "claim_ids": [
-              "f:216f440fa568f47fa6a02b51c132b410#2"
-            ],
-            "text": "JSONL 갱신 이벤트의 progress를 읽을 수 있다. [f:216f440fa568f47fa6a02b51c132b410#2]"
-          },
-          {
-            "claim_ids": [
-              "f:216f440fa568f47fa6a02b51c132b410#1"
-            ],
-            "text": "결과를 받기 전에 긴 도구 작업을 따라갈 수 있다. [f:216f440fa568f47fa6a02b51c132b410#1]"
-          }
-        ],
-        "type": "story"
-      },
-      "headline": "Codex MCP 진행률 표시",
-      "hook": "장시간 작업의 진행률을 TUI와 exec에서 확인할 수 있게 됐다.",
-      "primary_card_id": "card_6bfd5ae5deaefd51",
-      "related_card_ids": [
-        "card_ad809cf012ee186b"
-      ],
-      "source_card_ids": [
-        "card_6bfd5ae5deaefd51"
-      ],
-      "story_id": "card_6bfd5ae5deaefd51",
-      "technology_id": "unresolved:card_6bfd5ae5deaefd51",
-      "what": {
-        "claim_ids": [
-          "f:216f440fa568f47fa6a02b51c132b410#0"
-        ],
-        "text": "MCP 장시간 작업 진행률이 TUI와 exec에 표시된다. [f:216f440fa568f47fa6a02b51c132b410#0]"
-      },
-      "why": {
-        "claim_ids": [
-          "f:216f440fa568f47fa6a02b51c132b410#1"
-        ],
-        "text": "결과를 받기 전에 긴 도구 작업을 따라갈 수 있다. [f:216f440fa568f47fa6a02b51c132b410#1]"
-      },
-      "why_reason": "장시간 MCP 작업의 진행률을 CLI와 TUI에서 볼 수 있어, 에이전트 자동화 흐름을 훨씬 다루기 쉬워집니다.",
-      "why_source": "chief"
-    },
-    {
-      "content": {
-        "paragraphs": [
-          {
-            "claim_ids": [
-              "f:4087f923a41a64aeb861d6ad42242834#0"
-            ],
-            "text": "플러그인 작성자는 훅을 스킬·MCP 설정과 함께 패키징해, 호환 클라이언트에서 검사·컨텍스트 제공·자동화를 실행할 수 있다."
-          }
-        ],
-        "type": "story"
-      },
-      "headline": "Agent Plugins 1.1, 훅을 스킬·MCP 설정과 함께 패키징",
-      "hook": "플러그인 작성자는 훅을 묶어 더 일관된 실행 흐름을 제공할 수 있다.",
-      "primary_card_id": "card_18bde307e62f6cae",
-      "related_card_ids": [],
-      "source_card_ids": [
-        "card_18bde307e62f6cae"
-      ],
-      "story_id": "card_18bde307e62f6cae",
-      "technology_id": "unresolved:card_18bde307e62f6cae",
-      "what": {
-        "claim_ids": [
-          "f:4087f923a41a64aeb861d6ad42242834#0"
-        ],
-        "text": "플러그인 작성자는 훅을 스킬·MCP 설정과 함께 패키징해, 호환 클라이언트에서 검사·컨텍스트 제공·자동화를 실행할 수 있다."
-      },
-      "why": null,
-      "why_reason": "훅을 스킬·MCP 설정과 함께 패키징할 수 있어, 에이전트 워크플로를 배포 가능한 단위로 묶기 좋습니다.",
-      "why_source": "chief"
-    },
-    {
-      "content": {
-        "paragraphs": [
-          {
-            "claim_ids": [
-              "f:2a8100b3b18305ced1c103c6f53b654c#0"
-            ],
-            "text": "Antigravity는 로컬과 원격 에이전트를 시작하고 진행을 보는 모바일 관제 앱이다."
-          },
-          {
-            "claim_ids": [
-              "f:2a8100b3b18305ced1c103c6f53b654c#1"
-            ],
-            "text": "푸시 알림은 에이전트가 막히거나 끝났을 때만 울린다."
-          }
-        ],
-        "type": "story"
-      },
-      "headline": "Antigravity, 모바일에서 에이전트 진행 상황을 관리한다",
-      "hook": "로컬과 원격 에이전트를 휴대폰에서 확인하고, 막히거나 끝날 때만 알림을 받는다.",
-      "primary_card_id": "card_84d9d6d25867a167",
-      "related_card_ids": [
-        "card_d5d612b3c229157e"
-      ],
-      "source_card_ids": [
-        "card_84d9d6d25867a167"
-      ],
-      "story_id": "card_84d9d6d25867a167",
-      "technology_id": "unresolved:card_84d9d6d25867a167",
-      "what": {
-        "claim_ids": [
-          "f:2a8100b3b18305ced1c103c6f53b654c#0"
-        ],
-        "text": "Antigravity는 로컬과 원격 에이전트를 시작하고 진행을 보는 모바일 관제 앱이다."
-      },
-      "why": {
-        "claim_ids": [
-          "f:2a8100b3b18305ced1c103c6f53b654c#1"
-        ],
-        "text": "푸시 알림이 에이전트가 막히거나 끝났을 때만 울리도록 해, 모바일에서 필요한 순간만 확인하게 한다."
-      },
-      "why_reason": "로컬·원격 에이전트를 폰에서 띄우고 상태를 보는 앱이라, 하루 중 외부에서도 작업 흐름을 확인하기 좋습니다.",
-      "why_source": "chief"
+      "why_reason": null,
+      "why_source": "rule"
     },
     {
       "content": {
@@ -208,73 +52,167 @@
           {
             "claim_ids": [
               "f:d2fbd0842179e05ee8897e4ecfd2b454#0",
-              "f:d2fbd0842179e05ee8897e4ecfd2b454#1"
-            ],
-            "text": "Anthropic이 Messages 재개를 베타로 추가했다. [f:d2fbd0842179e05ee8897e4ecfd2b454#0] 한 턴을 여러 요청에 걸쳐 이어갈 수 있다. [f:d2fbd0842179e05ee8897e4ecfd2b454#1]"
-          },
-          {
-            "claim_ids": [
-              "f:a4179de0aca906e6f8b5c88331d3ad8f#1",
-              "f:a4179de0aca906e6f8b5c88331d3ad8f#3"
-            ],
-            "text": "완성된 블록과 토큰을 보내 중단 지점부터 재개하고, [f:a4179de0aca906e6f8b5c88331d3ad8f#1] 미완성 블록은 응답 content에서 뺀다. [f:a4179de0aca906e6f8b5c88331d3ad8f#3]"
-          },
-          {
-            "claim_ids": [
-              "f:d2fbd0842179e05ee8897e4ecfd2b454#2",
               "f:a4179de0aca906e6f8b5c88331d3ad8f#0"
             ],
-            "text": "첫 요청에는 토큰을 생략하고 재개를 활성화한다. [f:d2fbd0842179e05ee8897e4ecfd2b454#2] 세 가지 중단 사유에서 재개 토큰이 올 수 있다. [f:a4179de0aca906e6f8b5c88331d3ad8f#0]"
+            "text": "Anthropic이 Messages API에 베타 재개 기능을 추가해, max_tokens·서버 타임아웃·pause_turn 중단 뒤 토큰으로 이어갈 수 있게 했다."
           }
         ],
         "type": "story"
       },
-      "headline": "Claude Messages API, 재개 베타로 한 턴을 이어간다",
-      "hook": "중단된 응답을 처음부터 다시 쓰지 않고 이어받는 방식이 추가됐다.",
-      "primary_card_id": "card_9c661b5b5af27abd",
-      "related_card_ids": [
-        "card_bd834520f8a1fe27"
-      ],
+      "headline": "Claude Messages 재개 베타",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_7da0bc81cab8969c",
+      "related_card_ids": [],
       "source_card_ids": [
-        "card_9c661b5b5af27abd"
+        "card_7da0bc81cab8969c"
       ],
-      "story_id": "card_9c661b5b5af27abd",
-      "technology_id": "unresolved:card_9c661b5b5af27abd",
+      "story_id": "baseline-card_7da0bc81cab8969c",
+      "technology_id": "unresolved:card_7da0bc81cab8969c",
       "what": {
         "claim_ids": [
           "f:d2fbd0842179e05ee8897e4ecfd2b454#0",
-          "f:d2fbd0842179e05ee8897e4ecfd2b454#1"
+          "f:a4179de0aca906e6f8b5c88331d3ad8f#0"
         ],
-        "text": "Anthropic이 Messages 재개를 베타로 추가했다. [f:d2fbd0842179e05ee8897e4ecfd2b454#0] 한 턴을 여러 요청에 걸쳐 이어갈 수 있다. [f:d2fbd0842179e05ee8897e4ecfd2b454#1]"
+        "text": "Anthropic이 Messages API에 베타 재개 기능을 추가해, max_tokens·서버 타임아웃·pause_turn 중단 뒤 토큰으로 이어갈 수 있게 했다."
       },
       "why": {
         "claim_ids": [
-          "f:a4179de0aca906e6f8b5c88331d3ad8f#1",
-          "f:a4179de0aca906e6f8b5c88331d3ad8f#2"
+          "f:a4179de0aca906e6f8b5c88331d3ad8f#1"
         ],
-        "text": "완성된 블록과 토큰을 보내 중단 지점부터 재개하고, [f:a4179de0aca906e6f8b5c88331d3ad8f#1] 최초 요청에 베타 헤더와 재개 옵션을 설정한다. [f:a4179de0aca906e6f8b5c88331d3ad8f#2]"
+        "text": "긴 에이전트 턴이나 서버 도구 루프가 중간에 끊겨도, 완성된 블록을 살린 채 같은 응답을 이어갈 수 있다."
       },
-      "why_reason": "긴 생성이 끊겼을 때 재개할 수 있어, API 기반 자동화에서 같은 출력을 다시 처음부터 만드는 낭비를 줄입니다.",
-      "why_source": "chief"
+      "why_reason": null,
+      "why_source": "rule"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:cab3e7b040737800ac26e2c43a9c625c#0"
+            ],
+            "text": "악성 skills.sh 새 변종이 Windows뿐 아니라 Linux와 macOS에서도 동작하는 것으로 확인됐다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "악성 skills.sh 변종, macOS·Linux 확대",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_e92ee522642027a5",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_e92ee522642027a5"
+      ],
+      "story_id": "baseline-card_e92ee522642027a5",
+      "technology_id": "unresolved:card_e92ee522642027a5",
+      "what": {
+        "claim_ids": [
+          "f:cab3e7b040737800ac26e2c43a9c625c#0"
+        ],
+        "text": "악성 skills.sh 새 변종이 Windows뿐 아니라 Linux와 macOS에서도 동작하는 것으로 확인됐다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:cab3e7b040737800ac26e2c43a9c625c#1"
+        ],
+        "text": "이전의 비Windows 영향 평가는 새 변종에는 그대로 적용되지 않아, macOS·Linux 사용자도 영향 범위를 다시 봐야 한다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:15d4ef39e181591f58c6444ee4a40bbc#0"
+            ],
+            "text": "Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 정식 출시했고, 두 모델은 코딩과 전문 업무에서 5.5보다 개선됐다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Opus 5.6·Sonnet 5.6 출시",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_f4b31b138db55bda",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_f4b31b138db55bda"
+      ],
+      "story_id": "baseline-card_f4b31b138db55bda",
+      "technology_id": "unresolved:card_f4b31b138db55bda",
+      "what": {
+        "claim_ids": [
+          "f:15d4ef39e181591f58c6444ee4a40bbc#0"
+        ],
+        "text": "Anthropic이 Claude Opus 5.6과 Sonnet 5.6을 정식 출시했고, 두 모델은 코딩과 전문 업무에서 5.5보다 개선됐다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:e163c121670633c7e1fbbb2058020d12#1"
+        ],
+        "text": "기존 모델 선택기를 통해 새 모델을 고를 수 있어, 현재 작업 흐름에서 별도 전환 없이 적용 범위를 넓힐 수 있다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0ee10bd0a365ff185bccabbd1a2f76d5#0",
+              "f:216f440fa568f47fa6a02b51c132b410#0"
+            ],
+            "text": "Codex가 장시간 MCP 작업을 완료까지 추적하고 TUI와 `codex exec`에 진행률을 표시한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Codex 0.180.0 기능 추가",
+      "hook": "Research 브리핑에서 선정",
+      "primary_card_id": "card_e9b067c6102d0ac4",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_e9b067c6102d0ac4"
+      ],
+      "story_id": "baseline-card_e9b067c6102d0ac4",
+      "technology_id": "unresolved:card_e9b067c6102d0ac4",
+      "what": {
+        "claim_ids": [
+          "f:0ee10bd0a365ff185bccabbd1a2f76d5#0",
+          "f:216f440fa568f47fa6a02b51c132b410#0"
+        ],
+        "text": "Codex가 장시간 MCP 작업을 완료까지 추적하고 TUI와 `codex exec`에 진행률을 표시한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:0ee10bd0a365ff185bccabbd1a2f76d5#1",
+          "f:216f440fa568f47fa6a02b51c132b410#1"
+        ],
+        "text": "긴 도구 호출의 상태를 결과 도착 전부터 볼 수 있어 대기 중에도 작업 진행을 따라갈 수 있다."
+      },
+      "why_reason": null,
+      "why_source": "rule"
     }
   ],
   "tiers": {
+    "card_0f2cee1f4d447051": "worth_trying",
+    "card_10a7f29a58ffdee3": "worth_trying",
     "card_18bde307e62f6cae": "worth_trying",
-    "card_24395bdf4dcc29a7": "must_know",
-    "card_285e6b4afeca9850": "worth_watching",
+    "card_1912ed25315ee228": "worth_trying",
     "card_41379b6af53e99d7": "worth_trying",
-    "card_6bfd5ae5deaefd51": "worth_trying",
-    "card_6f2d78411e3a28bb": "worth_watching",
+    "card_546fe94ddc7fb30c": "must_know",
+    "card_5df858a1f8923d33": "worth_trying",
     "card_78d210eeb900af14": "worth_trying",
-    "card_84d9d6d25867a167": "worth_trying",
-    "card_8daa9986121f4c2e": "worth_trying",
-    "card_960cdedddecb614e": "worth_trying",
-    "card_9c661b5b5af27abd": "worth_trying",
+    "card_7da0bc81cab8969c": "must_know",
     "card_a0d4a6b3b0a75c49": "worth_trying",
-    "card_a83b3a5f63d55bca": "worth_trying",
+    "card_a808acca2729ddd5": "worth_trying",
     "card_b6053ab2c25c9f22": "worth_trying",
-    "card_d5747c9be7f0a937": "worth_watching",
     "card_dfb2b2e7685d955c": "worth_trying",
-    "card_e92ee522642027a5": "must_know"
+    "card_e92ee522642027a5": "must_know",
+    "card_e9b067c6102d0ac4": "must_know",
+    "card_eec4b7980504abaa": "worth_trying",
+    "card_f4b31b138db55bda": "must_know"
   }
 }

@@ -4,31 +4,13 @@
       "card_id": "card_fb2abd348ccaee59",
       "date": "2026-12-23",
       "relation": "first_coverage"
-    },
-    {
-      "card_id": "card_6f2d78411e3a28bb",
-      "date": "2026-12-24",
-      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://bento.threedots.tech/",
-  "display_name": "Bento: 에이전트 멀티플렉서 IDE",
+  "display_name": "Bento, 작업별 worktree·에이전트 승인 실행",
   "first_seen_on": "2026-12-23",
-  "last_seen_on": "2026-12-24",
-  "related": [
-    {
-      "decision_version": "identity-v1",
-      "evidence_urls": [
-        "https://bento.threedots.tech/",
-        "https://github.com/threedotslabs/bento"
-      ],
-      "relation_id": "identity-903e174feb02ebbf",
-      "source_id": "card_6f2d78411e3a28bb",
-      "status": "verified",
-      "target_id": "card_fb2abd348ccaee59",
-      "type": "rediscovery"
-    }
-  ],
+  "last_seen_on": "2026-12-23",
+  "related": [],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/ThreeDotsLabs/bento",
@@ -36,9 +18,9 @@
   ],
   "summary": {
     "claim_ids": [
-      "f:d381ac469275117b1b3b87842726c254#0"
+      "f:dad5ef9e08279b68037887d9ba306a24#0"
     ],
-    "text": "Bento는 에이전트 멀티플렉서와 전체 IDE를 한 창에 합친 앱이다."
+    "text": "Bento는 작업마다 별도 Git worktree와 에이전트를 만들어 병렬 작업 구성을 지원한다."
   },
   "technology_id": "gh:threedotslabs/bento"
 }

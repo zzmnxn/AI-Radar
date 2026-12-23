@@ -36,7 +36,185 @@
       ]
     },
     {
-      "card_id": "card_9c661b5b5af27abd",
+      "card_id": "card_546fe94ddc7fb30c",
+      "entry_keys": [
+        "f:919c330f6d3b886e9a0818a1cfdef583",
+        "f:a0a2ae3905b4ad2d957210e694fb0612",
+        "f:210a0a40b6372a2380518b9f628348f4",
+        "f:2e3a01a7032475961f97aabacd240e2f",
+        "f:88bbe170131c448d704bab8625da83c7",
+        "f:af17f470629137e23a7f40e38b9f7ef5",
+        "f:2792c3f6bce050b9f1eda0da346ba1d5",
+        "f:3e0682e0f51e649d5933c8fb8056a984",
+        "f:c0bd591820e35b23b94925b6da10457f",
+        "f:40c524f15e7ab91c294897eb687d0282",
+        "f:29894af6b5778f3f1d07e68a6d9de004",
+        "f:7ea0c6cecd711b8490bfc1c3220564a6"
+      ],
+      "error": null,
+      "event_id": "res_233461724870f32a",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://code.claude.com/docs/en/changelog",
+          "http_status": 200,
+          "text_sha256": "a8e736763b12567667fa8e548421eebab07e8263c2426aacd2eac9d06026fb0b",
+          "truncated": true,
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "chars": 25214,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.354",
+          "http_status": 200,
+          "text_sha256": "c38c31c4bf3f7deeabe9ea0e795c6124e2cd14a780566d72d2520df0ae53b598",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+        },
+        {
+          "chars": 45837,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://code.claude.com/docs/en/memory",
+          "http_status": 200,
+          "text_sha256": "41b114971ed5d09565af0c1f8286332c30e7733fa7461741e4138721d35365ff",
+          "truncated": false,
+          "url": "https://code.claude.com/docs/en/memory"
+        },
+        {
+          "chars": 6021,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://code.claude.com/docs/en/sandboxing",
+          "http_status": 200,
+          "text_sha256": "fabca1acabcc0763db3e03ca1b9ddda9a267652fed844a28784374867e07d043",
+          "truncated": false,
+          "url": "https://code.claude.com/docs/en/sandboxing"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:919c330f6d3b886e9a0818a1cfdef583#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a0a2ae3905b4ad2d957210e694fb0612#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a0a2ae3905b4ad2d957210e694fb0612#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a0a2ae3905b4ad2d957210e694fb0612#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:a0a2ae3905b4ad2d957210e694fb0612#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:210a0a40b6372a2380518b9f628348f4#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:210a0a40b6372a2380518b9f628348f4#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:210a0a40b6372a2380518b9f628348f4#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:210a0a40b6372a2380518b9f628348f4#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:2e3a01a7032475961f97aabacd240e2f#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:2e3a01a7032475961f97aabacd240e2f#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:2e3a01a7032475961f97aabacd240e2f#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:2e3a01a7032475961f97aabacd240e2f#3",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:88bbe170131c448d704bab8625da83c7#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:88bbe170131c448d704bab8625da83c7#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:88bbe170131c448d704bab8625da83c7#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:af17f470629137e23a7f40e38b9f7ef5#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:af17f470629137e23a7f40e38b9f7ef5#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:2792c3f6bce050b9f1eda0da346ba1d5#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:3e0682e0f51e649d5933c8fb8056a984#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:c0bd591820e35b23b94925b6da10457f#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:c0bd591820e35b23b94925b6da10457f#1",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:40c524f15e7ab91c294897eb687d0282#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:29894af6b5778f3f1d07e68a6d9de004#0",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:7ea0c6cecd711b8490bfc1c3220564a6#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7ea0c6cecd711b8490bfc1c3220564a6#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7ea0c6cecd711b8490bfc1c3220564a6#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7ea0c6cecd711b8490bfc1c3220564a6#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_7da0bc81cab8969c",
       "entry_keys": [
         "f:a4179de0aca906e6f8b5c88331d3ad8f",
         "f:d2fbd0842179e05ee8897e4ecfd2b454",
@@ -44,12 +222,12 @@
         "f:67f3995b59b4d1453799e77cb55f4db0"
       ],
       "error": null,
-      "event_id": "res_010003c71966c45e",
+      "event_id": "res_6a91a9be2d9b337b",
       "evidence": [
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026",
           "http_status": 200,
           "text_sha256": "c725c2b9028a4115e0b003106f2e2b56ad36f2630a27442279edb8e2450091f4",
@@ -59,7 +237,7 @@
         {
           "chars": 33495,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://platform.claude.com/docs/en/build-with-claude/resumption",
           "http_status": 200,
           "text_sha256": "a66ae898abd04c39c4eef878bfb0c38b4d481058d2dd329e4ec38bb70fa2b70d",
@@ -68,7 +246,7 @@
         }
       ],
       "rejection": null,
-      "revision": 3,
+      "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:a4179de0aca906e6f8b5c88331d3ad8f#0",
@@ -138,7 +316,81 @@
       "verification": "partial"
     },
     {
-      "card_id": "card_6bfd5ae5deaefd51",
+      "card_id": "card_f4b31b138db55bda",
+      "entry_keys": [
+        "f:e163c121670633c7e1fbbb2058020d12",
+        "f:15d4ef39e181591f58c6444ee4a40bbc"
+      ],
+      "error": null,
+      "event_id": "res_092775a87927f634",
+      "evidence": [
+        {
+          "chars": 3979,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/",
+          "http_status": 200,
+          "text_sha256": "cf05ffac3de840a46466fad45a2d33c6ec9c628a834d9e0477412abd20062866",
+          "truncated": false,
+          "url": "https://blog.github.com/changelog/2026-12-21-claude-opus-5-6-and-claude-sonnet-5-6-in-github-copilot/"
+        },
+        {
+          "chars": 3791,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+          "http_status": 200,
+          "text_sha256": "d1b76496801e1ddec7279da30a70fc56af90b1cb4cb75de0d7b0018fbed4d574",
+          "truncated": false,
+          "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "http_status": 200,
+          "text_sha256": "c725c2b9028a4115e0b003106f2e2b56ad36f2630a27442279edb8e2450091f4",
+          "truncated": true,
+          "url": "https://platform.claude.com/docs/en/release-notes/overview"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:e163c121670633c7e1fbbb2058020d12#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e163c121670633c7e1fbbb2058020d12#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e163c121670633c7e1fbbb2058020d12#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e163c121670633c7e1fbbb2058020d12#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:15d4ef39e181591f58c6444ee4a40bbc#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:15d4ef39e181591f58c6444ee4a40bbc#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:15d4ef39e181591f58c6444ee4a40bbc#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_e9b067c6102d0ac4",
       "entry_keys": [
         "f:216f440fa568f47fa6a02b51c132b410",
         "f:d2cb71ea78368515453b218b4cd8d041",
@@ -152,12 +404,12 @@
         "f:0d006c1eb486ca1139babf9e3bc69f3a"
       ],
       "error": null,
-      "event_id": "res_f75c059ea808f841",
+      "event_id": "res_987e6ba11bfc9500",
       "evidence": [
         {
           "chars": 15654,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.180.0",
           "http_status": 200,
           "text_sha256": "104b3d53aab4c05aa3df245ff1b2afde58c4eec08d51ceaf299ba7359a4d4a4a",
@@ -167,7 +419,7 @@
         {
           "chars": 24621,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68972",
           "http_status": 200,
           "text_sha256": "add0f97abc6f773d236d9f5f7ca105962769d6ce341283301d273c6165145757",
@@ -177,7 +429,7 @@
         {
           "chars": 25757,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68884",
           "http_status": 200,
           "text_sha256": "16ef9bab6dd56c42cddf235fb4deb7b2aca9f1e4f1f3520b0c643ec959db651a",
@@ -187,7 +439,7 @@
         {
           "chars": 22834,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68370",
           "http_status": 200,
           "text_sha256": "18b9b0eb9a8fffd4d8b041a28ac46d215176f9ecbc813611046435fd066745cd",
@@ -197,7 +449,7 @@
         {
           "chars": 22882,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68947",
           "http_status": 200,
           "text_sha256": "6cd73268f6fcd22f74ed0db701b9fbac8eba6e85d712510b3bec08733da3ab07",
@@ -207,7 +459,7 @@
         {
           "chars": 23982,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68372",
           "http_status": 200,
           "text_sha256": "a3bcbffeaa0730d5ab0d9273217f4a6cf77ee9ec7b1b353cab506008e3ca4030",
@@ -217,7 +469,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://learn.chatgpt.com/docs/changelog?date=2026-09-04&index=1",
           "http_status": 200,
           "text_sha256": "6779beaeb8fc87bf5e5f593bbb93fdbb1d440ec48f9fc3183ca82b49daf23995",
@@ -227,7 +479,7 @@
         {
           "chars": 23508,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68939",
           "http_status": 200,
           "text_sha256": "bbd3fc28485f35ec4e79521aa500bb6cdff3a863590b9d5c736422eeb387650b",
@@ -237,7 +489,7 @@
         {
           "chars": 26836,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/openai/codex/pull/68890",
           "http_status": 200,
           "text_sha256": "8ce365759747c5266c7972aa4f710d4c9011a261a74326c96304ea3e507fffd6",
@@ -246,7 +498,7 @@
         }
       ],
       "rejection": null,
-      "revision": 3,
+      "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:216f440fa568f47fa6a02b51c132b410#0",
@@ -310,7 +562,7 @@
         },
         {
           "claim_ref": "f:8742d0d7e1c66664db88dd8a04cfa8bb#3",
-          "status": "supported"
+          "status": "partial"
         },
         {
           "claim_ref": "f:41d64b2e21ec1dc50be2a32417347353#0",
@@ -401,7 +653,7 @@
           "status": "supported"
         }
       ],
-      "verification": "verified"
+      "verification": "partial"
     },
     {
       "card_id": null,
@@ -414,7 +666,7 @@
         {
           "chars": 12396,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/pnpm/pnpm/security/advisories/GHSA-jg5c-8mvg-5wph",
           "http_status": 200,
           "text_sha256": "a5fc8bb40b265e72180755d037f7acf1bbde834261b4c3a830f6a3877130830a",
@@ -455,7 +707,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
           "http_status": 200,
           "text_sha256": "fd18caaf079915194dfaaf154713283a49e16758798a5089c343edf3668aaab4",
@@ -465,7 +717,7 @@
         {
           "chars": 2449,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh",
           "http_status": 200,
           "text_sha256": "62a9eb57667b6979a72e289a604c7bda1cd4083cb6b84013bc70788092d6f480",
@@ -500,7 +752,7 @@
       "verification": "verified"
     },
     {
-      "card_id": "card_a83b3a5f63d55bca",
+      "card_id": "card_10a7f29a58ffdee3",
       "entry_keys": [
         "f:21179d8408443435aeb306a6090a1c8a",
         "f:060b9a9c672b31e3f1c1c6280c3bd183",
@@ -510,12 +762,12 @@
         "f:bf18180c130fbdb548801573a772a8fb"
       ],
       "error": null,
-      "event_id": "res_544ba25685182128",
+      "event_id": "res_dc30a401cae8ff8a",
       "evidence": [
         {
           "chars": 45135,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/anomalyco/opencode/releases/tags/v2.6.7",
           "http_status": 200,
           "text_sha256": "44100c324e0ee47636e94a3f86154bc03a9449f5473648100c1b346757632486",
@@ -525,7 +777,7 @@
         {
           "chars": 8499,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/anomalyco/opencode/pull/74448",
           "http_status": 200,
           "text_sha256": "a1284e36840f00c45f1068e9c83df946f3b2c81a362b9c165a01196c7d342dac",
@@ -535,7 +787,7 @@
         {
           "chars": 9417,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/anomalyco/opencode/pull/74258",
           "http_status": 200,
           "text_sha256": "1ff0c3d5a274f76c922ee42c203d12513976512ef0811bb280e60fb1fedefd78",
@@ -545,7 +797,7 @@
         {
           "chars": 12814,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/anomalyco/opencode/pull/74135",
           "http_status": 200,
           "text_sha256": "a1d5aa8f1dfb92b1556b5a3ac9f4d42ad8349cf305bb031d2a8bc275015f490e",
@@ -555,7 +807,7 @@
         {
           "chars": 7620,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/anomalyco/opencode/pull/74368",
           "http_status": 200,
           "text_sha256": "f3373ee8c49d856ed963d47816f282afb848f5b39dce9ed9d91af1ad9fd682f7",
@@ -564,7 +816,7 @@
         }
       ],
       "rejection": null,
-      "revision": 2,
+      "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:21179d8408443435aeb306a6090a1c8a#0",
@@ -572,7 +824,7 @@
         },
         {
           "claim_ref": "f:21179d8408443435aeb306a6090a1c8a#1",
-          "status": "supported"
+          "status": "unsupported"
         },
         {
           "claim_ref": "f:21179d8408443435aeb306a6090a1c8a#2",
@@ -608,43 +860,43 @@
         },
         {
           "claim_ref": "f:de2159941193de99cbea31b6ae685c5a#3",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:4d3e7c727f09508fea77f271032f9745#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:4d3e7c727f09508fea77f271032f9745#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:4d3e7c727f09508fea77f271032f9745#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:4d3e7c727f09508fea77f271032f9745#3",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:750f2aeed6277938275bb297a830cec5#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:750f2aeed6277938275bb297a830cec5#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:750f2aeed6277938275bb297a830cec5#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:bf18180c130fbdb548801573a772a8fb#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:bf18180c130fbdb548801573a772a8fb#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:bf18180c130fbdb548801573a772a8fb#2",
@@ -654,7 +906,7 @@
       "verification": "partial"
     },
     {
-      "card_id": null,
+      "card_id": "card_ae15b677c0e8757a",
       "entry_keys": [
         "f:14b233cb2198f22b301bc8d3c8479844",
         "f:60d2d6afabfcd115f9d58e20e46ca6a4",
@@ -666,7 +918,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://lkml.iu.edu/2612.2/13736.html",
           "http_status": 200,
           "text_sha256": "c0433e1f6892a99d110cd8e8bf6613b493fe99efe6e77947aacde2e3ae792338",
@@ -676,7 +928,7 @@
         {
           "chars": 17807,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
           "http_status": 200,
           "text_sha256": "a248675f2876ebb696c1b8bb81ca7ec6f85d4a91f796edfa0172e0953323953a",
@@ -684,48 +936,48 @@
           "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
         }
       ],
-      "rejection": "judge_failed",
+      "rejection": null,
       "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:14b233cb2198f22b301bc8d3c8479844#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:14b233cb2198f22b301bc8d3c8479844#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:14b233cb2198f22b301bc8d3c8479844#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:14b233cb2198f22b301bc8d3c8479844#3",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:60d2d6afabfcd115f9d58e20e46ca6a4#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:60d2d6afabfcd115f9d58e20e46ca6a4#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:60d2d6afabfcd115f9d58e20e46ca6a4#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:60d2d6afabfcd115f9d58e20e46ca6a4#3",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:3b485b0950fd6375f361df3602aeda26#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:3b485b0950fd6375f361df3602aeda26#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:3b485b0950fd6375f361df3602aeda26#2",
@@ -736,7 +988,7 @@
           "status": "supported"
         }
       ],
-      "verification": null
+      "verification": "verified"
     },
     {
       "card_id": "card_41379b6af53e99d7",
@@ -750,7 +1002,7 @@
         {
           "chars": 6338,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://help.openai.com/en/articles/20001546-the-meetings-plugin-in-chatgpt",
           "http_status": 200,
           "text_sha256": "d4d07734eb044b717a35951938738c23007367cb07db4e481f0c0314281eabef",
@@ -760,7 +1012,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
           "http_status": 200,
           "text_sha256": "f5bd4fbe698be6851657a8b07069b038b46d7790222d2e5775e2ed23c6edd60f",
@@ -770,7 +1022,7 @@
         {
           "chars": 3520,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://learn.chatgpt.com/docs/dots/meetings",
           "http_status": 200,
           "text_sha256": "38a69df0afe51b08007ebd9da765032ac412762989c06f84257cf94675fa9baf",
@@ -811,7 +1063,7 @@
         },
         {
           "claim_ref": "f:5f441b23dff854f8d47423d90d5d2b0c#2",
-          "status": "partial"
+          "status": "supported"
         },
         {
           "claim_ref": "f:5f441b23dff854f8d47423d90d5d2b0c#3",
@@ -822,21 +1074,21 @@
           "status": "supported"
         }
       ],
-      "verification": "partial"
+      "verification": "verified"
     },
     {
-      "card_id": null,
+      "card_id": "card_123da414fa4545ea",
       "entry_keys": [
         "f:9a702ab7f69e80da738ccc595149a38b",
         "f:727a090da2adcdad144dcc44476a44ae"
       ],
-      "error": "schema_error",
+      "error": null,
       "event_id": "res_d5a7d577ac08c73f",
       "evidence": [
         {
           "chars": 60000,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/QwenLM/qwen-code/releases/tags/v0.30.8",
           "http_status": 200,
           "text_sha256": "13190a73690baa27ac0195980c4dcbfbaf7117c2bc31c3eeabf3ce0b8f09469c",
@@ -846,7 +1098,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/QwenLM/qwen-code/pull/18329",
           "http_status": 200,
           "text_sha256": "10f7006177b779f708c32564dc31e3269cce5455cfeed49dce9ff734f9b70b2c",
@@ -854,42 +1106,42 @@
           "url": "https://github.com/QwenLM/qwen-code/pull/18329"
         }
       ],
-      "rejection": "judge_failed",
+      "rejection": null,
       "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:9a702ab7f69e80da738ccc595149a38b#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:9a702ab7f69e80da738ccc595149a38b#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:9a702ab7f69e80da738ccc595149a38b#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:727a090da2adcdad144dcc44476a44ae#0",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:727a090da2adcdad144dcc44476a44ae#1",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:727a090da2adcdad144dcc44476a44ae#2",
-          "status": "nei"
+          "status": "supported"
         },
         {
           "claim_ref": "f:727a090da2adcdad144dcc44476a44ae#3",
-          "status": "nei"
+          "status": "supported"
         }
       ],
-      "verification": null
+      "verification": "verified"
     },
     {
-      "card_id": null,
+      "card_id": "card_df74b90fee231f70",
       "entry_keys": [
         "f:be6e9907b081fa7ad428c8c3926c9336",
         "f:0055b17f4089e78b1700d65a98f051c5"
@@ -900,7 +1152,7 @@
         {
           "chars": 60000,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://docs.openclaw.ai/releases/2026.12.18",
           "http_status": 200,
           "text_sha256": "7c18a10dbddb52e0794ddecfa1742026631a9f6b09814984cc77adc71f6c72b1",
@@ -910,7 +1162,7 @@
         {
           "chars": 13751,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://docs.openclaw.ai/plugins/knowledge",
           "http_status": 200,
           "text_sha256": "d10f1ae7c7ed7a3ff8528498c92e96ec6ca599c64dd8f4473865a19cc7aa4d8b",
@@ -918,7 +1170,7 @@
           "url": "https://docs.openclaw.ai/plugins/knowledge"
         }
       ],
-      "rejection": "what_unsupported",
+      "rejection": null,
       "revision": 1,
       "verdicts": [
         {
@@ -939,7 +1191,7 @@
         },
         {
           "claim_ref": "f:0055b17f4089e78b1700d65a98f051c5#0",
-          "status": "partial"
+          "status": "supported"
         },
         {
           "claim_ref": "f:0055b17f4089e78b1700d65a98f051c5#1",
@@ -954,7 +1206,7 @@
           "status": "unsupported"
         }
       ],
-      "verification": null
+      "verification": "partial"
     },
     {
       "card_id": null,
@@ -967,7 +1219,7 @@
         {
           "chars": 2911,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://claude.com/changelog/claude-code-advisor-turns-off-by-default",
           "http_status": 200,
           "text_sha256": "f82d27054dcb955cc9b63bc2ff13fcf2486c2130310d1e23127628d3a5d8d04f",
@@ -977,7 +1229,7 @@
         {
           "chars": 14894,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://code.claude.com/docs/en/advisor",
           "http_status": 200,
           "text_sha256": "99ff46cb5160d569929548881d3d7116b0166fbc2c94afafd4e7a2c61c7f23ca",
@@ -1022,7 +1274,7 @@
         {
           "chars": 4642,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
           "http_status": 200,
           "text_sha256": "2a8f36cc804eedd10aea3318189534a64643f6e9c0872a6f4fac57a6a30e9810",
@@ -1045,17 +1297,17 @@
       "verification": "verified"
     },
     {
-      "card_id": "card_960cdedddecb614e",
+      "card_id": "card_a808acca2729ddd5",
       "entry_keys": [
         "f:8c11abf211d981c85f0514f5e115cd1b"
       ],
       "error": null,
-      "event_id": "res_b0e740a385cd16a8",
+      "event_id": "res_b4490592a8d7e7fe",
       "evidence": [
         {
           "chars": 8420,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/wrr-studio/OpenBar/readme",
           "http_status": 200,
           "text_sha256": "85b055b447fa8f4d823d8517fe988db85caccdfeaf0a90a6cce3d5f28ceaadb7",
@@ -1065,7 +1317,7 @@
         {
           "chars": 7545,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/wrr-studio/OpenBar/blob/main/docs/README.md",
           "http_status": 200,
           "text_sha256": "9f29eccad351b578d8822de3616bb7e4319da4a139271921fdfa5cd74f0a959b",
@@ -1074,7 +1326,7 @@
         }
       ],
       "rejection": null,
-      "revision": 2,
+      "revision": 1,
       "verdicts": [
         {
           "claim_ref": "f:8c11abf211d981c85f0514f5e115cd1b#0",
@@ -1110,7 +1362,7 @@
         {
           "chars": 7492,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://datasette.io/videos/day-22-opentelemetry-traces",
           "http_status": 200,
           "text_sha256": "33e36f7ecda6cc5b3da7bded72d5b867177746ea2ae538da5eaab23baa78a0a3",
@@ -1120,7 +1372,7 @@
         {
           "chars": 2021,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
           "http_status": 200,
           "text_sha256": "1d365b1b9c40f59fdac50312de0d3a7f7aa6c0e7d05143e8c33a1a275803b8aa",
@@ -1161,10 +1413,10 @@
         {
           "chars": 27556,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://support.claude.com/en/articles/14604842-cyber-verification-program",
           "http_status": 200,
-          "text_sha256": "d2c36fc2c4bf1660b4ac64a5d8220f90d1d7aa9edbe560c5b1e86516baa7161a",
+          "text_sha256": "abbc75e0f4b647a665d9bf4e00ea66822c77a0e9ff757909db8adb8cbc4a8df7",
           "truncated": false,
           "url": "https://support.claude.com/articles/14604842-real-time-cyber-safeguards-on-claude"
         }
@@ -1198,7 +1450,7 @@
         {
           "chars": 10105,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://latent.space/p/openai-agentic-modes/",
           "http_status": 200,
           "text_sha256": "2325e9109568e178b55d22b2331c91ad477f0d5415d9d4130882e12db09092c5",
@@ -1239,7 +1491,7 @@
         {
           "chars": 8280,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
           "http_status": 200,
           "text_sha256": "9201fa5ea1e52fcc10294102e388ffdd0dfb8a7178d86de359a13217fdd91381",
@@ -1266,43 +1518,6 @@
       "verification": "verified"
     },
     {
-      "card_id": "card_84d9d6d25867a167",
-      "entry_keys": [
-        "f:2a8100b3b18305ced1c103c6f53b654c"
-      ],
-      "error": null,
-      "event_id": "res_198e872981aed5e9",
-      "evidence": [
-        {
-          "chars": 6696,
-          "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
-          "final_url": "https://antigravity.google/blog/antigravity-mobile/",
-          "http_status": 200,
-          "text_sha256": "9944eb936af034133e8a165e10c59324b42e45536bc2a29b9056c727f3665897",
-          "truncated": false,
-          "url": "https://antigravity.google/blog/antigravity-mobile/"
-        }
-      ],
-      "rejection": null,
-      "revision": 2,
-      "verdicts": [
-        {
-          "claim_ref": "f:2a8100b3b18305ced1c103c6f53b654c#0",
-          "status": "supported"
-        },
-        {
-          "claim_ref": "f:2a8100b3b18305ced1c103c6f53b654c#1",
-          "status": "supported"
-        },
-        {
-          "claim_ref": "f:2a8100b3b18305ced1c103c6f53b654c#2",
-          "status": "supported"
-        }
-      ],
-      "verification": "verified"
-    },
-    {
       "card_id": "card_b6053ab2c25c9f22",
       "entry_keys": [
         "f:2fbf16404d66fa54e22ddafc96aa26cb"
@@ -1313,7 +1528,7 @@
         {
           "chars": 340,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/openai/openai-python/releases/tags/v3.76.0",
           "http_status": 200,
           "text_sha256": "176bb24ed54f64c905de61601f0afc0b5418d3284f9478673c70577a35486679",
@@ -1346,7 +1561,7 @@
         {
           "chars": 33606,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://thecybersecguru.com/exploits/proxmox-root-exploit-cve-2026-157312/",
           "http_status": 200,
           "text_sha256": "3881592d28b6f78b180956570c2efd8ea2e7f7e42d15b7fee245fd8c206d2cc5",
@@ -1375,7 +1590,7 @@
         {
           "chars": 9124,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/anomalyco/blood/readme",
           "http_status": 200,
           "text_sha256": "577172092f8a19ecc252332e0e5788fd160456705d3ec05872f6028b43eb3da8",
@@ -1416,7 +1631,7 @@
         {
           "chars": 7102,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/wrr-studio/Openbar/blob/main/docs/session-handoff.md",
           "http_status": 200,
           "text_sha256": "7f2d6b0fe6f9151f8c39e20e948dcd2a6725cc883949be1b03c6c86d5e7f593a",
@@ -1426,7 +1641,7 @@
         {
           "chars": 8420,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/wrr-studio/OpenBar/readme",
           "http_status": 200,
           "text_sha256": "85b055b447fa8f4d823d8517fe988db85caccdfeaf0a90a6cce3d5f28ceaadb7",
@@ -1467,7 +1682,7 @@
         {
           "chars": 262,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/langchain-ai/langgraph/releases/tags/1.3.6",
           "http_status": 200,
           "text_sha256": "a9467b3c9a9f3b14aed011e1ff86636d6bea1ad85fc9a41c11f145e1236e06fb",
@@ -1477,7 +1692,7 @@
         {
           "chars": 7419,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/langchain-ai/langgraph/pull/10282",
           "http_status": 200,
           "text_sha256": "d2380b6894a70b5659e2bc047ccfb3d2b56ce900e37e2d090ad684ca22f4b12d",
@@ -1518,7 +1733,7 @@
         {
           "chars": 3044,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m",
           "http_status": 200,
           "text_sha256": "9a7d95f9871b81ad3e38067d54ee6f6bb5fd57735627d042266a3c2864dcbaa3",
@@ -1559,7 +1774,7 @@
         {
           "chars": 1625,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/",
           "http_status": 200,
           "text_sha256": "e8d855688ee7bd0e15a263b476f0bf7a706f13e1349be7baf40ee94855755cfa",
@@ -1590,35 +1805,6 @@
       "verification": "verified"
     },
     {
-      "card_id": "card_6f2d78411e3a28bb",
-      "entry_keys": [
-        "f:d381ac469275117b1b3b87842726c254"
-      ],
-      "error": null,
-      "event_id": "res_e912162136b164ee",
-      "evidence": [
-        {
-          "chars": 60000,
-          "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
-          "final_url": "https://bento.threedots.tech/",
-          "http_status": 200,
-          "text_sha256": "695cd06fa11ff2af955a42dfada679ae0ac10f992221174c23ae7ec4bd529083",
-          "truncated": true,
-          "url": "https://bento.threedots.tech/"
-        }
-      ],
-      "rejection": null,
-      "revision": 1,
-      "verdicts": [
-        {
-          "claim_ref": "f:d381ac469275117b1b3b87842726c254#0",
-          "status": "supported"
-        }
-      ],
-      "verification": "verified"
-    },
-    {
       "card_id": null,
       "entry_keys": [
         "f:41f701f62f068fc20644907024942392"
@@ -1629,7 +1815,7 @@
         {
           "chars": 6137,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://thenewstack.io/jetbrains-agentic-sdlc-announcement/",
           "http_status": 200,
           "text_sha256": "8e18046e100379bb6f6115ec4616e6cb9c2ed2eff71e4a1f57e184e4d93cab10",
@@ -1666,7 +1852,7 @@
         {
           "chars": 8763,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/seren0721/fe/readme",
           "http_status": 200,
           "text_sha256": "a3205c4c8b93d8e3d77f61ffa4bc147667895f864292bcced944312a91de8897",
@@ -1695,7 +1881,7 @@
         {
           "chars": 20111,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/fierceman26/phyharness/readme",
           "http_status": 200,
           "text_sha256": "3dc9f6e34c5646917ca64da417b6e184419a77db7ad0c81299ed2537f8070f38",
@@ -1724,7 +1910,7 @@
         {
           "chars": 60000,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/web-casa/divemakeup/readme",
           "http_status": 200,
           "text_sha256": "aaff5f5c267da3b0fcbe8f94f6a9ccd862e8d27654f6da3eee34ce0e52105a8e",
@@ -1737,7 +1923,7 @@
       "verdicts": [
         {
           "claim_ref": "github:web-casa/divemakeup#0",
-          "status": "nei"
+          "status": "partial"
         }
       ],
       "verification": null
@@ -1753,7 +1939,7 @@
         {
           "chars": 7471,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/postory-io/postory/readme",
           "http_status": 200,
           "text_sha256": "a60712767345b20fd3b0d95039f21dd3738cdfd0f40770b56d6f13da983394e5",
@@ -1772,7 +1958,7 @@
       "verification": "verified"
     },
     {
-      "card_id": null,
+      "card_id": "card_676e13016d4b38fe",
       "entry_keys": [
         "github:vbc-official/vn-tmdt-compliance"
       ],
@@ -1782,7 +1968,7 @@
         {
           "chars": 3991,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/vbc-official/vn-tmdt-compliance/readme",
           "http_status": 200,
           "text_sha256": "4707ea2515107ae26cf54aecbe28682360ecfbb6648a3d296e5d0edb7bc482b1",
@@ -1790,15 +1976,15 @@
           "url": "https://github.com/vbc-official/vn-tmdt-compliance"
         }
       ],
-      "rejection": "what_unsupported",
+      "rejection": null,
       "revision": 1,
       "verdicts": [
         {
           "claim_ref": "github:vbc-official/vn-tmdt-compliance#0",
-          "status": "partial"
+          "status": "supported"
         }
       ],
-      "verification": null
+      "verification": "verified"
     },
     {
       "card_id": "card_1beb4505505539fb",
@@ -1811,7 +1997,7 @@
         {
           "chars": 9068,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/thom-heinrich/piratecontextprotocol/readme",
           "http_status": 200,
           "text_sha256": "72595e8f94f948463120330c7a77afae05d40f070c96f0872d46a6639c748281",
@@ -1840,7 +2026,7 @@
         {
           "chars": 16388,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/xhtoken/spark-ace-harness/readme",
           "http_status": 200,
           "text_sha256": "559b5e556c1335ec80faf7e23744460d28d591e37e6f30b115e095f4cbf24cac",
@@ -1859,6 +2045,39 @@
       "verification": "verified"
     },
     {
+      "card_id": "card_eec4b7980504abaa",
+      "entry_keys": [
+        "f:f4ca9a0051c0c1db71bd2082a078ed97"
+      ],
+      "error": null,
+      "event_id": "res_8d9519ad8660d71f",
+      "evidence": [
+        {
+          "chars": 2561,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
+          "final_url": "https://api.github.com/repos/day50-dev/unrefuse/readme",
+          "http_status": 200,
+          "text_sha256": "95c0258000a1c610992a5c31d65e29ea8f6f54f397d316febf99e08bcf6d1c99",
+          "truncated": false,
+          "url": "https://github.com/day50-dev/unrefuse"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:f4ca9a0051c0c1db71bd2082a078ed97#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:f4ca9a0051c0c1db71bd2082a078ed97#1",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
       "card_id": null,
       "entry_keys": [
         "github:minih3/video-skills"
@@ -1869,7 +2088,7 @@
         {
           "chars": 13059,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/minih3/video-skills/readme",
           "http_status": 200,
           "text_sha256": "e07efb469eafcffcf397cd2e2d69f949a1199603ba8465a72001c9ec969a6cac",
@@ -1882,13 +2101,13 @@
       "verdicts": [
         {
           "claim_ref": "github:minih3/video-skills#0",
-          "status": "nei"
+          "status": "partial"
         }
       ],
       "verification": null
     },
     {
-      "card_id": "card_d4b30417e05f5ac9",
+      "card_id": null,
       "entry_keys": [
         "github:naton1/printer"
       ],
@@ -1898,7 +2117,7 @@
         {
           "chars": 20088,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/naton1/printer/readme",
           "http_status": 200,
           "text_sha256": "66b8f1df15f73e06676fd6406729c357e76cf241d7f1cccf7ec09a8e3d232c41",
@@ -1906,15 +2125,15 @@
           "url": "https://github.com/naton1/printer"
         }
       ],
-      "rejection": null,
+      "rejection": "what_unsupported",
       "revision": 1,
       "verdicts": [
         {
           "claim_ref": "github:naton1/printer#0",
-          "status": "supported"
+          "status": "partial"
         }
       ],
-      "verification": "verified"
+      "verification": null
     },
     {
       "card_id": null,
@@ -1945,7 +2164,7 @@
         {
           "chars": 8753,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/tky-27/gemini-web-bridge/readme",
           "http_status": 200,
           "text_sha256": "d135c214c3f8673cb4fedb9e76421d5602a7a34a37be128407c9e8c333d69dd3",
@@ -1974,7 +2193,7 @@
         {
           "chars": 4347,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/khangvicky/ui_nexus_agent/readme",
           "http_status": 200,
           "text_sha256": "4ffe0fbb1897c728f08f7ee1aa8755326c883eaf697390ab52c58a6ca07ccafe",
@@ -2003,7 +2222,7 @@
         {
           "chars": 30553,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/flufy3d/memkernel/readme",
           "http_status": 200,
           "text_sha256": "ac9be90c4626db6708577bbea5688b28596037019fd5cce84d356c8b32202394",
@@ -2032,7 +2251,7 @@
         {
           "chars": 892,
           "content_type": "application/json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/github/copilot-cli/releases/tags/v1.0.130-4",
           "http_status": 200,
           "text_sha256": "473f34f18793b333697066cbabf7f0a755ae1e4f119d8e66773b9cd195e0ced5",
@@ -2073,7 +2292,7 @@
         {
           "chars": 8459,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/datnvpnp/catcut/readme",
           "http_status": 200,
           "text_sha256": "ffc8f51c221247eb66cde3c6ee2f83e1fad1a901a403c0f0c748068fc85d8beb",
@@ -2102,7 +2321,7 @@
         {
           "chars": 28944,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/dev-district/awesome-roblox-skills/readme",
           "http_status": 200,
           "text_sha256": "6ac7a3b08242127fff5e9a5a7435ddfe94c03023b61e3f9b18414446388a7b1a",
@@ -2121,7 +2340,7 @@
       "verification": "verified"
     },
     {
-      "card_id": null,
+      "card_id": "card_1513de51c3f0016e",
       "entry_keys": [
         "github:newzil-git/3dworldbuilding.skill"
       ],
@@ -2131,7 +2350,7 @@
         {
           "chars": 5116,
           "content_type": "application/vnd.github.raw+json",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://api.github.com/repos/newzil-git/3dworldbuilding.skill/readme",
           "http_status": 200,
           "text_sha256": "ef06826ab251b4c78d8cfd2569fdd29d918da61075f12c6d7478268de1ad5eb6",
@@ -2139,15 +2358,15 @@
           "url": "https://github.com/newzil-git/3dworldbuilding.skill"
         }
       ],
-      "rejection": "what_unsupported",
+      "rejection": null,
       "revision": 1,
       "verdicts": [
         {
           "claim_ref": "github:newzil-git/3dworldbuilding.skill#0",
-          "status": "partial"
+          "status": "supported"
         }
       ],
-      "verification": null
+      "verification": "verified"
     },
     {
       "card_id": null,
@@ -2160,7 +2379,7 @@
         {
           "chars": 21591,
           "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
+          "fetched_at": "2026-12-23T23:10:18.197856Z",
           "final_url": "https://martinfowler.com/fragments/2026-12-21.html",
           "http_status": 200,
           "text_sha256": "e0ecb181406bce60721abc00289b90e57bedc4616df28f6d512e4f09a4c72b99",
@@ -2173,40 +2392,11 @@
       "verdicts": [
         {
           "claim_ref": "f:8f1b9c38fa928de43c5b38d0ba8aa72c#0",
-          "status": "unsupported"
+          "status": "partial"
         }
       ],
       "verification": null
-    },
-    {
-      "card_id": "card_8daa9986121f4c2e",
-      "entry_keys": [
-        "f:919c330f6d3b886e9a0818a1cfdef583"
-      ],
-      "error": null,
-      "event_id": "res_d7ef493fef009c59",
-      "evidence": [
-        {
-          "chars": 60000,
-          "content_type": "text/html",
-          "fetched_at": "2026-12-23T22:01:11.774922Z",
-          "final_url": "https://code.claude.com/docs/en/changelog",
-          "http_status": 200,
-          "text_sha256": "a8e736763b12567667fa8e548421eebab07e8263c2426aacd2eac9d06026fb0b",
-          "truncated": true,
-          "url": "https://code.claude.com/docs/en/changelog"
-        }
-      ],
-      "rejection": null,
-      "revision": 1,
-      "verdicts": [
-        {
-          "claim_ref": "f:919c330f6d3b886e9a0818a1cfdef583#0",
-          "status": "supported"
-        }
-      ],
-      "verification": "verified"
     }
   ],
-  "run_id": "fe7196676b06433b987e9d8eee1508fd"
+  "run_id": "f6986a3fe22f4dc489507dba9cac1d4a"
 }
