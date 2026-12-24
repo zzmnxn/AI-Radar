@@ -1,0 +1,234 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-25",
+  "refs": {
+    "res_178bf7ec122e25f5": {
+      "event_id": "res_178bf7ec122e25f5",
+      "org": "platform.kimi.ai",
+      "published_at": null,
+      "title": "Moonshot Kimi K3.2 Flash: 1M 컨텍스트, 입력 $0.30/출력 $1.20 저비용 에이전트용 모델 문서 공개",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+    },
+    "res_28afe4d325e82490": {
+      "event_id": "res_28afe4d325e82490",
+      "org": "anthropics",
+      "published_at": "2026-12-17T00:00:00+09:00",
+      "title": "Claude Code 2.1.352: /code-review --stack으로 스택드 브랜치를 한 번에 리뷰",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    "res_2e85243466ee63ce": {
+      "event_id": "res_2e85243466ee63ce",
+      "org": "ftooling",
+      "published_at": null,
+      "title": "fcode, CLI·TUI·Desktop이 단일 SQLite 이벤트 기록 공유",
+      "url": "https://github.com/ftooling/fcode"
+    },
+    "res_32c9712efb59052f": {
+      "event_id": "res_32c9712efb59052f",
+      "org": "datasette.io",
+      "published_at": null,
+      "title": "Datasette Files, 사진 묶음과 EXIF를 SQLite 행으로 등록",
+      "url": "https://datasette.io/videos/day-21-datasette-files"
+    },
+    "res_4d33231e395c3de9": {
+      "event_id": "res_4d33231e395c3de9",
+      "org": "charmbracelet",
+      "published_at": "2026-12-24T22:12:00+09:00",
+      "title": "Crush, Zed·JetBrains에서 터미널 세션을 이어 쓰는 ACP 지원",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+    },
+    "res_6d92b2adc63fc59f": {
+      "event_id": "res_6d92b2adc63fc59f",
+      "org": "openai.com",
+      "published_at": null,
+      "title": "OpenAI Voyager 프로그램과 GPT-Ada: 파트너 한정 프런티어 모델, Persistent 모드로 장시간 에이전트 작업",
+      "url": "https://openai.com/index/voyager/"
+    },
+    "res_d1090436a683aae6": {
+      "event_id": "res_d1090436a683aae6",
+      "org": "google-antigravity",
+      "published_at": "2026-12-24T13:25:00+09:00",
+      "title": "Antigravity CLI, 플러그인 훅 검토 후 y로만 승인",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4"
+    },
+    "res_e2b6c86f048043a3": {
+      "event_id": "res_e2b6c86f048043a3",
+      "org": "datasette",
+      "published_at": "2026-12-22T00:00:00+09:00",
+      "title": "Datasette 데이터베이스 내보내기 플러그인, 파일명 처리 보안 수정",
+      "url": "https://github.com/datasette/datasette-export-database/releases/tag/0.3a3"
+    },
+    "res_f4a36fe1e3aa9d8a": {
+      "event_id": "res_f4a36fe1e3aa9d8a",
+      "org": "google-antigravity",
+      "published_at": "2026-12-23T13:03:00+09:00",
+      "title": "Antigravity CLI, 멈춘 원격 환경의 변경 내역을 깨우지 않고 조회",
+      "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3"
+    },
+    "res_f75c059ea808f841": {
+      "event_id": "res_f75c059ea808f841",
+      "org": "openai",
+      "published_at": "2026-12-17T00:00:00+09:00",
+      "title": "Codex CLI 0.179.0: codex exec 새 스레드에 서브에이전트 플래그, codex update로 백그라운드 서버 갱신",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_f75c059ea808f841"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "background server update"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_178bf7ec122e25f5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "platform.kimi.ai"
+      ],
+      "tag": "context window pricing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_e2b6c86f048043a3"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "datasette",
+        "simonwillison.net"
+      ],
+      "tag": "database export plugin"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_32c9712efb59052f"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "datasette.io"
+      ],
+      "tag": "image metadata import"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_6d92b2adc63fc59f"
+      ],
+      "events": 1,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "alphasignal.ai",
+        "openai.com"
+      ],
+      "tag": "persistent mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_d1090436a683aae6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity"
+      ],
+      "tag": "plugin hook approval"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_f4a36fe1e3aa9d8a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "google-antigravity"
+      ],
+      "tag": "remote environment inspection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_2e85243466ee63ce"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ftooling"
+      ],
+      "tag": "sqlite event log"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_28afe4d325e82490"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "stacked branch review"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_f75c059ea808f841"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "subagent execution"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-25",
+      "event_ids": [
+        "res_4d33231e395c3de9"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "charmbracelet"
+      ],
+      "tag": "terminal session handoff"
+    }
+  ]
+}

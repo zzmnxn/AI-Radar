@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_e045c61a04a982be",
+      "date": "2026-12-25",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Claude Code 도구호출 중복 방지",
+  "first_seen_on": "2026-12-25",
+  "last_seen_on": "2026-12-25",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:0180e504fb8bac5cb598600570123703#0"
+    ],
+    "text": "Claude Code는 응답 도중 클라우드 세션이 끊기면, 해당 도구 호출이 이미 시작됐고 결과는 아직 모른다고 전달한다."
+  },
+  "technology_id": "unresolved:card_e045c61a04a982be"
+}

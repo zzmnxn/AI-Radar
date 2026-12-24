@@ -1,0 +1,1689 @@
+{
+  "events": [
+    {
+      "entry_keys": [
+        "f:9a757da495ac89226e1ba28268c21c42"
+      ],
+      "event_id": "res_34557cdef67369ea",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://www.reddit.com/r/ClaudeAI/comments/1ypox75/surpriseme_a_plugin_that_lets_the_agent_spend_a/"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:e702d9a04be0c989fdec475d6e1673ae"
+      ],
+      "event_id": "res_cd1707c8e04302da",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://www.reddit.com/r/ClaudeCode/comments/1yrbahn/my_claude_code_workflow_matt_pococks_skills/"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:2f46efd0d9bebb8ff8836c036374e576"
+      ],
+      "event_id": "res_bc48df9f8f96be46",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://github.com/simonw/asgi-gzip/releases/tag/0.4"
+      ]
+    },
+    {
+      "entry_keys": [
+        "f:0cc110f1b0fd67d46d3b853b04418b7f"
+      ],
+      "event_id": "res_bf850886d8d04686",
+      "rejection": "not_credible",
+      "revision": 1,
+      "urls": [
+        "https://github.com/DainoJung/rotoscoper"
+      ]
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:86363df7b346d862f83187886d519287"
+      ],
+      "error": null,
+      "event_id": "res_a393afb0705b3468",
+      "evidence": [
+        {
+          "chars": 5655,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md",
+          "http_status": 200,
+          "text_sha256": "9d5402d65e80ae221a8729f974438b1c2a4a778816e1091e30f1a7b7a91bef37",
+          "truncated": false,
+          "url": "https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:86363df7b346d862f83187886d519287#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:86363df7b346d862f83187886d519287#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:86363df7b346d862f83187886d519287#2",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:86363df7b346d862f83187886d519287#3",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_a22d73a1e62e80f5",
+      "entry_keys": [
+        "f:881d76b7ca5bdb58778ff00ed34bf2ea",
+        "f:656f4dfcdea1745e07c69143038f5720",
+        "f:3b378121d85ba3fd89089d0df891759d",
+        "f:1bfbafa6a056b12b775cc415d8cb9dcb",
+        "f:6b9388421d89a5e8dc11c760f0b57e69",
+        "f:315bb985685e78591b0d40417b668acc",
+        "f:1caa1dee626eae7484a0781dccea3358"
+      ],
+      "error": null,
+      "event_id": "res_987e6ba11bfc9500",
+      "evidence": [
+        {
+          "chars": 15654,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.180.0",
+          "http_status": 200,
+          "text_sha256": "104b3d53aab4c05aa3df245ff1b2afde58c4eec08d51ceaf299ba7359a4d4a4a",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+        },
+        {
+          "chars": 23160,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://github.com/openai/codex/pull/68976",
+          "http_status": 200,
+          "text_sha256": "993c52b18920dcc1942c1a52fe24ee4f40d87303be40068de0da88cfb9911f10",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/pull/68976"
+        },
+        {
+          "chars": 24170,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://github.com/openai/codex/pull/68618",
+          "http_status": 200,
+          "text_sha256": "e0f4096786b761f49f873c040cabd83da9a3f1fb4c4d0fe82b57a354b83fcc35",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/pull/68618"
+        },
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://learn.chatgpt.com/docs/changelog",
+          "http_status": 200,
+          "text_sha256": "6779beaeb8fc87bf5e5f593bbb93fdbb1d440ec48f9fc3183ca82b49daf23995",
+          "truncated": true,
+          "url": "https://learn.chatgpt.com/docs/changelog"
+        },
+        {
+          "chars": 6081,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://ramadigital.id/en/blog/codex-cli-0-180-auto-review-default-workspace-write",
+          "http_status": 200,
+          "text_sha256": "4dec6a4d9802ec90f97d90723018e6b78128b800fb0a6c670334fe675ba72d18",
+          "truncated": false,
+          "url": "https://ramadigital.id/en/blog/codex-cli-0-180-auto-review-default-workspace-write"
+        },
+        {
+          "chars": 19098,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://tesseract.dev/reports/coding-agents/month/2026-12/",
+          "http_status": 200,
+          "text_sha256": "54fcaf55090db96147c1286ee31ec8ee5699f1ea1c7b15d67f765ad33c6b91e2",
+          "truncated": false,
+          "url": "https://tesseract.dev/reports/coding-agents/month/2026-12/"
+        },
+        {
+          "chars": 22525,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://github.com/openai/codex/pull/68944",
+          "http_status": 200,
+          "text_sha256": "ba3df2a3c8ae34813528f4045ab4e3f525995fad5602da43113454730a9acde1",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/pull/68944"
+        }
+      ],
+      "rejection": null,
+      "revision": 2,
+      "verdicts": [
+        {
+          "claim_ref": "f:881d76b7ca5bdb58778ff00ed34bf2ea#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:881d76b7ca5bdb58778ff00ed34bf2ea#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:881d76b7ca5bdb58778ff00ed34bf2ea#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:656f4dfcdea1745e07c69143038f5720#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:656f4dfcdea1745e07c69143038f5720#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:656f4dfcdea1745e07c69143038f5720#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:3b378121d85ba3fd89089d0df891759d#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:3b378121d85ba3fd89089d0df891759d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:1bfbafa6a056b12b775cc415d8cb9dcb#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:6b9388421d89a5e8dc11c760f0b57e69#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:315bb985685e78591b0d40417b668acc#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:1caa1dee626eae7484a0781dccea3358#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1caa1dee626eae7484a0781dccea3358#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1caa1dee626eae7484a0781dccea3358#2",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:1caa1dee626eae7484a0781dccea3358#3",
+          "status": "unsupported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_f4403453c6560a76",
+      "entry_keys": [
+        "f:0c50a63b5328dd2280bb0fe3282e86a0"
+      ],
+      "error": null,
+      "event_id": "res_e2b6c86f048043a3",
+      "evidence": [
+        {
+          "chars": 1233,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+          "http_status": 200,
+          "text_sha256": "6b5ab01b63acf514053c898e66b17b118692fc150213d43dc9592fc81d2a0401",
+          "truncated": false,
+          "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0c50a63b5328dd2280bb0fe3282e86a0#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_9831975ceb18a389",
+      "entry_keys": [
+        "f:fc0e76c841373f6b7238f003fbd40475",
+        "f:870e568eb7f4bbe18fdf49f149483a0e",
+        "f:90ad39c74d00dc2dad48b527abaae585",
+        "f:7f38ea0b1677d879761f0fa93fd68cde"
+      ],
+      "error": null,
+      "event_id": "res_4d33231e395c3de9",
+      "evidence": [
+        {
+          "chars": 35445,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/charmbracelet/crush/releases/tags/v1.2.0",
+          "http_status": 200,
+          "text_sha256": "0e8a40abf1a260c89f981ede6b97587294eec3cc1c3c538d5fcf16059ba87d56",
+          "truncated": false,
+          "url": "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:fc0e76c841373f6b7238f003fbd40475#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:fc0e76c841373f6b7238f003fbd40475#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:fc0e76c841373f6b7238f003fbd40475#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:fc0e76c841373f6b7238f003fbd40475#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:870e568eb7f4bbe18fdf49f149483a0e#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:870e568eb7f4bbe18fdf49f149483a0e#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:870e568eb7f4bbe18fdf49f149483a0e#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:870e568eb7f4bbe18fdf49f149483a0e#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:90ad39c74d00dc2dad48b527abaae585#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:90ad39c74d00dc2dad48b527abaae585#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:90ad39c74d00dc2dad48b527abaae585#2",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:90ad39c74d00dc2dad48b527abaae585#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7f38ea0b1677d879761f0fa93fd68cde#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:7f38ea0b1677d879761f0fa93fd68cde#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:7f38ea0b1677d879761f0fa93fd68cde#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:7f38ea0b1677d879761f0fa93fd68cde#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_d416bb6918bf893b",
+      "entry_keys": [
+        "f:689d0109f8971ef65b35d7ea892fce34",
+        "f:61a0af7a97347bbab5ced73e3820d82d"
+      ],
+      "error": null,
+      "event_id": "res_5a02706661559ac0",
+      "evidence": [
+        {
+          "chars": 1864,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/modelcontextprotocol/python-sdk/releases/tags/v2.4.1",
+          "http_status": 200,
+          "text_sha256": "4a0853daecd3ecbb6ee22bd590f5e3d94241cafa5755292008d87c51458f6d71",
+          "truncated": false,
+          "url": "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:689d0109f8971ef65b35d7ea892fce34#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:689d0109f8971ef65b35d7ea892fce34#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:689d0109f8971ef65b35d7ea892fce34#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:689d0109f8971ef65b35d7ea892fce34#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:61a0af7a97347bbab5ced73e3820d82d#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:61a0af7a97347bbab5ced73e3820d82d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:61a0af7a97347bbab5ced73e3820d82d#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:61a0af7a97347bbab5ced73e3820d82d#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:1fd33073b3b4724e32d680681374d14b",
+        "f:c87000e5840a0ddddef678d2d30b73dd"
+      ],
+      "error": null,
+      "event_id": "res_96e2f1a93821629d",
+      "evidence": [
+        {
+          "chars": 54333,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/pydantic/pydantic-ai/releases/tags/v2.84.0",
+          "http_status": 200,
+          "text_sha256": "7f0858cd2d4afa86e61d7176df312039a85b85d2d6dde1dc295af1fcf406d4a9",
+          "truncated": false,
+          "url": "https://github.com/pydantic/pydantic-ai/releases/tag/v2.84.0"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:1fd33073b3b4724e32d680681374d14b#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1fd33073b3b4724e32d680681374d14b#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:1fd33073b3b4724e32d680681374d14b#2",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:1fd33073b3b4724e32d680681374d14b#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:c87000e5840a0ddddef678d2d30b73dd#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:c87000e5840a0ddddef678d2d30b73dd#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:c87000e5840a0ddddef678d2d30b73dd#2",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:41a6aab7051244c0556252077df06286",
+        "f:655b251ca292569fbc5e576150ed2a61"
+      ],
+      "error": "explanation.try_it:value_error",
+      "event_id": "res_d1090436a683aae6",
+      "evidence": [
+        {
+          "chars": 18740,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/tags/1.6.4",
+          "http_status": 200,
+          "text_sha256": "981ddd81d9f29b54ecec7ac21d3a5638da07ab882bc145e3fef1af6030a70f80",
+          "truncated": false,
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4"
+        },
+        {
+          "chars": 13492,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/tags/1.6.2",
+          "http_status": 200,
+          "text_sha256": "eb625891fba975d03d28504fffb1dd1051ea46d4bad3153f5c8db9d1e5b6363e",
+          "truncated": false,
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.2"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:41a6aab7051244c0556252077df06286#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:41a6aab7051244c0556252077df06286#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:41a6aab7051244c0556252077df06286#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:41a6aab7051244c0556252077df06286#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:655b251ca292569fbc5e576150ed2a61#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:655b251ca292569fbc5e576150ed2a61#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:655b251ca292569fbc5e576150ed2a61#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:655b251ca292569fbc5e576150ed2a61#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:8ae13a0677c0d91069942b93d929191e"
+      ],
+      "error": null,
+      "event_id": "res_02de6ed2f6a47170",
+      "evidence": [
+        {
+          "chars": 7088,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://datasette.io/videos/day-23-datasette-edit",
+          "http_status": 200,
+          "text_sha256": "b4121d8d7189840b6e3a0e9a3a0b76266c1f236304d238bd14beeabc26b05cab",
+          "truncated": false,
+          "url": "https://datasette.io/videos/day-23-datasette-edit"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:8ae13a0677c0d91069942b93d929191e#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:8ae13a0677c0d91069942b93d929191e#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:8ae13a0677c0d91069942b93d929191e#2",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:8ae13a0677c0d91069942b93d929191e#3",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_e045c61a04a982be",
+      "entry_keys": [
+        "f:0180e504fb8bac5cb598600570123703"
+      ],
+      "error": null,
+      "event_id": "res_6429958501f0235d",
+      "evidence": [
+        {
+          "chars": 25214,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/anthropics/claude-code/releases/tags/v2.1.354",
+          "http_status": 200,
+          "text_sha256": "c38c31c4bf3f7deeabe9ea0e795c6124e2cd14a780566d72d2520df0ae53b598",
+          "truncated": false,
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0180e504fb8bac5cb598600570123703#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0180e504fb8bac5cb598600570123703#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0180e504fb8bac5cb598600570123703#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:fa39d9b0f747dae1f1cb474da7c96beb"
+      ],
+      "error": null,
+      "event_id": "res_6c2a0540f072563f",
+      "evidence": [
+        {
+          "chars": 6510,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r",
+          "http_status": 200,
+          "text_sha256": "93c6172acea0d70fe2af456f1018ccf65d21e8430e5d752a2590f4d6a64e556f",
+          "truncated": false,
+          "url": "https://github.com/mar10/wsgidav/security/advisories/GHSA-wm65-64rq-rh8r"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:fa39d9b0f747dae1f1cb474da7c96beb#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:fa39d9b0f747dae1f1cb474da7c96beb#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:fa39d9b0f747dae1f1cb474da7c96beb#2",
+          "status": "unfetched"
+        },
+        {
+          "claim_ref": "f:fa39d9b0f747dae1f1cb474da7c96beb#3",
+          "status": "unsupported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_a68258191e829a03",
+      "entry_keys": [
+        "f:387d0b5cb2037aa2630e7cf53d635f7d"
+      ],
+      "error": null,
+      "event_id": "res_c198953fa29ace8c",
+      "evidence": [
+        {
+          "chars": 2441,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+          "http_status": 200,
+          "text_sha256": "e16b8713d138365ca07dbcd2657ecf16b44b430d8bcc7682c59ebf7ef660f385",
+          "truncated": false,
+          "url": "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:387d0b5cb2037aa2630e7cf53d635f7d#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:387d0b5cb2037aa2630e7cf53d635f7d#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:387d0b5cb2037aa2630e7cf53d635f7d#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_f42df3be7a708ddb",
+      "entry_keys": [
+        "f:0e16b41ee5b5af0553b65eca9e0aa30e"
+      ],
+      "error": null,
+      "event_id": "res_d2169d511c6a9cb9",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+          "http_status": 200,
+          "text_sha256": "f1c8308dd745b547883913c513faf2435a7b498ef1db3034a44ca6c6716ce3f8",
+          "truncated": true,
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "chars": 1871,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex",
+          "http_status": 200,
+          "text_sha256": "77f48634ca20c04830e9439871e8a4258a9042f1dbb1288d0f13ceb2bb3b652b",
+          "truncated": false,
+          "url": "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#3",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#4",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:0e16b41ee5b5af0553b65eca9e0aa30e#5",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_6ae9dad98d8480f9",
+      "entry_keys": [
+        "f:7b05c57ac0f2b6cd238c68624a28d78d",
+        "f:56e39b39fac76012b5a95baaafdd219a"
+      ],
+      "error": null,
+      "event_id": "res_6d92b2adc63fc59f",
+      "evidence": [
+        {
+          "chars": 27215,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://openai.com/index/voyager/",
+          "http_status": 200,
+          "text_sha256": "d97efc138e282d98611a1dcfbf40aa4621883f3ecea1c2acde8269944008a739",
+          "truncated": false,
+          "url": "https://openai.com/index/voyager/"
+        },
+        {
+          "chars": 2495,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://alphasignal.ai/news/github-opens-gpt-ada-to-enterprise-developers-for-long-running-coding-jobs",
+          "http_status": 200,
+          "text_sha256": "30e63de41e9040620ac744a2ad05032511650c561266f3f12499d010e96835de",
+          "truncated": false,
+          "url": "https://alphasignal.ai/news/github-opens-gpt-ada-to-enterprise-developers-for-long-running-coding-jobs"
+        }
+      ],
+      "rejection": null,
+      "revision": 2,
+      "verdicts": [
+        {
+          "claim_ref": "f:7b05c57ac0f2b6cd238c68624a28d78d#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:56e39b39fac76012b5a95baaafdd219a#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_df54565dd8bd9194",
+      "entry_keys": [
+        "f:0961197827ccd358f0b993b686c1ffc6"
+      ],
+      "error": null,
+      "event_id": "res_029de239ee5c3066",
+      "evidence": [
+        {
+          "chars": 7368,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html",
+          "http_status": 200,
+          "text_sha256": "2c44f2222606b06d298f66b343060cc97c511ed9740e4288d0816e33a9c66939",
+          "truncated": false,
+          "url": "https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0961197827ccd358f0b993b686c1ffc6#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0961197827ccd358f0b993b686c1ffc6#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0961197827ccd358f0b993b686c1ffc6#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:0961197827ccd358f0b993b686c1ffc6#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_fbc6730ea8814f61",
+      "entry_keys": [
+        "f:ae5f4d5d49527ccd83c9a94d50674eac"
+      ],
+      "error": null,
+      "event_id": "res_28afe4d325e82490",
+      "evidence": [
+        {
+          "chars": 60000,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://code.claude.com/docs/en/changelog",
+          "http_status": 200,
+          "text_sha256": "e1ab17215ebd5199be36ceb91437e989b2eb9794666eb78f23a1d94c36d07c7b",
+          "truncated": true,
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:ae5f4d5d49527ccd83c9a94d50674eac#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:dbc5e2a54d1bccb8e9400627c9ae459f"
+      ],
+      "error": null,
+      "event_id": "res_2e85243466ee63ce",
+      "evidence": [
+        {
+          "chars": 10485,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/ftooling/fcode/readme",
+          "http_status": 200,
+          "text_sha256": "eaf9d88f78483f202d8f2189d9006ef33b5068cf0c9096c02856db17612763c6",
+          "truncated": false,
+          "url": "https://github.com/ftooling/fcode"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 2,
+      "verdicts": [
+        {
+          "claim_ref": "f:dbc5e2a54d1bccb8e9400627c9ae459f#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:dbc5e2a54d1bccb8e9400627c9ae459f#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:dbc5e2a54d1bccb8e9400627c9ae459f#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:dbc5e2a54d1bccb8e9400627c9ae459f#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_c37f7dd284a5e5e6",
+      "entry_keys": [
+        "f:1f346d546b58aaa07a56e5dd9a219158"
+      ],
+      "error": null,
+      "event_id": "res_32c9712efb59052f",
+      "evidence": [
+        {
+          "chars": 5455,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://datasette.io/videos/day-21-datasette-files",
+          "http_status": 200,
+          "text_sha256": "fadfd2c62c05b3e8ea5c6f5921afd1a72eb0027dd554b6c3fbbf41666d9a5f13",
+          "truncated": false,
+          "url": "https://datasette.io/videos/day-21-datasette-files"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:1f346d546b58aaa07a56e5dd9a219158#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:1f346d546b58aaa07a56e5dd9a219158#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:1f346d546b58aaa07a56e5dd9a219158#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:1f346d546b58aaa07a56e5dd9a219158#3",
+          "status": "unsupported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_9b103825a6e612cf",
+      "entry_keys": [
+        "f:0a63d732a07f61d754c2c6f33a0d04ae"
+      ],
+      "error": null,
+      "event_id": "res_5fc77ac72d98a570",
+      "evidence": [
+        {
+          "chars": 2371,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
+          "http_status": 200,
+          "text_sha256": "fface702f0a81ee90d2a456903869d2efd97655a0d700e9c1d64b3e858edf7f0",
+          "truncated": false,
+          "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:0a63d732a07f61d754c2c6f33a0d04ae#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:785655a73b545e71f2871ed229af91d7"
+      ],
+      "error": null,
+      "event_id": "res_8e9e98e0a861f0b6",
+      "evidence": [
+        {
+          "chars": 7173,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9",
+          "http_status": 200,
+          "text_sha256": "7963290410c2c1bc5b14dcb4a56cc09fdaa1e57290ecaa7e03363aa856a51058",
+          "truncated": false,
+          "url": "https://github.com/novuhq/novu/security/advisories/GHSA-f37j-mqhm-fvh9"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:785655a73b545e71f2871ed229af91d7#0",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:785655a73b545e71f2871ed229af91d7#1",
+          "status": "partial"
+        },
+        {
+          "claim_ref": "f:785655a73b545e71f2871ed229af91d7#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:785655a73b545e71f2871ed229af91d7#3",
+          "status": "supported"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_06befe7714ed29e4",
+      "entry_keys": [
+        "f:c9332ccd2425bba93283feac6596fda3"
+      ],
+      "error": null,
+      "event_id": "res_f4a36fe1e3aa9d8a",
+      "evidence": [
+        {
+          "chars": 6043,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/tags/1.6.3",
+          "http_status": 200,
+          "text_sha256": "2635c43644d63b8cc18f4a084f4d97c3dbb710a5ba1d22ed1a6ca6104d21453f",
+          "truncated": false,
+          "url": "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:c9332ccd2425bba93283feac6596fda3#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:c9332ccd2425bba93283feac6596fda3#1",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:c9332ccd2425bba93283feac6596fda3#2",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:c9332ccd2425bba93283feac6596fda3#3",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_64755d8e0182efd6",
+      "entry_keys": [
+        "f:28f77a4c0efb74ffa28dc1f8ea36cef0",
+        "f:e7e51dbb14f7c93dbc0682048562a7e3"
+      ],
+      "error": null,
+      "event_id": "res_232a93f057e4d46e",
+      "evidence": [
+        {
+          "chars": 10170,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+          "http_status": 200,
+          "text_sha256": "a066d6730a231a45ab17b3999288748030e365c4a686c14805c2ee39f3af73e0",
+          "truncated": false,
+          "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html"
+        },
+        {
+          "chars": 15277,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+          "http_status": 200,
+          "text_sha256": "bacdc14b5ad090d5e09720cb945f9c5eb68cbc4810682c49093200733bd7a65e",
+          "truncated": false,
+          "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:28f77a4c0efb74ffa28dc1f8ea36cef0#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:e7e51dbb14f7c93dbc0682048562a7e3#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_84f52e2ffe08d2a5",
+      "entry_keys": [
+        "f:3e26793c33b075fda6d4e9df6a73b29f"
+      ],
+      "error": null,
+      "event_id": "res_178bf7ec122e25f5",
+      "evidence": [
+        {
+          "chars": 14965,
+          "content_type": "text/html",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+          "http_status": 200,
+          "text_sha256": "867419580c859d1ffa256bace18718bae20ac9795788fd95b4c321f6d015b32f",
+          "truncated": false,
+          "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:3e26793c33b075fda6d4e9df6a73b29f#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_ded7cec2b7796d6e",
+      "entry_keys": [
+        "github:newshellowl9899/copilot-instructions"
+      ],
+      "error": null,
+      "event_id": "res_5374af65c5ac1fec",
+      "evidence": [
+        {
+          "chars": 3973,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/newshellowl9899/copilot-instructions/readme",
+          "http_status": 200,
+          "text_sha256": "a1f1d494260b43497ae59bd12cab045ef10bab2938906fed0eff5f4fe901c68a",
+          "truncated": false,
+          "url": "https://github.com/newshellowl9899/copilot-instructions"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:newshellowl9899/copilot-instructions#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_3c53f46a0fd618d8",
+      "entry_keys": [
+        "github:l3iborisov07/goose-ai"
+      ],
+      "error": null,
+      "event_id": "res_622ce25bd315454f",
+      "evidence": [
+        {
+          "chars": 3584,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/l3iborisov07/goose-ai/readme",
+          "http_status": 200,
+          "text_sha256": "2c75841ee61dc815f3aa5757deada56688cefb3b9129943c6bc095b1c43f7cfb",
+          "truncated": false,
+          "url": "https://github.com/l3iborisov07/goose-ai"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:l3iborisov07/goose-ai#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_efbdd1e2ccf55cc1",
+      "entry_keys": [
+        "github:avci-farai413/openrouter-sdk"
+      ],
+      "error": null,
+      "event_id": "res_637fc05ee599324d",
+      "evidence": [
+        {
+          "chars": 3738,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/avci-farai413/openrouter-sdk/readme",
+          "http_status": 200,
+          "text_sha256": "1e7d3d967a8ed9210b62e9dfe381a3eaca1b06db22fc59f392c38bcffcdee315",
+          "truncated": false,
+          "url": "https://github.com/avci-farai413/openrouter-sdk"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:avci-farai413/openrouter-sdk#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_c4279738041bb4e7",
+      "entry_keys": [
+        "f:cf0fc30bcc6317fb0faabf5f67894684"
+      ],
+      "error": null,
+      "event_id": "res_642dbd54d07f50dc",
+      "evidence": [
+        {
+          "chars": 749,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/google-gemini/gemini-cli/releases/tags/v0.76.0-nightly.20261218.gd2cc59adf",
+          "http_status": 200,
+          "text_sha256": "bbeb8e78907da967b3c63667ebe734936b779fcceb5674f14e8dd54b724e4ea3",
+          "truncated": false,
+          "url": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:cf0fc30bcc6317fb0faabf5f67894684#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:cf0fc30bcc6317fb0faabf5f67894684#1",
+          "status": "unsupported"
+        },
+        {
+          "claim_ref": "f:cf0fc30bcc6317fb0faabf5f67894684#2",
+          "status": "supported"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_6b9f92c8419e2b6c",
+      "entry_keys": [
+        "github:liromanov2002/agent-e"
+      ],
+      "error": null,
+      "event_id": "res_66c6b1deae695fea",
+      "evidence": [
+        {
+          "chars": 3759,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/liromanov2002/agent-e/readme",
+          "http_status": 200,
+          "text_sha256": "01e985300692d0989ce43b3d01ed519e27724e98b2fb8393f6621a7c22d3e566",
+          "truncated": false,
+          "url": "https://github.com/liromanov2002/agent-e"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:liromanov2002/agent-e#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "github:micha3l8/agent-os"
+      ],
+      "error": null,
+      "event_id": "res_84d57163ec6fdd3e",
+      "evidence": [
+        {
+          "chars": 3506,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/micha3l8/agent-os/readme",
+          "http_status": 200,
+          "text_sha256": "7e5679c22d43a01ac8bd16877b592a8280b27f21843235d41dc69726970516d6",
+          "truncated": false,
+          "url": "https://github.com/micha3l8/agent-os"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:micha3l8/agent-os#0",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_484bfdf5b59e8dd4",
+      "entry_keys": [
+        "github:ilhamyildiz62/make-mcp"
+      ],
+      "error": null,
+      "event_id": "res_8e2f7f456c575c11",
+      "evidence": [
+        {
+          "chars": 3917,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/ilhamyildiz62/make-mcp/readme",
+          "http_status": 200,
+          "text_sha256": "1665018c0a4430f1b9f61b613f21cf61765a89b6c72eda19a008cf1587c140e6",
+          "truncated": false,
+          "url": "https://github.com/ilhamyildiz62/make-mcp"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:ilhamyildiz62/make-mcp#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_da0adb25b19dc6dd",
+      "entry_keys": [
+        "github:forgwe958/claude-code-cli"
+      ],
+      "error": null,
+      "event_id": "res_939f20647950b8d8",
+      "evidence": [
+        {
+          "chars": 3731,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/forgwe958/claude-code-cli/readme",
+          "http_status": 200,
+          "text_sha256": "c18a085ad7f650d85ccb8ca3c570e28e12d93cfb9785af5545e45a8c78997d54",
+          "truncated": false,
+          "url": "https://github.com/forgwe958/claude-code-cli"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:forgwe958/claude-code-cli#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:072f25c516a3fa3a193908ba4921c9ec"
+      ],
+      "error": null,
+      "event_id": "res_a45f1ad8e8fc68a0",
+      "evidence": [],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:072f25c516a3fa3a193908ba4921c9ec#0",
+          "status": "unfetched"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": "card_8f1f513df721b685",
+      "entry_keys": [
+        "github:crngo/mcp-cli"
+      ],
+      "error": null,
+      "event_id": "res_a6659cc84f056dfd",
+      "evidence": [
+        {
+          "chars": 3801,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/crngo/mcp-cli/readme",
+          "http_status": 200,
+          "text_sha256": "2386a67ee2f8e10156d5491a252cc39c2a5eb5c78879b1a29cae104373961ec2",
+          "truncated": false,
+          "url": "https://github.com/crngo/mcp-cli"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:crngo/mcp-cli#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_f04d51b474eaf381",
+      "entry_keys": [
+        "github:frtiwari/replicate-cli"
+      ],
+      "error": null,
+      "event_id": "res_ae8091b67019aa81",
+      "evidence": [
+        {
+          "chars": 3664,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/frtiwari/replicate-cli/readme",
+          "http_status": 200,
+          "text_sha256": "6ea4bc4556ef5d81f8633fb2c88be5e3fe37f9340b1c861eede4d9746810c3d0",
+          "truncated": false,
+          "url": "https://github.com/frtiwari/replicate-cli"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:frtiwari/replicate-cli#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_16a7eb48eb73a7d6",
+      "entry_keys": [
+        "f:67e0b3e87f8c1d3d20bb6fcd67ca86dd"
+      ],
+      "error": null,
+      "event_id": "res_af7f237b121d28ff",
+      "evidence": [
+        {
+          "chars": 11112,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repositories/1507858237/readme",
+          "http_status": 200,
+          "text_sha256": "e2833cbe97e23b79ac213ee3f3fbf6b88b576fc7b8ec11c0bf9482f0c088118a",
+          "truncated": false,
+          "url": "https://github.com/erfanzar/inferrex"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "f:67e0b3e87f8c1d3d20bb6fcd67ca86dd#0",
+          "status": "supported"
+        },
+        {
+          "claim_ref": "f:67e0b3e87f8c1d3d20bb6fcd67ca86dd#1",
+          "status": "nei"
+        }
+      ],
+      "verification": "partial"
+    },
+    {
+      "card_id": "card_f1cc9b14a8d78721",
+      "entry_keys": [
+        "github:vunokfertoas/codex-jailbreak"
+      ],
+      "error": null,
+      "event_id": "res_b0cda93194f88b78",
+      "evidence": [
+        {
+          "chars": 2565,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/vunokfertoas/codex-jailbreak/readme",
+          "http_status": 200,
+          "text_sha256": "44b4ee97fdca13d73391af345ddcaa38d8fc5e51fab2b58301c00d67d70752e2",
+          "truncated": false,
+          "url": "https://github.com/vunokfertoas/codex-jailbreak"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:vunokfertoas/codex-jailbreak#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_134048121fcb9ad9",
+      "entry_keys": [
+        "github:brooks-fedor61/letta-memgpt"
+      ],
+      "error": null,
+      "event_id": "res_b12855b39249151f",
+      "evidence": [
+        {
+          "chars": 3889,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/brooks-fedor61/letta-memgpt/readme",
+          "http_status": 200,
+          "text_sha256": "505f3b4816b18179205146bfb81472ad5a545a11bfab1a5711e54842f79d9332",
+          "truncated": false,
+          "url": "https://github.com/brooks-fedor61/letta-memgpt"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:brooks-fedor61/letta-memgpt#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_9ee76c93dd99816f",
+      "entry_keys": [
+        "github:nugroho-jose/mcp-hub"
+      ],
+      "error": null,
+      "event_id": "res_befe33d7abbc452b",
+      "evidence": [
+        {
+          "chars": 3899,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/nugroho-jose/mcp-hub/readme",
+          "http_status": 200,
+          "text_sha256": "e95173206fd8a50ccb5ce1da3a7e9eb687a96b7af178ae875b9657ea87fd5f2f",
+          "truncated": false,
+          "url": "https://github.com/nugroho-jose/mcp-hub"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:nugroho-jose/mcp-hub#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_8601419f227d79c5",
+      "entry_keys": [
+        "github:barbar4-wang1992/swe-agent"
+      ],
+      "error": null,
+      "event_id": "res_c4f3db0b98059eb7",
+      "evidence": [
+        {
+          "chars": 3608,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/barbar4-wang1992/swe-agent/readme",
+          "http_status": 200,
+          "text_sha256": "5a16a775cbe3d0413f9f45e401bfb0931a8eeb2a38ca3995979d8f68f41160e1",
+          "truncated": false,
+          "url": "https://github.com/barbar4-wang1992/swe-agent"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:barbar4-wang1992/swe-agent#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": "card_7de7de2984a46017",
+      "entry_keys": [
+        "github:gitsolutions39/grok-cli"
+      ],
+      "error": null,
+      "event_id": "res_da6bd59168e06018",
+      "evidence": [
+        {
+          "chars": 3584,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/gitsolutions39/grok-cli/readme",
+          "http_status": 200,
+          "text_sha256": "903289ac2d69ddc9aa2ef49bfc758607c8fc20170278a18e109e26570e93c553",
+          "truncated": false,
+          "url": "https://github.com/gitsolutions39/grok-cli"
+        }
+      ],
+      "rejection": null,
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:gitsolutions39/grok-cli#0",
+          "status": "supported"
+        }
+      ],
+      "verification": "verified"
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "f:ee45738020ab967599747b7da4c156f0"
+      ],
+      "error": null,
+      "event_id": "res_f75c059ea808f841",
+      "evidence": [
+        {
+          "chars": 15223,
+          "content_type": "application/json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.179.0",
+          "http_status": 200,
+          "text_sha256": "01425db9b16961c4457843a193723e918e63aa5e56b07654fc44adabb3c47d6d",
+          "truncated": false,
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 3,
+      "verdicts": [
+        {
+          "claim_ref": "f:ee45738020ab967599747b7da4c156f0#0",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    },
+    {
+      "card_id": null,
+      "entry_keys": [
+        "github:forgta/guidance-ai"
+      ],
+      "error": null,
+      "event_id": "res_f8a64ad57324e1ed",
+      "evidence": [
+        {
+          "chars": 3864,
+          "content_type": "application/vnd.github.raw+json",
+          "fetched_at": "2026-12-24T22:01:06.323754Z",
+          "final_url": "https://api.github.com/repos/forgta/guidance-ai/readme",
+          "http_status": 200,
+          "text_sha256": "321b1e845af92079fbaddb51cdc322a1245ae527eb9de9f1be1385d1517b95f9",
+          "truncated": false,
+          "url": "https://github.com/forgta/guidance-ai"
+        }
+      ],
+      "rejection": "what_unsupported",
+      "revision": 1,
+      "verdicts": [
+        {
+          "claim_ref": "github:forgta/guidance-ai#0",
+          "status": "partial"
+        }
+      ],
+      "verification": null
+    }
+  ],
+  "run_id": "9f744604ea9b443586b3d291d4d92c3a"
+}

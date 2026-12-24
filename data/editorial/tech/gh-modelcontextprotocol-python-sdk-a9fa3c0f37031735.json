@@ -4,22 +4,41 @@
       "card_id": "card_2a6b347eb1f3fade",
       "date": "2026-12-20",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_d416bb6918bf893b",
+      "date": "2026-12-25",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/modelcontextprotocol/python-sdk",
-  "display_name": "MCP Python SDK 내장 OAuth",
+  "display_name": "MCP Python SDK 2.4.1",
   "first_seen_on": "2026-12-20",
-  "last_seen_on": "2026-12-20",
-  "related": [],
+  "last_seen_on": "2026-12-25",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/modelcontextprotocol/python-sdk",
+        "https://py.sdk.modelcontextprotocol.io/"
+      ],
+      "relation_id": "identity-33f30daac2f6323d",
+      "source_id": "card_d416bb6918bf893b",
+      "status": "verified",
+      "target_id": "card_2a6b347eb1f3fade",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
-    "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0"
+    "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0",
+    "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1"
   ],
   "summary": {
     "claim_ids": [
-      "f:4558a4d654069be483fd9fa4b0e1d383#0"
+      "f:689d0109f8971ef65b35d7ea892fce34#0"
     ],
-    "text": "MCP Python SDK 2.4.0이 mcp.client.oauth 기반의 내장 OAuth 모듈을 제공합니다."
+    "text": "MCP Python SDK 2.4.1은 Streamable HTTP 본문에서 과도하게 중첩된 JSON을 모델 검증 전에 거부한다."
   },
   "technology_id": "gh:modelcontextprotocol/python-sdk"
 }

@@ -9,17 +9,23 @@
       "card_id": "card_645c9fb9a0d047d3",
       "date": "2026-12-11",
       "relation": "update"
+    },
+    {
+      "card_id": "card_c4279738041bb4e7",
+      "date": "2026-12-25",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://geminicli.com/",
-  "display_name": "Gemini CLI MCP 출처 검증 강화",
+  "display_name": "Gemini CLI MCP 탐색 처리 분리",
   "first_seen_on": "2026-12-05",
-  "last_seen_on": "2026-12-11",
+  "last_seen_on": "2026-12-25",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
         "https://geminicli.com/",
+        "https://github.com/google-gemini/gemini-cli",
         "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
         "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0"
       ],
@@ -28,6 +34,18 @@
       "status": "verified",
       "target_id": "card_ee871e06078395a2",
       "type": "update"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://geminicli.com/",
+        "https://github.com/google-gemini/gemini-cli"
+      ],
+      "relation_id": "identity-43f165116e9bf09e",
+      "source_id": "card_c4279738041bb4e7",
+      "status": "verified",
+      "target_id": "card_645c9fb9a0d047d3",
+      "type": "rediscovery"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -36,13 +54,14 @@
     "https://geminicli.com/docs/changelogs/latest/",
     "https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0",
     "https://github.com/google-gemini/gemini-cli/pull/30441",
-    "https://github.com/google-gemini/gemini-cli/pull/30568"
+    "https://github.com/google-gemini/gemini-cli/pull/30568",
+    "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
   ],
   "summary": {
     "claim_ids": [
-      "f:ba7dd654cef857c97fc176e49660243f#0"
+      "f:cf0fc30bcc6317fb0faabf5f67894684#0"
     ],
-    "text": "Gemini CLI 0.73.0은 확장 설치·업데이트 동의 화면이 모든 확장 내용을 검사해 보여 주도록 넓어졌다."
+    "text": "Gemini CLI 나이틀리에서 MCP 탐색 오류는 즉시 실패로 처리하고, 탐색 시간 제한은 별도로 다룬다."
   },
   "technology_id": "gh:google-gemini/gemini-cli"
 }

@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_9b103825a6e612cf",
+      "date": "2026-12-25",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "safehttpx의 DNS 리바인딩 방어와 버퍼링",
+  "first_seen_on": "2026-12-25",
+  "last_seen_on": "2026-12-25",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:0a63d732a07f61d754c2c6f33a0d04ae#0"
+    ],
+    "text": "safehttpx의 GET 헬퍼는 공인 IP를 검증·고정해 DNS 리바인딩을 완화하지만 응답 전체를 버퍼링한다."
+  },
+  "technology_id": "unresolved:card_9b103825a6e612cf"
+}
