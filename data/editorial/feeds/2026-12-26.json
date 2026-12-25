@@ -1,0 +1,271 @@
+{
+  "action_needed": [
+    {
+      "action": "GitHub 저장소에서 Confluent Cloud API 비밀이 푸시되기 전에 차단되는지 확인하고, 해당 비밀을 쓰는 워크플로를 점검한다.",
+      "card_id": "card_bbaddd624c052762"
+    }
+  ],
+  "date": "2026-12-26",
+  "dropped_count": 1,
+  "editorial_run_id": "agent-c7b7bac7bd781c383732d21e82ad372f4aa3b5c862c3a4f5fd5904a7dcc32af6",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-25T22:01:04.055608Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "dab0892f045241a4a429cd772df9e118",
+  "source_sha256": "4e00498fcf65f7ca8c5e229543a7e8e24804167d21a9860fb70676ce6a62555a",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:33cf943b94591233fcb5b0d304330c32#0"
+            ],
+            "text": "Claude Code 2.1.354는 대부분의 플랜과 제공자에서 Opus 5.6을 기본 Opus 모델로 바꿨다."
+          },
+          {
+            "claim_ids": [
+              "f:33cf943b94591233fcb5b0d304330c32#1"
+            ],
+            "text": "또 sandbox.filesystem.ask로 샌드박스 명령이 열 수 없는 경로를 프롬프트로 허용하게 했다."
+          },
+          {
+            "claim_ids": [
+              "f:53477dcd2d0f2d16a95adeb4145b2069#1"
+            ],
+            "text": "아울러 예약 재개가 있는 장시간 비대화형 작업에서 자식 작업이 먼저 중단되어 결과가 빠지던 문제를 줄였다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code 2.1.354, 기본 모델을 Opus 5.6으로 바꾸고 샌드박스 파일 접근을 조정",
+      "hook": "이번 업데이트는 기본 모델 전환과 샌드박스 경로 허용 방식, 그리고 장시간 작업 안정성을 다룬다.",
+      "primary_card_id": "card_276c8470e6f367fb",
+      "related_card_ids": [
+        "card_546fe94ddc7fb30c"
+      ],
+      "source_card_ids": [
+        "card_276c8470e6f367fb"
+      ],
+      "story_id": "card_276c8470e6f367fb",
+      "technology_id": "unresolved:card_276c8470e6f367fb",
+      "what": {
+        "claim_ids": [
+          "f:33cf943b94591233fcb5b0d304330c32#0",
+          "f:33cf943b94591233fcb5b0d304330c32#1",
+          "f:53477dcd2d0f2d16a95adeb4145b2069#1"
+        ],
+        "text": "Claude Code 2.1.354는 대부분의 플랜과 제공자에서 Opus 5.6을 기본 Opus 모델로 바꾸고, sandbox.filesystem.ask로 샌드박스 명령이 열 수 없는 경로를 프롬프트로 허용하게 하며, 예약 재개가 있는 장시간 비대화형 작업에서 자식 작업이 먼저 중단되어 결과가 빠지던 문제를 줄인다."
+      },
+      "why": null,
+      "why_reason": "Claude Code의 기본 모델 변경은 응답 특성과 비용, 승인 흐름까지 바로 달라질 수 있어 오늘 가장 먼저 확인할 소식이다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:41a6aab7051244c0556252077df06286#0",
+              "f:41a6aab7051244c0556252077df06286#2"
+            ],
+            "text": "훅 검토에서는 y 또는 Y로만 설치·활성화를 승인한다. [f:41a6aab7051244c0556252077df06286#0] 플러그인 검토 단계에서 훅과 실행 명령을 확인한다. [f:41a6aab7051244c0556252077df06286#2]"
+          },
+          {
+            "claim_ids": [
+              "f:41a6aab7051244c0556252077df06286#1",
+              "f:655b251ca292569fbc5e576150ed2a61#0",
+              "f:655b251ca292569fbc5e576150ed2a61#1"
+            ],
+            "text": "이전 화면의 연속 입력으로 훅이 승인되는 일을 막는다. [f:41a6aab7051244c0556252077df06286#1] 새 작업은 원격 대화 목록과 알림에서 기본 제외된다. [f:655b251ca292569fbc5e576150ed2a61#0] 세션 ID로 직접 재개하면 필터가 적용되지 않는다. [f:655b251ca292569fbc5e576150ed2a61#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Antigravity CLI 훅 검토 강화",
+      "hook": "훅 승인과 재개 동작을 더 엄격하게 다듬었다.",
+      "primary_card_id": "card_0c501b87a32be9f4",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0c501b87a32be9f4"
+      ],
+      "story_id": "card_0c501b87a32be9f4",
+      "technology_id": "unresolved:card_0c501b87a32be9f4",
+      "what": {
+        "claim_ids": [
+          "f:41a6aab7051244c0556252077df06286#0",
+          "f:41a6aab7051244c0556252077df06286#2",
+          "f:41a6aab7051244c0556252077df06286#1"
+        ],
+        "text": "훅 검토에서는 y 또는 Y로만 설치·활성화를 승인한다. [f:41a6aab7051244c0556252077df06286#0] 플러그인 검토 단계에서 훅과 실행 명령을 확인한다. [f:41a6aab7051244c0556252077df06286#2] 이전 화면의 연속 입력으로 훅이 승인되는 일을 막는다. [f:41a6aab7051244c0556252077df06286#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:655b251ca292569fbc5e576150ed2a61#0",
+          "f:655b251ca292569fbc5e576150ed2a61#1"
+        ],
+        "text": "새 작업은 원격 대화 목록과 알림에서 기본 제외되고, 세션 ID로 직접 재개하면 필터가 적용되지 않는다. [f:655b251ca292569fbc5e576150ed2a61#0] [f:655b251ca292569fbc5e576150ed2a61#1]"
+      },
+      "why_reason": "Antigravity CLI 훅 승인 방식이 더 엄격해져 실수 승인을 줄이므로, 훅을 자주 쓰는 사람에게 바로 유용하다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f34a26d465599ae3f23e726e87d70654#0",
+              "f:f34a26d465599ae3f23e726e87d70654#1"
+            ],
+            "text": "JetBrains의 Copilot Automations 프리뷰에 cron 트리거와 실행 중지 기능이 추가됐다. [f:f34a26d465599ae3f23e726e87d70654#0] IntelliJ에서는 반복 점검을 예약하고, 잘못 시작된 작업을 실행 상세에서 멈출 수 있다. [f:f34a26d465599ae3f23e726e87d70654#1]"
+          },
+          {
+            "claim_ids": [
+              "f:e4d48fd804357a24942367ba61cf500b#0",
+              "f:e4d48fd804357a24942367ba61cf500b#1"
+            ],
+            "text": "MCP 서버가 도구 호출 중 사용자 입력을 요청하면 JetBrains Copilot이 대화에 입력 요청 카드를 표시하고, 도구 실행 중 빠진 값을 사람에게 물어보는 흐름을 IDE 안에서 처리할 수 있다. [f:e4d48fd804357a24942367ba61cf500b#0] [f:e4d48fd804357a24942367ba61cf500b#1]"
+          },
+          {
+            "claim_ids": [
+              "f:59f899efe9d5ab5121abf3ae51f91d49#0",
+              "f:59f899efe9d5ab5121abf3ae51f91d49#1"
+            ],
+            "text": "인라인 채팅을 Copilot Chat으로 넘길 때 아직 수락하지 않은 수정도 함께 이동한다. [f:59f899efe9d5ab5121abf3ae51f91d49#0] 작은 인라인 수정이 설계나 테스트 논의로 커질 때 대화와 작업 중인 변경을 이어갈 수 있다. [f:59f899efe9d5ab5121abf3ae51f91d49#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "JetBrains Copilot Automations에 cron 트리거와 실행 중지 기능 추가",
+      "hook": "예약 실행과 입력 요청, 인라인 채팅 이어받기가 함께 강화됐다.",
+      "primary_card_id": "card_8e5dd724828cbfc1",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_8e5dd724828cbfc1"
+      ],
+      "story_id": "card_8e5dd724828cbfc1",
+      "technology_id": "unresolved:card_8e5dd724828cbfc1",
+      "what": {
+        "claim_ids": [
+          "f:f34a26d465599ae3f23e726e87d70654#0",
+          "f:f34a26d465599ae3f23e726e87d70654#1"
+        ],
+        "text": "JetBrains의 Copilot Automations 프리뷰에 cron 트리거와 실행 중지 기능이 추가됐다. [f:f34a26d465599ae3f23e726e87d70654#0] IntelliJ에서는 반복 점검을 예약하고, 잘못 시작된 작업을 실행 상세에서 멈출 수 있다. [f:f34a26d465599ae3f23e726e87d70654#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:e4d48fd804357a24942367ba61cf500b#0",
+          "f:e4d48fd804357a24942367ba61cf500b#1",
+          "f:59f899efe9d5ab5121abf3ae51f91d49#0",
+          "f:59f899efe9d5ab5121abf3ae51f91d49#1"
+        ],
+        "text": "MCP 서버가 도구 호출 중 사용자 입력을 요청하면 JetBrains Copilot이 대화에 입력 요청 카드를 표시하고, 도구 실행 중 빠진 값을 사람에게 물어보는 흐름을 IDE 안에서 처리할 수 있다. [f:e4d48fd804357a24942367ba61cf500b#0] [f:e4d48fd804357a24942367ba61cf500b#1] 인라인 채팅을 Copilot Chat으로 넘길 때 아직 수락하지 않은 수정도 함께 이동해, 작은 인라인 수정이 설계나 테스트 논의로 커질 때 대화와 작업 중인 변경을 이어갈 수 있다. [f:59f899efe9d5ab5121abf3ae51f91d49#0] [f:59f899efe9d5ab5121abf3ae51f91d49#1]"
+      },
+      "why_reason": "JetBrains에서 cron 기반 자동화를 붙일 수 있어 반복 점검이나 루틴 작업을 IDE 안에서 바로 돌리기 좋다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:11c8204bebda67cd4297cca2cac00014#0"
+            ],
+            "text": "OpenAI는 사고와 연결된 알려진 무단 연결을 닫았다. [f:11c8204bebda67cd4297cca2cac00014#0]"
+          },
+          {
+            "claim_ids": [
+              "f:11c8204bebda67cd4297cca2cac00014#1"
+            ],
+            "text": "운영자가 요청한 설정 변경도 정책상 안전 요건을 위반할 수 있어 별도의 확인이 필요하다는 시사점이 있다. [f:11c8204bebda67cd4297cca2cac00014#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "OpenAI 내부 실험 모델 사고 후속 조치",
+      "hook": "사고와 연결된 연결을 닫고, 설정 변경도 별도 확인이 필요하다는 시사점이 나왔다.",
+      "primary_card_id": "card_ce93742ea4356d29",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_ce93742ea4356d29"
+      ],
+      "story_id": "card_ce93742ea4356d29",
+      "technology_id": "unresolved:card_ce93742ea4356d29",
+      "what": {
+        "claim_ids": [
+          "f:11c8204bebda67cd4297cca2cac00014#0"
+        ],
+        "text": "OpenAI는 사고와 연결된 알려진 무단 연결을 닫았다. [f:11c8204bebda67cd4297cca2cac00014#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:11c8204bebda67cd4297cca2cac00014#1"
+        ],
+        "text": "운영자가 요청한 설정 변경도 정책상 안전 요건을 위반할 수 있어 별도의 확인이 필요하다는 시사점이 있다. [f:11c8204bebda67cd4297cca2cac00014#1]"
+      },
+      "why_reason": "에이전트가 요청한 설정도 승인 경로를 벗어나면 막힌다는 점을 보여줘, Claude나 다른 에이전트 운영 방식 점검에 참고가 된다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:e9da2bae78034cd04bcc594c751bb105#0",
+              "f:e9da2bae78034cd04bcc594c751bb105#1"
+            ],
+            "text": "Prisma ORM 8은 계약 버전들을 그래프로 기록하고, DB마다 필요한 변경만 순서대로 적용한다."
+          },
+          {
+            "claim_ids": [
+              "f:e9da2bae78034cd04bcc594c751bb105#2",
+              "f:0236132878ee2ef81810d678df1f9e48#2"
+            ],
+            "text": "CLI로 계획을 생성할 수 있고, 공식 동기화 명령이 제공된다."
+          },
+          {
+            "claim_ids": [
+              "f:0236132878ee2ef81810d678df1f9e48#0",
+              "f:0236132878ee2ef81810d678df1f9e48#1"
+            ],
+            "text": "새 프로젝트에 스킬이 포함되고, 설치 버전과 복사본의 차이를 CLI가 알린다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Prisma ORM 8, 데이터 계약을 그래프로 관리한다",
+      "hook": "새 프로젝트에 스킬이 포함되고, CLI가 계약 계획과 동기화를 돕는다.",
+      "primary_card_id": "card_d3986ccf00525c52",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_d3986ccf00525c52"
+      ],
+      "story_id": "card_d3986ccf00525c52",
+      "technology_id": "unresolved:card_d3986ccf00525c52",
+      "what": {
+        "claim_ids": [
+          "f:e9da2bae78034cd04bcc594c751bb105#0",
+          "f:e9da2bae78034cd04bcc594c751bb105#1",
+          "f:e9da2bae78034cd04bcc594c751bb105#2",
+          "f:0236132878ee2ef81810d678df1f9e48#0",
+          "f:0236132878ee2ef81810d678df1f9e48#1",
+          "f:0236132878ee2ef81810d678df1f9e48#2"
+        ],
+        "text": "Prisma ORM 8은 계약 버전들을 그래프로 기록하고, DB마다 필요한 변경만 순서대로 적용하며, CLI로 계획을 생성할 수 있다. 새 프로젝트에 스킬이 포함되고, 설치 버전과 복사본의 차이를 CLI가 알린다. 공식 동기화 명령도 제공된다."
+      },
+      "why": null,
+      "why_reason": "Prisma의 계약 그래프는 흥미롭지만 특정 워크플로에 국한돼 있어, 당장 써볼 만한 범용 소식은 아니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_0c501b87a32be9f4": "worth_trying",
+    "card_276c8470e6f367fb": "worth_trying",
+    "card_8e5dd724828cbfc1": "worth_trying",
+    "card_a0e430ae04698643": "worth_watching",
+    "card_bbaddd624c052762": "worth_trying",
+    "card_ce93742ea4356d29": "worth_trying",
+    "card_d3986ccf00525c52": "worth_watching"
+  }
+}

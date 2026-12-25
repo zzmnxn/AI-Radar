@@ -1,0 +1,343 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-26",
+  "refs": {
+    "res_233461724870f32a": {
+      "event_id": "res_233461724870f32a",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code, SSHFS 저장 실패 시 이전 파일 보존",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354"
+    },
+    "res_28afe4d325e82490": {
+      "event_id": "res_28afe4d325e82490",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code v2.1.352: MCP 도구 파라미터 단위 deny/ask 규칙, /code-review --stack",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    "res_4d5ec1f4a05dcee7": {
+      "event_id": "res_4d5ec1f4a05dcee7",
+      "org": "prisma.io",
+      "published_at": null,
+      "title": "Prisma ORM 8, PostgreSQL 마이그레이션을 스키마 버전 그래프로 관리",
+      "url": "https://www.prisma.io/blog/prisma-orm-8"
+    },
+    "res_50283eac3131da38": {
+      "event_id": "res_50283eac3131da38",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code v2.1.353: MCP 서버가 제공하는 Skills 정식 출시(GA)",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    },
+    "res_544ba25685182128": {
+      "event_id": "res_544ba25685182128",
+      "org": "news.ycombinator.com",
+      "published_at": null,
+      "title": "Tend의 에이전트별 결과 보드와 답변 대기 작업 전환",
+      "url": "https://news.ycombinator.com/item?id=50980452"
+    },
+    "res_5ffe771d5abc84a4": {
+      "event_id": "res_5ffe771d5abc84a4",
+      "org": "news.ycombinator.com",
+      "published_at": "2026-12-19T06:51:00+09:00",
+      "title": "Assert: 코드보다 제품을 먼저 리뷰하는 에이전트 위임·PR 리뷰 환경 (Show HN)",
+      "url": "https://news.ycombinator.com/item?id=50957838"
+    },
+    "res_821510036bedb0bb": {
+      "event_id": "res_821510036bedb0bb",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex CLI 0.178.0: /goal과 Persistent mode, 기본 모델 GPT-6.3 Astra, /status 월 지출 표시",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    },
+    "res_9116a39f2e56a9fe": {
+      "event_id": "res_9116a39f2e56a9fe",
+      "org": "openai",
+      "published_at": null,
+      "title": "Codex, 로그·트레이스·메트릭에 공통 OTLP 속성 설정",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+    },
+    "res_9f72dcb3b781d55f": {
+      "event_id": "res_9f72dcb3b781d55f",
+      "org": "anomalyco",
+      "published_at": null,
+      "title": "OpenCode Rust 프리뷰, 팝업 없이 스킬을 직접 첨부",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.9"
+    },
+    "res_b4490592a8d7e7fe": {
+      "event_id": "res_b4490592a8d7e7fe",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca: 에이전트별 git worktree로 코딩 에이전트 여러 개를 돌리는 오픈소스 ADE",
+      "url": "https://github.com/stablyai/orca"
+    },
+    "res_b52136feb35f34e1": {
+      "event_id": "res_b52136feb35f34e1",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.349: MCP 서버 이벤트 구독(옵트인 베타)",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349"
+    },
+    "res_ba98a3ba42b28008": {
+      "event_id": "res_ba98a3ba42b28008",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Registry, 사라진 npm 고정 버전을 자동 보류 규칙에 포함",
+      "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.42"
+    },
+    "res_befe33d7abbc452b": {
+      "event_id": "res_befe33d7abbc452b",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.348: 자동 메모리 MEMORY.md가 더 이상 엄격한 지시로 취급되지 않음",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+    },
+    "res_c198953fa29ace8c": {
+      "event_id": "res_c198953fa29ace8c",
+      "org": "blog.github.com",
+      "published_at": null,
+      "title": "GitHub, Confluent Cloud API 비밀 기본 푸시 보호에 추가",
+      "url": "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+    },
+    "res_c6747704064d4417": {
+      "event_id": "res_c6747704064d4417",
+      "org": "advisories",
+      "published_at": null,
+      "title": "chrome-devtools-mcp 오타 위장 npm 악성 패키지 다수(GHSA 등재)",
+      "url": "https://github.com/advisories/GHSA-5g4h-6x93-jj5x"
+    },
+    "res_e086522a2752964c": {
+      "event_id": "res_e086522a2752964c",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca에서 Claude 작업 단계와 에이전트별 진행 내용 확인",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.323"
+    },
+    "res_ec78f296861aa8fd": {
+      "event_id": "res_ec78f296861aa8fd",
+      "org": "e2b.dev",
+      "published_at": "2026-12-17T00:00:00+09:00",
+      "title": "AI 에이전트 샌드박스 선택 기준: Firecracker microVM vs gVisor 비교 (E2B, HN 217점)",
+      "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_544ba25685182128",
+        "res_5ffe771d5abc84a4",
+        "res_821510036bedb0bb"
+      ],
+      "events": 3,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "news.ycombinator.com",
+        "openai"
+      ],
+      "tag": "background agents"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_b52136feb35f34e1"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "event subscriptions"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_28afe4d325e82490"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "mcp parameter rules"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_ba98a3ba42b28008"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "mcp registry"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_befe33d7abbc452b"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "memory files"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_c6747704064d4417"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "advisories"
+      ],
+      "tag": "npm typo squatting"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_9116a39f2e56a9fe"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "otlp attributes"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_821510036bedb0bb"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "persistent mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_5ffe771d5abc84a4"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "news.ycombinator.com"
+      ],
+      "tag": "prompt review"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_c198953fa29ace8c"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.github.com"
+      ],
+      "tag": "push protection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_ec78f296861aa8fd"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "e2b.dev"
+      ],
+      "tag": "sandbox selection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_4d5ec1f4a05dcee7"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "prisma.io"
+      ],
+      "tag": "schema version graph"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_50283eac3131da38",
+        "res_9f72dcb3b781d55f"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco",
+        "anthropics"
+      ],
+      "tag": "skills support"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_233461724870f32a"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "sshfs file preservation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-26",
+      "event_ids": [
+        "res_b4490592a8d7e7fe",
+        "res_e086522a2752964c"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "stablyai"
+      ],
+      "tag": "worktree orchestration"
+    }
+  ]
+}
