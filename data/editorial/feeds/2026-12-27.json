@@ -1,0 +1,266 @@
+{
+  "action_needed": [
+    {
+      "action": "Pydantic Logfire를 6.0.1 이상으로 올려 MCP 계측 경로 취약점을 적용하세요.",
+      "card_id": "card_c04d618245d9a259"
+    }
+  ],
+  "date": "2026-12-27",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-f69b3d654665bc91175c2fbe1798c378d7afe9b46a4994ccba6e9b03c08cc460",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-26T22:01:06.364155Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "cc7780ac3f9541548539f83cf3f3ad08",
+  "source_sha256": "9e6322641d3bfee2d4b470b46c93573f1e48e9a6a1d2e56850df153d83e20f38",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:3936b5242869d21e373b5c511d57f821#0"
+            ],
+            "text": "Pydantic Logfire는 MCP 계측 경로의 메시지 템플릿 취약점을 6.0.1에서 수정했다. [f:3936b5242869d21e373b5c511d57f821#0]"
+          },
+          {
+            "claim_ids": [
+              "f:3936b5242869d21e373b5c511d57f821#1"
+            ],
+            "text": "영향 조건에서는 로그 정보 노출이나 서비스 거부가 발생할 수 있고, 특정 조건에서는 임의 코드 실행도 가능하다. [f:3936b5242869d21e373b5c511d57f821#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Logfire MCP 취약점, 6.0.1에서 수정",
+      "hook": "Pydantic Logfire의 MCP 계측 경로 메시지 템플릿 취약점이 수정됐다.",
+      "primary_card_id": "card_c04d618245d9a259",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_c04d618245d9a259"
+      ],
+      "story_id": "card_c04d618245d9a259",
+      "technology_id": "unresolved:card_c04d618245d9a259",
+      "what": {
+        "claim_ids": [
+          "f:3936b5242869d21e373b5c511d57f821#0"
+        ],
+        "text": "Pydantic Logfire는 MCP 계측 경로의 메시지 템플릿 취약점을 6.0.1에서 수정했다. [f:3936b5242869d21e373b5c511d57f821#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:3936b5242869d21e373b5c511d57f821#1"
+        ],
+        "text": "영향 조건에서는 로그 정보 노출이나 서비스 거부가 발생할 수 있고, 특정 조건에서는 임의 코드 실행도 가능하다. [f:3936b5242869d21e373b5c511d57f821#1]"
+      },
+      "why_reason": "Logfire MCP 계측 경로의 취약점 수정이라 MCP 도구를 쓰는 개발자는 오늘 바로 업데이트 여부를 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:2acf81f6a7828b6ee53870f185e1635d#0"
+            ],
+            "text": "MCP Inspector의 OAuth 목적지 검사에서 차단 대상 IPv4를 포함한 일부 IPv6 표현도 차단한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "MCP Inspector OAuth 검사, 일부 IPv6 표현까지 차단 확대",
+      "hook": "MCP Inspector의 OAuth 목적지 검사에서 차단 대상 IPv4뿐 아니라 일부 IPv6 표현도 막도록 보강됐다.",
+      "primary_card_id": "card_2ab19240513bd6ba",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_2ab19240513bd6ba"
+      ],
+      "story_id": "card_2ab19240513bd6ba",
+      "technology_id": "unresolved:card_2ab19240513bd6ba",
+      "what": {
+        "claim_ids": [
+          "f:2acf81f6a7828b6ee53870f185e1635d#0"
+        ],
+        "text": "MCP Inspector의 OAuth 목적지 검사에서 차단 대상 IPv4를 포함한 일부 IPv6 표현도 차단한다."
+      },
+      "why": null,
+      "why_reason": "MCP Inspector의 OAuth 차단 강화는 우회 가능한 주소 표현을 막는 보안 변경이라 MCP 점검 도구 사용자에게 직접 관련됩니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f7dac7c76ddf800be03c352663bef323#0"
+            ],
+            "text": "Copilot의 내장 GitHub MCP 인증을 별도로 지정할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:f7dac7c76ddf800be03c352663bef323#2"
+            ],
+            "text": "지정 환경변수를 설정한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Copilot CLI의 GitHub MCP 분리 인증",
+      "hook": "Copilot의 GitHub MCP 인증을 별도로 지정하는 방식이 소개됐다.",
+      "primary_card_id": "card_98c7d23fe686101d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_98c7d23fe686101d"
+      ],
+      "story_id": "card_98c7d23fe686101d",
+      "technology_id": "unresolved:card_98c7d23fe686101d",
+      "what": {
+        "claim_ids": [
+          "f:f7dac7c76ddf800be03c352663bef323#0"
+        ],
+        "text": "Copilot의 내장 GitHub MCP 인증을 별도로 지정할 수 있다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:f7dac7c76ddf800be03c352663bef323#1"
+        ],
+        "text": "도구 인증을 따로 검토할 수 있다는 판단이다."
+      },
+      "why_reason": "Copilot CLI에서 GitHub MCP 인증을 요청과 분리해 관리할 수 있어 저장소 권한을 더 안전하게 나눠 쓰기 좋습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:62ec263794fe60fc049f21203f0b7b37#0",
+              "f:62ec263794fe60fc049f21203f0b7b37#1",
+              "f:62ec263794fe60fc049f21203f0b7b37#2"
+            ],
+            "text": "로컬 CLI 릴리스가 verbosity 플래그를 지원한다. 지원하는 모델에서 응답의 자세함을 지정하는 기능이며, low, medium, high 중 하나를 인자로 준다."
+          },
+          {
+            "claim_ids": [
+              "f:1325d402231519b0008addb10efb31a3#0",
+              "f:1325d402231519b0008addb10efb31a3#1",
+              "f:1325d402231519b0008addb10efb31a3#2",
+              "f:1325d402231519b0008addb10efb31a3#3"
+            ],
+            "text": "로컬 CLI에서 서비스 티어를 정할 수 있다. 요청마다 서비스 티어 값을 전달할 수 있고, 해당 CLI 플래그를 이용한다. 이 변경은 새 로컬 대화용 변경이다."
+          },
+          {
+            "claim_ids": [
+              "f:b0d4ae1deef5b6fe1967530a4ce2e6da#0",
+              "f:b0d4ae1deef5b6fe1967530a4ce2e6da#1"
+            ],
+            "text": "끊어진 Codex Cloud 스레드를 다시 열 때 확인된 메시지를 재전송하지 않고, 중간에 끊긴 입력은 검토할 수 있게 보존한다. 재연결 뒤 이미 보낸 지시를 또 보내거나 미전송 입력을 잃을 가능성을 줄인다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Codex 0.180.0 CLI에 verbosity와 서비스 티어 옵션이 추가됐다",
+      "hook": "로컬 CLI에서 응답의 자세함과 서비스 티어를 직접 지정할 수 있게 됐다.",
+      "primary_card_id": "card_6bfd5ae5deaefd51",
+      "related_card_ids": [
+        "card_ad809cf012ee186b"
+      ],
+      "source_card_ids": [
+        "card_6bfd5ae5deaefd51"
+      ],
+      "story_id": "card_6bfd5ae5deaefd51",
+      "technology_id": "unresolved:card_6bfd5ae5deaefd51",
+      "what": {
+        "claim_ids": [
+          "f:62ec263794fe60fc049f21203f0b7b37#0",
+          "f:62ec263794fe60fc049f21203f0b7b37#1",
+          "f:62ec263794fe60fc049f21203f0b7b37#2",
+          "f:1325d402231519b0008addb10efb31a3#0",
+          "f:1325d402231519b0008addb10efb31a3#1",
+          "f:1325d402231519b0008addb10efb31a3#2",
+          "f:1325d402231519b0008addb10efb31a3#3"
+        ],
+        "text": "로컬 CLI 릴리스가 verbosity 플래그를 지원하고, 지원하는 모델에서 응답의 자세함을 low, medium, high 중 하나로 지정할 수 있다. 또한 로컬 CLI에서 서비스 티어를 정할 수 있고, 요청마다 서비스 티어 값을 CLI 플래그로 전달하는 새 로컬 대화용 변경이다."
+      },
+      "why": null,
+      "why_reason": "Codex CLI에 실행별 verbosity와 service tier 옵션이 생겨, 바로 켜서 디버깅 로그와 실행 환경을 세밀하게 조절할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:7917d36a7597a8a2f510dbbbb4d88b7b#0"
+            ],
+            "text": "Serve가 턴마다 스킬을 복사하지 않는다. [f:7917d36a7597a8a2f510dbbbb4d88b7b#0]"
+          },
+          {
+            "claim_ids": [
+              "f:dac2bd332d410a2f24c11b7de1eba4df#0"
+            ],
+            "text": "스킬 활성화에서 미설정 MCP 의존성을 표시한다. [f:dac2bd332d410a2f24c11b7de1eba4df#0]"
+          },
+          {
+            "claim_ids": [
+              "f:dac2bd332d410a2f24c11b7de1eba4df#1"
+            ],
+            "text": "기존 스킬은 도구 호출 중에야 서버 누락을 알 수 있었다. [f:dac2bd332d410a2f24c11b7de1eba4df#1]"
+          },
+          {
+            "claim_ids": [
+              "f:7974ac87bbb61135b12f5844210d6b31#1"
+            ],
+            "text": "사람과 에이전트 사이의 조용한 덮어쓰기를 피한다. [f:7974ac87bbb61135b12f5844210d6b31#1]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Qwen Code Serve 스킬 실행 변경",
+      "hook": "Serve의 스킬 실행 방식이 턴 단위 복사에서 벗어나고, 활성화 단계에서 의존성 문제를 더 일찍 드러낸다.",
+      "primary_card_id": "card_3e7415402045999b",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_3e7415402045999b"
+      ],
+      "story_id": "card_3e7415402045999b",
+      "technology_id": "unresolved:card_3e7415402045999b",
+      "what": {
+        "claim_ids": [
+          "f:7917d36a7597a8a2f510dbbbb4d88b7b#0",
+          "f:dac2bd332d410a2f24c11b7de1eba4df#0"
+        ],
+        "text": "Serve가 턴마다 스킬을 복사하지 않는다. [f:7917d36a7597a8a2f510dbbbb4d88b7b#0] 스킬 활성화에서 미설정 MCP 의존성을 표시한다. [f:dac2bd332d410a2f24c11b7de1eba4df#0]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:dac2bd332d410a2f24c11b7de1eba4df#1",
+          "f:7974ac87bbb61135b12f5844210d6b31#1"
+        ],
+        "text": "기존 스킬은 도구 호출 중에야 서버 누락을 알 수 있었다. [f:dac2bd332d410a2f24c11b7de1eba4df#1] 사람과 에이전트 사이의 조용한 덮어쓰기를 피한다. [f:7974ac87bbb61135b12f5844210d6b31#1]"
+      },
+      "why_reason": "Qwen Code Serve가 스킬을 설치 위치에서 직접 읽어 실행해 스킬 패키징과 배포 방식을 더 안정적으로 만들 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_2ab19240513bd6ba": "worth_trying",
+    "card_2eb7f950ad603559": "worth_trying",
+    "card_3e7415402045999b": "worth_trying",
+    "card_5822eca5df2098f3": "worth_watching",
+    "card_623f07863e5c6a1d": "worth_watching",
+    "card_6bfd5ae5deaefd51": "worth_trying",
+    "card_74fe7fd1795a4ea5": "worth_watching",
+    "card_98c7d23fe686101d": "worth_trying",
+    "card_a0a544ec5af3f2bb": "worth_trying",
+    "card_a1579d67080b9c14": "worth_watching",
+    "card_a33172fd1e792817": "worth_trying",
+    "card_a6ea0984fddc9fcc": "worth_trying",
+    "card_b0961d25192e78b4": "worth_trying",
+    "card_c04d618245d9a259": "worth_trying",
+    "card_c1c0a57290b2ce7c": "worth_trying",
+    "card_d0bef482785aabf6": "worth_watching",
+    "card_e6782743f8af2b4d": "worth_watching"
+  }
+}

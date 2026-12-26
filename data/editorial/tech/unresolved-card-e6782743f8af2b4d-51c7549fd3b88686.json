@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_e6782743f8af2b4d",
+      "date": "2026-12-27",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Pi의 semver 보안 패치",
+  "first_seen_on": "2026-12-27",
+  "last_seen_on": "2026-12-27",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+    "https://github.com/npm/node-semver/security/advisories/GHSA-rfgr-cjwv-66j6"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:faaaf51fd7e5c2198816451b1c672476#0"
+    ],
+    "text": "Pi 릴리스가 semver를 7.8.6으로 올려 버전 범위 파싱의 중간 수준 ReDoS 문제를 수정했다."
+  },
+  "technology_id": "unresolved:card_e6782743f8af2b4d"
+}

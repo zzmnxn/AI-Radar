@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_afc68eefd10e18fb",
+      "date": "2026-12-27",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "pnpm userAgent 설정으로 토큰 유출 가능",
+  "first_seen_on": "2026-12-27",
+  "last_seen_on": "2026-12-27",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://hol.org/blog/pnpm-useragent-env-secret-exfiltration"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:fbccdd4d5074f3a18ed705cc476c8384#0"
+    ],
+    "text": "pnpm이 pnpm-workspace.yaml의 userAgent에서 ${NPM_TOKEN} 같은 환경변수를 풀어, 저장소가 고른 레지스트리로 보낼 수 있었습니다."
+  },
+  "technology_id": "unresolved:card_afc68eefd10e18fb"
+}

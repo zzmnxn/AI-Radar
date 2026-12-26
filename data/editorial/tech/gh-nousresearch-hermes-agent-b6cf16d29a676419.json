@@ -4,22 +4,41 @@
       "card_id": "card_fe1e12db37e5bda6",
       "date": "2026-12-12",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_74fe7fd1795a4ea5",
+      "date": "2026-12-27",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/nousresearch/hermes-agent",
-  "display_name": "Hermes Agent MCP 관리 통합",
+  "display_name": "Hermes Mobile 로그인 수정",
   "first_seen_on": "2026-12-12",
-  "last_seen_on": "2026-12-12",
-  "related": [],
+  "last_seen_on": "2026-12-27",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
+      ],
+      "relation_id": "identity-de332d823c0150ac",
+      "source_id": "card_74fe7fd1795a4ea5",
+      "status": "verified",
+      "target_id": "card_fe1e12db37e5bda6",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
-    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1"
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
   ],
   "summary": {
     "claim_ids": [
-      "f:7e31a312b1b2bb0f7dc89b744b700225#0"
+      "f:110dc724626d86f4ec6874d5d9ce0fca#0"
     ],
-    "text": "Hermes Agent v1.0.1이 일반 MCP 연결의 상태 확인·비활성화·제거를 하나로 묶어 관리한다."
+    "text": "Hermes Mobile과 v1.1.0 게이트웨이의 로그인 호환성 문제를 수정해 모바일 접속이 정상화됐다."
   },
   "technology_id": "gh:nousresearch/hermes-agent"
 }

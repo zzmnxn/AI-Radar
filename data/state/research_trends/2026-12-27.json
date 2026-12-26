@@ -1,0 +1,342 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-27",
+  "refs": {
+    "res_0bb36847872f5c65": {
+      "event_id": "res_0bb36847872f5c65",
+      "org": "blog.railway.com",
+      "published_at": "2026-12-17T00:00:00Z",
+      "title": "Railway Express: 코딩 에이전트마다 프로덕션 환경의 격리된 포크 제공(베타)",
+      "url": "https://blog.railway.com/p/railway-express-release"
+    },
+    "res_0f737274ddf11b01": {
+      "event_id": "res_0f737274ddf11b01",
+      "org": "warp.dev",
+      "published_at": "2026-12-22T00:00:00Z",
+      "title": "Warp Shared Factory Components: 스킬·러너·스코어러를 Git으로 버전 관리해 공유",
+      "url": "https://www.warp.dev/blog/shared-factory-components"
+    },
+    "res_22274ecfb46cb641": {
+      "event_id": "res_22274ecfb46cb641",
+      "org": "docs.factory.com",
+      "published_at": null,
+      "title": "Factory Droid가 압축 후에도 최근 도구 호출과 결과를 보존",
+      "url": "https://docs.factory.com/changelog/release-notes#gitlab-review-fixes-tighter-session-privacy-steadier-sign-in-and-compaction-that-keeps-recent-work"
+    },
+    "res_48d5758a3ca63f0c": {
+      "event_id": "res_48d5758a3ca63f0c",
+      "org": "siliconangle.com",
+      "published_at": "2026-12-23T09:00:00+09:00",
+      "title": "LeaderboardCoup: skills.sh에 가짜 에이전트 스킬 약 1만 개 유입, 설치 즉시 스크립트 실행",
+      "url": "https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills"
+    },
+    "res_50283eac3131da38": {
+      "event_id": "res_50283eac3131da38",
+      "org": "code.claude.com",
+      "published_at": "2026-12-15T09:00:00+09:00",
+      "title": "Claude Code 2.1.353: MCP 서버가 제공하는 스킬 정식 출시",
+      "url": "https://code.claude.com/docs/en/changelog"
+    },
+    "res_54e596ed5d970baa": {
+      "event_id": "res_54e596ed5d970baa",
+      "org": "agricidaniel",
+      "published_at": null,
+      "title": "claude-obsidian: Karpathy LLM Wiki 패턴을 Obsidian과 Claude Code 스킬로 구현",
+      "url": "https://github.com/AgriciDaniel/claude-obsidian"
+    },
+    "res_5a5e86abd802fa02": {
+      "event_id": "res_5a5e86abd802fa02",
+      "org": "langfuse",
+      "published_at": "2026-12-23T20:12:00+09:00",
+      "title": "Langfuse, MCP 도구 호출 인자와 결과에 가드레일 적용",
+      "url": "https://github.com/langfuse/langfuse/releases/tag/v4.104.0"
+    },
+    "res_69dd6fd69e961e94": {
+      "event_id": "res_69dd6fd69e961e94",
+      "org": "pluto.security",
+      "published_at": null,
+      "title": "VS Code의 Workspace Trust 패치, 일부 AI IDE 파생판에서 지연 확인",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/"
+    },
+    "res_6efd31718ac62efa": {
+      "event_id": "res_6efd31718ac62efa",
+      "org": "mattpocock",
+      "published_at": null,
+      "title": "mattpocock/skills: handoff, grill-me, tdd, wait-what 등 에이전트 스킬 모음",
+      "url": "https://github.com/mattpocock/skills"
+    },
+    "res_75f788a42b3b896f": {
+      "event_id": "res_75f788a42b3b896f",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Inspector, 외부 App의 키보드 포커스 탈취 차단",
+      "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-xxr8-v7rm-cqp9"
+    },
+    "res_78097d0d09229294": {
+      "event_id": "res_78097d0d09229294",
+      "org": "havoptic.com",
+      "published_at": "2026-12-15T09:00:00+09:00",
+      "title": "Codex CLI 0.178.0: /goal·Persistent 모드로 장기 작업 유지, /status에 월 지출 표시",
+      "url": "https://www.havoptic.com/r/openai-codex-rust-v0.178.0"
+    },
+    "res_783ed610d2443316": {
+      "event_id": "res_783ed610d2443316",
+      "org": "langchain.com",
+      "published_at": null,
+      "title": "LangChain의 Slack 코딩 에이전트에서 PR 생성 전 사람 승인",
+      "url": "https://www.langchain.com/blog/how-to-build-a-company-coding-agent"
+    },
+    "res_7a658b88fa079fbe": {
+      "event_id": "res_7a658b88fa079fbe",
+      "org": "qwenlm",
+      "published_at": null,
+      "title": "Qwen Code Serve, 스킬이 설치 위치에서 실행되도록 변경",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+    },
+    "res_96816325a575b674": {
+      "event_id": "res_96816325a575b674",
+      "org": "openai",
+      "published_at": "2026-12-24T17:30:00+09:00",
+      "title": "OpenAI Agents SDK, 최초 입력 가드레일의 입력형 선택",
+      "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+    },
+    "res_bf95914e0ead78b0": {
+      "event_id": "res_bf95914e0ead78b0",
+      "org": "thenewstack.io",
+      "published_at": "2026-12-25T20:09:00Z",
+      "title": "Ruby 디버거 rdbg에 AI 에이전트용 배치 모드 추가",
+      "url": "https://thenewstack.io/ruby-ai-agent-debugger/"
+    },
+    "res_d5b3046bb79167d7": {
+      "event_id": "res_d5b3046bb79167d7",
+      "org": "leonxlnx",
+      "published_at": null,
+      "title": "Cinetic: 코딩 에이전트가 코드로 제품 런치 영상을 만드는 오픈소스 모션 디자인 스킬",
+      "url": "https://github.com/Leonxlnx/cinetic"
+    },
+    "res_e4b2341dd71b9c82": {
+      "event_id": "res_e4b2341dd71b9c82",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "MCP Inspector, OAuth의 IPv6 목적지 검사 보강",
+      "url": "https://github.com/modelcontextprotocol/inspector/security/advisories/GHSA-2qr3-gwqx-23xc"
+    },
+    "res_e680db56af8012bd": {
+      "event_id": "res_e680db56af8012bd",
+      "org": "developers.openai.com",
+      "published_at": null,
+      "title": "OpenAI Agents API 사전 구성 코드리뷰 에이전트(openai-code-review-v1)",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review"
+    },
+    "res_eeef540d6dbc934c": {
+      "event_id": "res_eeef540d6dbc934c",
+      "org": "anthropics",
+      "published_at": null,
+      "title": "Claude Code 2.1.358: Windows Git Bash에서 auto mode가 대상 불명 rm 명령 검사",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358"
+    },
+    "res_f59467b0f14a5004": {
+      "event_id": "res_f59467b0f14a5004",
+      "org": "modelcontextprotocol",
+      "published_at": "2026-12-26T15:43:00+09:00",
+      "title": "MCP Inspector, Server Card로 연결 설정 가져오기와 호스팅 검사",
+      "url": "https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_eeef540d6dbc934c"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "auto mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_bf95914e0ead78b0"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "thenewstack.io"
+      ],
+      "tag": "batch debugger mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_e680db56af8012bd"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "developers.openai.com"
+      ],
+      "tag": "code review agent"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_783ed610d2443316"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "langchain.com"
+      ],
+      "tag": "human approval"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_96816325a575b674"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "openai"
+      ],
+      "tag": "input guardrails"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_0bb36847872f5c65"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "blog.railway.com"
+      ],
+      "tag": "isolated forks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_75f788a42b3b896f",
+        "res_e4b2341dd71b9c82",
+        "res_f59467b0f14a5004"
+      ],
+      "events": 3,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "mcp inspector"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_5a5e86abd802fa02"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "langfuse"
+      ],
+      "tag": "mcp tool guardrails"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_78097d0d09229294"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "havoptic.com"
+      ],
+      "tag": "persistent mode"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_22274ecfb46cb641"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "docs.factory.com"
+      ],
+      "tag": "preserved tool context"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_0f737274ddf11b01"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "warp.dev"
+      ],
+      "tag": "shared factory components"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_48d5758a3ca63f0c",
+        "res_50283eac3131da38",
+        "res_54e596ed5d970baa",
+        "res_6efd31718ac62efa",
+        "res_7a658b88fa079fbe",
+        "res_d5b3046bb79167d7"
+      ],
+      "events": 6,
+      "independent_orgs": 6,
+      "kind": "concept",
+      "orgs": [
+        "agricidaniel",
+        "code.claude.com",
+        "leonxlnx",
+        "mattpocock",
+        "qwenlm",
+        "siliconangle.com"
+      ],
+      "tag": "skill sharing"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-27",
+      "event_ids": [
+        "res_69dd6fd69e961e94"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "pluto.security"
+      ],
+      "tag": "workspace trust"
+    }
+  ]
+}
