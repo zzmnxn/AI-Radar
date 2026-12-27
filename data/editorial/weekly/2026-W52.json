@@ -1,0 +1,1206 @@
+{
+  "digest": [
+    {
+      "card_ids": [
+        "card_31a5f2179fd99af0",
+        "card_77d0dcd434ed1c59",
+        "card_da77f466e1814b11",
+        "card_27cf869055760b41",
+        "card_93cfbc7788a2ad4a",
+        "card_546fe94ddc7fb30c",
+        "card_e045c61a04a982be",
+        "card_fbc6730ea8814f61",
+        "card_276c8470e6f367fb",
+        "card_a1579d67080b9c14",
+        "card_d0bef482785aabf6"
+      ],
+      "changes": [
+        "Claude Code 훅 차단 회귀 수정",
+        "Claude Code 영상 페이지 초안 생성",
+        "Claude Code 인증 헤더 처리 변경",
+        "Claude Code auto mode 차단 규칙 노출",
+        "Claude Code 런타임 AOT 전환",
+        "bun test의 Vitest 파일 실행",
+        "Claude 세션 입력 대기 우선 표시",
+        "Claude Code 2.1.354 기본 모델 전환",
+        "MEMORY.md 경고와 `/status` 표시",
+        "샌드박스 경로 승인 `ask`",
+        "Claude Code 도구호출 중복 방지",
+        "Claude Code /code-review --stack",
+        "Claude Code 2.1.354에서 Opus 5.6이 대부분 플랜과 제공자의 기본 Opus 모델로 바뀌었다.",
+        "Claude Code 2.1.358 rm 검사 개선",
+        "Claude Code 루틴 정기 실행"
+      ],
+      "product": "anthropics/claude-code",
+      "summary": "훅 차단 회귀 수정과 인증 헤더 처리 변경이 있어, 에이전트 자동화나 외부 연동을 쓰는 경우 동작 변화 여부를 확인할 필요가 있습니다.",
+      "urls": [
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.353",
+        "https://datasette.io/videos/day-19-how-datasette-io-works",
+        "https://code.claude.com/docs/en/changelog",
+        "https://bun.com/1.5",
+        "https://chrisbeach.co.uk/agent-control/",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+        "https://code.claude.com/docs/en/changelog",
+        "https://code.claude.com/docs/en/changelog",
+        "https://www.havoptic.com/r/claude-code-2.1.358",
+        "https://teapaw.org/bcherny/status/2135821781680509089"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_1f083e32715e91d8",
+        "card_ea316928d6264905",
+        "card_e672f95489c896d3",
+        "card_0f175ee4bf04fc7d",
+        "card_9200bc531a2b97b4",
+        "card_fe1806b6942fe268",
+        "card_f4b31b138db55bda",
+        "card_7da0bc81cab8969c",
+        "card_78d210eeb900af14",
+        "card_a0e430ae04698643"
+      ],
+      "changes": [
+        "Claude Sonnet 5.6 thinking 기본화",
+        "Claude Opus 5.6 30일 보존",
+        "구조화 출력 새 종료 사유",
+        "Claude 사용량 절반 차감 행사",
+        "Claude Duet 모델·effort 선택 추가",
+        "Claude Sheets 탭 새로고침",
+        "Claude 프로젝트 간 메시지 전송",
+        "Claude 클라우드 브라우저 저장 로그인",
+        "Claude Opus 5.6·Sonnet 5.6 출시",
+        "Copilot Sonnet 5.6 배포",
+        "Claude Messages 재개 베타",
+        "max_tokens·타임아웃·pause_turn 재개",
+        "Claude Defense Access 개인 신청 가능",
+        "Claude 작성 테스트의 CI·배포 시연"
+      ],
+      "product": "Claude",
+      "summary": "Sonnet 5.6의 thinking 기본화와 Opus 5.6 보존 정책, 구조화 출력 종료 사유 추가로 모델 출력 방식과 보존 동작이 바뀌었습니다.",
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
+        "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion",
+        "https://claude.com/changelog/choose-claude-duet-model-on-more-plans",
+        "https://claude.com/changelog/claude-sheets-is-generally-available",
+        "https://claude.com/changelog/projects-can-message-each-other",
+        "https://claude.com/changelog/saved-logins-for-browser-tasks",
+        "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6",
+        "https://platform.claude.com/docs/en/release-notes/overview#december-22-2026",
+        "https://support.claude.com/articles/14604842-real-time-cyber-safeguards-on-claude",
+        "https://datasette.io/videos/day-25-building-datasette-plugins"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_65f843193166155d",
+        "card_ad809cf012ee186b",
+        "card_e9b067c6102d0ac4",
+        "card_a22d73a1e62e80f5",
+        "card_6bfd5ae5deaefd51"
+      ],
+      "changes": [
+        "Codex CLI 재연결 응답 표시 수정",
+        "Codex CLI 0.179.0 샌드박스 수정",
+        "Codex 0.180.0 기능 추가",
+        "자동 압축의 새 프롬프트 반영",
+        "workspace-write 자동 승인 기본화",
+        "Codex 0.180.0 /export 누락 수정",
+        "Codex 0.180.0 CLI 새 옵션",
+        "Codex Cloud 재연결 개선"
+      ],
+      "product": "openai/codex",
+      "summary": "재연결 응답 표시와 샌드박스 수정, 그리고 새 기능 추가가 있어 Codex CLI를 쓰는 워크플로의 안정성과 동작이 조금씩 바뀌었습니다.",
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+        "https://github.com/openai/codex/releases/tag/rust-v0.179.0",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_4bd8c1a19ff3089e",
+        "card_d5d612b3c229157e",
+        "card_06befe7714ed29e4",
+        "card_0c501b87a32be9f4"
+      ],
+      "changes": [
+        "Antigravity CLI agy agentview",
+        "Antigravity 개인 계정 확대",
+        "Antigravity CLI 원격 diff",
+        "Antigravity CLI 훅 검토 강화",
+        "새 headless 실행 기본 숨김"
+      ],
+      "product": "google-antigravity/antigravity-cli",
+      "summary": "개인 계정 범위 확대와 원격 diff, agy agentview 관련 변경이 있어 CLI 협업·검토 흐름이 강화됐습니다.",
+      "urls": [
+        "https://discuss.ai.google.dev/t/antigravity-updates-from-last-week-dec-14-18/216617",
+        "https://antigravity.google/docs/remote-agents/",
+        "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.3",
+        "https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_49810c0e98478db9",
+        "card_285e6b4afeca9850",
+        "card_a68258191e829a03",
+        "card_bbaddd624c052762"
+      ],
+      "changes": [
+        "GitHub SARIF 완료 웹훅 추가",
+        "GitHub Public monitoring 일반 시크릿 경고",
+        "GitHub 푸시 보호에 비밀 7종 추가",
+        "GitHub의 Confluent Cloud 비밀 차단"
+      ],
+      "product": "GitHub",
+      "summary": "SARIF 완료 웹훅, 공개 모니터링 시크릿 경고, 푸시 보호 비밀 추가로 보안 자동화와 경고 체계가 보강됐습니다.",
+      "urls": [
+        "https://blog.github.com/changelog/2026-12-21-new-webhook-event-for-sarif-processing-completion/",
+        "https://blog.github.com/changelog/2026-12-22-public-monitoring-adds-alerts-for-generic-patterns/",
+        "https://blog.github.com/changelog/2026-12-23-secret-scanning-adds-crowdstrike-and-godaddy-detectors/",
+        "https://blog.github.com/changelog/2026-12-22-secret-scanning-adds-a-detector-for-confluent/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_8c7cb5e9c1d5ce0d",
+        "card_1123bc69be28d683",
+        "card_79c1796a88699796"
+      ],
+      "changes": [
+        "Cloudflare Workers 동기 span 제거",
+        "자동 span 속성 기록 중단",
+        "Cloudflare Tunnel·Mesh 정확 일치 라우팅",
+        "Cloudflare Access MCP 포털 EMA 지원"
+      ],
+      "product": "Cloudflare",
+      "summary": "Workers와 Tunnel/Mesh 관련 라우팅·스팬 기록 동작이 바뀌어 관측과 트래픽 처리 방식에 영향이 있습니다.",
+      "urls": [
+        "https://developers.cloudflare.com/changelog/post/2026-12-15-sync-durable-object-storage-spans/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-18-exact-hostname-routes/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-18-mcp-portals-ema/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_02b13c6186bc539d",
+        "card_c37f7dd284a5e5e6",
+        "card_f4403453c6560a76"
+      ],
+      "changes": [
+        "Datasette 인덱스 2개로 병목 개선",
+        "Datasette Files 사진 메타데이터 등록",
+        "datasette-export-database 0.3a3"
+      ],
+      "product": "Datasette",
+      "summary": "인덱스 최적화와 Files 메타데이터, export 플러그인 개선으로 데이터 탐색·내보내기 워크플로가 다듬어졌습니다.",
+      "urls": [
+        "https://datasette.io/videos/day-22-opentelemetry-traces",
+        "https://datasette.io/videos/day-21-datasette-files",
+        "https://simonwillison.net/2026/Dec/22/datasette-export-database/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_685b4d7f1be3d70e",
+        "card_a0d4a6b3b0a75c49",
+        "card_98c7d23fe686101d"
+      ],
+      "changes": [
+        "Copilot 프로그램형 도구 호출",
+        "Copilot CLI 세션 일괄 복원",
+        "Copilot CLI의 GitHub MCP 분리 인증"
+      ],
+      "product": "github/copilot-cli",
+      "summary": "프로그램형 도구 호출, 세션 복원, GitHub MCP 인증 분리로 CLI 자동화와 세션 관리가 더 유연해졌습니다.",
+      "urls": [
+        "https://code.visualstudio.com/updates/v1_151#_programmatic-tool-calling-preview",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-4",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-10"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_41379b6af53e99d7",
+        "card_f42df3be7a708ddb"
+      ],
+      "changes": [
+        "ChatGPT dot 회의 전사",
+        "회의 메모·할 일 Space 저장",
+        "ChatGPT·Codex 사운드 추가",
+        "ChatGPT Work에서 사운드 생성"
+      ],
+      "product": "ChatGPT",
+      "summary": "회의 전사, 회의 메모·할 일 저장, 사운드 추가로 일상 업무 기록과 후속 작업 연결이 강화됐습니다.",
+      "urls": [
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_dfa77a1589810759",
+        "card_8e5dd724828cbfc1"
+      ],
+      "changes": [
+        "JetBrains Focus 선택적 인덱싱",
+        "JetBrains Copilot 예약 자동화 추가",
+        "MCP 입력 요청 응답 추가",
+        "인라인 변경 인계 추가"
+      ],
+      "product": "JetBrains",
+      "summary": "선택적 인덱싱과 Copilot 예약 자동화, MCP 입력 요청 응답 추가로 IDE 안의 에이전트 연동이 좋아졌습니다.",
+      "urls": [
+        "https://blog.jetbrains.com/platform/2026/12/jetbrains-focus-what-changes-for-intellij-platform-plugin-developers/",
+        "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_123da414fa4545ea",
+        "card_3e7415402045999b"
+      ],
+      "changes": [
+        "Qwen Code 공식 Spring Boot 스타터",
+        "ACP 세션 분기와 재개",
+        "Qwen Code Serve 스킬 실행 변경",
+        "Qwen Code MCP 의존성 경고"
+      ],
+      "product": "qwenlm/qwen-code",
+      "summary": "Spring Boot 스타터와 세션 분기·재개, Serve 스킬 실행 변경이 있어 서버형 워크플로와 세션 운영이 보강됐습니다.",
+      "urls": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_a2bd23cabeec1a2d",
+        "card_56d4a04b7bcffe83"
+      ],
+      "changes": [
+        "Node.js 26.15.1 보안 수정",
+        "Node.js 재시작 필요",
+        "Node.js 26.15.1 패치 릴리스"
+      ],
+      "product": "Node.js",
+      "summary": "보안 수정과 재시작 관련 변경이 포함된 패치 릴리스로, 최신 패치 적용 여부를 점검할 만합니다.",
+      "urls": [
+        "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_4d450d3d607f4c8e",
+        "card_df74b90fee231f70"
+      ],
+      "changes": [
+        "ACPX 세션 조회·재개·분기",
+        "자동화 스크립트 전환 제안",
+        "OpenClaw Knowledge 주간 검토 예약"
+      ],
+      "product": "openclaw/openclaw",
+      "summary": null,
+      "urls": [
+        "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1",
+        "https://docs.openclaw.ai/plugins/knowledge"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_0d9af0bf75fe4c91",
+        "card_776a4ec0aad1b51f"
+      ],
+      "changes": [
+        "Trigger.dev node-26 런타임 갱신",
+        "Trigger.dev 변수 가용성 분리",
+        "배포 전용 키 빌드 읽기 제한"
+      ],
+      "product": "triggerdotdev/trigger.dev",
+      "summary": null,
+      "urls": [
+        "https://github.com/triggerdotdev/trigger.dev/releases/tag/v4.9.10",
+        "https://trigger.dev/changelog/env-var-availability"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_d9b4f14a927edc22",
+        "card_30599509b141d72e"
+      ],
+      "changes": [
+        "GitHub Copilot에 Gemini Helium GA",
+        "GitHub Copilot에 GPT-Ada 비공개 프리뷰"
+      ],
+      "product": "GitHub Copilot",
+      "summary": null,
+      "urls": [
+        "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_43469bf256dda4af",
+        "card_10a7f29a58ffdee3"
+      ],
+      "changes": [
+        "OpenCode GUI 플러그인 원격 지원",
+        "OpenCode 세션 Markdown 내보내기"
+      ],
+      "product": "anomalyco/opencode",
+      "summary": null,
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.6",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.7"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_08d95eef43d84436",
+        "card_a6ea0984fddc9fcc"
+      ],
+      "changes": [
+        "타입화 A2A 클라이언트",
+        "Agents SDK 체크포인트 재개"
+      ],
+      "product": "openai/openai-agents-python",
+      "summary": null,
+      "urls": [
+        "https://github.com/openai/openai-agents-python/releases/tag/v0.28.0",
+        "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_a808acca2729ddd5",
+        "card_1604b7a357e536b9"
+      ],
+      "changes": [
+        "Openbar 세션 통합 화면",
+        "Openbar Handoff 요약 표시"
+      ],
+      "product": "wrr-studio/openbar",
+      "summary": null,
+      "urls": [
+        "https://github.com/wrr-studio/OpenBar",
+        "https://github.com/wrr-studio/Openbar/blob/main/docs/session-handoff.md"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_ae15b677c0e8757a"
+      ],
+      "changes": [
+        "Git 2.98의 squash 추가",
+        "Git 연결성 검사 변경",
+        "Git blame 기본 제외 파일"
+      ],
+      "product": "Git",
+      "summary": null,
+      "urls": [
+        "https://lkml.iu.edu/2612.2/13736.html"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_5822eca5df2098f3"
+      ],
+      "changes": [
+        "Droid 1.42.0 컨텍스트 압축 유지",
+        "Factory 세션 이미지 권한 변경"
+      ],
+      "product": "Droid",
+      "summary": null,
+      "urls": [
+        "https://docs.factory.com/changelog/release-notes"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_6ae9dad98d8480f9"
+      ],
+      "changes": [
+        "GPT-Ada Voyager 첫 모델",
+        "Copilot GPT-Ada 프리뷰"
+      ],
+      "product": "GPT-Ada",
+      "summary": null,
+      "urls": [
+        "https://openai.com/index/voyager/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_e9ba470d60762a63"
+      ],
+      "changes": [
+        "Pgpool-II 4.8.0 읽기 라우팅 개선",
+        "Pgpool-II 4.8.0 SSL 재로딩"
+      ],
+      "product": "Pgpool-II",
+      "summary": null,
+      "urls": [
+        "https://www.pgpool.net/docs/4.8/en/html/release-4-8-0.html"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_d3986ccf00525c52"
+      ],
+      "changes": [
+        "Prisma ORM 8 데이터 계약",
+        "Prisma 스킬 동기화"
+      ],
+      "product": "Prisma",
+      "summary": null,
+      "urls": [
+        "https://www.prisma.io/blog/prisma-orm-8"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_11f5dbbe60947b61"
+      ],
+      "changes": [
+        "Structured Outputs v2 도입",
+        "Sonnet 5.6 thinking 비활성화 불가"
+      ],
+      "product": "Structured Outputs v2",
+      "summary": null,
+      "urls": [
+        "https://claude.com/changelog/structured-outputs-v2"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_9831975ceb18a389"
+      ],
+      "changes": [
+        "Crush server --dial 추가",
+        "Crush 프롬프트 10k 축소"
+      ],
+      "product": "charmbracelet/crush",
+      "summary": null,
+      "urls": [
+        "https://github.com/charmbracelet/crush/releases/tag/v1.2.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_879c89e7a2fef5fc"
+      ],
+      "changes": [
+        "MCP SDK 이벤트 구독 추가",
+        "MCP SDK Tasks 확장 추가"
+      ],
+      "product": "modelcontextprotocol/typescript-sdk",
+      "summary": null,
+      "urls": [
+        "https://github.com/modelcontextprotocol/typescript-sdk/releases/tag/v2.6.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_f71690901b3a6f20"
+      ],
+      "changes": [
+        "Kyber 0.3.0 구독 만료",
+        "Kyber 0.3.0 정보 노출 수정"
+      ],
+      "product": "reylosql/kyber",
+      "summary": null,
+      "urls": [
+        "https://github.com/reylosql/kyber/releases/tag/v0.3.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_18bde307e62f6cae"
+      ],
+      "changes": [
+        "Agent Plugins 1.1 훅 지원"
+      ],
+      "product": "Agent Plugins",
+      "summary": null,
+      "urls": [
+        "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_cddc3f20ae6ecfc6"
+      ],
+      "changes": [
+        "Billet 내장 MCP 서버"
+      ],
+      "product": "Billet",
+      "summary": null,
+      "urls": [
+        "https://mktwsk.com/billet/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_03f51b21e028449d"
+      ],
+      "changes": [
+        "Dokploy 배포 패치 취약점 수정"
+      ],
+      "product": "Dokploy",
+      "summary": null,
+      "urls": [
+        "https://www.vulncheck.com/advisories/dokploy-0.28.0-before-0.31.0-os-command-injection-via-patch-filepath"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_6b381d47fe5d30be"
+      ],
+      "changes": [
+        "Kubernetes 1.38 동적 컨테이너"
+      ],
+      "product": "Kubernetes",
+      "summary": null,
+      "urls": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/#alpha-dynamic-pods"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_297a5a3ea36aeab0"
+      ],
+      "changes": [
+        "llm-openai-via-codex 0.1a1"
+      ],
+      "product": "LLM",
+      "summary": null,
+      "urls": [
+        "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_ff24372450f42dcd"
+      ],
+      "changes": [
+        "LangChain 승인형 Managed Agents 예제"
+      ],
+      "product": "LangChain",
+      "summary": null,
+      "urls": [
+        "https://www.langchain.com/blog/how-to-build-a-company-coding-agent"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_8e44e8f5a4353af9"
+      ],
+      "changes": [
+        "Linux kTLS 권한 상승 취약점"
+      ],
+      "product": "Linux",
+      "summary": null,
+      "urls": [
+        "https://openwall.com/lists/oss-security/2026/12/16/3"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_bd834520f8a1fe27"
+      ],
+      "changes": [
+        "Messages API 원격 MCP 이미지 전달"
+      ],
+      "product": "Messages API",
+      "summary": null,
+      "urls": [
+        "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_436be6d6c3482602"
+      ],
+      "changes": [
+        "Nitro v3 Vercel 경로별 자원 설정"
+      ],
+      "product": "Nitro",
+      "summary": null,
+      "urls": [
+        "https://vercel.com/blog/nitro-v3-on-vercel"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_24c42c51a3c283fb"
+      ],
+      "changes": [
+        "Opus 안전장치 범위 확대"
+      ],
+      "product": "Opus",
+      "summary": null,
+      "urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_781aeb49907a7d5d"
+      ],
+      "changes": [
+        "Assert PR 코드·프리뷰 동시 보기"
+      ],
+      "product": "PR",
+      "summary": null,
+      "urls": [
+        "https://assert.dev/writing/new-way-of-reviewing-software"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_5fde19762fe34e81"
+      ],
+      "changes": [
+        "Pi Roam 공개 알파"
+      ],
+      "product": "Pi Roam",
+      "summary": null,
+      "urls": [
+        "https://pi.dev/roam"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_1245bc8271d58b2b"
+      ],
+      "changes": [
+        "AdalFlow 악성 배포본"
+      ],
+      "product": "PyPI",
+      "summary": null,
+      "urls": [
+        "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_623f07863e5c6a1d"
+      ],
+      "changes": [
+        "Railway Express 베타"
+      ],
+      "product": "Railway",
+      "summary": null,
+      "urls": [
+        "https://blog.railway.com/p/railway-express-release"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_75b5d02a161eaf34"
+      ],
+      "changes": [
+        "Heart v4 브라우저 로컬 TTS"
+      ],
+      "product": "TTS",
+      "summary": null,
+      "urls": [
+        "https://huggingface.co/mesmertech/mesm-tts"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_e039b84e3cb45fe8"
+      ],
+      "changes": [
+        "Workers Metrics SQL 패널"
+      ],
+      "product": "Workers",
+      "summary": null,
+      "urls": [
+        "https://developers.cloudflare.com/changelog/post/2026-12-16-new-workers-metrics-page/"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_09fb4ac6a04c3648"
+      ],
+      "changes": [
+        "Argo CD repo-server에서 저장소 안 심볼릭 링크가 .git으로 이어질 때 저장소 경계를 넘어 명령 실행이 가능할 수 있는 취약점이 확인됐다."
+      ],
+      "product": "argoproj/argo-cd",
+      "summary": null,
+      "urls": [
+        "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_e6782743f8af2b4d"
+      ],
+      "changes": [
+        "Pi의 semver 보안 패치"
+      ],
+      "product": "earendil-works/pi",
+      "summary": null,
+      "urls": [
+        "https://github.com/earendil-works/pi/releases/tag/v1.12.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_c4279738041bb4e7"
+      ],
+      "changes": [
+        "Gemini CLI MCP 탐색 처리 분리"
+      ],
+      "product": "google-gemini/gemini-cli",
+      "summary": null,
+      "urls": [
+        "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261218.gd2cc59adf"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_24395bdf4dcc29a7"
+      ],
+      "changes": [
+        "Hono Lambda 어댑터 보안 수정"
+      ],
+      "product": "honojs/hono",
+      "summary": null,
+      "urls": [
+        "https://github.com/honojs/hono/security/advisories/GHSA-fchq-xxfc-3c5m"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_5c29ec590b768922"
+      ],
+      "changes": [
+        "CAPZ 관리 ID 권한 경계 수정"
+      ],
+      "product": "kubernetes-sigs/cluster-api-provider-azure",
+      "summary": null,
+      "urls": [
+        "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-cw6g-gw8v-5hq7"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_dfb2b2e7685d955c"
+      ],
+      "changes": [
+        "LangGraph TranscriptChannel 검색 텍스트"
+      ],
+      "product": "langchain-ai/langgraph",
+      "summary": null,
+      "urls": [
+        "https://github.com/langchain-ai/langgraph/releases/tag/1.3.6"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_a0a544ec5af3f2bb"
+      ],
+      "changes": [
+        "OpenCode 연결·모델 검색"
+      ],
+      "product": "langfuse/langfuse",
+      "summary": null,
+      "urls": [
+        "https://github.com/langfuse/langfuse/releases/tag/v4.104.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_df54565dd8bd9194"
+      ],
+      "changes": [
+        "llama.cpp DFlash-2 비교"
+      ],
+      "product": "llama.cpp",
+      "summary": null,
+      "urls": [
+        "https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_2ab19240513bd6ba"
+      ],
+      "changes": [
+        "MCP Inspector의 OAuth 목적지 검사에서 차단 대상 IPv4를 포함한 일부 IPv6 표현도 막도록 바뀐다."
+      ],
+      "product": "modelcontextprotocol/inspector",
+      "summary": null,
+      "urls": [
+        "https://github.com/modelcontextprotocol/inspector/releases/tag/2.21.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_d416bb6918bf893b"
+      ],
+      "changes": [
+        "MCP Python SDK 2.4.1"
+      ],
+      "product": "modelcontextprotocol/python-sdk",
+      "summary": null,
+      "urls": [
+        "https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.1"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_d79fb477daaf3437"
+      ],
+      "changes": [
+        "MCP Registry 웹 안내 수동검토"
+      ],
+      "product": "modelcontextprotocol/registry",
+      "summary": null,
+      "urls": [
+        "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.41"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_74fe7fd1795a4ea5"
+      ],
+      "changes": [
+        "Hermes Mobile 로그인 수정"
+      ],
+      "product": "nousresearch/hermes-agent",
+      "summary": null,
+      "urls": [
+        "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_b6053ab2c25c9f22"
+      ],
+      "changes": [
+        "OpenAI Python SDK 조직 상속 한도 표시"
+      ],
+      "product": "openai/openai-python",
+      "summary": null,
+      "urls": [
+        "https://github.com/openai/openai-python/releases/tag/v3.76.0"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_20bd2e4b59b0ade8"
+      ],
+      "changes": [
+        "OpenHands SDK 스키마 메타데이터 제외"
+      ],
+      "product": "openhands/software-agent-sdk",
+      "summary": null,
+      "urls": [
+        "https://github.com/OpenHands/software-agent-sdk/releases/tag/v1.73.1"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_c04d618245d9a259"
+      ],
+      "changes": [
+        "Logfire MCP 취약점 수정"
+      ],
+      "product": "pydantic/logfire",
+      "summary": null,
+      "urls": [
+        "https://github.com/pydantic/logfire/security/advisories/GHSA-rgqf-mf77-7rcf"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_7145f87ecb48511c"
+      ],
+      "changes": [
+        "Datasette Lite 웹 컴포넌트 임베드"
+      ],
+      "product": "simonw/datasette-lite",
+      "summary": null,
+      "urls": [
+        "https://github.com/simonw/datasette-lite/releases/tag/v0.1.0-alpha.3"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_a6ed53c1c7d9f868"
+      ],
+      "changes": [
+        "@vitejs/plugin-legacy 보안 수정"
+      ],
+      "product": "vitejs/vite",
+      "summary": null,
+      "urls": [
+        "https://github.com/vitejs/vite/security/advisories/GHSA-5wmx-27cc-3x7g"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_1aecd8b7eee77fff"
+      ],
+      "changes": [
+        "LeaderBoardCoup 악성 스킬 확산"
+      ],
+      "product": "공급망",
+      "summary": null,
+      "urls": [
+        "https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills"
+      ]
+    },
+    {
+      "card_ids": [
+        "card_e92ee522642027a5"
+      ],
+      "changes": [
+        "악성 skills.sh 변종, macOS·Linux 확대"
+      ],
+      "product": "보안",
+      "summary": null,
+      "urls": [
+        "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+      ]
+    }
+  ],
+  "discussed": [
+    {
+      "card_id": "card_27e45d232b67889c",
+      "delta_7d": null,
+      "delta_days": null,
+      "hn_points": 946,
+      "reappear": false,
+      "reason": "실제 코딩 에이전트 트레이스를 모아 공개한 데이터셋이라, 에이전트 행동 분석이나 평가용 자료를 찾는 개발자에게 볼 만합니다.",
+      "star_history": [],
+      "stars": null,
+      "suspect": false,
+      "title": "Common Traces, 코딩 에이전트 로그 CC0 공개",
+      "try_command": null,
+      "url": "https://commontraces.org/",
+      "what": "Common Traces는 실제 코딩 에이전트 트레이스를 크라우드소싱으로 모아 공개한다."
+    },
+    {
+      "card_id": "card_64755d8e0182efd6",
+      "delta_7d": null,
+      "delta_days": null,
+      "hn_points": 940,
+      "reappear": false,
+      "reason": "Claude Code와 배포 도구를 Claude로 만들었다는 사례는 에이전트로 에이전트 도구를 만드는 작업 흐름 자체를 보여줘 흥미롭습니다.",
+      "star_history": [],
+      "stars": null,
+      "suspect": false,
+      "title": "Claude Code를 Claude로 작성",
+      "try_command": null,
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "what": "Claude Code와 프로덕션 배포 도구를 Claude로 작성했다고 저자가 밝혔습니다."
+    },
+    {
+      "card_id": "card_84f52e2ffe08d2a5",
+      "delta_7d": null,
+      "delta_days": null,
+      "hn_points": 533,
+      "reappear": false,
+      "reason": "속도와 비용 효율을 겨냥한 새 모델 소식이라, 일상적인 코드·문서 작업에서 모델 선택을 고민하는 독자에게 참고가 됩니다.",
+      "star_history": [],
+      "stars": null,
+      "suspect": false,
+      "title": "Kimi K3.2 Flash",
+      "try_command": null,
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "what": "Kimi K3.2 Flash는 속도와 비용 효율에 초점을 둔 Moonshot의 첫 Flash 모델이다."
+    },
+    {
+      "card_id": "card_78192fbbd15ffc0c",
+      "delta_7d": null,
+      "delta_days": null,
+      "hn_points": 234,
+      "reappear": false,
+      "reason": "YubiKey에서 포스트퀀텀 SSH 키를 생성할 수 있게 된 변화는 개발자용 보안 키 관리에 직접 영향을 줍니다.",
+      "star_history": [],
+      "stars": null,
+      "suspect": false,
+      "title": "yubikey-agent v0.2.0의 PQ SSH 키 지원",
+      "try_command": null,
+      "url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "what": "yubikey-agent v0.2.0은 현재 YubiKey 4/5와 예정된 YubiKey 6에서 포스트퀀텀 SSH 키를 생성할 수 있게 했다."
+    },
+    {
+      "card_id": "card_3679aa77a0822511",
+      "delta_7d": null,
+      "delta_days": null,
+      "hn_points": 117,
+      "reappear": false,
+      "reason": "저장소 코드 그래프를 만들어 MCP로 제공하는 인덱서는 에이전트의 코드 검색과 탐색 방식을 바꾸는 인프라라서 볼 만합니다.",
+      "star_history": [],
+      "stars": null,
+      "suspect": false,
+      "title": "SpannerCG 오픈소스 공개",
+      "try_command": null,
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "what": "Google이 저장소 코드를 그래프로 색인해 에이전트에 MCP로 제공하는 오픈소스 인덱서 SpannerCG를 공개했다."
+    }
+  ],
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-27T22:08:23.670957Z",
+  "range_end": "2026-12-27",
+  "range_start": "2026-12-21",
+  "resurging": [
+    {
+      "card_id": "card_31428108244b8a71",
+      "delta_7d": 2491,
+      "first_seen": "2026-12-08",
+      "prev_delta_7d": 467,
+      "repo": "nvlabs/nanolize",
+      "stars": 4041,
+      "stars_then": null,
+      "title": "NVIDIA nanolize: 저장소 축소 재작성 플러그인"
+    },
+    {
+      "card_id": "card_6067dfae4cfaa13d",
+      "delta_7d": 2106,
+      "first_seen": "2026-11-30",
+      "prev_delta_7d": 887,
+      "repo": "earendil-works/pi",
+      "stars": 129985,
+      "stars_then": null,
+      "title": "pi 1.7.0 터미널 재시작 후 세션 복원"
+    },
+    {
+      "card_id": "card_ee335c822c096604",
+      "delta_7d": 433,
+      "first_seen": "2026-12-10",
+      "prev_delta_7d": 70,
+      "repo": "synvia-corp/open-higgsfield",
+      "stars": 794,
+      "stars_then": 234,
+      "title": "open-higgsfield 공개 저장소 발견"
+    }
+  ],
+  "rising": [
+    {
+      "card_id": "card_2543b14d7edc0986",
+      "delta_7d": 8819,
+      "delta_days": 4,
+      "hn_points": 634,
+      "reappear": false,
+      "reason": "변경에 영향 없는 테스트를 건너뛰고 서비스 대체까지 지원해, 에이전트가 있는 저장소에서 CI 비용과 재실행 시간을 줄이는 데 바로 유용합니다.",
+      "star_history": [
+        7227,
+        9544,
+        11449,
+        13534,
+        16046
+      ],
+      "stars": 16046,
+      "suspect": false,
+      "title": "Blood 테스트 선별·서비스 대체",
+      "try_command": null,
+      "url": "https://github.com/anomalyco/blood",
+      "what": "Blood 저장소는 변경으로 결과가 달라질 수 없는 테스트를 생략해 다시 돌릴 대상을 줄인다고 설명한다."
+    },
+    {
+      "card_id": "card_7204b31238484b2b",
+      "delta_7d": 8414,
+      "delta_days": 7,
+      "hn_points": 815,
+      "reappear": false,
+      "reason": "함수 전제·보장 계약을 붙여 에이전트가 다루는 코드의 정확성 기준을 명시할 수 있어, 반복 작업과 검증 자동화에 특히 맞습니다.",
+      "star_history": [
+        25382,
+        29383,
+        31430,
+        32386,
+        32912,
+        33241,
+        33523,
+        33796
+      ],
+      "stars": 33796,
+      "suspect": false,
+      "title": "Rattle의 AnTT 계약 공개",
+      "try_command": null,
+      "url": "https://github.com/anthropics/rattle",
+      "what": "Rattle은 함수에 전제와 보장 계약을 AnTT로 붙여 기술하는 연구용 도구체인을 공개했다."
+    },
+    {
+      "card_id": "card_28e8843e037cd621",
+      "delta_7d": 3678,
+      "delta_days": 7,
+      "hn_points": 0,
+      "reappear": false,
+      "reason": "공유 코드 그래프를 에이전트가 같은 방식으로 읽게 해 토큰과 도구 호출을 줄이는 방향이라, 팀용 코드베이스 탐색 보조에 쓸 만합니다.",
+      "star_history": [
+        310,
+        1240,
+        2261,
+        3161,
+        3510,
+        3712,
+        3842,
+        3988
+      ],
+      "stars": 3988,
+      "suspect": false,
+      "title": "SpannerCG 공유 코드 그래프 탐색",
+      "try_command": null,
+      "url": "https://github.com/cloudspannerecosystem/spannercg",
+      "what": "SpannerCG는 팀의 공유 코드 그래프를 에이전트가 같은 방식으로 읽고 탐색하게 한다."
+    },
+    {
+      "card_id": "card_1beb4505505539fb",
+      "delta_7d": 1096,
+      "delta_days": 5,
+      "hn_points": 198,
+      "reappear": false,
+      "reason": "일반 HTTPS 링크만으로 앱 사용 권한을 나누는 프로토콜이라, MCP처럼 에이전트에 외부 앱을 안전하게 붙이는 흐름을 보는 독자에게 유용합니다.",
+      "star_history": [
+        76,
+        492,
+        764,
+        908,
+        1079,
+        1172
+      ],
+      "stars": 1172,
+      "suspect": false,
+      "title": "Pirate Context Protocol 공개",
+      "try_command": null,
+      "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+      "what": "Pirate Context Protocol(PCP)은 AI 에이전트가 일반 HTTPS 링크만으로 애플리케이션을 사용하게 하는 공개 프로토콜이다."
+    },
+    {
+      "card_id": "card_16a7eb48eb73a7d6",
+      "delta_7d": 292,
+      "delta_days": 3,
+      "hn_points": 338,
+      "reappear": false,
+      "reason": "Rust/Metal 기반 추론 서버를 직접 제공해 로컬 또는 자체 인프라에서 OpenAI·Anthropic 호환 엔드포인트를 쓰려는 개발자에게 실용적입니다.",
+      "star_history": [
+        653,
+        792,
+        847,
+        945
+      ],
+      "stars": 945,
+      "suspect": false,
+      "title": "Inferrax 추론 서버",
+      "try_command": null,
+      "url": "https://github.com/erfanzar/inferrex",
+      "what": "Inferrax는 Rust와 Metal 4.1로 만든 추론 전용 LLM 엔진이며 OpenAI/Anthropic 서버를 제공한다."
+    }
+  ],
+  "schema_version": "edition-weekly-1.0",
+  "week": "2026-W52"
+}

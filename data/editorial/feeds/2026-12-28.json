@@ -1,0 +1,222 @@
+{
+  "action_needed": [
+    {
+      "action": "Claude Code를 Anthropic 자체 API와 앱으로 쓰는 경우 실험적 advisor 의존 흐름을 점검하고 대체 경로를 확인하세요.",
+      "card_id": "card_4b1e2f3e57d34a91"
+    }
+  ],
+  "date": "2026-12-28",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-e496d90b186e93ce0bc2bd6eabbf2a013af14e360b3bf0a30d1e7db3cbc83af0",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-27T22:01:10.179236Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "f8d97e7df2ae467ca14b25a3455ad53c",
+  "source_sha256": "1927ed841eeb53d5f74715266db4fc014e2bf009eee2b27ac0d9c68621cbc40c",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:a1f7b064bdaddbbe0cb30202b59e5b8a#0"
+            ],
+            "text": "MCP 서버의 skills가 정식 출시됐다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "MCP 서버 Skills GA",
+      "hook": "MCP 서버의 skills가 정식 출시됐다.",
+      "primary_card_id": "card_78f059e5011bc7b6",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_78f059e5011bc7b6"
+      ],
+      "story_id": "card_78f059e5011bc7b6",
+      "technology_id": "unresolved:card_78f059e5011bc7b6",
+      "what": {
+        "claim_ids": [
+          "f:a1f7b064bdaddbbe0cb30202b59e5b8a#0"
+        ],
+        "text": "MCP 서버의 skills가 정식 출시됐다."
+      },
+      "why": null,
+      "why_reason": "Claude Code에서 MCP 서버 Skills가 GA라서, 에이전트 작업 흐름에 바로 붙일 수 있는 큰 변화입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:6c063805042e8b923af14375a62055f9#0"
+            ],
+            "text": "MCP 도구의 한 파라미터에 대한 deny·ask 규칙을 settings에서 지원한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code, MCP 파라미터에 deny·ask 규칙 지원",
+      "hook": "설정에서 MCP 도구의 특정 파라미터에 대한 접근 규칙을 세밀하게 지정할 수 있습니다.",
+      "primary_card_id": "card_fb97a2737dce4455",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_fb97a2737dce4455"
+      ],
+      "story_id": "card_fb97a2737dce4455",
+      "technology_id": "unresolved:card_fb97a2737dce4455",
+      "what": {
+        "claim_ids": [
+          "f:6c063805042e8b923af14375a62055f9#0"
+        ],
+        "text": "MCP 도구의 한 파라미터에 대한 deny·ask 규칙을 settings에서 지원한다."
+      },
+      "why": null,
+      "why_reason": "Claude Code settings에서 MCP 도구 파라미터별 deny·ask를 걸 수 있어, 안전한 자동화 제어에 바로 유용합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:63d53c9f41918df7c1d746901c7df033#0"
+            ],
+            "text": "advisor 기능이 Anthropic API·앱을 통한 Claude Code에서 꺼진다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code advisor 종료",
+      "hook": "Claude Code의 advisor 기능이 Anthropic API·앱에서 꺼집니다.",
+      "primary_card_id": "card_4b1e2f3e57d34a91",
+      "related_card_ids": [
+        "card_f4b31b138db55bda"
+      ],
+      "source_card_ids": [
+        "card_4b1e2f3e57d34a91",
+        "card_f4b31b138db55bda"
+      ],
+      "story_id": "card_4b1e2f3e57d34a91",
+      "technology_id": "unresolved:card_4b1e2f3e57d34a91",
+      "what": {
+        "claim_ids": [
+          "f:63d53c9f41918df7c1d746901c7df033#0"
+        ],
+        "text": "advisor 기능이 Anthropic API·앱을 통한 Claude Code에서 꺼진다."
+      },
+      "why": null,
+      "why_reason": "Claude Code의 advisor 종료는 기존 작업 흐름을 바꿀 수 있어, 사용하는 사람이라면 꼭 알아야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:bf718a051dab29a317748fdba23462c5#0"
+            ],
+            "text": "Antigravity Apps로 실제 Cloud Run 주소에 공개 배포한다."
+          },
+          {
+            "claim_ids": [
+              "f:bf718a051dab29a317748fdba23462c5#1"
+            ],
+            "text": "같은 흐름에서 영속 DB와 로그인도 설정할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:bf718a051dab29a317748fdba23462c5#2"
+            ],
+            "text": "앱에서 Remote 런타임으로 전환한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Antigravity Apps, Cloud Run에 공개 배포",
+      "hook": "실제 Cloud Run 주소로 앱을 공개하고, 같은 흐름에서 운영 설정까지 이어간다.",
+      "primary_card_id": "card_8c7f928a767e02ab",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_8c7f928a767e02ab"
+      ],
+      "story_id": "card_8c7f928a767e02ab",
+      "technology_id": "unresolved:card_8c7f928a767e02ab",
+      "what": {
+        "claim_ids": [
+          "f:bf718a051dab29a317748fdba23462c5#0"
+        ],
+        "text": "Antigravity Apps로 실제 Cloud Run 주소에 공개 배포한다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:bf718a051dab29a317748fdba23462c5#1"
+        ],
+        "text": "같은 흐름에서 영속 DB와 로그인도 설정할 수 있다."
+      },
+      "why_reason": "Antigravity Apps를 바로 Cloud Run에 배포할 수 있어, 프로토타입을 실제 공개 서비스로 옮기기 좋습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:20d6f0e9c197cdd62dd877d986a78230#0"
+            ],
+            "text": "편집된 응답을 다시 전송해도 프롬프트 캐시가 유지된다."
+          },
+          {
+            "claim_ids": [
+              "f:20d6f0e9c197cdd62dd877d986a78230#1",
+              "f:20d6f0e9c197cdd62dd877d986a78230#3"
+            ],
+            "text": "작성자는 Claude Code 편집 경로에서 같은 동작이 반복된다고 설명했고, 수정이 적용되는 러너는 MLX다."
+          },
+          {
+            "claim_ids": [
+              "f:20d6f0e9c197cdd62dd877d986a78230#2"
+            ],
+            "text": "Ollama 연동 명령으로 Claude Code를 시작한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Ollama MLX 캐시 유지",
+      "hook": "편집된 응답을 다시 보내도 프롬프트 캐시가 유지된다.",
+      "primary_card_id": "card_75b27c7d4f566b5f",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_75b27c7d4f566b5f"
+      ],
+      "story_id": "card_75b27c7d4f566b5f",
+      "technology_id": "gh:ollama/ollama",
+      "what": {
+        "claim_ids": [
+          "f:20d6f0e9c197cdd62dd877d986a78230#0"
+        ],
+        "text": "편집된 응답을 다시 전송해도 프롬프트 캐시가 유지된다."
+      },
+      "why": null,
+      "why_reason": "Ollama MLX의 프롬프트 캐시 유지로 반복 편집 시 비용과 지연을 줄일 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_013ab91ac12dd2ca": "worth_watching",
+    "card_307b7071a7b2491b": "worth_trying",
+    "card_45f76e9d48e302a4": "worth_watching",
+    "card_4b1e2f3e57d34a91": "must_know",
+    "card_5c207657099727f9": "worth_watching",
+    "card_75b27c7d4f566b5f": "worth_trying",
+    "card_78f059e5011bc7b6": "must_know",
+    "card_8c7f928a767e02ab": "worth_trying",
+    "card_b9ef1551f4e49ad3": "worth_watching",
+    "card_c52743c99d87b5c6": "worth_trying",
+    "card_cc41e4928104c370": "worth_watching",
+    "card_cfc26604b9ad0339": "worth_watching",
+    "card_fb97a2737dce4455": "worth_trying"
+  }
+}

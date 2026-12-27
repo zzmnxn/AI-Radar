@@ -1,0 +1,28 @@
+{
+  "articles": [
+    {
+      "card_id": "card_307b7071a7b2491b",
+      "date": "2026-12-28",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Qwen Code 훅·웹훅 추가",
+  "first_seen_on": "2026-12-28",
+  "last_seen_on": "2026-12-28",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+    "https://github.com/QwenLM/qwen-code/pull/22109",
+    "https://github.com/QwenLM/qwen-code/pull/21766",
+    "https://github.com/QwenLM/qwen-code/pull/21898"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:61cdb7abdff99eeb5f3c52b65c901df8#0"
+    ],
+    "text": "일회 실행에서 도구 승인을 `PermissionRequest` 훅에 먼저 넘기고, 훅 응답에 따라 허용·거절을 결정한다."
+  },
+  "technology_id": "unresolved:card_307b7071a7b2491b"
+}

@@ -1,0 +1,27 @@
+{
+  "articles": [
+    {
+      "card_id": "card_75b27c7d4f566b5f",
+      "date": "2026-12-28",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": "https://github.com/ollama/ollama",
+  "display_name": "Ollama MLX 캐시 유지",
+  "first_seen_on": "2026-12-28",
+  "last_seen_on": "2026-12-28",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+    "https://github.com/ollama/ollama/pull/20855",
+    "https://docs.ollama.com/integrations/claude-code"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:20d6f0e9c197cdd62dd877d986a78230#0"
+    ],
+    "text": "Ollama MLX 러너는 클라이언트가 응답을 수정해 다시 보내도 프롬프트 캐시를 유지한다."
+  },
+  "technology_id": "gh:ollama/ollama"
+}
