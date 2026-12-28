@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_cc1c47e6ae7ee684",
+      "date": "2026-12-29",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "mcp-server-git 자격 증명 노출 수정",
+  "first_seen_on": "2026-12-29",
+  "last_seen_on": "2026-12-29",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr",
+    "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:5c106d5de8e1642045913db9b4c89c0b#0"
+    ],
+    "text": "Git MCP 오류 응답에서 원격 URL에 포함된 사용자명·쿼리·프래그먼트 자격 증명이 노출될 수 있었다."
+  },
+  "technology_id": "unresolved:card_cc1c47e6ae7ee684"
+}

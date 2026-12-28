@@ -1,0 +1,276 @@
+{
+  "active_sources": 6,
+  "date": "2026-12-29",
+  "refs": {
+    "res_4c4f3952a798c0e5": {
+      "event_id": "res_4c4f3952a798c0e5",
+      "org": "aictx.org",
+      "published_at": null,
+      "title": "AICTX가 연결된 워크트리에서 입력이 맞을 때만 공유 힌트를 보여줌",
+      "url": "https://aictx.org/WORKTREES.html"
+    },
+    "res_7508a4e8a9984d57": {
+      "event_id": "res_7508a4e8a9984d57",
+      "org": "modelcontextprotocol",
+      "published_at": "2026-12-26T08:44:00+09:00",
+      "title": "파일시스템 MCP의 디렉터리 트리를 한 줄 JSON으로 받기",
+      "url": "https://github.com/modelcontextprotocol/servers/releases/tag/v2.10.0"
+    },
+    "res_7a658b88fa079fbe": {
+      "event_id": "res_7a658b88fa079fbe",
+      "org": "reddit.com",
+      "published_at": null,
+      "title": "Forgewright가 작업에 필요한 스킬을 골라 검증 여부까지 보고",
+      "url": "https://www.reddit.com/r/ClaudeAI/comments/1yu9fi2/i_built_20_opensource_skills_that_make_coding/"
+    },
+    "res_8499ff9905174021": {
+      "event_id": "res_8499ff9905174021",
+      "org": "stablyai",
+      "published_at": "2026-12-28T23:46:00+09:00",
+      "title": "Orca에서 봇마다 작업 위임·추적을 끄고 채팅으로 바로 답변",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.325"
+    },
+    "res_895abdbe67adb71b": {
+      "event_id": "res_895abdbe67adb71b",
+      "org": "modelcontextprotocol",
+      "published_at": "2026-12-27T18:48:00+09:00",
+      "title": "MCP Registry, 누락 이미지 태그 재확인과 정상 태그 검증",
+      "url": "https://github.com/modelcontextprotocol/registry/releases/tag/v1.8.45"
+    },
+    "res_bdde69ad63704b97": {
+      "event_id": "res_bdde69ad63704b97",
+      "org": "modelcontextprotocol",
+      "published_at": null,
+      "title": "Git MCP 서버가 오류 응답에서 원격 URL 자격 증명을 가림",
+      "url": "https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-wmqp-mjqx-wrvr"
+    },
+    "res_c113cb53819f72e3": {
+      "event_id": "res_c113cb53819f72e3",
+      "org": "lucumr.pocoo.org",
+      "published_at": "2026-12-27T00:00:00+09:00",
+      "title": "Armin Ronacher 연말 회고: 에이전트 시대의 병목은 이제 느린 로컬 환경·검증 시스템",
+      "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/"
+    },
+    "res_c59622caffa41e1e": {
+      "event_id": "res_c59622caffa41e1e",
+      "org": "devin.ai",
+      "published_at": null,
+      "title": "Devin A/B 테스트: Gemini 4 Neon이 Opus 5.5보다 범위 이탈·미완료 불만이 적지만 검증 습관은 약함",
+      "url": "https://devin.ai/blog/neon-vs-opus"
+    },
+    "res_cc63a4b8a4704f56": {
+      "event_id": "res_cc63a4b8a4704f56",
+      "org": "stablyai",
+      "published_at": "2026-12-27T18:30:00+09:00",
+      "title": "Orca Tasks에서 GitHub 이슈와 PR을 봇에 바로 위임",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.324"
+    },
+    "res_d80f8efc48bc8a62": {
+      "event_id": "res_d80f8efc48bc8a62",
+      "org": "tencent-hunyuan",
+      "published_at": null,
+      "title": "Tencent Hy4.1 Flash 오픈 웨이트: 220B(활성 12B) MoE, 1M 컨텍스트, 문서·PC 조작 강화",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+    },
+    "res_e5da0dfd44b6b339": {
+      "event_id": "res_e5da0dfd44b6b339",
+      "org": "anthropics",
+      "published_at": "2026-12-15T00:00:00+09:00",
+      "title": "Claude Code 2.1.348: UserPromptSubmit 훅 입력에 첨부 이미지·문서 경로 추가",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348"
+    },
+    "res_e99313a55dcb84c1": {
+      "event_id": "res_e99313a55dcb84c1",
+      "org": "simonwillison.net",
+      "published_at": null,
+      "title": "Simon Willison: 코딩 에이전트로 기술 부채 허용 기준이 낮아졌다 (백그라운드 리팩터링)",
+      "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/"
+    },
+    "res_ec0de377ce0ca5eb": {
+      "event_id": "res_ec0de377ce0ca5eb",
+      "org": "ggml-org",
+      "published_at": "2026-12-28T18:13:00+09:00",
+      "title": "llama.cpp가 긴 시스템 프롬프트를 공유하는 대화의 캐시 덮어쓰기 완화",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13744"
+    },
+    "res_f8a023eb1059ac46": {
+      "event_id": "res_f8a023eb1059ac46",
+      "org": "alexwlchan.net",
+      "published_at": null,
+      "title": "개인 Git 저장소의 정적 HTML 발행과 읽기 전용 HTTP clone을 결합",
+      "url": "https://alexwlchan.net/2026/static-git/"
+    },
+    "res_fe1c22efeffe24c6": {
+      "event_id": "res_fe1c22efeffe24c6",
+      "org": "anthropics",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "title": "Claude Code 2.1.353: claude -p JSON 출력에 earlier_results 추가 (백그라운드 작업 후속 턴 결과)",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_e99313a55dcb84c1",
+        "res_fe1c22efeffe24c6"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anthropics",
+        "simonwillison.net"
+      ],
+      "tag": "background tasks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_d80f8efc48bc8a62"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "tencent-hunyuan"
+      ],
+      "tag": "computer control"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_fe1c22efeffe24c6"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "json output enrichment"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_7508a4e8a9984d57",
+        "res_895abdbe67adb71b",
+        "res_bdde69ad63704b97"
+      ],
+      "events": 3,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "modelcontextprotocol"
+      ],
+      "tag": "mcp registry"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_e5da0dfd44b6b339"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "anthropics"
+      ],
+      "tag": "prompt hooks"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_f8a023eb1059ac46"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "alexwlchan.net"
+      ],
+      "tag": "readonly clone"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_7a658b88fa079fbe"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "reddit.com"
+      ],
+      "tag": "skill selection"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_ec0de377ce0ca5eb"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "ggml-org"
+      ],
+      "tag": "system prompt caching"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_7a658b88fa079fbe",
+        "res_c113cb53819f72e3",
+        "res_c59622caffa41e1e"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "devin.ai",
+        "lucumr.pocoo.org",
+        "reddit.com"
+      ],
+      "tag": "validation workflow"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_8499ff9905174021",
+        "res_cc63a4b8a4704f56"
+      ],
+      "events": 2,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "stablyai"
+      ],
+      "tag": "workflow delegation"
+    },
+    {
+      "active_sources": 6,
+      "date": "2026-12-29",
+      "event_ids": [
+        "res_4c4f3952a798c0e5"
+      ],
+      "events": 1,
+      "independent_orgs": 1,
+      "kind": "concept",
+      "orgs": [
+        "aictx.org"
+      ],
+      "tag": "worktree sharing"
+    }
+  ]
+}

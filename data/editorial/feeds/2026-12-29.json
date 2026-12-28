@@ -1,0 +1,208 @@
+{
+  "action_needed": [
+    {
+      "action": "mcp-server-git을 최신 수정 버전으로 업데이트하고, 원격 URL에 포함된 사용자명·쿼리·프래그먼트 자격 증명이 오류 응답에 남지 않는지 확인하세요.",
+      "card_id": "card_cc1c47e6ae7ee684"
+    }
+  ],
+  "date": "2026-12-29",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-147a3ba430c640a5e7bc7daee1699bea71a324851e36c01024db36f7c7a2a1a8",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-28T22:01:09.621422Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "2f22f81fdc0f4a1d99aeb4e2aabb07e3",
+  "source_sha256": "ba3ee5bd6da3651ab8992c25880622fd6ad9d99544040babbc4b3f9e39faf459",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:5c106d5de8e1642045913db9b4c89c0b#0",
+              "f:5c106d5de8e1642045913db9b4c89c0b#1"
+            ],
+            "text": "Git MCP 오류 응답에서 원격 URL 자격 증명이 노출될 수 있었고, 일부 오류의 토큰이 모델로 전달될 수 있었다."
+          },
+          {
+            "claim_ids": [
+              "f:5c106d5de8e1642045913db9b4c89c0b#2"
+            ],
+            "text": "패키지는 2026.12.25 이상으로 올린다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "mcp-server-git 자격 증명 노출 수정",
+      "hook": "Git MCP 오류 응답에서 자격 증명이 노출될 수 있던 문제가 수정됐다.",
+      "primary_card_id": "card_cc1c47e6ae7ee684",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_cc1c47e6ae7ee684"
+      ],
+      "story_id": "card_cc1c47e6ae7ee684",
+      "technology_id": "unresolved:card_cc1c47e6ae7ee684",
+      "what": {
+        "claim_ids": [
+          "f:5c106d5de8e1642045913db9b4c89c0b#0",
+          "f:5c106d5de8e1642045913db9b4c89c0b#1",
+          "f:5c106d5de8e1642045913db9b4c89c0b#2"
+        ],
+        "text": "Git MCP 오류 응답에서 원격 URL 자격 증명이 노출될 수 있었고, 일부 오류의 토큰이 모델로 전달될 수 있었다. 패키지는 2026.12.25 이상으로 올린다."
+      },
+      "why": null,
+      "why_reason": "Git MCP 오류로 자격 증명이 노출될 수 있어, Claude Code·MCP 연동을 쓰는 개발자는 바로 점검해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:f6002dd166874978727f05cea7fb55f5#0"
+            ],
+            "text": "claude -p의 JSON 출력에 earlier_results가 추가됐다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code JSON 출력에 earlier_results 추가",
+      "hook": "claude -p의 JSON 출력이 earlier_results를 포함하도록 바뀌었습니다.",
+      "primary_card_id": "card_d599116ccceb29d8",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_d599116ccceb29d8"
+      ],
+      "story_id": "story_card_d599116ccceb29d8",
+      "technology_id": "unresolved:card_d599116ccceb29d8",
+      "what": {
+        "claim_ids": [
+          "f:f6002dd166874978727f05cea7fb55f5#0"
+        ],
+        "text": "claude -p의 JSON 출력에 earlier_results가 추가됐다."
+      },
+      "why": null,
+      "why_reason": "Claude Code의 JSON 출력에 `earlier_results`가 추가돼, 자동화 파이프라인과 후처리 스크립트가 바로 영향을 받을 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0ddca27647a36c7973975ac9df4d0149#0"
+            ],
+            "text": "제작사는 Hy4.1 Flash가 이전 모델보다 슬라이드·문서·스프레드시트 작업이 크게 강해졌다고 주장한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Hy4.1 Flash 오픈 웨이트",
+      "hook": "제작사는 Hy4.1 Flash가 이전 모델보다 슬라이드·문서·스프레드시트 작업에 더 강해졌다고 주장한다.",
+      "primary_card_id": "card_47992ca0c5421ef7",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_47992ca0c5421ef7"
+      ],
+      "story_id": "card_47992ca0c5421ef7",
+      "technology_id": "unresolved:card_47992ca0c5421ef7",
+      "what": {
+        "claim_ids": [
+          "f:0ddca27647a36c7973975ac9df4d0149#0"
+        ],
+        "text": "제작사는 Hy4.1 Flash가 이전 모델보다 슬라이드·문서·스프레드시트 작업이 크게 강해졌다고 주장한다."
+      },
+      "why": null,
+      "why_reason": "슬라이드·문서·스프레드시트 작업이 강해진 오픈 웨이트 모델이라, 로컬/자체 호스팅 대안을 찾는 개발자에게 바로 써볼 만합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:a0c54c34f0165088f061f8f871aa9973#0"
+            ],
+            "text": "Orca Tasks의 GitHub 이슈, PR 또는 프로젝트 행에서 봇을 고르고 메모를 붙여 새 연결 채팅을 시작할 수 있다."
+          },
+          {
+            "claim_ids": [
+              "f:a0c54c34f0165088f061f8f871aa9973#1"
+            ],
+            "text": "작업 원본 링크와 추가 요구사항을 한 번에 넘길 수 있어 이슈에서 에이전트 작업으로 전환하기 쉽다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Orca Tasks에서 봇에게 바로 작업을 넘긴다",
+      "hook": "이슈나 PR, 프로젝트 행에서 곧바로 봇을 붙여 새 연결 채팅을 시작할 수 있다.",
+      "primary_card_id": "card_c0d464e485f0c41b",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_c0d464e485f0c41b"
+      ],
+      "story_id": "card_c0d464e485f0c41b",
+      "technology_id": "gh:stablyai/orca",
+      "what": {
+        "claim_ids": [
+          "f:a0c54c34f0165088f061f8f871aa9973#0",
+          "f:a0c54c34f0165088f061f8f871aa9973#1"
+        ],
+        "text": "Orca Tasks의 GitHub 이슈, PR 또는 프로젝트 행에서 봇을 고르고 메모를 붙여 새 연결 채팅을 시작할 수 있다. 작업 원본 링크와 추가 요구사항을 한 번에 넘길 수 있어 이슈에서 에이전트 작업으로 전환하기 쉽다."
+      },
+      "why": null,
+      "why_reason": "GitHub 이슈·PR을 봇에 넘기는 흐름이 좋아져, 에이전트 작업 위임을 실제 업무에 붙이기 쉽습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "github:mingzi206-gh/aetherhub#0"
+            ],
+            "text": "AetherHub는 오픈소스 AI 모델을 무료 클라우드 GPU(최대 192 GB VRAM) 또는 자신의 GPU에서 한 번의 명령으로 실행할 수 있게 합니다."
+          },
+          {
+            "claim_ids": [
+              "github:mingzi206-gh/aetherhub#0"
+            ],
+            "text": "또한 Claude Code, Codex, Cursor, chat과 함께 사용할 수 있도록 준비되어 있습니다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "AetherHub 공개",
+      "hook": "오픈소스 AI 모델을 무료 클라우드 GPU나 개인 GPU에서 한 번의 명령으로 실행할 수 있습니다.",
+      "primary_card_id": "card_b484849c9ee18c9d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b484849c9ee18c9d"
+      ],
+      "story_id": "card_b484849c9ee18c9d",
+      "technology_id": "unresolved:card_b484849c9ee18c9d",
+      "what": {
+        "claim_ids": [
+          "github:mingzi206-gh/aetherhub#0"
+        ],
+        "text": "AetherHub는 오픈소스 AI 모델을 무료 클라우드 GPU(최대 192 GB VRAM) 또는 자신의 GPU에서 한 번의 명령으로 실행할 수 있게 합니다."
+      },
+      "why": null,
+      "why_reason": "오픈소스 모델을 한 명령으로 클라우드 GPU나 로컬 GPU에서 돌릴 수 있어, 실험용 셋업을 빠르게 만들 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_0f4933a273850cbb": "worth_trying",
+    "card_47992ca0c5421ef7": "worth_trying",
+    "card_4d6d43fcfebd6d09": "worth_watching",
+    "card_6398385e0bac07a3": "worth_trying",
+    "card_b484849c9ee18c9d": "worth_trying",
+    "card_c0d464e485f0c41b": "worth_trying",
+    "card_cc1c47e6ae7ee684": "must_know",
+    "card_cf1cb15efec7a70d": "worth_watching",
+    "card_d599116ccceb29d8": "worth_trying",
+    "card_ee899a83a51d409a": "worth_trying"
+  }
+}
