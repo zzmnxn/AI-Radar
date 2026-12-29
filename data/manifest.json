@@ -1,24 +1,24 @@
 {
   "deadline_kst": "07:00",
   "last_run": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "failed_stage": null,
-    "finished_at": "2026-12-28T22:05:57.072475Z",
-    "message": "runs=6/6 findings=59 events=46 unchanged=2 accepted=26 deferred=0 not_credible=6 what_unsupported=12",
+    "finished_at": "2026-12-29T22:05:11.480275Z",
+    "message": "runs=3/6 findings=51 events=40 unchanged=0 accepted=26 deferred=0 not_credible=4 synthesize=1 what_unsupported=9",
     "outcome": "ok",
     "prompt_drift": [],
-    "run_id": "2f22f81fdc0f4a1d99aeb4e2aabb07e3",
+    "run_id": "50689ab53ff34c3aa3c381a4ff29d99f",
     "sources": {
       "active": 6,
-      "complete": 6,
-      "failed": 0,
+      "complete": 3,
+      "failed": 3,
       "partial": 0
     },
-    "started_at": "2026-12-28T22:01:09.621422Z"
+    "started_at": "2026-12-29T22:01:06.142343Z"
   },
-  "last_success_at": "2026-12-28T22:01:09.621422Z",
+  "last_success_at": "2026-12-29T22:01:06.142343Z",
   "published": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "files": {
       "briefings/2026-11-20.json": "7373f1537869589faa0232c5a17356d232ea53bd260cbee5ee5228bef9605249",
       "briefings/2026-11-21.json": "3fa03f9adea13164b1b31576da4850ff6d633ad4ba03d8e893e2a1c023f1d489",
@@ -60,10 +60,11 @@
       "briefings/2026-12-27.json": "9e6322641d3bfee2d4b470b46c93573f1e48e9a6a1d2e56850df153d83e20f38",
       "briefings/2026-12-28.json": "1927ed841eeb53d5f74715266db4fc014e2bf009eee2b27ac0d9c68621cbc40c",
       "briefings/2026-12-29.json": "ba3ee5bd6da3651ab8992c25880622fd6ad9d99544040babbc4b3f9e39faf459",
-      "index/2026.json": "590370bfeeba3ba10a8b778a422ea03595d9f713ded8d1ed8af4a00b0a9bd3c9"
+      "briefings/2026-12-30.json": "84ca11dd2cfd73c8aa59886204f5728240796c3319a50aa345d80976d542313d",
+      "index/2026.json": "e8d143f7726f2e667c819dacf512da5e9edd39f0aaadce05f5a973d0b9bbe4b8"
     },
-    "generated_at": "2026-12-28T22:01:09.621422Z",
-    "run_id": "2f22f81fdc0f4a1d99aeb4e2aabb07e3"
+    "generated_at": "2026-12-29T22:01:06.142343Z",
+    "run_id": "50689ab53ff34c3aa3c381a4ff29d99f"
   },
   "schema_version": "1.0.0"
 }

@@ -44,12 +44,17 @@
       "card_id": "card_6398385e0bac07a3",
       "date": "2026-12-29",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_63b17b1ca1e12170",
+      "date": "2026-12-30",
+      "relation": "update"
     }
   ],
   "canonical_url": "https://github.com/anomalyco/opencode",
-  "display_name": "OpenCode Rust 프리뷰 기능 개선",
+  "display_name": "OpenCode 스킬 로드 순서 변경",
   "first_seen_on": "2026-11-28",
-  "last_seen_on": "2026-12-29",
+  "last_seen_on": "2026-12-30",
   "related": [
     {
       "decision_version": "identity-v1",
@@ -148,6 +153,20 @@
       "status": "verified",
       "target_id": "card_10a7f29a58ffdee3",
       "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-38ca4beb41a5f568",
+      "source_id": "card_63b17b1ca1e12170",
+      "status": "verified",
+      "target_id": "card_6398385e0bac07a3",
+      "type": "update"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -165,13 +184,15 @@
     "https://github.com/anomalyco/opencode/pull/73679",
     "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
     "https://github.com/anomalyco/opencode/pull/74448",
-    "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10"
+    "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+    "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
   ],
   "summary": {
     "claim_ids": [
-      "f:8629fc087bcc688bd4d8cce8702f7064#0"
+      "f:a64bf3a3787d74bbfa50aaa11705de6f#0",
+      "f:a64bf3a3787d74bbfa50aaa11705de6f#2"
     ],
-    "text": "OpenCode Rust 프리뷰는 전역 설정의 로컬 플러그인 경로를 인식해 사용자 전역 플러그인을 더 잘 읽는다."
+    "text": "디스크와 MCP 스킬이 외부 플러그인보다 먼저 로드되고, 연결된 클라이언트의 서버도 MCP 스킬 범위에 포함된다."
   },
   "technology_id": "gh:anomalyco/opencode"
 }

@@ -9,35 +9,54 @@
       "card_id": "card_74fe7fd1795a4ea5",
       "date": "2026-12-27",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_4cf155d460803942",
+      "date": "2026-12-30",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/nousresearch/hermes-agent",
-  "display_name": "Hermes Mobile 로그인 수정",
+  "display_name": "Hermes Desktop 1.1.2, 버전 기록 미리보기·복원",
   "first_seen_on": "2026-12-12",
-  "last_seen_on": "2026-12-27",
+  "last_seen_on": "2026-12-30",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/nousresearch/hermes-agent"
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
       ],
       "relation_id": "identity-de332d823c0150ac",
       "source_id": "card_74fe7fd1795a4ea5",
       "status": "verified",
       "target_id": "card_fe1e12db37e5bda6",
       "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
+      ],
+      "relation_id": "identity-882ea31597e48038",
+      "source_id": "card_4cf155d460803942",
+      "status": "verified",
+      "target_id": "card_74fe7fd1795a4ea5",
+      "type": "rediscovery"
     }
   ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
-    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1"
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
   ],
   "summary": {
     "claim_ids": [
-      "f:110dc724626d86f4ec6874d5d9ce0fca#0"
+      "f:df50343d56b7d024b08bd70ce243ede3#1"
     ],
-    "text": "Hermes Mobile과 v1.1.0 게이트웨이의 로그인 호환성 문제를 수정해 모바일 접속이 정상화됐다."
+    "text": "이전 버전을 확인하며 여러 차례 수정한 파일의 변경 흐름을 Desktop 안에서 다시 볼 수 있다."
   },
   "technology_id": "gh:nousresearch/hermes-agent"
 }

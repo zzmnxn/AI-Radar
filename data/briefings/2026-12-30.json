@@ -1,0 +1,3385 @@
+{
+  "cards": [
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 제외",
+              "value": "Team, Enterprise 계정은 테스트 대상이 아니었다."
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_0e5acf5f4d2b31f8",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:ff559088cae9e5098dd17dc70e9233c7#0"
+          ],
+          "kind": "other",
+          "text": "Claude Desktop 테스트 종료"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:ff559088cae9e5098dd17dc70e9233c7#0",
+          "quote": "This test has been turned off for all users.",
+          "status": "supported",
+          "text": "Anthropic이 모든 계정에서 테스트를 껐다.",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        },
+        {
+          "claim_id": "f:ff559088cae9e5098dd17dc70e9233c7#2",
+          "quote": "update Claude Desktop to the",
+          "status": "supported",
+          "text": "최신 앱으로 업데이트해 비활성 코드를 제거한다.",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상 제외",
+              "value": "Team, Enterprise 계정은 테스트 대상이 아니었다."
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_439efdb709595f6b",
+      "explanation": {
+        "difference": "테스트를 중단하는 것과, 이미 배포된 앱에서 남은 코드를 제거하는 것이 함께 이뤄졌다.",
+        "how_it_works": "업데이트를 적용하면 앱에 남아 있던 비활성 코드를 없앨 수 있게 안내했다.",
+        "limits": "개별 계정의 포함 여부나 적용 범위는 공개 공지로만 확인된다.",
+        "try_it": "Claude Desktop을 최신 버전으로 업데이트해 배포본 상태를 맞춘다.",
+        "what_is": "일부 계정에서 Claude Desktop에 넣었던 부정 사용 탐지용 테스트를 끝내고, 관련 코드를 배포본에서 제거한 조치다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:ff559088cae9e5098dd17dc70e9233c7#2"
+          ],
+          "text": "앱을 최신 버전으로 업데이트하면 배포본에 남아 있던 비활성 코드를 제거할 수 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 95.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Removing a fraud prevention test from Claude",
+          "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        }
+      ],
+      "tags": [
+        "Claude Desktop",
+        "Anthropic",
+        "데이터 수집",
+        "업데이트"
+      ],
+      "tier": "must_know",
+      "title_ko": "Claude Desktop 테스트 종료",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:ff559088cae9e5098dd17dc70e9233c7#0"
+          ],
+          "text": "Anthropic이 Claude Desktop의 부정 사용 방지 테스트를 모든 사용자에 대해 종료했다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "사용자 상호작용이 필요한 조건이며, 실제 악용은 확인되지 않았다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_30113d09fef08b08",
+      "category": "에이전트 작업 환경",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:c69d3731f1779cdb8c1d102232e9b3cb#0"
+          ],
+          "kind": "security",
+          "text": "Vibe Kanban 로컬 API 취약점"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:c69d3731f1779cdb8c1d102232e9b3cb#0",
+          "quote": "lets a web page run commands on the machine",
+          "status": "supported",
+          "text": "공급사가 로컬 API를 통한 명령 실행 위험을 공지했다.",
+          "url": "https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f"
+        },
+        {
+          "claim_id": "f:c69d3731f1779cdb8c1d102232e9b3cb#2",
+          "quote": "stop Vibe Kanban when you aren't using it",
+          "status": "supported",
+          "text": "업데이트하기 전에는 사용하지 않을 때 앱을 종료하도록 권고한다.",
+          "url": "https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f"
+        }
+      ],
+      "constraints": [
+        "사용자가 페이지를 계속 열어 둬야 조건이 성립한다.",
+        "실제 악용은 확인 안 됨."
+      ],
+      "detail": "사용자가 페이지를 계속 열어 둬야 조건이 성립한다. 실제 악용 여부는 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Vibe Kanban"
+            },
+            {
+              "label": "이슈",
+              "value": "로컬 API 접근 제어 결함"
+            },
+            {
+              "label": "조건",
+              "value": "페이지를 계속 열어 둬야 함"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "사용 중인 버전과 실행 상태를 확인한다.",
+            "사용하지 않을 때는 앱을 종료한다.",
+            "영향 버전이면 수정판 적용을 검토한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_4f3e6a37f24c24fe",
+      "explanation": {
+        "difference": "업데이트 전에는 페이지를 열어 둔 상태가 위험 조건이 된다. 이후에는 이 접근 경로를 줄이도록 안내와 수정이 이뤄졌다.",
+        "how_it_works": "페이지가 열린 상태에서 로컬 API 접근이 허용되면, 웹페이지가 기기에서 명령 실행으로 이어질 수 있다. 패치는 이 흐름을 막는 방향이다.",
+        "limits": "이 사건은 사용자 상호작용이 필요한 조건으로 설명됐다. 실제 악용은 확인되지 않았다.",
+        "try_it": "현재 사용 버전과 실행 상태를 확인하고, 사용하지 않을 때는 앱을 종료해 노출 시간을 줄인다. 영향 버전이면 수정판 적용을 검토한다.",
+        "what_is": "Vibe Kanban의 로컬 API 접근 제어 문제로, 웹페이지가 로컬 머신의 동작에 영향을 줄 수 있는 이슈다. 공급사 공지와 CVE 등록이 연결된 사건이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:c69d3731f1779cdb8c1d102232e9b3cb#2"
+          ],
+          "text": "업데이트 전에는 사용하지 않을 때 Vibe Kanban을 종료해 페이지가 열린 상태를 줄이도록 권고한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 87.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 29107,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Local API: DNS rebinding lets a web page run commands on the machine",
+          "url": "https://github.com/BloopAI/vibe-kanban/security/advisories/GHSA-6x2m-grfc-8m6f"
+        }
+      ],
+      "tags": [
+        "CVE",
+        "로컬 API",
+        "권한 노출",
+        "업데이트"
+      ],
+      "tier": "must_know",
+      "title_ko": "Vibe Kanban 로컬 API 취약점",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c69d3731f1779cdb8c1d102232e9b3cb#0"
+          ],
+          "text": "공급사가 Vibe Kanban의 로컬 API를 통해 웹페이지가 머신에서 명령을 실행할 수 있는 위험을 공지했다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "독립 webfetch 도구 사용",
+              "Code Mode fetch로 이동"
+            ],
+            [
+              "외부 플러그인 우선 로드",
+              "디스크·MCP 스킬이 먼저 로드"
+            ],
+            [
+              "별도 프로젝트 ID",
+              "일부 원격 표기에서 프로젝트 ID 통합"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_63b17b1ca1e12170",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:a64bf3a3787d74bbfa50aaa11705de6f#0"
+          ],
+          "kind": "new_feature",
+          "text": "OpenCode 스킬 로드 순서 변경"
+        },
+        {
+          "claim_ids": [
+            "f:0b0282099f00c62fdaef495e35a7b92d#0"
+          ],
+          "kind": "new_feature",
+          "text": "OpenCode 프로젝트 ID 통합"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:a64bf3a3787d74bbfa50aaa11705de6f#0",
+          "quote": "Disk and MCP skills now load before external plugins",
+          "status": "supported",
+          "text": "디스크·MCP 스킬이 외부 플러그인보다 먼저 로드된다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:a64bf3a3787d74bbfa50aaa11705de6f#2",
+          "quote": "MCP skills include servers from attached clients.",
+          "status": "supported",
+          "text": "연결된 클라이언트 서버도 MCP 스킬 범위에 들어간다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:5d57060543ee4ff691eae2de91ff15b5#1",
+          "quote": "saved approvals match the specific route pattern",
+          "status": "supported",
+          "text": "자동화 스크립트에 API별 권한을 줄 수 있어 기존 셸 정책을 검토해야 한다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:8c7605a6529657a8b16151a48b0a181d#1",
+          "quote": "custom agents that deny execute need to allow it to fetch URLs directly.",
+          "status": "supported",
+          "text": "웹 자료를 읽는 커스텀 에이전트는 업그레이드 후 기존 권한 설정 때문에 직접 가져오기에 실패할 수 있다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:a64bf3a3787d74bbfa50aaa11705de6f#1",
+          "quote": "so plugins can inspect or override them",
+          "status": "supported",
+          "text": "플러그인이 등록된 스킬을 검사하거나 덮어쓸 수 있다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:5d57060543ee4ff691eae2de91ff15b5#2",
+          "quote": "Add an opencode_api rule if you restrict shell or run locked-down custom agents.",
+          "status": "supported",
+          "text": "업데이트 후 커스텀 에이전트의 opencode_api 규칙을 검토하고 필요한 경로만 허용한다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:8c7605a6529657a8b16151a48b0a181d#2",
+          "quote": "custom agents that deny execute need to allow it to fetch URLs directly.",
+          "status": "supported",
+          "text": "웹 접근이 필요한 커스텀 에이전트의 execute와 webfetch 정책을 함께 확인한다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        },
+        {
+          "claim_id": "f:0b0282099f00c62fdaef495e35a7b92d#0",
+          "quote": "userless SCP remotes now share one project ID.",
+          "status": "supported",
+          "text": "명시된 원격 유형에서 프로젝트 ID가 통합된다.",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        }
+      ],
+      "constraints": [
+        "기본 plan 에이전트는 opencode_api를 거부한다.",
+        "execute를 거부한 커스텀 에이전트는 URL 직접 가져오기에 제한이 있다.",
+        "적용 대상은 푸시 전달 미지원 MCP 서버다.",
+        "문서가 명시한 프로젝트 ID 통합 범위는 주요 호스트의 혼합 대소문자 원격과 사용자 없는 SCP다."
+      ],
+      "detail": "OpenCode 2.7.0은 원격 표기가 다른 저장소도 같은 프로젝트 ID로 묶고, 세션·예약 작업·저장 권한·로컬 산출물을 자동으로 옮긴다. 다만 문서가 명시한 범위는 주요 호스트의 혼합 대소문자 원격과 사용자 없는 SCP 표기다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "버전",
+              "value": "OpenCode 2.7.0"
+            },
+            {
+              "label": "권한",
+              "value": "opencode_api, webfetch"
+            },
+            {
+              "label": "대상",
+              "value": "커스텀 에이전트, MCP 서버, 스킬 로드"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "date": "12월 29일",
+              "label": "OpenCode 2.7.0 GitHub 릴리스"
+            },
+            {
+              "date": "릴리스 후",
+              "label": "Code Mode fetch, 스킬 로드 순서, MCP 폴링 대안 적용"
+            },
+            {
+              "date": "릴리스 후",
+              "label": "원격 표기 통합으로 세션·권한·산출물 자동 이동"
+            }
+          ],
+          "type": "timeline"
+        },
+        {
+          "items": [
+            "커스텀 에이전트의 opencode_api 허용 경로를 점검한다.",
+            "웹 자료를 읽는 에이전트는 execute와 webfetch 정책을 함께 확인한다.",
+            "같은 이름의 스킬이 여러 곳에 있으면 우선순위를 확인한다.",
+            "원격 표기가 다른 저장소의 세션과 자동화가 예상대로 이동했는지 본다."
+          ],
+          "type": "checklist"
+        },
+        {
+          "text": "기본 plan 에이전트는 opencode_api를 거부한다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_dd8bbf9ff5c54929",
+      "explanation": {
+        "difference": "이전에는 독립 webfetch 도구와 다른 로드 순서, 별도 프로젝트 ID가 쓰였고, 이제는 Code Mode 중심으로 통합되며 스킬과 기록의 우선순위가 조정됐다.",
+        "how_it_works": "내부 API는 opencode_api 규칙으로 승인하고, 웹 요청은 Code Mode fetch와 webfetch 권한으로 제어한다. 스킬은 디스크·MCP가 먼저 등록되고, MCP 이벤트는 푸시가 없으면 폴링으로 받는다.",
+        "limits": "기본 plan 에이전트는 opencode_api를 거부한다. execute를 막은 커스텀 에이전트는 URL 직접 가져오기에 제한이 있고, 폴링 대안은 푸시 미지원 MCP 서버에만 적용된다.",
+        "try_it": "업데이트 후 커스텀 에이전트의 opencode_api와 webfetch 정책, 동일 이름 스킬의 출처, 원격 표기가 다른 저장소의 세션 이동을 차례로 확인하면 된다.",
+        "what_is": "OpenCode 2.7.0의 권한, 스킬 로드 순서, MCP 이벤트 처리, 프로젝트 식별 방식이 함께 바뀐 릴리스다. 일부 동작은 커스텀 에이전트와 연결된 클라이언트까지 영향을 받는다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        },
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        },
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:5d57060543ee4ff691eae2de91ff15b5#2",
+            "f:8c7605a6529657a8b16151a48b0a181d#2"
+          ],
+          "text": "opencode_api가 필요한 커스텀 에이전트는 허용할 경로만 추가하고, 웹 접근이 필요한 에이전트는 execute와 webfetch 정책을 함께 확인한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-29T17:51:00+09:00",
+      "revision": 1,
+      "score": 87.0,
+      "signals": {
+        "delta_7d": 2260,
+        "delta_days": 7,
+        "stars": 237607,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "OpenCode v2.7.0",
+          "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        }
+      ],
+      "tags": [
+        "OpenCode",
+        "릴리스",
+        "권한",
+        "MCP",
+        "스킬"
+      ],
+      "tier": "must_know",
+      "title_ko": "OpenCode 스킬 로드 순서 변경",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:a64bf3a3787d74bbfa50aaa11705de6f#0",
+            "f:a64bf3a3787d74bbfa50aaa11705de6f#2"
+          ],
+          "text": "디스크와 MCP 스킬이 외부 플러그인보다 먼저 로드되고, 연결된 클라이언트의 서버도 MCP 스킬 범위에 포함된다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:5d57060543ee4ff691eae2de91ff15b5#1",
+            "f:8c7605a6529657a8b16151a48b0a181d#1"
+          ],
+          "text": "자동화 스크립트와 커스텀 에이전트는 API·웹 접근 권한을 다시 점검해야 하며, 기존 셸 정책과 충돌할 수 있다."
+        },
+        {
+          "claim_ids": [
+            "f:a64bf3a3787d74bbfa50aaa11705de6f#1"
+          ],
+          "text": "플러그인이 스킬을 검사하거나 덮어쓸 수 있어, 같은 이름의 스킬이 있으면 선택되는 구현을 확인할 필요가 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "비교 대상",
+              "value": "도구 있음 vs Bash만 사용"
+            },
+            {
+              "label": "실행 수",
+              "value": "총 240회"
+            },
+            {
+              "label": "작업 수",
+              "value": "10개 파일 작업"
+            },
+            {
+              "label": "모델 수",
+              "value": "4개 모델"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "동일한 체크·모델·프롬프트를 유지한다.",
+            "로컬 기록 집계 스크립트로 도구 사용 분포를 확인한다.",
+            "공개 파일 과제와 비교 조건을 맞춘다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_92d795949cb03ab6",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:5ba3de645229bb5be732536b82ff432b#0"
+          ],
+          "kind": "new_feature",
+          "text": "Claude Code 파일 도구 비교"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:5ba3de645229bb5be732536b82ff432b#0",
+          "quote": "All 240 runs passed, with the tools and without them.",
+          "status": "supported",
+          "text": "두 조건에서 합계 240회 통과했다고 보고했다.",
+          "url": "https://ytimesy.com/blog/bash-only"
+        },
+        {
+          "claim_id": "f:5ba3de645229bb5be732536b82ff432b#1",
+          "quote": "20 to 38% fewer input tokens with only bash",
+          "status": "supported",
+          "text": "Bash 조건에서 입력 토큰이 줄었다고 보고했다.",
+          "url": "https://ytimesy.com/blog/bash-only"
+        },
+        {
+          "claim_id": "f:5ba3de645229bb5be732536b82ff432b#2",
+          "quote": "The script that counts tool use",
+          "status": "supported",
+          "text": "로컬 기록 집계 스크립트를 제공한다.",
+          "url": "https://ytimesy.com/blog/bash-only"
+        }
+      ],
+      "constraints": [
+        "선별한 10개 작업과 특정 모델 결과다.",
+        "도구 절감 수치는 작업·환경 의존적이다."
+      ],
+      "detail": "메모상 비교 대상은 Claude Code의 8주 기록과 공개 파일 과제였다. 다만 수치는 작업과 환경에 따라 달라지며, 권한이나 운영 가시성에 대한 일반 결론은 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "비교 대상",
+              "value": "도구 있음 vs Bash만 사용"
+            },
+            {
+              "label": "실행 수",
+              "value": "총 240회"
+            },
+            {
+              "label": "작업 수",
+              "value": "10개 파일 작업"
+            },
+            {
+              "label": "모델 수",
+              "value": "4개 모델"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            "동일한 체크·모델·프롬프트를 유지한다.",
+            "로컬 기록 집계 스크립트로 도구 사용 분포를 확인한다.",
+            "공개 파일 과제와 비교 조건을 맞춘다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_19357a7a2672aae0",
+      "explanation": {
+        "difference": "전용 파일 도구를 줄이고 Bash만 남긴 조건을 비교한 점이 핵심이다. 메모상 이미지, 웹, 계획 같은 다른 기능은 유지됐다.",
+        "how_it_works": "공개 과제와 로컬 기록 집계 스크립트를 함께 보고, 같은 체크와 모델, 프롬프트를 유지한 채 도구 구성만 바꿔 비교했다.",
+        "limits": "선택된 10개 작업과 특정 모델 결과라 일반화에는 한계가 있다. 메모상 도구 절감 효과도 작업과 환경에 따라 달라진다.",
+        "try_it": "공개 과제와 로그 집계 방식을 확인한 뒤, 자신의 기록에서 파일 도구 사용 분포를 먼저 집계해 비교 조건을 맞춘다.",
+        "what_is": "파일 편집에 쓰는 도구 구성을 실제 실행 결과와 기록으로 대조해 본 사례다. 어떤 도구를 남기거나 빼는지가 작업 성능과 비용에 어떤 영향을 주는지 살핀다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:5ba3de645229bb5be732536b82ff432b#2"
+          ],
+          "text": "로컬 도구 사용 집계 스크립트로 기록을 세고, 동일한 체크·모델·프롬프트로 도구 구성별 결과를 비교한다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 92.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Bash is the only tool a coding agent needs",
+          "url": "https://ytimesy.com/blog/bash-only"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "토큰",
+        "도구",
+        "실험"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Claude Code 파일 도구 비교",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:5ba3de645229bb5be732536b82ff432b#0"
+          ],
+          "text": "ytimesy는 파일 도구를 없애고 Bash만 쓴 조건까지 포함해 4개 모델, 10개 작업에서 총 240회 실행을 비교했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:5ba3de645229bb5be732536b82ff432b#1"
+          ],
+          "text": "Bash만 사용한 조건에서 입력 토큰이 20~38% 줄어, 도구 정의와 호출 단계를 줄이는 비용 효과를 확인했다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "설치 방식",
+              "value": "skills CLI"
+            },
+            {
+              "label": "설치 명령",
+              "value": "npx skills add fournarin/claymation"
+            },
+            {
+              "label": "요구 사항",
+              "value": "Node 22.20 이상, ffmpeg(영상 출력)"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_86833a1902008d89",
+      "category": "에이전트 확장",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:0c26e3fd15d9286fa3d54ad90b399819#0",
+            "f:0c26e3fd15d9286fa3d54ad90b399819#2"
+          ],
+          "kind": "new_feature",
+          "text": "Claymation 스킬 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:0c26e3fd15d9286fa3d54ad90b399819#0",
+          "quote": "The agent looks at stills of its own work and fixes what's off.",
+          "status": "supported",
+          "text": "에이전트가 렌더링한 스틸을 검토한다.",
+          "url": "https://github.com/fournarin/claymation"
+        },
+        {
+          "claim_id": "f:0c26e3fd15d9286fa3d54ad90b399819#1",
+          "quote": "Those runs are all published, misses included.",
+          "status": "supported",
+          "text": "실패를 포함한 평가 결과가 공개됐다.",
+          "url": "https://github.com/fournarin/claymation"
+        },
+        {
+          "claim_id": "f:0c26e3fd15d9286fa3d54ad90b399819#2",
+          "quote": "npx skills add fournarin/claymation",
+          "status": "supported",
+          "text": "skills CLI로 설치할 수 있다.",
+          "url": "https://github.com/fournarin/claymation"
+        }
+      ],
+      "constraints": [
+        "Node 22.20 이상이 필요하다.",
+        "영상 출력에는 ffmpeg가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이 스킬은 Three.js 기반 장면을 코드로 만들고, 결과를 스틸 이미지로 검토하는 흐름에 맞춰져 있다. 공개 평가 결과도 함께 제시돼 있다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "items": [
+            "설치 전에 외부 에이전트 스킬의 권한과 포함 파일을 확인한다.",
+            "영상 출력이 필요하면 ffmpeg 설치 여부를 먼저 점검한다.",
+            "Node 22.20 이상 환경에서 사용하는지 확인한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_e628d6449f89c7bd",
+      "explanation": {
+        "difference": "장면 코드와 렌더링 설정을 프로젝트 파일에 함께 남길 수 있다는 점이 특징이다.",
+        "how_it_works": "에이전트가 장면을 코드로 만들고, 생성된 스틸 이미지를 보면서 어긋난 부분을 고쳐 나간다.",
+        "limits": "공개 예제의 품질이 모든 프롬프트에서 재현된다고 확인된 것은 아니다.",
+        "try_it": "샘플 브라우저 장면을 확인하거나, 격리한 프로젝트에 스킬을 설치해 시험해 볼 수 있다.",
+        "what_is": "정지 모션 느낌의 웹 애니메이션을 만드는 Three.js 킷이자, 에이전트가 장면을 확인하며 수정하도록 돕는 스킬이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:0c26e3fd15d9286fa3d54ad90b399819#2"
+          ],
+          "text": "skills CLI로 설치할 수 있으며, 공개된 설치 명령은 npx skills add fournarin/claymation이다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 84.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 1843,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "claymation",
+          "url": "https://github.com/fournarin/claymation"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "Codex",
+        "Three.js",
+        "skills"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Claymation 스킬 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:0c26e3fd15d9286fa3d54ad90b399819#0"
+          ],
+          "text": "Claude Code와 Codex가 쓸 수 있는 Claymation 스킬이 공개돼, 에이전트가 렌더링한 Three.js 장면의 스틸을 보고 수정할 수 있게 됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:0c26e3fd15d9286fa3d54ad90b399819#1"
+          ],
+          "text": "실행 결과와 실패 사례까지 함께 공개돼, 이 스킬이 어떤 장면에서 어떻게 동작하는지 확인해 볼 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "제품/버전",
+              "value": "Hermes Agent 1.1.2"
+            },
+            {
+              "label": "대상",
+              "value": "Desktop"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "파일 이전 상태 확인을 따로 해야 함",
+              "Desktop에서 파일 버전 기록을 미리보기·비교·복원 가능"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "card_id": "card_4cf155d460803942",
+      "category": "AI 코딩 도구",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:df50343d56b7d024b08bd70ce243ede3#1",
+          "quote": "version history for files in Desktop with preview, compare and restore",
+          "status": "supported",
+          "text": "여러 턴에 걸쳐 파일을 수정한 작업에서 이전 버전을 검토할 수 있다.",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        },
+        {
+          "claim_id": "f:df50343d56b7d024b08bd70ce243ede3#2",
+          "quote": "Use the in-app updater or download a build above.",
+          "status": "supported",
+          "text": "Desktop의 앱 내 업데이트를 적용하거나 해당 릴리스 빌드를 설치한다.",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        }
+      ],
+      "constraints": [
+        "버전 보존 기간은 확인되지 않음",
+        "상세 메뉴 경로는 확인되지 않음"
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨: 발표 표기와 GitHub 게시 시점은 12월 27일과 12월 28일로 메모에 적혀 있다. 버전 보존 기간과 상세 메뉴 경로는 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "제품/버전",
+              "value": "Hermes Agent 1.1.2"
+            },
+            {
+              "label": "대상",
+              "value": "Desktop"
+            },
+            {
+              "label": "배포",
+              "value": "앱 내 업데이트 또는 릴리스 빌드"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "파일의 이전 상태를 밖에서 확인",
+              "Desktop 안에서 버전 기록을 미리보기·비교·복원"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_18fc76f03d3eb26c",
+      "explanation": {
+        "difference": "기존에는 파일의 이전 상태를 밖에서 따로 확인해야 했지만, 이제는 Desktop 내부에서 버전 검토와 복원이 가능하다.",
+        "how_it_works": "릴리스 메모에 따르면 파일 버전 기록에서 미리보기, 비교, 복원을 지원한다. Desktop 업데이트 또는 릴리스 빌드 설치 후 기능이 제공된다.",
+        "limits": "버전이 얼마나 오래 보존되는지, 그리고 기능이 어디 메뉴에 있는지는 메모에서 확인되지 않았다.",
+        "try_it": "Desktop을 업데이트한 뒤 여러 번 수정한 테스트 파일에서 버전 기록을 열어 비교와 복원이 동작하는지 확인하면 된다.",
+        "what_is": "Hermes가 수정하는 파일의 버전을 Desktop에서 확인하고 비교·복원하도록 돕는 기능이다. 작업 중간 상태를 별도 도구 없이 살펴보는 데 초점이 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:df50343d56b7d024b08bd70ce243ede3#2"
+          ],
+          "text": "Desktop의 앱 내 업데이트를 적용하거나 공개된 릴리스 빌드를 설치하면 이 기능을 사용할 수 있다."
+        }
+      ],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 79.0,
+      "signals": {
+        "delta_7d": 1969,
+        "delta_days": 7,
+        "stars": 277449,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Hermes Agent v1.1.2",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+        }
+      ],
+      "tags": [
+        "Hermes",
+        "Desktop",
+        "version history",
+        "restore",
+        "release"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "Hermes Desktop 1.1.2, 버전 기록 미리보기·복원",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:df50343d56b7d024b08bd70ce243ede3#1"
+          ],
+          "text": "이전 버전을 확인하며 여러 차례 수정한 파일의 변경 흐름을 Desktop 안에서 다시 볼 수 있다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:df50343d56b7d024b08bd70ce243ede3#1"
+          ],
+          "text": "여러 턴에 걸쳐 파일을 고친 뒤에도 이전 상태를 검토해 되돌릴 수 있어 편집 이력을 관리하기 쉽다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "프로젝트",
+              "value": "g-man3207/hemoglobin"
+            },
+            {
+              "label": "명령",
+              "value": "hemo"
+            },
+            {
+              "label": "언어",
+              "value": "Blood"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_02b20a6ab1504fec",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:g-man3207/hemoglobin#0"
+          ],
+          "kind": "new_feature",
+          "text": "hemoglobin 브라우저 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:g-man3207/hemoglobin#0",
+          "quote": "**A browser that you can share with your agent**, written from scratch in [Blood](https://blood-lang.org). The command is `hemo`.",
+          "status": "supported",
+          "text": "**A browser that you can share with your agent**, written from scratch in [Blood](https://blood-lang.org). The command is `hemo`.",
+          "url": "https://github.com/g-man3207/hemoglobin"
+        }
+      ],
+      "constraints": [
+        "구체 기능과 사용 방법은 원문 확인이 필요하다.",
+        "실행 명령은 `hemo`만 확인됐다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "공개 저장소 소개 문구에는 브라우저를 에이전트와 공유할 수 있다고 적혀 있다. Blood로 처음부터 작성됐다고 함께 언급되지만, 세부 동작은 제공된 자료에 없다.",
+          "title": "확인된 정보",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_522abce67a76c576",
+      "explanation": {
+        "difference": "기존 브라우저나 일반적인 CLI 도구와 달리, 에이전트와 함께 쓰는 용도를 전면에 내세운 점이 차이로 보인다. 다만 실제 기능 범위는 확인되지 않았다.",
+        "how_it_works": "구체적인 동작 방식은 제공된 근거에 없다. 다만 명령이 `hemo`로 제시되어 있어, 이 이름으로 실행하는 도구로 보인다.",
+        "limits": "설명에 구체 기능, 설정 방법, 지원 환경은 없다. Blood로 작성됐다는 점 외의 구현 세부는 확인 안 됐다.",
+        "try_it": "검증된 정보는 저장소 이름과 실행 명령뿐이므로, 먼저 저장소 문서와 사용 예시를 확인해 어떤 식으로 에이전트와 공유하는지 살펴보면 된다.",
+        "what_is": "에이전트와 공유하는 브라우저를 표방하는 새 공개 저장소다. Blood로 처음부터 작성됐다고 메모와 claim에 적혀 있다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-24T13:26:08Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 105,
+        "delta_days": 3,
+        "stars": 155,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "g-man3207/hemoglobin",
+          "url": "https://github.com/g-man3207/hemoglobin"
+        }
+      ],
+      "tags": [
+        "브라우저",
+        "에이전트",
+        "CLI"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "hemoglobin 브라우저 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:g-man3207/hemoglobin#0"
+          ],
+          "text": "에이전트와 함께 쓸 수 있는 브라우저 'hemoglobin'이 공개됐고, 실행 명령은 `hemo`다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "형태",
+              "value": "단일 바이너리"
+            },
+            {
+              "label": "크기",
+              "value": "1.53 MiB"
+            },
+            {
+              "label": "대상",
+              "value": "Android, iPhone"
+            },
+            {
+              "label": "연결 방식",
+              "value": "터미널, MCP"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_3f7b5a72b9221749",
+      "category": "MCP·도구 연결",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:lusor-ai/blood-phone#0"
+          ],
+          "kind": "new_feature",
+          "text": "blood-phone 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:lusor-ai/blood-phone#0",
+          "quote": "A single 1.53 MiB pure-Blood binary for controlling Android and iPhone devices from the terminal or MCP, with zero Xcode on iOS 27+.",
+          "status": "supported",
+          "text": "A single 1.53 MiB pure-Blood binary for controlling Android and iPhone devices from the terminal or MCP, with zero Xcode on iOS 27+.",
+          "url": "https://github.com/lusor-ai/blood-phone"
+        }
+      ],
+      "constraints": [],
+      "detail": "새로 발견된 공개 저장소로, 모바일 기기를 터미널 또는 MCP로 다루는 도구다. iPhone 쪽은 Xcode 없이 동작한다고 메모에 적혀 있다.",
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_8088b4906e395a1d",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-26T14:32:09Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 89,
+        "delta_days": 1,
+        "stars": 165,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "lusor-ai/blood-phone",
+          "url": "https://github.com/lusor-ai/blood-phone"
+        }
+      ],
+      "tags": [
+        "Android",
+        "iPhone",
+        "terminal",
+        "MCP"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "blood-phone 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:lusor-ai/blood-phone#0"
+          ],
+          "text": "Android와 iPhone을 터미널이나 MCP에서 제어하는 1.53 MiB 단일 바이너리가 새로 공개됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_ccb20c1870f1d167",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:f/face-3d-skill#0"
+          ],
+          "kind": "new_feature",
+          "text": "face-3d-skill 스킬"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:f/face-3d-skill#0",
+          "quote": "A skill for [Claude Code](https://claude.com/claude-code): it asks you for a few phone videos of your face and builds a realistic 3D head from them that moves, with your own shape, skin, eyes, hair an",
+          "status": "supported",
+          "text": "A skill for [Claude Code](https://claude.com/claude-code): it asks you for a few phone videos of your face and builds a realistic 3D head from them that moves, with your own shape, skin, eyes, hair an",
+          "url": "https://github.com/f/face-3d-skill"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_ee22ab6a26db5013",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 3,
+      "lane": "daily",
+      "published_at": "2026-12-27T21:21:27Z",
+      "revision": 1,
+      "score": 76.0,
+      "signals": {
+        "delta_7d": 61,
+        "delta_days": 1,
+        "stars": 139,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "f/face-3d-skill",
+          "url": "https://github.com/f/face-3d-skill"
+        }
+      ],
+      "tags": [
+        "Claude Code",
+        "skill",
+        "3D",
+        "face"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "face-3d-skill 스킬",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:f/face-3d-skill#0"
+          ],
+          "text": "Claude Code용 스킬로, 휴대폰으로 찍은 얼굴 영상 몇 개를 받아 움직이는 사실적인 3D 머리를 만든다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_4d17db2a4abc2336",
+      "category": "AI 코딩 도구",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:matinsenpai/senpai-academy#0"
+          ],
+          "kind": "new_feature",
+          "text": "SenPai Academy 공개 저장소"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:matinsenpai/senpai-academy#0",
+          "quote": "**Open this repository in your agent** and tell it your goal. Build a Python app, order lunch in French, or study for a physics exam. SenPai Academy gives your agent teaching instructions in Markdown.",
+          "status": "supported",
+          "text": "**Open this repository in your agent** and tell it your goal. Build a Python app, order lunch in French, or study for a physics exam. SenPai Academy gives your agent teaching instructions in Markdown.",
+          "url": "https://github.com/matinsenpai/senpai-academy"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_2a02667f576411fa",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-24T07:53:58Z",
+      "revision": 1,
+      "score": 56.0,
+      "signals": {
+        "delta_7d": 64,
+        "delta_days": 3,
+        "stars": 228,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "matinsenpai/senpai-academy",
+          "url": "https://github.com/matinsenpai/senpai-academy"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "저장소",
+        "Markdown",
+        "에이전트"
+      ],
+      "tier": "worth_trying",
+      "title_ko": "SenPai Academy 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:matinsenpai/senpai-academy#0"
+          ],
+          "text": "SenPai Academy는 에이전트에 저장소를 열어 목표를 말하면, Markdown 형식의 교육 지침을 제공하는 공개 GitHub 저장소다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "릴리스",
+              "value": "Rust 1.101"
+            },
+            {
+              "label": "설정",
+              "value": "trim-paths = \"object\""
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "산출물 경로",
+              "절대 경로가 남을 수 있음",
+              "프로필 설정으로 정리 가능"
+            ],
+            [
+              "Git 의존성 가져오기",
+              "내장 구현 중심",
+              "설치된 시스템 Git CLI 기본 사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "text": "경로 정리는 일부 디버깅·프로파일링·커버리지 도구와의 호환성에 영향을 줄 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_9e7e89feef71532f",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:da5766f291ef44d94691040a714351aa#0"
+          ],
+          "kind": "new_feature",
+          "text": "Cargo 경로 정리 옵션 안정화"
+        },
+        {
+          "claim_ids": [
+            "f:1737e118d1edf510028df0b9d7768a7e#0"
+          ],
+          "kind": "new_feature",
+          "text": "Cargo Git 기본을 시스템 CLI로 변경"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:da5766f291ef44d94691040a714351aa#0",
+          "quote": "This profile setting sanitizes absolute paths embedded in build outputs",
+          "status": "supported",
+          "text": "프로필 설정이 산출물의 경로를 정리한다.",
+          "url": "https://github.com/rust-lang/rust/releases/tag/1.101.0"
+        },
+        {
+          "claim_id": "f:1737e118d1edf510028df0b9d7768a7e#0",
+          "quote": "CLI by default when `git` is installed,",
+          "status": "supported",
+          "text": "Cargo는 설치된 Git CLI를 기본 사용한다.",
+          "url": "https://github.com/rust-lang/rust/releases/tag/1.101.0"
+        },
+        {
+          "claim_id": "f:da5766f291ef44d94691040a714351aa#1",
+          "quote": "your username or home directory",
+          "status": "supported",
+          "text": "사용자명과 홈 디렉터리가 드러날 수 있다.",
+          "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        },
+        {
+          "claim_id": "f:1737e118d1edf510028df0b9d7768a7e#1",
+          "quote": "such as SSH configuration and authentication.",
+          "status": "supported",
+          "text": "SSH 설정과 인증이 더 많이 반영된다.",
+          "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        },
+        {
+          "claim_id": "f:da5766f291ef44d94691040a714351aa#2",
+          "quote": "trim-paths = \"object\"",
+          "status": "supported",
+          "text": "릴리스 프로필에서 object 정리를 켤 수 있다.",
+          "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        },
+        {
+          "claim_id": "f:1737e118d1edf510028df0b9d7768a7e#2",
+          "quote": "you can temporarily switch back via",
+          "status": "supported",
+          "text": "설정으로 기존 구현을 임시 선택할 수 있다.",
+          "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        }
+      ],
+      "constraints": [
+        "디버거, 프로파일러, 크래시 리포터, 커버리지 도구와의 호환성을 점검해야 한다.",
+        "Git이 설치되지 않은 환경에서는 내장 git 지원으로 대체된다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "릴리스",
+              "value": "Rust 1.101"
+            },
+            {
+              "label": "설정",
+              "value": "trim-paths = \"object\""
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "columns": [
+            "항목",
+            "이전",
+            "이후"
+          ],
+          "rows": [
+            [
+              "산출물 경로",
+              "절대 경로가 남을 수 있음",
+              "프로필 설정으로 정리 가능"
+            ],
+            [
+              "Git 의존성 가져오기",
+              "내장 구현 중심",
+              "설치된 시스템 Git CLI 기본 사용"
+            ]
+          ],
+          "type": "comparison"
+        },
+        {
+          "text": "경로 정리는 일부 디버깅·프로파일링·커버리지 도구와의 호환성에 영향을 줄 수 있다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_51acc817bb3e5d63",
+      "explanation": {
+        "difference": "이전보다 산출물의 절대 경로가 덜 남고, Git 의존성 다운로드는 시스템 Git과 그 설정의 영향을 더 받는다.",
+        "how_it_works": "경로 정리는 프로필 옵션으로 적용 범위를 지정하고, Git은 설치된 시스템 CLI를 우선 사용하되 없으면 내장 구현으로 돌아간다.",
+        "limits": "경로 정리는 디버거, 프로파일러, 크래시 리포터, 커버리지 도구와의 호환성을 확인해야 한다.",
+        "try_it": "릴리스 프로필에 trim-paths = \"object\"를 넣고, 필요하면 Git 가져오기 설정을 일시적으로 되돌려 비교한다.",
+        "what_is": "Rust 1.101의 Cargo 릴리스 설정 변화로, 산출물의 경로 노출을 줄이고 Git 의존성 가져오기 기본 경로를 바꾸는 업데이트다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:da5766f291ef44d94691040a714351aa#2"
+          ],
+          "text": "경로 정리는 릴리스 프로필에 trim-paths = \"object\"를 넣어 켠다."
+        },
+        {
+          "claim_ids": [
+            "f:1737e118d1edf510028df0b9d7768a7e#2"
+          ],
+          "text": "Git 동작이 맞지 않으면 설정으로 기존 구현을 일시적으로 다시 선택할 수 있다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": "2026-12-24T23:03:00+09:00",
+      "revision": 1,
+      "score": 77.0,
+      "signals": {
+        "delta_7d": 441,
+        "delta_days": 7,
+        "stars": 122458,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Rust 1.101.0",
+          "url": "https://github.com/rust-lang/rust/releases/tag/1.101.0"
+        },
+        {
+          "title": "Announcing Rust 1.101.0",
+          "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        }
+      ],
+      "tags": [
+        "Rust",
+        "Cargo",
+        "Git",
+        "릴리스"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Cargo 경로 정리 옵션 안정화",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:da5766f291ef44d94691040a714351aa#0"
+          ],
+          "text": "Rust 1.101에서 Cargo가 빌드 산출물에 들어가는 일부 절대 경로를 정리하는 프로필 설정을 안정화했다."
+        },
+        {
+          "claim_ids": [
+            "f:1737e118d1edf510028df0b9d7768a7e#0"
+          ],
+          "text": "같은 릴리스에서 Git이 설치된 환경의 Cargo는 Git 의존성을 기본적으로 시스템 git CLI로 가져온다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:da5766f291ef44d94691040a714351aa#1"
+          ],
+          "text": "이 변경은 산출물에 사용자명이나 홈 디렉터리가 드러나는 문제를 줄이는 데 도움을 준다."
+        },
+        {
+          "claim_ids": [
+            "f:1737e118d1edf510028df0b9d7768a7e#1"
+          ],
+          "text": "또한 SSH 설정과 인증 차이가 Git 의존성 다운로드 동작에 더 직접 반영된다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "조사된 배포본에서는 변조 증거를 찾지 못했지만, 이는 확인한 범위에 대한 결과다.",
+          "tone": "security",
+          "type": "callout"
+        },
+        {
+          "items": [
+            "원래 빌드와 함께 저장한 파일을 대조한다.",
+            "고정된 컬렉션 버전이라도 영향 범위를 다시 확인한다.",
+            "다운스트림 전체의 안전 여부는 별도로 판단한다."
+          ],
+          "type": "checklist"
+        }
+      ],
+      "card_id": "card_92963a847ff074cf",
+      "category": "보안·운영",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:592e960b4a4cc0cb7521562c871537ca#0",
+          "quote": "The Ansible Community leadership is aware of a security incident related to Ansible Community Galaxy",
+          "status": "supported",
+          "text": "Ansible 운영진이 Galaxy 보안 사고를 확인했다.",
+          "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041"
+        },
+        {
+          "claim_id": "f:592e960b4a4cc0cb7521562c871537ca#1",
+          "quote": "Even organizations that pin their collection versions should review their exposure.",
+          "status": "supported",
+          "text": "버전을 고정한 환경도 노출 여부를 확인해야 한다.",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        },
+        {
+          "claim_id": "f:592e960b4a4cc0cb7521562c871537ca#2",
+          "quote": "Use the files saved with the original build",
+          "status": "supported",
+          "text": "원래 빌드에 보관한 파일을 우선 대조한다.",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        }
+      ],
+      "constraints": [
+        "다운스트림 전체의 안전 여부는 확인 안 됨.",
+        "복구 버전은 확인 안 됨.",
+        "조사 범위 밖의 배포본 상태는 알 수 없음."
+      ],
+      "detail": "조사 메모상 일부 배포본에서는 변조 증거를 찾지 못했다고 했지만, 이는 확인된 범위의 결론이다. 다운스트림 전체의 안전 여부와 복구 버전은 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Ansible Community Galaxy"
+            },
+            {
+              "label": "사고 성격",
+              "value": "보안 사고"
+            },
+            {
+              "label": "검증 기준",
+              "value": "원래 빌드에 보관한 파일 대조"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "메모는 일부 배포본에서 변조 증거를 찾지 못했다고 적지만, 이 결론은 조사 범위 안에 한정된다. 다운스트림 전체의 안전 여부와 복구 버전은 확인되지 않았다.",
+          "title": "조사 메모의 범위",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_31c8cd48297d3162",
+      "explanation": {
+        "difference": "버전 고정만으로는 충분하지 않고, 실제로 내려받아 보관한 파일의 무결성까지 확인해야 한다는 점이 핵심이다.",
+        "how_it_works": "운영진이 사고를 확인했고, 조사 메모는 원본 빌드에 보관된 파일과 실제 배포본을 대조하는 방식으로 검증하라고 정리한다.",
+        "limits": "조사된 배포본에서 변조 증거는 찾지 못했지만, 이는 확인한 범위에 대한 결과다. 전체 다운스트림의 안전 여부는 확인 안 됐다.",
+        "try_it": "원래 빌드와 함께 저장한 아카이브나 캐시를 찾아 승인 사본과 비교한다. 영향이 있는 환경은 노출 범위를 추가 점검한다.",
+        "what_is": "공개 Ansible Galaxy 레지스트리와 관련된 공급망 보안 사고로 볼 수 있다. 배포된 컬렉션의 무결성과 영향 범위를 다시 확인해야 하는 사건이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:592e960b4a4cc0cb7521562c871537ca#2"
+          ],
+          "text": "원래 빌드와 함께 보관한 파일을 먼저 꺼내 실제 배포본과 대조해 무결성을 확인한다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 75.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Galaxy.ansible.com currently down",
+          "url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041"
+        },
+        {
+          "title": "Lava Research Team Uncovers Major Breach of Ansible’s Official Registry",
+          "url": "https://lava.security/blog/ansible-galaxy-compromise"
+        }
+      ],
+      "tags": [
+        "Ansible",
+        "Galaxy",
+        "공급망",
+        "무결성",
+        "배포"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Ansible Galaxy 보안 사고 확인",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:592e960b4a4cc0cb7521562c871537ca#0"
+          ],
+          "text": "Ansible 운영진이 Ansible Community Galaxy와 관련한 보안 사고를 확인했다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:592e960b4a4cc0cb7521562c871537ca#1"
+          ],
+          "text": "버전을 고정해 둔 조직도 영향 범위를 다시 점검해야 하며, 고정만으로 안전하다고 볼 수 없다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "text": "실제 복사된 데이터와 영향 고객 수는 확인되지 않았다.",
+          "tone": "security",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_4c9dfde719e68df5",
+      "category": "보안·운영",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "f:591ab2cc9b3dcb3f0efb975742767b3d#0",
+          "quote": "unauthorized access by an unidentified third party to a limited number of Vibe sandboxes",
+          "status": "supported",
+          "text": "공급사 고객 통지를 인용한 보도에 따르면 일부 Vibe 샌드박스에 제3자가 무단 접근했다.",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        },
+        {
+          "claim_id": "f:591ab2cc9b3dcb3f0efb975742767b3d#1",
+          "quote": "this may include your source code (GitHub repositories), files uploaded to Vibe",
+          "status": "supported",
+          "text": "소스 코드, 업로드 파일, 세션 기록이나 자격 증명이 노출됐을 가능성이 있다.",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        },
+        {
+          "claim_id": "f:591ab2cc9b3dcb3f0efb975742767b3d#2",
+          "quote": "revoke or rotate any secrets or credentials that may have been stored",
+          "status": "supported",
+          "text": "영향 통지를 받은 경우 당시 환경에 둔 자격 증명을 찾아 폐기하거나 교체한다.",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ],
+      "constraints": [
+        "실제로 어떤 데이터가 복사됐는지와 영향받은 고객 수는 확인되지 않았다."
+      ],
+      "detail": "실제 복사된 데이터와 영향 고객 수는 확인되지 않았다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "Vibe Code, Vibe Work 호스팅 샌드박스"
+            },
+            {
+              "label": "상태",
+              "value": "일부 샌드박스 무단 접근 확인"
+            },
+            {
+              "label": "확인되지 않은 것",
+              "value": "실제 복사된 데이터, 영향 고객 수"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_68f69edbef169622",
+      "explanation": {
+        "difference": "이번 사건은 서비스 기능 소개가 아니라, 호스팅 샌드박스에 대한 무단 접근 조사와 고객 통지라는 점이 핵심이다.",
+        "how_it_works": "공격 당시 활성 상태였던 일부 샌드박스가 영향받았고, 공급사는 이후 조사 결과를 고객에게 통지했다.",
+        "limits": "실제로 어떤 데이터가 복사됐는지와 영향받은 고객 수는 확인되지 않았다.",
+        "try_it": "고객 통지를 확인하고, 해당 시점 샌드박스에 저장했을 수 있는 자격 증명이나 비밀값이 있으면 찾아서 교체한다.",
+        "what_is": "Vibe Code와 Vibe Work의 호스팅 샌드박스에서 발생한 침해 통지다. 일부 샌드박스가 무단 접근 영향 범위에 들었다는 점을 알리는 사건이다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "A"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:591ab2cc9b3dcb3f0efb975742767b3d#2"
+          ],
+          "text": "영향 통지를 받았다면 당시 샌드박스에 저장했을 수 있는 비밀값과 자격 증명을 폐기하거나 교체한다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 70.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "Mistral AI discloses breach, asks users to rotate credentials",
+          "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/"
+        }
+      ],
+      "tags": [
+        "Mistral",
+        "Vibe",
+        "샌드박스",
+        "무단접근",
+        "자격증명"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Mistral Vibe 샌드박스 무단 접근",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:591ab2cc9b3dcb3f0efb975742767b3d#0"
+          ],
+          "text": "공급사 고객 통지 보도에 따르면 일부 Vibe 샌드박스에 제3자의 무단 접근이 확인됐다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:591ab2cc9b3dcb3f0efb975742767b3d#1"
+          ],
+          "text": "노출 가능성에는 Vibe에 올린 소스 코드, 파일, 세션 기록과 자격 증명이 포함될 수 있다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "action": "공개 인스턴스는 업데이트 전까지 외부 노출을 줄이고, 반영 후 버전을 확인한다.",
+          "affected": "Nu Html Checker 공개 웹 검사 서비스",
+          "exploited": false,
+          "fixed": "26.12.22",
+          "ids": [
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#0"
+          ],
+          "type": "advisory"
+        }
+      ],
+      "card_id": "card_474c98bdb2eb6871",
+      "category": "보안·운영",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#0",
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#2"
+          ],
+          "kind": "security",
+          "text": "Nu Html Checker 웹 서비스 RCE 수정"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:3f10e8aeb604a7aa5730551ae7d9f174#0",
+          "quote": "Remote code execution in the checker service",
+          "status": "supported",
+          "text": "공개 웹 검사 서비스에 원격 코드 실행 취약점이 있다.",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        },
+        {
+          "claim_id": "f:3f10e8aeb604a7aa5730551ae7d9f174#3",
+          "quote": "an unauthenticated request can run arbitrary commands on the server",
+          "status": "supported",
+          "text": "웹 서비스로 실행하는 배포가 주요 영향 범위다.",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        },
+        {
+          "claim_id": "f:3f10e8aeb604a7aa5730551ae7d9f174#2",
+          "quote": "Fixed in 26.12.22. The service",
+          "status": "supported",
+          "text": "공급사는 서비스 버전 26.12.22에서 수정했다고 밝혔다.",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        }
+      ],
+      "constraints": [
+        "실제 악용 확인 안 됨.",
+        "웹 서비스로 실행하는 배포가 주요 영향 범위다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨: 웹 서비스로 노출된 배포가 주요 영향 범위다. 이 사건은 공개 인스턴스 운영 환경에서 특히 주의가 필요하다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "수정 버전",
+              "value": "26.12.22"
+            },
+            {
+              "label": "대상",
+              "value": "웹 서비스로 실행되는 배포"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "body": "메모에는 웹 서비스로 노출된 배포가 주요 영향 범위라는 점과, Maven 아티팩트 버전 표기가 자료마다 다르다는 점이 적혀 있다.",
+          "title": "원문 확인 메모",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_c1cfc60b8a62aa28",
+      "explanation": {
+        "difference": "일반 CLI 실행이 아니라 외부에 노출한 검사 서비스가 핵심 대상이라는 점이 다르다. 같은 도구라도 서비스 형태로 운영할 때 위험이 커진다.",
+        "how_it_works": "공급사는 서비스 버전 26.12.22에서 이 문제를 수정했다고 밝혔다. 메모상 웹 서비스로 실행하는 배포가 주요 영향 범위로 보인다.",
+        "limits": "공개 자료만으로는 구체적인 악용 여부는 확인되지 않았다. Maven 아티팩트의 버전 표기는 자료마다 다르게 보인다는 메모가 있다.",
+        "try_it": "서비스를 사용 중이면 배포 중인 이미지나 아티팩트의 버전을 확인해 26.12.22 반영 여부를 점검한다. 공개 인스턴스라면 외부 노출 범위도 함께 확인한다.",
+        "what_is": "Nu Html Checker의 웹 서비스에서 외부 요청을 처리할 때 발생한 취약점이다. 공개된 검사 서비스가 공격 표면이 되며, 인증 없이 서버 명령 실행으로 이어질 수 있다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#2"
+          ],
+          "text": "공급사는 이 문제를 서비스 버전 26.12.22에서 수정했다고 밝혔다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "daily",
+      "published_at": null,
+      "revision": 1,
+      "score": 67.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 2030,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Remote code execution in the checker service through request-supplied schemas",
+          "url": "https://github.com/validator/validator/security/advisories/GHSA-h42g-x9f9-rgvr"
+        }
+      ],
+      "tags": [
+        "CVE",
+        "Nu Html Checker",
+        "웹 서비스",
+        "RCE"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Nu Html Checker 웹 서비스 RCE 수정",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#0",
+            "f:3f10e8aeb604a7aa5730551ae7d9f174#3"
+          ],
+          "text": "공개 웹 검사 서비스에 인증 없는 원격 코드 실행 취약점이 있으며, 서버에서 임의 명령이 실행될 수 있다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "C++ 기반 Natalie"
+            },
+            {
+              "label": "이식 대상 언어",
+              "value": "Rust"
+            },
+            {
+              "label": "비교 환경",
+              "value": "AMD Ryzen 9 5900X, Linux, CRuby 4.0.10"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "버그가 남아 있고 컴파일 시간이 길다고 보고됐다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_2554596345382e1f",
+      "category": "AI 개발 워크플로",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:ad3d9f64745b8eb920938e03c0684e42#0"
+          ],
+          "kind": "new_feature",
+          "text": "Natalie의 Rust 재작성"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:ad3d9f64745b8eb920938e03c0684e42#0",
+          "quote": "with rewriting the project in Rust.",
+          "status": "supported",
+          "text": "유지보수자가 Codex에 이식을 맡겼다고 밝혔다.",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+        },
+        {
+          "claim_id": "f:ad3d9f64745b8eb920938e03c0684e42#1",
+          "quote": "I’m leaving that recursive fib counterexample in there",
+          "status": "supported",
+          "text": "저자가 성능 반례를 공개했다.",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+        },
+        {
+          "claim_id": "f:ad3d9f64745b8eb920938e03c0684e42#2",
+          "quote": "AMD Ryzen 9 5900X (12 cores), Linux, CRuby 4.0.10.",
+          "status": "supported",
+          "text": "원문은 비교 워크로드와 장비 정보를 공개한다.",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+        }
+      ],
+      "constraints": [
+        "버그와 긴 컴파일 시간이 남아 있다.",
+        "성능 수치는 특정 환경과 워크로드에 한정된다.",
+        "재현 가능한 상세 프롬프트와 에이전트 작업 기록은 확인되지 않았다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "이 사례는 오래된 AOT Ruby 컴파일러를 유지보수자가 Codex로 이식한 기록이다. 원문은 호환성 확인과 성능 비교를 함께 보여준다.",
+          "title": "배경",
+          "type": "text"
+        },
+        {
+          "columns": [
+            "항목",
+            "내용"
+          ],
+          "rows": [
+            [
+              "기존",
+              "C++ 기반 Natalie"
+            ],
+            [
+              "변경 후",
+              "Rust로 재작성"
+            ]
+          ],
+          "type": "comparison"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_3a53bf7a4fba44f6",
+      "explanation": {
+        "difference": "동적 Ruby 기능은 일부 라이브러리용 패치로 보완하며, 기존 런타임과의 성능 차이도 함께 본다.",
+        "how_it_works": "유지보수자가 Codex에 이식을 맡기고, gem 로딩과 벤치마크를 통해 동작 여부를 확인한다.",
+        "limits": "버그가 남아 있고 컴파일 시간이 길다고 보고됐다. 성능 수치도 특정 환경과 워크로드에 한정된다.",
+        "try_it": "공개 예제와 기존 런타임을 이용해 작은 호환성 테스트와 성능 비교부터 시작할 수 있다.",
+        "what_is": "오래된 Ruby 컴파일러 프로젝트를 Codex로 Rust로 재구현한 유지보수 사례다. 언어 이식과 호환성 확인이 함께 다뤄진다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:ad3d9f64745b8eb920938e03c0684e42#2"
+          ],
+          "text": "AMD Ryzen 9 5900X와 Linux, CRuby 4.0.10 환경에서 비교 워크로드를 공개해 결과를 검증할 수 있게 했다."
+        }
+      ],
+      "interest_fit": 2,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 64.0,
+      "signals": null,
+      "sources": [
+        {
+          "title": "I Built a Ruby Compiler, part 2",
+          "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+        }
+      ],
+      "tags": [
+        "Codex",
+        "Rust",
+        "Ruby",
+        "이식",
+        "성능비교"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Natalie의 Rust 재작성",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:ad3d9f64745b8eb920938e03c0684e42#0"
+          ],
+          "text": "유지보수자가 Codex를 써서 C++ 기반 Natalie를 Rust로 다시 작성했다고 밝혔다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:ad3d9f64745b8eb920938e03c0684e42#1"
+          ],
+          "text": "저자는 재귀 피보나치 반례를 남겨 이식 뒤에도 성능 차이와 한계를 함께 보여줬다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_b207f8ac35b800c5",
+      "category": "AI 활용 패턴",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:777c60b9cfa48dfe79ba281d41b08adb#0",
+            "f:777c60b9cfa48dfe79ba281d41b08adb#1"
+          ],
+          "kind": "new_feature",
+          "text": "Nod 0.11.4 반복 작업 인증 처리"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:777c60b9cfa48dfe79ba281d41b08adb#0",
+          "quote": "schedule now reports it once.",
+          "status": "supported",
+          "text": "공급자 오류를 반복 작업이 한 번 보고한다.",
+          "url": "https://github.com/n8n-io/nod/releases/tag/nod-v0.11.4"
+        },
+        {
+          "claim_id": "f:777c60b9cfa48dfe79ba281d41b08adb#1",
+          "quote": "skips its runs until you fix the connection.",
+          "status": "supported",
+          "text": "연결이 회복될 때까지 실행을 건너뛴다.",
+          "url": "https://github.com/n8n-io/nod/releases/tag/nod-v0.11.4"
+        },
+        {
+          "claim_id": "f:777c60b9cfa48dfe79ba281d41b08adb#2",
+          "quote": "follow the install guide.",
+          "status": "supported",
+          "text": "플랫폼에 맞는 설치 방법을 이용한다.",
+          "url": "https://github.com/n8n-io/nod/releases/tag/nod-v0.11.4"
+        }
+      ],
+      "constraints": [
+        "Windows에서는 Windows 11과 WSL 2가 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "text": "Windows판은 Windows 11과 WSL 2가 필요하다.",
+          "tone": "warn",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_2096bc30728f8851",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:777c60b9cfa48dfe79ba281d41b08adb#2",
+            "f:777c60b9cfa48dfe79ba281d41b08adb#1"
+          ],
+          "text": "업데이트 뒤 설치 안내를 따라 환경을 맞추고, 연결을 고친 뒤 반복 작업이 다시 도는지 확인합니다."
+        }
+      ],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-25T02:05:00+09:00",
+      "revision": 1,
+      "score": 49.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 8170,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Nod v0.11.4",
+          "url": "https://github.com/n8n-io/nod/releases/tag/nod-v0.11.4"
+        }
+      ],
+      "tags": [
+        "Nod",
+        "반복 작업",
+        "인증 오류",
+        "업데이트"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "Nod 0.11.4 반복 작업 인증 처리",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "f:777c60b9cfa48dfe79ba281d41b08adb#0",
+            "f:777c60b9cfa48dfe79ba281d41b08adb#1"
+          ],
+          "text": "Nod 0.11.4는 공급자 인증이 거부되면 반복 작업 오류를 한 번만 알리고 이후 실행을 건너뜁니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:777c60b9cfa48dfe79ba281d41b08adb#1"
+          ],
+          "text": "연결이 복구되기 전까지 자동 실행을 멈춰 같은 인증 오류 알림이 계속 쌓이는 것을 줄입니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_4128c4b557f8874b",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:every-app/openhawk#0",
+          "quote": "At 5 million events a month, OpenHawk costs over 40x less than PostHog Cloud.",
+          "status": "supported",
+          "text": "At 5 million events a month, OpenHawk costs over 40x less than PostHog Cloud.",
+          "url": "https://github.com/every-app/openhawk"
+        }
+      ],
+      "constraints": [],
+      "detail": "공개 저장소 소개 문구에서 비용 비교 주장만 확인된다. 기능 세부나 사용 방식은 원문 근거가 없어 넣지 않았다.",
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_046a6fdcb8ec0719",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-28T18:16:03Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 364,
+        "delta_days": 1,
+        "stars": 469,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "every-app/openhawk",
+          "url": "https://github.com/every-app/openhawk"
+        }
+      ],
+      "tags": [
+        "오픈소스",
+        "분석",
+        "비용비교"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "OpenHawk, PostHog 대비 비용 절감 주장",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:every-app/openhawk#0"
+          ],
+          "text": "OpenHawk는 월 500만 이벤트 기준으로 PostHog Cloud보다 40배 이상 저렴하다고 주장한다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [],
+      "card_id": "card_7d326606a968321d",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:liteloadercc/liteloadercc#0",
+          "quote": "主播我在今年的七月份左右准备购买A/订阅，一登上去告诉我说我的账号24年就被封了，接着我把账号删除，然后重新注册，没想到注册上了，就一直用了下来。",
+          "status": "supported",
+          "text": "主播我在今年的七月份左右准备购买A/订阅，一登上去告诉我说我的账号24年就被封了，接着我把账号删除，然后重新注册，没想到注册上了，就一直用了下来。",
+          "url": "https://github.com/liteloadercc/liteloadercc"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_8e8d461f3c646c9e",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-23T04:35:10Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 663,
+        "delta_days": 1,
+        "stars": 3083,
+        "suspect": true,
+        "suspect_reasons": [
+          "young_owner",
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "liteloadercc/liteloadercc",
+          "url": "https://github.com/liteloadercc/liteloadercc"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "공개 저장소"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "liteloadercc/liteloadercc 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:liteloadercc/liteloadercc#0"
+          ],
+          "text": "2024년에 계정이 차단된 뒤 삭제·재가입하면 다시 등록해 사용할 수 있었던 사례가 공개 저장소 설명에 남아 있습니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:liteloadercc/liteloadercc#0"
+          ],
+          "text": "이건 GitHub에서 새로 발견된 공개 저장소라는 메모가 있어, 저장소 자체를 지켜볼 만한 대상으로 볼 수 있습니다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "자동차 관련 공개 저장소"
+            },
+            {
+              "label": "목표",
+              "value": "모든 차를 위한 3D 라이브러리"
+            },
+            {
+              "label": "형태",
+              "value": "무료, 커뮤니티 기반"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_15d5e1703cfafc89",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:iprotsiuk/garage#0",
+          "quote": "**A free, community-built place to get answers and look after your own car.** The goal is one 3D library for every car, open to everyone.",
+          "status": "supported",
+          "text": "**A free, community-built place to get answers and look after your own car.** The goal is one 3D library for every car, open to everyone.",
+          "url": "https://github.com/iprotsiuk/garage"
+        }
+      ],
+      "constraints": [
+        "기능·구현 방식은 메모에 없어 단정할 수 없음",
+        "사용 방법은 확인되지 않음",
+        "데이터 품질·범위 정보는 없음"
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "저장소 소개는 무료로 접근 가능한 커뮤니티형 공간이라는 점과, 모든 자동차를 위한 3D 라이브러리를 지향한다는 점을 강조합니다. 구체적인 기능 설명은 제공되지 않았습니다.",
+          "title": "확인된 소개 문구",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_8f3d69d969640a24",
+      "explanation": {
+        "difference": "기존 자동차 정보 공간과의 차이는 ‘모두에게 열려 있는’ 3D 라이브러리를 목표로 내세운 점입니다. 구체적인 비교 대상이나 구현 차이는 메모에 없습니다.",
+        "how_it_works": "제공된 메모에는 동작 방식이나 기능 구성에 대한 상세 설명이 없습니다. 다만 공개 저장소의 소개 문구로 보아, 커뮤니티가 함께 내용을 채우는 형태로 이해할 수 있습니다.",
+        "limits": "구체적인 기능, 데이터 범위, 품질 관리 방식은 메모에 없습니다. 따라서 현재는 개념 소개 수준으로만 해석하는 것이 안전합니다.",
+        "try_it": "메모에 실제 사용 방법이나 진입 절차는 확인되지 않았습니다. 원문 저장소의 소개와 구조를 직접 확인해야 합니다.",
+        "what_is": "garage는 자동차 관련 정보를 다루는 공개 저장소로, 무료로 쓰는 커뮤니티형 공간을 지향합니다. 목표는 모든 차에 대해 하나의 3D 라이브러리를 만드는 것입니다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-27T09:06:40Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 83,
+        "delta_days": 1,
+        "stars": 180,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "iprotsiuk/garage",
+          "url": "https://github.com/iprotsiuk/garage"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "오픈소스",
+        "자동차"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "garage: 자동차 3D 라이브러리 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:iprotsiuk/garage#0"
+          ],
+          "text": "garage는 자동차를 위한 무료 커뮤니티형 공간으로, 누구나 접근 가능한 3D 라이브러리를 목표로 합니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "저장소",
+              "value": "lusor-ai/phone-cli"
+            },
+            {
+              "label": "성격",
+              "value": "공개 저장소"
+            },
+            {
+              "label": "핵심 목적",
+              "value": "에이전트의 휴대폰 제어"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_472aa5be9918b65a",
+      "category": "에이전트 확장",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:lusor-ai/phone-cli#0"
+          ],
+          "kind": "new_feature",
+          "text": "phone-cli 공개 저장소"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:lusor-ai/phone-cli#0",
+          "quote": "Let your agent control any phone.",
+          "status": "supported",
+          "text": "Let your agent control any phone.",
+          "url": "https://github.com/lusor-ai/phone-cli"
+        }
+      ],
+      "constraints": [
+        "원문에서 확인되는 내용은 에이전트의 휴대폰 제어를 표방하는 공개 저장소라는 점뿐이다.",
+        "구체 기능, 지원 기기, 사용 방법은 확인되지 않았다."
+      ],
+      "detail": "AI 정리 · 원문 확인 안 됨: 원문에는 이 저장소가 에이전트의 휴대폰 제어를 목표로 한다는 점만 확인된다. 구체적으로 어떤 휴대폰 기능을 어떤 방식으로 다루는지는 메모만으로는 확인되지 않는다.",
+      "detail_blocks": [
+        {
+          "body": "원문에서 직접 확인되는 정보는 매우 적다. 공개 저장소의 목적이 에이전트가 휴대폰을 제어하도록 하는 것이라는 점만 확인된다.",
+          "title": "확인된 내용",
+          "type": "text"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_907dd1a4b33ea89d",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": "원문만으로는 지원 기기, 제어 범위, 연결 방식, 실제 동작 조건을 확인할 수 없다. 따라서 세부 사용성이나 적용 범위는 추가 원문 확인이 필요하다.",
+        "try_it": null,
+        "what_is": "phone-cli는 에이전트가 휴대폰을 제어하도록 돕는 공개 저장소로 보인다. 원문에서 확인되는 핵심은 ‘에이전트가 어떤 전화기든 제어할 수 있게 한다’는 목적이다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-25T19:42:26Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 78,
+        "delta_days": 1,
+        "stars": 168,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "lusor-ai/phone-cli",
+          "url": "https://github.com/lusor-ai/phone-cli"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "phone",
+        "CLI",
+        "agent"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "phone-cli 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:lusor-ai/phone-cli#0"
+          ],
+          "text": "phone-cli는 에이전트가 휴대폰을 제어할 수 있게 하는 공개 저장소다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "공개 저장소 소개 문구만 확인되며, 동작 방식이나 설정값은 추가로 확인되지 않았습니다.",
+          "title": "원문 확인된 내용",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_b7be2aa3dd23f873",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:codesiddhant/3d-animator-lite#0"
+          ],
+          "kind": "new_feature",
+          "text": "3D 애니메이션 리포지토리 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:codesiddhant/3d-animator-lite#0",
+          "quote": "One sentence in, a cinematic 3D animation out. Your coding agent writes it in three.js, your own computer draws it.<br> No AI video model. No Blender. No credits.</p>",
+          "status": "supported",
+          "text": "One sentence in, a cinematic 3D animation out. Your coding agent writes it in three.js, your own computer draws it.<br> No AI video model. No Blender. No credits.</p>",
+          "url": "https://github.com/codesiddhant/3d-animator-lite"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_99e2cb07ca984855",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-25T07:47:05Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 98,
+        "delta_days": 2,
+        "stars": 176,
+        "suspect": false,
+        "suspect_reasons": [
+          "low_forks_or_single_contributor"
+        ]
+      },
+      "sources": [
+        {
+          "title": "codesiddhant/3d-animator-lite",
+          "url": "https://github.com/codesiddhant/3d-animator-lite"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "three.js",
+        "3D 애니메이션"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "3D 애니메이션 리포지토리 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:codesiddhant/3d-animator-lite#0"
+          ],
+          "text": "한 문장만 입력하면 코딩 에이전트가 three.js로 3D 애니메이션을 만들고, 결과는 로컬 컴퓨터에서 렌더링됩니다."
+        },
+        {
+          "claim_ids": [
+            "github:codesiddhant/3d-animator-lite#0"
+          ],
+          "text": "이 저장소는 AI 비디오 모델이나 Blender 없이도 애니메이션을 만드는 흐름을 내세웁니다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "이 저장소는 인간과 코딩 에이전트를 함께 대상으로 하는 네이티브 스크린 스튜디오라고 소개한다.",
+          "title": "원문 요약",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_6dae559684ea5fc1",
+      "category": "GenUI·AI 인터페이스",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:isthisben/clot#0"
+          ],
+          "kind": "new_feature",
+          "text": "clot 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:isthisben/clot#0",
+          "quote": "A native screen studio for humans and coding agents.</p>",
+          "status": "supported",
+          "text": "A native screen studio for humans and coding agents.</p>",
+          "url": "https://github.com/isthisben/clot"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_dd2aedea548f2086",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-25T13:46:32Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 64,
+        "delta_days": 3,
+        "stars": 155,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "isthisben/clot",
+          "url": "https://github.com/isthisben/clot"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "screen studio",
+        "coding agents"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "clot 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:isthisben/clot#0"
+          ],
+          "text": "clot은 인간과 코딩 에이전트를 위한 네이티브 스크린 스튜디오다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "프로젝트",
+              "value": "BloodDB"
+            },
+            {
+              "label": "형태",
+              "value": "embedded, single-file, versioned database"
+            },
+            {
+              "label": "구현 언어",
+              "value": "Blood"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "card_id": "card_c99fcf1a263bc574",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "github:0xkernveil/blooddb#0"
+          ],
+          "kind": "new_feature",
+          "text": "BloodDB 공개"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "github:0xkernveil/blooddb#0",
+          "quote": "**BloodDB** is an embedded, single-file, versioned database written from scratch in [**Blood**](https://github.com/anomalyco/blood).",
+          "status": "supported",
+          "text": "**BloodDB** is an embedded, single-file, versioned database written from scratch in [**Blood**](https://github.com/anomalyco/blood).",
+          "url": "https://github.com/0xkernveil/blooddb"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "프로젝트",
+              "value": "BloodDB"
+            },
+            {
+              "label": "형태",
+              "value": "단일 파일 임베디드 데이터베이스"
+            },
+            {
+              "label": "특징",
+              "value": "버전형"
+            },
+            {
+              "label": "언어",
+              "value": "Blood"
+            }
+          ],
+          "type": "facts"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f5662edc507932c9",
+      "explanation": {
+        "difference": null,
+        "how_it_works": null,
+        "limits": null,
+        "try_it": null,
+        "what_is": "BloodDB는 Blood 언어로 구현된 임베디드 데이터베이스다. 단일 파일로 동작하고 버전 관리가 되는 저장소라는 점이 핵심이다."
+      },
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-23T07:23:52Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 77,
+        "delta_days": 5,
+        "stars": 151,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "0xkernveil/blooddb",
+          "url": "https://github.com/0xkernveil/blooddb"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "데이터베이스",
+        "Blood"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "BloodDB 공개",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:0xkernveil/blooddb#0"
+          ],
+          "text": "BloodDB는 Blood로 처음부터 작성한 임베디드 단일 파일 버전형 데이터베이스다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "github:0xkernveil/blooddb#0"
+          ],
+          "text": "GitHub에서 새로 발견된 공개 저장소라서, 어떤 구현과 사용성을 갖췄는지 지켜볼 만하다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "body": "GitHub에 공개 저장소 한 개가 새로 확인됐다. 저장소 설명은 도시를 3D로 함께 만든다는 문구다.",
+          "title": "확인된 내용",
+          "type": "text"
+        }
+      ],
+      "card_id": "card_588ad9e486ae5ae3",
+      "category": "기타",
+      "changes": [],
+      "claims": [
+        {
+          "claim_id": "github:william-wei-zhu/opencities#0",
+          "quote": "**Build our cities in 3D, together.**",
+          "status": "supported",
+          "text": "**Build our cities in 3D, together.**",
+          "url": "https://github.com/william-wei-zhu/opencities"
+        }
+      ],
+      "constraints": [],
+      "detail": null,
+      "detail_blocks": [],
+      "digest_only": false,
+      "event_id": "res_fce0d79b1f47619d",
+      "explanation": null,
+      "found_by": [
+        {
+          "agent": "code_discover",
+          "slot": "D"
+        }
+      ],
+      "how": [],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": "2026-12-24T01:08:47Z",
+      "revision": 1,
+      "score": 36.0,
+      "signals": {
+        "delta_7d": 82,
+        "delta_days": 3,
+        "stars": 199,
+        "suspect": false,
+        "suspect_reasons": [
+          "thin_readme"
+        ]
+      },
+      "sources": [
+        {
+          "title": "william-wei-zhu/opencities",
+          "url": "https://github.com/william-wei-zhu/opencities"
+        }
+      ],
+      "tags": [
+        "GitHub",
+        "공개 저장소",
+        "3D"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "openCities 공개 저장소",
+      "update_of": null,
+      "verification": "verified",
+      "what": [
+        {
+          "claim_ids": [
+            "github:william-wei-zhu/opencities#0"
+          ],
+          "text": "GitHub에 “Build our cities in 3D, together.”라는 공개 저장소가 새로 확인됐다."
+        }
+      ],
+      "why": []
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "대상",
+              "value": "C 컴파일러"
+            },
+            {
+              "label": "실행 환경",
+              "value": "NVIDIA GPU, CUDA Toolkit"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "실험적 프로젝트이므로 지원 범위와 성능은 공개된 조건을 기준으로 봐야 한다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "card_id": "card_608eb2a6527452f3",
+      "category": "기타",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:f567f7cdf6c32ae8d61b73f8e30d6418#0"
+          ],
+          "kind": "new_feature",
+          "text": "gpucc: 컴파일 전체를 GPU로"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:f567f7cdf6c32ae8d61b73f8e30d6418#0",
+          "quote": "runs its entire pipeline on an NVIDIA GPU.",
+          "status": "supported",
+          "text": "컴파일 파이프라인 전체가 NVIDIA GPU에서 실행된다.",
+          "url": "https://github.com/kklemon/gpucc"
+        },
+        {
+          "claim_id": "f:f567f7cdf6c32ae8d61b73f8e30d6418#1",
+          "quote": "The host CPU does zero C parsing or codegen",
+          "status": "supported",
+          "text": "호스트 CPU는 C 파싱과 코드 생성을 하지 않는다.",
+          "url": "https://github.com/kklemon/gpucc"
+        },
+        {
+          "claim_id": "f:f567f7cdf6c32ae8d61b73f8e30d6418#2",
+          "quote": "NVIDIA GPU, CUDA Toolkit (`nvcc`)",
+          "status": "supported",
+          "text": "공개 저장소의 빌드 및 테스트 절차에는 개발 환경 준비가 필요하다.",
+          "url": "https://github.com/kklemon/gpucc"
+        }
+      ],
+      "constraints": [
+        "NVIDIA GPU와 CUDA Toolkit이 필요하다."
+      ],
+      "detail": null,
+      "detail_blocks": [
+        {
+          "body": "호스트 CPU는 C 파싱과 코드 생성을 하지 않고, 전체 파이프라인을 GPU에서 처리하는 것이 핵심이다. 공개 저장소의 빌드와 테스트 절차를 통해 동작을 확인할 수 있다.",
+          "title": "동작 범위",
+          "type": "text"
+        },
+        {
+          "items": [
+            {
+              "label": "필요 환경",
+              "value": "NVIDIA GPU, CUDA Toolkit"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "text": "공개된 조건상 이 도구는 실험적이며, 지원 범위와 성능은 그대로 일반화하기 어렵다.",
+          "tone": "info",
+          "type": "callout"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_e766ccfd60d6b35d",
+      "explanation": {
+        "difference": "일반적인 컴파일러가 CPU 중심으로 파싱과 코드 생성을 처리하는 것과 달리, 이 도구는 그 핵심 단계를 GPU로 옮긴다.",
+        "how_it_works": "호스트 CPU는 입력 전달과 결과 저장에만 관여하고, 파싱과 코드 생성은 GPU에서 수행하도록 설계됐다.",
+        "limits": "실험적 프로젝트이며, 필요한 환경은 NVIDIA GPU와 CUDA Toolkit이다. 성능이나 지원 범위는 공개된 조건을 따라야 한다.",
+        "try_it": "지원 환경에서 저장소를 빌드한 뒤 테스트를 돌려 동작 여부를 확인한다.",
+        "what_is": "CUDA로 구현한 실험적 C 컴파일러다. 입력을 GPU 쪽으로 넘겨 C 처리와 오브젝트 생성까지 맡긴다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "C"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:f567f7cdf6c32ae8d61b73f8e30d6418#2"
+          ],
+          "text": "공개 저장소의 빌드와 테스트를 하려면 NVIDIA GPU와 CUDA Toolkit(nvcc)이 필요하다."
+        }
+      ],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 34.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 571,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "gpucc",
+          "url": "https://github.com/kklemon/gpucc"
+        }
+      ],
+      "tags": [
+        "컴파일러",
+        "GPU",
+        "CUDA",
+        "C"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "gpucc: 컴파일 전체를 GPU로",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:f567f7cdf6c32ae8d61b73f8e30d6418#0"
+          ],
+          "text": "gpucc는 C 컴파일 파이프라인 전체를 NVIDIA GPU에서 실행하는 실험적 컴파일러다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:f567f7cdf6c32ae8d61b73f8e30d6418#1"
+          ],
+          "text": "호스트 CPU가 C 파싱과 코드 생성을 하지 않아, 컴파일 처리 범위를 GPU 쪽으로 크게 옮긴다."
+        }
+      ]
+    },
+    {
+      "actively_exploited": false,
+      "blocks": [
+        {
+          "items": [
+            {
+              "label": "실행 환경",
+              "value": "RTX 3050 4GB, RAM 16GB, NVMe"
+            },
+            {
+              "label": "파일 크기",
+              "value": "72 GiB 체크포인트, 44.8 GB 전문가 파일"
+            },
+            {
+              "label": "속도",
+              "value": "최고 7.07토큰/초"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "런처를 dry-run으로 실행해 장비에서 선택되는 옵션을 확인한다.",
+              "code": "python3 scripts/run_qwen4.py --dry-run",
+              "title": "설정 미리보기"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
+      "card_id": "card_778f4f1a2ae0e427",
+      "category": "로컬·오픈 모델",
+      "changes": [
+        {
+          "claim_ids": [
+            "f:c95d955bffbc407c1a6fa454033c84cc#0",
+            "f:c95d955bffbc407c1a6fa454033c84cc#1",
+            "f:c95d955bffbc407c1a6fa454033c84cc#2"
+          ],
+          "kind": "new_feature",
+          "text": "AmaFloat의 Qwen4 NVMe 스트리밍"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "f:c95d955bffbc407c1a6fa454033c84cc#0",
+          "quote": "is read from the SSD while the model runs.",
+          "status": "supported",
+          "text": "가중치가 VRAM과 RAM에 맞지 않을 경우 SSD에서 읽는다.",
+          "url": "https://github.com/AmaLS367/AmaFloat/blob/master/docs/qwen4-laptop.md"
+        },
+        {
+          "claim_id": "f:c95d955bffbc407c1a6fa454033c84cc#1",
+          "quote": "every weight keeps its BF16 value.",
+          "status": "supported",
+          "text": "정밀도 유지가 구현 목표다.",
+          "url": "https://github.com/AmaLS367/AmaFloat/blob/master/docs/qwen4-laptop.md"
+        },
+        {
+          "claim_id": "f:c95d955bffbc407c1a6fa454033c84cc#2",
+          "quote": "python3 scripts/run_qwen4.py --dry-run",
+          "status": "supported",
+          "text": "런처로 설정을 미리 볼 수 있다.",
+          "url": "https://github.com/AmaLS367/AmaFloat/blob/master/docs/qwen4-laptop.md"
+        }
+      ],
+      "constraints": [
+        "측정 속도는 짧은 프롬프트 조건의 최고 기록이다.",
+        "특정 RTX 3050 4GB, RAM 16GB 환경 기준이다.",
+        "대용량 체크포인트와 전문가 파일이 필요하다."
+      ],
+      "detail": "메모에는 RTX 3050 4GB, RAM 16GB, NVMe, 72 GiB 체크포인트와 44.8 GB 전문가 파일이 언급됐다. 또한 짧은 실행에서 최고 7.07토큰/초를 기록했다고 적혀 있다.",
+      "detail_blocks": [
+        {
+          "items": [
+            {
+              "label": "실행 환경",
+              "value": "RTX 3050 4GB, RAM 16GB, NVMe"
+            },
+            {
+              "label": "파일 크기",
+              "value": "72 GiB 체크포인트, 44.8 GB 전문가 파일"
+            },
+            {
+              "label": "속도",
+              "value": "최고 7.07토큰/초"
+            }
+          ],
+          "type": "facts"
+        },
+        {
+          "items": [
+            {
+              "body": "런처를 dry-run으로 실행해 장비에서 선택되는 옵션을 확인한다.",
+              "code": null,
+              "title": "설정 미리보기"
+            }
+          ],
+          "type": "steps"
+        }
+      ],
+      "digest_only": false,
+      "event_id": "res_f5824be2296888cd",
+      "explanation": {
+        "difference": "가중치 값을 양자화로 바꾸는 대신, 저장 위치와 전달 순서를 조정해 메모리 부족을 넘긴다. 즉 모델을 덜 정확하게 바꾸지 않고도 더 작은 GPU에서 돌리려는 접근이다.",
+        "how_it_works": "전문가 가중치를 SSD에서 읽고, 자주 쓰는 부분은 RAM과 VRAM에 캐시해 다음 요청에 대비한다. 실행 전에는 어떤 장비와 옵션이 선택될지 미리 볼 수 있다.",
+        "limits": "기록된 속도는 짧은 프롬프트와 특정 하드웨어 조합에서 나온 값이라 일반화하기 어렵다. 또한 대용량 체크포인트와 전문가 파일이 필요하다.",
+        "try_it": "CUDA 환경과 대응 GPU, 충분한 NVMe 여유 공간을 확인한 뒤 런처의 미리보기로 시작하면 된다. 메모상 실제 측정은 특정 RTX 3050 환경에서 이뤄졌다.",
+        "what_is": "GPU에 전부 올리기 어려운 혼합 전문가 모델을, 저장 장치와 메모리를 함께 써서 노트북에서 실행하는 방식이다. 가중치 일부를 디스크에서 가져오며 로컬 추론 부담을 낮춘다."
+      },
+      "found_by": [
+        {
+          "agent": "chatgpt_scheduled",
+          "slot": "B"
+        }
+      ],
+      "how": [
+        {
+          "claim_ids": [
+            "f:c95d955bffbc407c1a6fa454033c84cc#2"
+          ],
+          "text": "설정은 `python3 scripts/run_qwen4.py --dry-run`로 먼저 미리 확인할 수 있습니다."
+        }
+      ],
+      "interest_fit": 1,
+      "lane": "weekly",
+      "published_at": null,
+      "revision": 1,
+      "score": 34.0,
+      "signals": {
+        "delta_7d": null,
+        "delta_days": null,
+        "stars": 101,
+        "suspect": false,
+        "suspect_reasons": []
+      },
+      "sources": [
+        {
+          "title": "Qwen4-35B-A3B on a 4 GB laptop",
+          "url": "https://github.com/AmaLS367/AmaFloat/blob/master/docs/qwen4-laptop.md"
+        }
+      ],
+      "tags": [
+        "로컬 실행",
+        "Qwen4",
+        "NVMe",
+        "BF16",
+        "전문가 가중치"
+      ],
+      "tier": "worth_watching",
+      "title_ko": "AmaFloat의 Qwen4 NVMe 스트리밍",
+      "update_of": null,
+      "verification": "partial",
+      "what": [
+        {
+          "claim_ids": [
+            "f:c95d955bffbc407c1a6fa454033c84cc#0"
+          ],
+          "text": "AmaFloat은 Qwen4 실행 중 VRAM과 RAM에 다 안 들어가는 가중치를 SSD에서 읽어 처리합니다."
+        }
+      ],
+      "why": [
+        {
+          "claim_ids": [
+            "f:c95d955bffbc407c1a6fa454033c84cc#1"
+          ],
+          "text": "이 방식은 가중치 값을 BF16 그대로 유지하면서 저장 위치와 전달 순서를 바꿔, 정밀도 손실 없이 로컬 실행을 노립니다."
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "incomplete": [],
+    "missing": [
+      {
+        "agent": "claude_scheduled",
+        "slot": "A"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "B"
+      },
+      {
+        "agent": "claude_scheduled",
+        "slot": "C"
+      }
+    ],
+    "rejected_rows": 0,
+    "runs_expected": 6,
+    "runs_seen": 3
+  },
+  "date": "2026-12-30",
+  "emerging": [
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 6곳의 사건 6건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_48d5758a3ca63f0c",
+          "org": "siliconangle.com",
+          "published_at": "2026-12-23T09:00:00+09:00",
+          "title": "LeaderboardCoup: skills.sh에 가짜 에이전트 스킬 약 1만 개 유입, 설치 즉시 스크립트 실행",
+          "url": "https://siliconangle.com/2026/12/23/leaderboardcoup-floods-skills-sh-with-about-10000-fake-ai-coding-agent-skills"
+        },
+        {
+          "event_id": "res_50283eac3131da38",
+          "org": "code.claude.com",
+          "published_at": "2026-12-15T09:00:00+09:00",
+          "title": "Claude Code 2.1.353: MCP 서버가 제공하는 스킬 정식 출시",
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "event_id": "res_54e596ed5d970baa",
+          "org": "agricidaniel",
+          "published_at": null,
+          "title": "claude-obsidian: Karpathy LLM Wiki 패턴을 Obsidian과 Claude Code 스킬로 구현",
+          "url": "https://github.com/AgriciDaniel/claude-obsidian"
+        },
+        {
+          "event_id": "res_6efd31718ac62efa",
+          "org": "mattpocock",
+          "published_at": null,
+          "title": "mattpocock/skills: handoff, grill-me, tdd, wait-what 등 에이전트 스킬 모음",
+          "url": "https://github.com/mattpocock/skills"
+        },
+        {
+          "event_id": "res_7a658b88fa079fbe",
+          "org": "qwenlm",
+          "published_at": null,
+          "title": "Qwen Code Serve, 스킬이 설치 위치에서 실행되도록 변경",
+          "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0"
+        },
+        {
+          "event_id": "res_d5b3046bb79167d7",
+          "org": "leonxlnx",
+          "published_at": null,
+          "title": "Cinetic: 코딩 에이전트가 코드로 제품 런치 영상을 만드는 오픈소스 모션 디자인 스킬",
+          "url": "https://github.com/Leonxlnx/cinetic"
+        }
+      ],
+      "tag": "skill sharing"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 5곳의 사건 5건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_379d15f9b68a2ba7",
+          "org": "openai",
+          "published_at": null,
+          "title": "Codex CLI Windows에서도 실험적 /agents로 Cloud 채팅과 스킬 선택",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+        },
+        {
+          "event_id": "res_5cfe6e916ece596a",
+          "org": "github",
+          "published_at": null,
+          "title": "Copilot CLI 1.0.128: Agent Plugins 1.1 지원 — 이식 가능한 훅·스킬·MCP 프로필",
+          "url": "https://github.com/github/copilot-cli/releases/tag/v1.0.128"
+        },
+        {
+          "event_id": "res_f2ea905ef4b40875",
+          "org": "opencode.ai",
+          "published_at": null,
+          "title": "OpenCode 2.6.0: Electron 제거, MCP 서버 스킬 기본 노출, 서브에이전트 2단계 중첩",
+          "url": "https://opencode.ai/changelog/v2.6.0"
+        },
+        {
+          "event_id": "res_f5642d531ba5c2ba",
+          "org": "cli",
+          "published_at": null,
+          "title": "GitHub CLI 2.108.0: 보안 수정 2건과 gh skill install 대폭 고속화",
+          "url": "https://github.com/cli/cli/releases/tag/v2.108.0"
+        }
+      ],
+      "tag": "skill selection"
+    },
+    {
+      "kind": "discovery",
+      "reason_ko": "최근 14일 동안 독립 조직 3곳의 사건 4건에서 처음 나타났습니다.",
+      "sources": [
+        {
+          "event_id": "res_44543652657c9559",
+          "org": "relai.ai",
+          "published_at": null,
+          "title": "범용 스킬 6종을 실제 버그 수정에 적용한 RELAI 비교",
+          "url": "https://relai.ai/blog/1-2m-github-stars-6-skills-most-made-claude-code-codex-and-antigravity-worse"
+        },
+        {
+          "event_id": "res_48d5758a3ca63f0c",
+          "org": "research.jfrog.com",
+          "published_at": null,
+          "title": "JFrog: skills.sh에 약 1만 개의 악성 에이전트 스킬 캠페인, Windows 인포스틸러 설치",
+          "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+        },
+        {
+          "event_id": "res_6f417c370aee6490",
+          "org": "anthropics",
+          "published_at": null,
+          "title": "Claude Code 2.1.353: MCP 서버가 제공하는 Skills 정식 출시(GA)",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        },
+        {
+          "event_id": "res_b52136feb35f34e1",
+          "org": "anthropics",
+          "published_at": "2026-12-18T00:00:00Z",
+          "title": "Claude Code에서 MCP 서버가 제공하는 스킬 정식 지원",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        }
+      ],
+      "tag": "mcp skills"
+    }
+  ],
+  "generated_at": "2026-12-29T22:01:06.142343Z",
+  "headline_ko": "개발 도구·보안 이슈가 함께 번진 날",
+  "run_id": "50689ab53ff34c3aa3c381a4ff29d99f",
+  "schema_version": 2
+}

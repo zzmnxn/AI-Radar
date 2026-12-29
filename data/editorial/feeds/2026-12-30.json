@@ -1,0 +1,247 @@
+{
+  "action_needed": [
+    {
+      "action": "Vibe Kanban을 최신 버전으로 업데이트하고, 로컬 API 노출 여부와 원격 웹페이지 접근 경로를 즉시 점검하세요.",
+      "card_id": "card_30113d09fef08b08"
+    },
+    {
+      "action": "외부 플러그인보다 먼저 로드되는 디스크/MCP 스킬의 권한과 셸 정책 충돌 여부를 확인하세요.",
+      "card_id": "card_63b17b1ca1e12170"
+    }
+  ],
+  "date": "2026-12-30",
+  "dropped_count": 1,
+  "editorial_run_id": "agent-79af691e74393b3ce87c204eaab06f1607cdbddcfe595987afa1d9c6e1c85dd3",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2026-12-29T22:01:06.142343Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "50689ab53ff34c3aa3c381a4ff29d99f",
+  "source_sha256": "84ca11dd2cfd73c8aa59886204f5728240796c3319a50aa345d80976d542313d",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:ff559088cae9e5098dd17dc70e9233c7#0"
+            ],
+            "text": "Anthropic이 모든 계정에서 테스트를 껐다."
+          },
+          {
+            "claim_ids": [
+              "f:ff559088cae9e5098dd17dc70e9233c7#2"
+            ],
+            "text": "최신 앱으로 업데이트해 비활성 코드를 제거한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Desktop 테스트 종료",
+      "hook": "Anthropic이 모든 계정에서 테스트를 끄고, 최신 앱으로의 업데이트를 안내했다.",
+      "primary_card_id": "card_0e5acf5f4d2b31f8",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_0e5acf5f4d2b31f8"
+      ],
+      "story_id": "card_0e5acf5f4d2b31f8",
+      "technology_id": "unresolved:card_0e5acf5f4d2b31f8",
+      "what": {
+        "claim_ids": [
+          "f:ff559088cae9e5098dd17dc70e9233c7#0"
+        ],
+        "text": "Anthropic이 모든 계정에서 테스트를 껐다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:ff559088cae9e5098dd17dc70e9233c7#2"
+        ],
+        "text": "최신 앱으로 업데이트해 비활성 코드를 제거한다."
+      },
+      "why_reason": "Claude Desktop을 매일 쓰는 독자라면 정책/제한 변화는 바로 체감되므로 먼저 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:c69d3731f1779cdb8c1d102232e9b3cb#0"
+            ],
+            "text": "공급사가 로컬 API를 통한 명령 실행 위험을 공지했다."
+          },
+          {
+            "claim_ids": [
+              "f:c69d3731f1779cdb8c1d102232e9b3cb#2"
+            ],
+            "text": "업데이트하기 전에는 사용하지 않을 때 앱을 종료하도록 권고한다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Vibe Kanban, 로컬 API 취약점 공지",
+      "hook": "공급사가 로컬 API를 통한 명령 실행 위험을 알리고, 업데이트 전까지는 사용하지 않을 때 앱 종료를 권고했다.",
+      "primary_card_id": "card_30113d09fef08b08",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_30113d09fef08b08"
+      ],
+      "story_id": "card_30113d09fef08b08",
+      "technology_id": "unresolved:card_30113d09fef08b08",
+      "what": {
+        "claim_ids": [
+          "f:c69d3731f1779cdb8c1d102232e9b3cb#0"
+        ],
+        "text": "공급사가 로컬 API를 통한 명령 실행 위험을 공지했다."
+      },
+      "why": {
+        "claim_ids": [
+          "f:c69d3731f1779cdb8c1d102232e9b3cb#2"
+        ],
+        "text": "업데이트하기 전에는 사용하지 않을 때 앱을 종료하도록 권고한다."
+      },
+      "why_reason": "로컬 API를 통해 명령 실행 위험이 있어, 에이전트 작업 환경에서 이 도구를 쓰면 바로 차단·업데이트 여부를 봐야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:0c26e3fd15d9286fa3d54ad90b399819#0"
+            ],
+            "text": "에이전트가 렌더링한 스틸을 검토하는 방식의 스킬이 공개됐다. [f:0c26e3fd15d9286fa3d54ad90b399819#0]"
+          },
+          {
+            "claim_ids": [
+              "f:0c26e3fd15d9286fa3d54ad90b399819#1"
+            ],
+            "text": "평가 결과에는 실패 사례도 포함돼 공개됐다. [f:0c26e3fd15d9286fa3d54ad90b399819#1]"
+          },
+          {
+            "claim_ids": [
+              "f:0c26e3fd15d9286fa3d54ad90b399819#2"
+            ],
+            "text": "이 스킬은 skills CLI로 설치할 수 있다. [f:0c26e3fd15d9286fa3d54ad90b399819#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claymation 스킬 공개",
+      "hook": "에이전트가 렌더링한 스틸을 검토하는 새 스킬이 공개됐다.",
+      "primary_card_id": "card_86833a1902008d89",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_86833a1902008d89"
+      ],
+      "story_id": "card_86833a1902008d89",
+      "technology_id": "unresolved:card_86833a1902008d89",
+      "what": {
+        "claim_ids": [
+          "f:0c26e3fd15d9286fa3d54ad90b399819#0"
+        ],
+        "text": "에이전트가 렌더링한 스틸을 검토한다. [f:0c26e3fd15d9286fa3d54ad90b399819#0]"
+      },
+      "why": null,
+      "why_reason": "Claude Code와 Codex에서 바로 써볼 수 있는 공개 스킬로, HN 반응도 커서 오늘 실험해보기 좋습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:5ba3de645229bb5be732536b82ff432b#0"
+            ],
+            "text": "두 조건에서 합계 240회 통과했다고 보고했다. [f:5ba3de645229bb5be732536b82ff432b#0]"
+          },
+          {
+            "claim_ids": [
+              "f:5ba3de645229bb5be732536b82ff432b#1"
+            ],
+            "text": "Bash 조건에서 입력 토큰이 줄었다고 보고했다. [f:5ba3de645229bb5be732536b82ff432b#1]"
+          },
+          {
+            "claim_ids": [
+              "f:5ba3de645229bb5be732536b82ff432b#2"
+            ],
+            "text": "로컬 기록 집계 스크립트를 제공한다. [f:5ba3de645229bb5be732536b82ff432b#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Claude Code 파일 도구 비교",
+      "hook": "두 조건에서 합계 240회 통과했고, Bash 조건에서는 입력 토큰이 줄었다.",
+      "primary_card_id": "card_92d795949cb03ab6",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_92d795949cb03ab6"
+      ],
+      "story_id": "card_92d795949cb03ab6",
+      "technology_id": "unresolved:card_92d795949cb03ab6",
+      "what": {
+        "claim_ids": [
+          "f:5ba3de645229bb5be732536b82ff432b#0",
+          "f:5ba3de645229bb5be732536b82ff432b#1"
+        ],
+        "text": "두 조건에서 합계 240회 통과했다고 보고했다. [f:5ba3de645229bb5be732536b82ff432b#0] Bash 조건에서 입력 토큰이 줄었다고 보고했다. [f:5ba3de645229bb5be732536b82ff432b#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:5ba3de645229bb5be732536b82ff432b#2"
+        ],
+        "text": "로컬 기록 집계 스크립트를 제공한다. [f:5ba3de645229bb5be732536b82ff432b#2]"
+      },
+      "why_reason": "파일 도구를 줄이면 입력 토큰이 크게 줄어, Claude Code 워크플로 비용 최적화에 바로 참고할 수 있습니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "github:g-man3207/hemoglobin#0"
+            ],
+            "text": "에이전트와 함께 공유할 수 있는 브라우저가 공개됐다."
+          },
+          {
+            "claim_ids": [
+              "github:g-man3207/hemoglobin#0"
+            ],
+            "text": "이 브라우저는 Blood로 처음부터 작성됐고, 실행 명령은 `hemo`다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "hemoglobin 브라우저 공개",
+      "hook": "에이전트와 함께 공유할 수 있는 브라우저가 공개됐다.",
+      "primary_card_id": "card_02b20a6ab1504fec",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_02b20a6ab1504fec"
+      ],
+      "story_id": "card_02b20a6ab1504fec",
+      "technology_id": "unresolved:card_02b20a6ab1504fec",
+      "what": {
+        "claim_ids": [
+          "github:g-man3207/hemoglobin#0"
+        ],
+        "text": "Blood로 처음부터 작성한 브라우저이며, 실행 명령은 `hemo`다."
+      },
+      "why": null,
+      "why_reason": "에이전트용 브라우저가 새로 나와 웹 자동화 흐름을 오늘 바로 붙여볼 수 있습니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_02b20a6ab1504fec": "worth_trying",
+    "card_0e5acf5f4d2b31f8": "worth_trying",
+    "card_30113d09fef08b08": "worth_trying",
+    "card_3f7b5a72b9221749": "worth_trying",
+    "card_4cf155d460803942": "worth_trying",
+    "card_63b17b1ca1e12170": "worth_trying",
+    "card_86833a1902008d89": "worth_trying",
+    "card_92d795949cb03ab6": "worth_trying",
+    "card_ccb20c1870f1d167": "worth_trying"
+  }
+}
