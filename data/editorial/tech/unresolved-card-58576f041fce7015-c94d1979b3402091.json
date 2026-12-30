@@ -1,0 +1,26 @@
+{
+  "articles": [
+    {
+      "card_id": "card_58576f041fce7015",
+      "date": "2026-12-31",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "Vite+ 1.11.1 보안 수정",
+  "first_seen_on": "2026-12-31",
+  "last_seen_on": "2026-12-31",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/voidzero-dev/vite-plus/security/advisories/GHSA-ff83-cvp9-h5h3",
+    "https://advisories.gitlab.com/npm/vite-plus/CVE-2026-162142/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:e22472f74773959e59ebb81bfa4887be#0"
+    ],
+    "text": "Vite+가 관리하는 패키지 관리자 바이너리는 한 번 풀리면 이후 고정하지 않은 해석에서 계속 재사용될 수 있었다."
+  },
+  "technology_id": "unresolved:card_58576f041fce7015"
+}
