@@ -1,0 +1,334 @@
+{
+  "active_sources": 3,
+  "date": "2027-01-01",
+  "refs": {
+    "res_0370406a07614b0f": {
+      "event_id": "res_0370406a07614b0f",
+      "org": "cloudflare",
+      "published_at": null,
+      "title": "Cloudflare MCP 전송 업그레이드 후 이전 Last-Event-ID로 재연결하면 400",
+      "url": "https://github.com/cloudflare/agents/releases/tag/agents@0.39.0"
+    },
+    "res_1e918be4ade940cc": {
+      "event_id": "res_1e918be4ade940cc",
+      "org": "sunmodza",
+      "published_at": null,
+      "title": "Picgrep으로 스크린샷 폴더를 객체·OCR·CLIP 조건으로 로컬 검색",
+      "url": "https://github.com/sunmodza/picgrep"
+    },
+    "res_2cc3c7e84be589c8": {
+      "event_id": "res_2cc3c7e84be589c8",
+      "org": "thedotmack",
+      "published_at": null,
+      "title": "Claude-Mem Endless Mode, 진행 중인 턴을 압축해도 CLAUDE.md 규칙 유지",
+      "url": "https://github.com/thedotmack/claude-mem/releases/tag/v18.2.0"
+    },
+    "res_4b0c56a5f2247c97": {
+      "event_id": "res_4b0c56a5f2247c97",
+      "org": "agentsroom.dev",
+      "published_at": null,
+      "title": "AgentsRoom, 다른 컴퓨터에서 멈춰 기다리는 에이전트에 바로 답장",
+      "url": "https://agentsroom.dev/changelog#:~:text=Reply%20to%20alerts%20from%20other%20computers"
+    },
+    "res_4ea5c6543cd7a3b3": {
+      "event_id": "res_4ea5c6543cd7a3b3",
+      "org": "arxiv.org",
+      "published_at": "2026-12-26T17:39:07+09:00",
+      "title": "Unute 연구팀, 사람이 Wasm 명세를 쓴 뒤 에이전트로 Rocq 증명 작성",
+      "url": "https://arxiv.org/abs/2612.42643"
+    },
+    "res_6216465f0eb60a7b": {
+      "event_id": "res_6216465f0eb60a7b",
+      "org": "kirodotdev",
+      "published_at": null,
+      "title": "Kiro Crew 0.18.0에서 테스트가 도는 동안 독립 작업을 이어갈 수 있다",
+      "url": "https://github.com/kirodotdev/KiroCrew/releases/tag/v0.18.0"
+    },
+    "res_68878d840ef654aa": {
+      "event_id": "res_68878d840ef654aa",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca에서 사용자 지정 ACP·CLI 에이전트를 같은 작업 환경에 등록",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.328"
+    },
+    "res_796285a15dde4955": {
+      "event_id": "res_796285a15dde4955",
+      "org": "openbmb",
+      "published_at": null,
+      "title": "CPM-o Desktop에서 음성 대화 중 Codex·Claude Code에 작업 위임",
+      "url": "https://github.com/OpenBMB/CPM-o-Desktop"
+    },
+    "res_8912040d138bb9dd": {
+      "event_id": "res_8912040d138bb9dd",
+      "org": "blog.google",
+      "published_at": null,
+      "title": "Google, Gemini 두 모델 버전의 코드가 테스트 환경에서 유출됐다고 공개",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    "res_8c34429f6277c931": {
+      "event_id": "res_8c34429f6277c931",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca에서 GitLab·Linear·Jira 작업을 에이전트 새 대화로 전달",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.326"
+    },
+    "res_992cd2adb9506bbe": {
+      "event_id": "res_992cd2adb9506bbe",
+      "org": "docs.devin.ai",
+      "published_at": null,
+      "title": "Devin Review 채팅, PR 코드 한 줄의 마지막 수정 커밋과 작성자 조회",
+      "url": "https://docs.devin.ai/release-notes/overview#december-30-2026"
+    },
+    "res_a1bc57aa8aee242e": {
+      "event_id": "res_a1bc57aa8aee242e",
+      "org": "cisa.gov",
+      "published_at": "2026-12-31T04:30:00+09:00",
+      "title": "VMware vCenter의 CVE-2026-149566이 CISA 악용 목록에 추가",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog"
+    },
+    "res_a5e03928c93c845f": {
+      "event_id": "res_a5e03928c93c845f",
+      "org": "stablyai",
+      "published_at": null,
+      "title": "Orca Threads V2에서 에이전트 스레드를 시간 지정해 보류하거나 완료 처리",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.327"
+    },
+    "res_a701a7da98964187": {
+      "event_id": "res_a701a7da98964187",
+      "org": "cycode.com",
+      "published_at": null,
+      "title": "PyPI에서 지갑 MCP로 위장한 악성 패키지 4종 확인",
+      "url": "https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/"
+    },
+    "res_aeb8b8dce9a37367": {
+      "event_id": "res_aeb8b8dce9a37367",
+      "org": "langchain-ai",
+      "published_at": null,
+      "title": "LangChain 메시지 딕셔너리 왕복 시 토큰·도구 호출 필드 보존",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core==1.9.8"
+    },
+    "res_c014b3d81cc12e67": {
+      "event_id": "res_c014b3d81cc12e67",
+      "org": "advisories",
+      "published_at": null,
+      "title": "공식 MCP 서버를 사칭한 npm 패키지 4종에 악성코드 공지",
+      "url": "https://github.com/advisories/GHSA-966c-2xp8-w984"
+    },
+    "res_c4468287673d0236": {
+      "event_id": "res_c4468287673d0236",
+      "org": "simonwillison.net",
+      "published_at": "2026-12-30T05:24:35+09:00",
+      "title": "Simon Willison이 데모 녹화와 SRT에서 스크린샷이 포함된 문서를 만드는 스킬 공개",
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/"
+    },
+    "res_caa09e8183995aff": {
+      "event_id": "res_caa09e8183995aff",
+      "org": "vulncheck.com",
+      "published_at": null,
+      "title": "SQLite R-Tree 범위 밖 읽기 CVE 공개와 업스트림 수정 확인",
+      "url": "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-out-of-bounds-read-via-r-tree-rtreeupdate"
+    },
+    "res_d2937a85d314143a": {
+      "event_id": "res_d2937a85d314143a",
+      "org": "nousresearch",
+      "published_at": null,
+      "title": "Hermes Agent 카나리, 짧은 대화에서 평문 사실을 메모리에 저장",
+      "url": "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2"
+    },
+    "res_d917aa8bb8f0597d": {
+      "event_id": "res_d917aa8bb8f0597d",
+      "org": "robertmeisner",
+      "published_at": null,
+      "title": "Hornbook은 구현 에이전트와 검수 에이전트를 분리하고 프로젝트 검사를 통과시킨다",
+      "url": "https://github.com/robertmeisner/hornbook"
+    },
+    "res_dfbb6f0c5509f967": {
+      "event_id": "res_dfbb6f0c5509f967",
+      "org": "voidzero-dev",
+      "published_at": null,
+      "title": "Vite+ 메타데이터 조회의 저장소 신뢰 경계 결함, 1.11.1에서 수정",
+      "url": "https://github.com/voidzero-dev/vite-plus/security/advisories/GHSA-w3fr-4c3g-xhw3"
+    },
+    "res_e33207437c3e5963": {
+      "event_id": "res_e33207437c3e5963",
+      "org": "multica-ai",
+      "published_at": null,
+      "title": "Multica에서 에이전트 지침 변경을 Inbox에서 검토·승인",
+      "url": "https://github.com/multica-ai/multica/releases/tag/v0.19.2"
+    },
+    "res_f3caf7b495fbe67b": {
+      "event_id": "res_f3caf7b495fbe67b",
+      "org": "anomalyco",
+      "published_at": null,
+      "title": "OpenCode Rust 프리뷰에서 파일 변경을 보존한 채 대화 되돌리기",
+      "url": "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11"
+    },
+    "res_fc7ec9b7a60f95b1": {
+      "event_id": "res_fc7ec9b7a60f95b1",
+      "org": "prefecthq",
+      "published_at": null,
+      "title": "FastMCP HTTP 서버가 종료 시 lifespan 정리를 기다림",
+      "url": "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.12"
+    }
+  },
+  "rows": [
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_d917aa8bb8f0597d",
+        "res_e33207437c3e5963"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "multica-ai",
+        "robertmeisner"
+      ],
+      "tag": "agent instruction review"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_8912040d138bb9dd",
+        "res_992cd2adb9506bbe"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "blog.google",
+        "docs.devin.ai"
+      ],
+      "tag": "artifact provenance lookup"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_4b0c56a5f2247c97",
+        "res_6216465f0eb60a7b",
+        "res_68878d840ef654aa",
+        "res_796285a15dde4955",
+        "res_8c34429f6277c931",
+        "res_a5e03928c93c845f",
+        "res_d917aa8bb8f0597d"
+      ],
+      "events": 7,
+      "independent_orgs": 5,
+      "kind": "concept",
+      "orgs": [
+        "agentsroom.dev",
+        "kirodotdev",
+        "openbmb",
+        "robertmeisner",
+        "stablyai"
+      ],
+      "tag": "background task handoff"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_1e918be4ade940cc",
+        "res_c4468287673d0236"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "simonwillison.net",
+        "sunmodza"
+      ],
+      "tag": "computer use"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_0370406a07614b0f",
+        "res_a701a7da98964187",
+        "res_c014b3d81cc12e67",
+        "res_fc7ec9b7a60f95b1"
+      ],
+      "events": 4,
+      "independent_orgs": 4,
+      "kind": "concept",
+      "orgs": [
+        "advisories",
+        "cloudflare",
+        "cycode.com",
+        "prefecthq"
+      ],
+      "tag": "mcp transport"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_2cc3c7e84be589c8",
+        "res_d2937a85d314143a"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "nousresearch",
+        "thedotmack"
+      ],
+      "tag": "memory persistence"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_aeb8b8dce9a37367",
+        "res_f3caf7b495fbe67b"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "anomalyco",
+        "langchain-ai"
+      ],
+      "tag": "message round-trip preservation"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_a1bc57aa8aee242e",
+        "res_caa09e8183995aff",
+        "res_dfbb6f0c5509f967"
+      ],
+      "events": 3,
+      "independent_orgs": 3,
+      "kind": "concept",
+      "orgs": [
+        "cisa.gov",
+        "voidzero-dev",
+        "vulncheck.com"
+      ],
+      "tag": "sandbox trust boundary"
+    },
+    {
+      "active_sources": 3,
+      "date": "2027-01-01",
+      "event_ids": [
+        "res_4ea5c6543cd7a3b3",
+        "res_d917aa8bb8f0597d"
+      ],
+      "events": 2,
+      "independent_orgs": 2,
+      "kind": "concept",
+      "orgs": [
+        "arxiv.org",
+        "robertmeisner"
+      ],
+      "tag": "spec-driven development"
+    }
+  ]
+}
