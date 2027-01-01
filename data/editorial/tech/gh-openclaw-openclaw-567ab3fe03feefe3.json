@@ -4,24 +4,46 @@
       "card_id": "card_4d450d3d607f4c8e",
       "date": "2026-12-21",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_b422af946b0d1d8d",
+      "date": "2027-01-02",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/openclaw/openclaw",
-  "display_name": "ACPX 세션 조회·재개·분기",
+  "display_name": "OpenClaw sessions_create 변경",
   "first_seen_on": "2026-12-21",
-  "last_seen_on": "2026-12-21",
-  "related": [],
+  "last_seen_on": "2027-01-02",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/openclaw/openclaw",
+        "https://openclaw.ai/"
+      ],
+      "relation_id": "identity-82c441b2a133c0fd",
+      "source_id": "card_b422af946b0d1d8d",
+      "status": "verified",
+      "target_id": "card_4d450d3d607f4c8e",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/openclaw/openclaw/releases/tag/v2026.12.18-beta.1",
     "https://github.com/openclaw/openclaw/pull/222441",
-    "https://github.com/openclaw/openclaw/pull/224876"
+    "https://github.com/openclaw/openclaw/pull/224876",
+    "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+    "https://github.com/openclaw/openclaw/pull/231503",
+    "https://github.com/openclaw/openclaw/pull/231779"
   ],
   "summary": {
     "claim_ids": [
-      "f:3dc1266f0ad3c3adf13ebdbfb4d9ff15#0"
+      "f:069710cc9793b5c94250001148a2ab1c#0",
+      "f:069710cc9793b5c94250001148a2ab1c#1"
     ],
-    "text": "ACPX에서 ACP 에이전트가 자체적으로 만든 세션을 조회하고 재개하거나 분기할 수 있다."
+    "text": "OpenClaw가 플러그인·스킬 설치 전에 검토 카드를 띄워, 설치 전에 패키지 목록을 확인하게 한다."
   },
   "technology_id": "gh:openclaw/openclaw"
 }

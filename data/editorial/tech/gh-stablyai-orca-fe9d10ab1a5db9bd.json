@@ -39,17 +39,33 @@
       "card_id": "card_c0d464e485f0c41b",
       "date": "2026-12-29",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_60f297a212b3cb00",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_ba40a64de4359d6f",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_dd25c4aaa57f5016",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/stablyai/orca",
-  "display_name": "Orca Tasks의 봇 위임",
+  "display_name": "Orca Threads V2 스레드 상태관리",
   "first_seen_on": "2026-11-30",
-  "last_seen_on": "2026-12-29",
+  "last_seen_on": "2027-01-01",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-6f9a3689be81e801",
       "source_id": "card_ba7c22d8d69909ee",
@@ -60,7 +76,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-facf058a651e531c",
       "source_id": "card_bb4ae7714851ee2c",
@@ -71,7 +88,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-67a9846de010c8ed",
       "source_id": "card_74d75dc43a610cd3",
@@ -84,7 +102,8 @@
       "evidence_urls": [
         "https://github.com/stablyai/orca",
         "https://github.com/stablyai/orca/releases/tag/v1.4.307",
-        "https://github.com/stablyai/orca/releases/tag/v1.4.309"
+        "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-2911bdce9eb6d43b",
       "source_id": "card_26ac52193e9e07a3",
@@ -95,7 +114,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-dbc0fee89e90bf68",
       "source_id": "card_076de1aba0f0038d",
@@ -106,7 +126,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-e95c2b3d0fd04965",
       "source_id": "card_6e8dbf2396670593",
@@ -117,12 +138,49 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/stablyai/orca"
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
       ],
       "relation_id": "identity-7c6992ec19ae2457",
       "source_id": "card_c0d464e485f0c41b",
       "status": "verified",
       "target_id": "card_6e8dbf2396670593",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-b8666b51fd09950d",
+      "source_id": "card_60f297a212b3cb00",
+      "status": "verified",
+      "target_id": "card_c0d464e485f0c41b",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-c6f01558e11d16bd",
+      "source_id": "card_ba40a64de4359d6f",
+      "status": "verified",
+      "target_id": "card_60f297a212b3cb00",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/stablyai/orca",
+        "https://orca.dev/"
+      ],
+      "relation_id": "identity-8ad94e1ba2fd9222",
+      "source_id": "card_dd25c4aaa57f5016",
+      "status": "verified",
+      "target_id": "card_ba40a64de4359d6f",
       "type": "rediscovery"
     }
   ],
@@ -136,13 +194,16 @@
     "https://github.com/stablyai/orca/releases/tag/v1.4.309",
     "https://github.com/stablyai/orca/releases/tag/v1.4.311",
     "https://github.com/stablyai/orca/releases/tag/v1.4.312",
-    "https://github.com/stablyai/orca/releases/tag/v1.4.324"
+    "https://github.com/stablyai/orca/releases/tag/v1.4.324",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.328",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.326",
+    "https://github.com/stablyai/orca/releases/tag/v1.4.327"
   ],
   "summary": {
     "claim_ids": [
-      "f:a0c54c34f0165088f061f8f871aa9973#0"
+      "f:3b46cbe7237e1b6a954379baf3532835#0"
     ],
-    "text": "Orca Tasks에서 GitHub 이슈, PR, 프로젝트 행을 골라 봇과 메모를 붙인 새 연결 채팅으로 바로 넘길 수 있다."
+    "text": "실험 기능 Threads V2에서 에이전트 스레드를 보류하거나 완료 처리할 수 있습니다."
   },
   "technology_id": "gh:stablyai/orca"
 }

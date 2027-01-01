@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_3ecf9dafd806dcd3",
+      "date": "2027-01-01",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "SQLite R-Tree 범위 밖 읽기 수정",
+  "first_seen_on": "2027-01-01",
+  "last_seen_on": "2027-01-01",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://www.vulncheck.com/advisories/sqlite-through-3.55.0-out-of-bounds-read-via-r-tree-rtreeupdate"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:59687ba6ddec7624099e1775bdfaa74f#0"
+    ],
+    "text": "SQLite의 R-Tree 업데이트 함수 rtreeUpdate()에 범위 밖 읽기 취약점이 보고됐다."
+  },
+  "technology_id": "unresolved:card_3ecf9dafd806dcd3"
+}

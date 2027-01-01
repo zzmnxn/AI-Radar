@@ -1,0 +1,28 @@
+{
+  "articles": [
+    {
+      "card_id": "card_7193f1b786b569cc",
+      "date": "2027-01-02",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "0.x 공개 배포 차단",
+  "first_seen_on": "2027-01-02",
+  "last_seen_on": "2027-01-02",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/gleam-lang/gleam/blob/v1.20.0/CHANGELOG.md#v1200---2026-12-29",
+    "https://gleam.run/news/banning-zerover-and-verifying-semver/"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:0f0b90cba115388bc499811e4b401b68#0",
+      "f:0f0b90cba115388bc499811e4b401b68#3",
+      "f:0f0b90cba115388bc499811e4b401b68#2"
+    ],
+    "text": "Gleam 1.20.0에 `gleam audit`가 추가되어, 의존성의 사용 중단과 공지 여부를 검사하고 발견 시 비정상 종료합니다."
+  },
+  "technology_id": "unresolved:card_7193f1b786b569cc"
+}

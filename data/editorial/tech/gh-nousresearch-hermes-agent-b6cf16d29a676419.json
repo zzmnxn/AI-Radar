@@ -14,17 +14,28 @@
       "card_id": "card_4cf155d460803942",
       "date": "2026-12-30",
       "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_ad3d2aac34b69934",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_11751a7a37ba9c93",
+      "date": "2027-01-02",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/nousresearch/hermes-agent",
-  "display_name": "Hermes Desktop 1.1.2, 버전 기록 미리보기·복원",
+  "display_name": "Hermes 메일 화면",
   "first_seen_on": "2026-12-12",
-  "last_seen_on": "2026-12-30",
+  "last_seen_on": "2027-01-02",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/nousresearch/hermes-agent"
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
       ],
       "relation_id": "identity-de332d823c0150ac",
       "source_id": "card_74fe7fd1795a4ea5",
@@ -35,12 +46,37 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/nousresearch/hermes-agent"
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
       ],
       "relation_id": "identity-882ea31597e48038",
       "source_id": "card_4cf155d460803942",
       "status": "verified",
       "target_id": "card_74fe7fd1795a4ea5",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
+      ],
+      "relation_id": "identity-300470534c15ae37",
+      "source_id": "card_ad3d2aac34b69934",
+      "status": "verified",
+      "target_id": "card_4cf155d460803942",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/nousresearch/hermes-agent",
+        "https://hermesagent.com/"
+      ],
+      "relation_id": "identity-82ffb9d67492cd81",
+      "source_id": "card_11751a7a37ba9c93",
+      "status": "verified",
+      "target_id": "card_ad3d2aac34b69934",
       "type": "rediscovery"
     }
   ],
@@ -48,13 +84,18 @@
   "sources": [
     "https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.1",
     "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.1",
-    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2"
+    "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.2",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20261231T064742Z-v1.1.2",
+    "https://github.com/NousResearch/hermes-agent/commit/98e0e4cf034ae93d0af863449e60e1d37f321751",
+    "https://github.com/NousResearch/hermes-agent/releases/tag/canary.20270101T064715Z-v1.1.2",
+    "https://github.com/NousResearch/hermes-agent/commit/e049360d4b5098fb92fa18b7e35acb6d1603b486",
+    "https://github.com/NousResearch/hermes-agent/commit/0bd7b5f83458607dbd775b4053502d0a5e22ed43"
   ],
   "summary": {
     "claim_ids": [
-      "f:df50343d56b7d024b08bd70ce243ede3#1"
+      "f:2f416b2caa261cb05e0b8942e4e443df#0"
     ],
-    "text": "이전 버전을 확인하며 여러 차례 수정한 파일의 변경 흐름을 Desktop 안에서 다시 볼 수 있다."
+    "text": "Hermes 카나리의 메일 화면에서 메일함 설정, 승인, 보류 메일, 캘린더를 한 화면에 다룰 수 있다."
   },
   "technology_id": "gh:nousresearch/hermes-agent"
 }

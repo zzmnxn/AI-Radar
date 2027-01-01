@@ -4,23 +4,62 @@
       "card_id": "card_37937befcc36f103",
       "date": "2026-12-15",
       "relation": "first_coverage"
+    },
+    {
+      "card_id": "card_ba1ccbc5c2d5575d",
+      "date": "2026-12-31",
+      "relation": "rediscovery"
+    },
+    {
+      "card_id": "card_ad8aab92ecad3426",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/multica-ai/multica",
-  "display_name": "Multica MCP 게이트웨이 추가",
+  "display_name": "Multica 지침 변경 Inbox 검토",
   "first_seen_on": "2026-12-15",
-  "last_seen_on": "2026-12-15",
-  "related": [],
+  "last_seen_on": "2027-01-01",
+  "related": [
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/multica-ai/multica",
+        "https://multica.ai/"
+      ],
+      "relation_id": "identity-7b5be9dc2cc6659a",
+      "source_id": "card_ba1ccbc5c2d5575d",
+      "status": "verified",
+      "target_id": "card_37937befcc36f103",
+      "type": "rediscovery"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/multica-ai/multica",
+        "https://multica.ai/"
+      ],
+      "relation_id": "identity-c51e208c4649db37",
+      "source_id": "card_ad8aab92ecad3426",
+      "status": "verified",
+      "target_id": "card_ba1ccbc5c2d5575d",
+      "type": "rediscovery"
+    }
+  ],
   "schema_version": "editorial-tech-1.0",
   "sources": [
     "https://github.com/multica-ai/multica/releases/tag/v0.15.0",
-    "https://multica.ai/ko/changelog"
+    "https://multica.ai/ko/changelog",
+    "https://github.com/multica-ai/multica/releases/tag/v0.19.1",
+    "https://github.com/multica-ai/multica/pull/14294",
+    "https://github.com/multica-ai/multica/releases/tag/v0.19.2",
+    "https://github.com/multica-ai/multica/pull/14318"
   ],
   "summary": {
     "claim_ids": [
-      "f:b91cb95c9db96c9c4ead710add34a37c#0"
+      "f:85f1b7e19fef2076595336e92f5c4778#0"
     ],
-    "text": "Multica에 외부 MCP 클라이언트가 작업공간 이슈와 문서에 접근하는 공개 게이트웨이와 stdio 연결이 추가됐다."
+    "text": "Multica는 에이전트의 지침 변경을 Inbox에서 차이로 보여주고 확인할 수 있게 했다."
   },
   "technology_id": "gh:multica-ai/multica"
 }

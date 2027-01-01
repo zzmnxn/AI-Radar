@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_da6985b66e4c54ee",
+      "date": "2027-01-02",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "ws 압축 처리 DoS 수정",
+  "first_seen_on": "2027-01-02",
+  "last_seen_on": "2027-01-02",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:11a5b59e6f71f3704eae0d793cfc464f#0"
+    ],
+    "text": "ws에서 메시지 크기 한도를 넘긴 뒤에도 zlib 압축 해제가 계속될 수 있는 DoS 취약점이 확인됐다."
+  },
+  "technology_id": "unresolved:card_da6985b66e4c54ee"
+}

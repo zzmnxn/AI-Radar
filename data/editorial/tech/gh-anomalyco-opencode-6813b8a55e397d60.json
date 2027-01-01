@@ -49,19 +49,25 @@
       "card_id": "card_63b17b1ca1e12170",
       "date": "2026-12-30",
       "relation": "update"
+    },
+    {
+      "card_id": "card_8adc76121cc70944",
+      "date": "2027-01-01",
+      "relation": "rediscovery"
     }
   ],
   "canonical_url": "https://github.com/anomalyco/opencode",
-  "display_name": "OpenCode 스킬 로드 순서 변경",
+  "display_name": "OpenCode Rust preview.11 파일 유지 되돌리기",
   "first_seen_on": "2026-11-28",
-  "last_seen_on": "2026-12-30",
+  "last_seen_on": "2027-01-01",
   "related": [
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
         "https://github.com/anomalyco/opencode",
         "https://github.com/anomalyco/opencode/releases/tag/v2.4.0",
-        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2"
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.2",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-3932ebb5e8dfcfc6",
       "source_id": "card_9bcbdfd9d98ab22b",
@@ -72,7 +78,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-bc6836679adb96b7",
       "source_id": "card_bc4090c83645932c",
@@ -83,7 +90,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-81df14c581988ee8",
       "source_id": "card_71da7ba3129a6294",
@@ -94,7 +102,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-4a6f85e9e04b70b9",
       "source_id": "card_86cdeda5539c3f4b",
@@ -105,7 +114,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-c5d016efbeb2fb4d",
       "source_id": "card_59a102f65a6828b4",
@@ -116,7 +126,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-5f62513896ef3114",
       "source_id": "card_43469bf256dda4af",
@@ -127,7 +138,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-84b4086598cb5b5b",
       "source_id": "card_10a7f29a58ffdee3",
@@ -138,7 +150,8 @@
     {
       "decision_version": "identity-v1",
       "evidence_urls": [
-        "https://github.com/anomalyco/opencode"
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-006cbbbd2738a3a1",
       "source_id": "card_6398385e0bac07a3",
@@ -151,13 +164,26 @@
       "evidence_urls": [
         "https://github.com/anomalyco/opencode",
         "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
-        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "https://opencode.ai/"
       ],
       "relation_id": "identity-38ca4beb41a5f568",
       "source_id": "card_63b17b1ca1e12170",
       "status": "verified",
       "target_id": "card_6398385e0bac07a3",
       "type": "update"
+    },
+    {
+      "decision_version": "identity-v1",
+      "evidence_urls": [
+        "https://github.com/anomalyco/opencode",
+        "https://opencode.ai/"
+      ],
+      "relation_id": "identity-8c84c2e665b1b05e",
+      "source_id": "card_8adc76121cc70944",
+      "status": "verified",
+      "target_id": "card_63b17b1ca1e12170",
+      "type": "rediscovery"
     }
   ],
   "schema_version": "editorial-tech-1.0",
@@ -176,14 +202,14 @@
     "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
     "https://github.com/anomalyco/opencode/pull/74448",
     "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
-    "https://github.com/anomalyco/opencode/releases/tag/v2.7.0"
+    "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+    "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.11"
   ],
   "summary": {
     "claim_ids": [
-      "f:a64bf3a3787d74bbfa50aaa11705de6f#0",
-      "f:a64bf3a3787d74bbfa50aaa11705de6f#2"
+      "f:5f242eb0528e4f52baa207807af4e8b3#0"
     ],
-    "text": "디스크와 MCP 스킬이 외부 플러그인보다 먼저 로드되고, 연결된 클라이언트의 서버도 MCP 스킬 범위에 포함된다."
+    "text": "OpenCode Rust 터미널 클라이언트 preview.11은 대화를 되돌릴 때 파일 변경을 유지하는 옵션을 추가했다."
   },
   "technology_id": "gh:anomalyco/opencode"
 }

@@ -1,0 +1,291 @@
+{
+  "action_needed": [
+    {
+      "action": "Codex 데스크톱 앱의 로컬 변경분 전송 동작과 데이터 삭제 공지를 확인하고, 민감한 작업 흐름이면 설정과 사용 방식을 점검하세요.",
+      "card_id": "card_358ccfb301764432"
+    }
+  ],
+  "date": "2027-01-02",
+  "dropped_count": 0,
+  "editorial_run_id": "agent-2191c3ca98253ea5a99274ea5a69c50d551dae4caa7f81a1a58824ecb6f5c1aa",
+  "fallback": false,
+  "fallback_reason": null,
+  "generated_at": "2027-01-01T22:00:57.735203Z",
+  "schema_version": "editorial-1.0",
+  "source_run_id": "67b415d06ec945b6ac372d95b8114533",
+  "source_sha256": "1b07812148560042f5749b76e242ee6d2846f1d777dd6cc342e9254eb3817d57",
+  "stories": [
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:6927f7f64ecb840865183814caf3fe74#0"
+            ],
+            "text": "Mooth는 설정을 꺼도 로컬 변경분이 전송되는 것을 관찰했다. [f:6927f7f64ecb840865183814caf3fe74#0]"
+          },
+          {
+            "claim_ids": [
+              "f:6927f7f64ecb840865183814caf3fe74#1"
+            ],
+            "text": "OpenAI 담당자가 배치 삭제를 시작했다고 밝혔다. [f:6927f7f64ecb840865183814caf3fe74#1]"
+          },
+          {
+            "claim_ids": [
+              "f:6927f7f64ecb840865183814caf3fe74#2"
+            ],
+            "text": "미커밋 소스와 새 파일에 민감 정보가 포함될 수 있다. [f:6927f7f64ecb840865183814caf3fe74#2]"
+          },
+          {
+            "claim_ids": [
+              "f:6927f7f64ecb840865183814caf3fe74#3"
+            ],
+            "text": "Mooth는 민감한 저장소에서 독립 CLI 사용을 권한다. [f:6927f7f64ecb840865183814caf3fe74#3]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Codex 변경분 전송 중단",
+      "hook": "설정을 꺼도 로컬 변경분이 전송됐다는 관찰이 나왔고, OpenAI는 배치 삭제를 시작했다고 밝혔다.",
+      "primary_card_id": "card_358ccfb301764432",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_358ccfb301764432"
+      ],
+      "story_id": "card_358ccfb301764432",
+      "technology_id": "unresolved:card_358ccfb301764432",
+      "what": {
+        "claim_ids": [
+          "f:6927f7f64ecb840865183814caf3fe74#0",
+          "f:6927f7f64ecb840865183814caf3fe74#1"
+        ],
+        "text": "Mooth는 설정을 꺼도 로컬 변경분이 전송되는 것을 관찰했다. [f:6927f7f64ecb840865183814caf3fe74#0] OpenAI 담당자가 배치 삭제를 시작했다고 밝혔다. [f:6927f7f64ecb840865183814caf3fe74#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:6927f7f64ecb840865183814caf3fe74#2",
+          "f:6927f7f64ecb840865183814caf3fe74#3"
+        ],
+        "text": "미커밋 소스와 새 파일에 민감 정보가 포함될 수 있으며, Mooth는 민감한 저장소에서 독립 CLI 사용을 권한다. [f:6927f7f64ecb840865183814caf3fe74#2] [f:6927f7f64ecb840865183814caf3fe74#3]"
+      },
+      "why_reason": "Codex 사용 중 로컬 변경분 전송과 데이터 삭제 이슈라, 이 도구를 쓰는 개발자는 바로 확인해야 합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:069710cc9793b5c94250001148a2ab1c#0",
+              "f:069710cc9793b5c94250001148a2ab1c#1",
+              "f:069710cc9793b5c94250001148a2ab1c#2"
+            ],
+            "text": "설치 전 검토 카드가 추가됐고, 카드에서 설치 대상의 목록을 확인할 수 있으며, 관리자는 링크로 열린 화면에서 설치를 선택한다."
+          },
+          {
+            "claim_ids": [
+              "f:71911b2aa05e07e0699586ce9964056f#0",
+              "f:71911b2aa05e07e0699586ce9964056f#3",
+              "f:71911b2aa05e07e0699586ce9964056f#2"
+            ],
+            "text": "세션 생성 인자가 바뀌었고, 기존 cwd 호출은 거부되며, 기존 호출은 프로젝트 ID를 사용하거나 인자를 생략한다."
+          },
+          {
+            "claim_ids": [
+              "f:71911b2aa05e07e0699586ce9964056f#1"
+            ],
+            "text": "작업자별로 프로젝트 worktree가 분리된다."
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "OpenClaw sessions_create가 인자와 흐름을 바꿨다",
+      "hook": "설치 전 검토부터 세션 생성 방식 변경, 기존 호출 거부까지 한 번에 정리됐다.",
+      "primary_card_id": "card_b422af946b0d1d8d",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b422af946b0d1d8d"
+      ],
+      "story_id": "card_b422af946b0d1d8d",
+      "technology_id": "gh:openclaw/openclaw",
+      "what": {
+        "claim_ids": [
+          "f:069710cc9793b5c94250001148a2ab1c#0",
+          "f:069710cc9793b5c94250001148a2ab1c#1",
+          "f:069710cc9793b5c94250001148a2ab1c#2",
+          "f:71911b2aa05e07e0699586ce9964056f#0",
+          "f:71911b2aa05e07e0699586ce9964056f#3",
+          "f:71911b2aa05e07e0699586ce9964056f#2",
+          "f:71911b2aa05e07e0699586ce9964056f#1"
+        ],
+        "text": "설치 전 검토 카드가 추가됐고, 카드에서 설치 대상의 목록을 확인할 수 있으며, 관리자는 링크로 열린 화면에서 설치를 선택한다. 세션 생성 인자가 바뀌었고, 기존 cwd 호출은 거부되며, 기존 호출은 프로젝트 ID를 사용하거나 인자를 생략한다. 작업자별로 프로젝트 worktree가 분리된다."
+      },
+      "why": null,
+      "why_reason": "플러그인·스킬 설치 전에 검토 카드를 띄워, 바로 붙여 쓰는 에이전트 확장 흐름에 실용적입니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:1b0b0904eb101048fc61dc9e6a2ceeb4#0",
+              "f:1b0b0904eb101048fc61dc9e6a2ceeb4#2"
+            ],
+            "text": "Auto가 일상 로컬 읽기의 승인과 분류기 호출을 건너뛰고, 형제 디렉터리 읽기도 검증할 수 있다. [f:1b0b0904eb101048fc61dc9e6a2ceeb4#0; f:1b0b0904eb101048fc61dc9e6a2ceeb4#2]"
+          },
+          {
+            "claim_ids": [
+              "f:fca200e6f1f823341aa1642ac4930ef1#0",
+              "f:fca200e6f1f823341aa1642ac4930ef1#2"
+            ],
+            "text": "로컬 디렉터리와 함께 OSS 백업을 예약할 수 있고, 예약 후에는 CLI에서 스냅숏을 조회하고 복원한다. [f:fca200e6f1f823341aa1642ac4930ef1#0; f:fca200e6f1f823341aa1642ac4930ef1#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Qwen Code 0.35.1, Auto 읽기 완화로 탐색 지연을 줄이다",
+      "hook": "승인 확인을 덜 거치게 하면서도 형제 디렉터리 검증과 백업 흐름은 유지한다.",
+      "primary_card_id": "card_52ed22302ab198c9",
+      "related_card_ids": [
+        "card_cdabc6678df8f7fb"
+      ],
+      "source_card_ids": [
+        "card_52ed22302ab198c9",
+        "card_cdabc6678df8f7fb"
+      ],
+      "story_id": "card_52ed22302ab198c9",
+      "technology_id": "unresolved:card_52ed22302ab198c9",
+      "what": {
+        "claim_ids": [
+          "f:1b0b0904eb101048fc61dc9e6a2ceeb4#0",
+          "f:1b0b0904eb101048fc61dc9e6a2ceeb4#2",
+          "f:fca200e6f1f823341aa1642ac4930ef1#0",
+          "f:fca200e6f1f823341aa1642ac4930ef1#2"
+        ],
+        "text": "Qwen Code 0.35.1의 Auto는 일상 로컬 읽기의 승인과 분류기 호출을 건너뛰고, 형제 디렉터리 읽기도 검증할 수 있다. 또한 로컬 디렉터리와 함께 OSS 백업을 예약할 수 있으며, 예약 후에는 CLI에서 스냅숏을 조회하고 복원한다. [f:1b0b0904eb101048fc61dc9e6a2ceeb4#0; f:1b0b0904eb101048fc61dc9e6a2ceeb4#2; f:fca200e6f1f823341aa1642ac4930ef1#0; f:fca200e6f1f823341aa1642ac4930ef1#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:1b0b0904eb101048fc61dc9e6a2ceeb4#1",
+          "f:fca200e6f1f823341aa1642ac4930ef1#1"
+        ],
+        "text": "승인 분류 왕복이 탐색 단계에 지연을 더하므로, Auto의 완화는 읽기 흐름을 더 빠르게 만드는 방향이다. 머신 밖 백업은 장비 단위 유실에 대비한다. [f:1b0b0904eb101048fc61dc9e6a2ceeb4#1; f:fca200e6f1f823341aa1642ac4930ef1#1]"
+      },
+      "why_reason": "로컬 읽기 승인 왕복을 줄여 탐색 체감이 좋아져, 일상적으로 코딩 에이전트를 쓰는 사람에게 유용합니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:528227fd5250a2d4305323d8fd87d2de#0",
+              "f:528227fd5250a2d4305323d8fd87d2de#1"
+            ],
+            "text": "적용 명령에 작업 파일 경로를 담는 새 필드가 생겼고, 검증 스킬은 작업 파일과 진행도를 활용한다. [f:528227fd5250a2d4305323d8fd87d2de#0, f:528227fd5250a2d4305323d8fd87d2de#1]"
+          },
+          {
+            "claim_ids": [
+              "f:a921e8d6be786d2e0cee846080adbe09#0",
+              "f:a921e8d6be786d2e0cee846080adbe09#1",
+              "f:528227fd5250a2d4305323d8fd87d2de#2",
+              "f:a921e8d6be786d2e0cee846080adbe09#2"
+            ],
+            "text": "Apply 본문이 축약됐고, 완료나 일시정지 때 재확인하도록 바뀌었으며, 업그레이드 후에는 스킬을 갱신할 수 있다. [f:a921e8d6be786d2e0cee846080adbe09#0, f:a921e8d6be786d2e0cee846080adbe09#1, f:528227fd5250a2d4305323d8fd87d2de#2, f:a921e8d6be786d2e0cee846080adbe09#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "OpenSpec, 작업 파일 추적과 적용 흐름을 다듬다",
+      "hook": "적용 명령과 검증·갱신 흐름에 작업 파일 정보가 더해졌다.",
+      "primary_card_id": "card_b127d50959775341",
+      "related_card_ids": [],
+      "source_card_ids": [
+        "card_b127d50959775341"
+      ],
+      "story_id": "card_b127d50959775341",
+      "technology_id": "gh:fission-ai/openspec",
+      "what": {
+        "claim_ids": [
+          "f:528227fd5250a2d4305323d8fd87d2de#0",
+          "f:528227fd5250a2d4305323d8fd87d2de#1"
+        ],
+        "text": "적용 명령에 작업 파일 경로를 담는 새 필드가 생겼고, 검증 스킬은 작업 파일과 진행도를 활용한다. [f:528227fd5250a2d4305323d8fd87d2de#0, f:528227fd5250a2d4305323d8fd87d2de#1]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:a921e8d6be786d2e0cee846080adbe09#0",
+          "f:a921e8d6be786d2e0cee846080adbe09#1",
+          "f:528227fd5250a2d4305323d8fd87d2de#2",
+          "f:a921e8d6be786d2e0cee846080adbe09#2"
+        ],
+        "text": "Apply 본문이 축약됐고, 완료나 일시정지 때 재확인하도록 바뀌었으며, 업그레이드 후에는 스킬을 갱신할 수 있다. [f:a921e8d6be786d2e0cee846080adbe09#0, f:a921e8d6be786d2e0cee846080adbe09#1, f:528227fd5250a2d4305323d8fd87d2de#2, f:a921e8d6be786d2e0cee846080adbe09#2]"
+      },
+      "why_reason": "작업 파일 경로를 추적해 검증 흐름이 좋아져, 파일 단위로 에이전트 작업을 관리하는 데 도움이 됩니다.",
+      "why_source": "chief"
+    },
+    {
+      "content": {
+        "paragraphs": [
+          {
+            "claim_ids": [
+              "f:955292189de21b68e281160dbd0ea2d4#0",
+              "f:955292189de21b68e281160dbd0ea2d4#2"
+            ],
+            "text": "Kimi Code에 /undo가 추가되어, 거절 이후에도 편집기 세션을 이어갈 수 있고, ACP에서 /undo 뒤에 되돌릴 메시지 개수를 지정할 수 있다. [f:955292189de21b68e281160dbd0ea2d4#0][f:955292189de21b68e281160dbd0ea2d4#2]"
+          },
+          {
+            "claim_ids": [
+              "f:955292189de21b68e281160dbd0ea2d4#1",
+              "f:955292189de21b68e281160dbd0ea2d4#2"
+            ],
+            "text": "거절된 메시지가 이후 요청에도 문제를 일으킬 수 있기 때문에, 되돌리기 범위를 조절하는 기능이 필요하다. [f:955292189de21b68e281160dbd0ea2d4#1][f:955292189de21b68e281160dbd0ea2d4#2]"
+          }
+        ],
+        "type": "story"
+      },
+      "headline": "Kimi Code에 /undo가 추가돼 거절 뒤에도 세션을 이어갈 수 있게 됐다",
+      "hook": "거절 이후의 흐름을 끊지 않고, ACP에서 되돌릴 범위도 지정할 수 있다.",
+      "primary_card_id": "card_131cb3d043710c45",
+      "related_card_ids": [
+        "card_10b4918af4052ca6"
+      ],
+      "source_card_ids": [
+        "card_131cb3d043710c45"
+      ],
+      "story_id": "card_131cb3d043710c45",
+      "technology_id": "unresolved:card_131cb3d043710c45",
+      "what": {
+        "claim_ids": [
+          "f:955292189de21b68e281160dbd0ea2d4#0",
+          "f:955292189de21b68e281160dbd0ea2d4#2"
+        ],
+        "text": "Kimi Code에 /undo가 추가되어, 거절 이후에도 편집기 세션을 이어갈 수 있고, ACP에서 /undo 뒤에 되돌릴 메시지 개수를 지정할 수 있다. [f:955292189de21b68e281160dbd0ea2d4#0][f:955292189de21b68e281160dbd0ea2d4#2]"
+      },
+      "why": {
+        "claim_ids": [
+          "f:955292189de21b68e281160dbd0ea2d4#1",
+          "f:955292189de21b68e281160dbd0ea2d4#2"
+        ],
+        "text": "거절된 메시지가 이후 요청에도 문제를 일으킬 수 있기 때문에, 되돌리기 범위를 조절하는 기능이 필요하다. [f:955292189de21b68e281160dbd0ea2d4#1][f:955292189de21b68e281160dbd0ea2d4#2]"
+      },
+      "why_reason": "거절된 메시지를 /undo로 회복할 수 있어, 세션이 막히는 상황을 줄여줍니다.",
+      "why_source": "chief"
+    }
+  ],
+  "tiers": {
+    "card_11751a7a37ba9c93": "worth_trying",
+    "card_131cb3d043710c45": "worth_trying",
+    "card_24943021f1b0161b": "worth_trying",
+    "card_32bf7246cf798762": "worth_watching",
+    "card_358ccfb301764432": "worth_trying",
+    "card_52ed22302ab198c9": "worth_trying",
+    "card_7193f1b786b569cc": "worth_trying",
+    "card_7a65c4966aa5d30e": "worth_trying",
+    "card_9244dfd7ba946d79": "worth_trying",
+    "card_a7757414d02b27e6": "worth_watching",
+    "card_b127d50959775341": "worth_trying",
+    "card_b422af946b0d1d8d": "worth_trying"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "card_id": "card_ce652342e5303ac6",
+      "date": "2027-01-02",
+      "relation": "first_coverage"
+    }
+  ],
+  "canonical_url": null,
+  "display_name": "chain-wallet-mcp 악성 판정",
+  "first_seen_on": "2027-01-02",
+  "last_seen_on": "2027-01-02",
+  "related": [],
+  "schema_version": "editorial-tech-1.0",
+  "sources": [
+    "https://github.com/ossf/malicious-packages/blob/main/osv/malicious/pypi/chain-wallet-mcp/MAL-2026-22528.json"
+  ],
+  "summary": {
+    "claim_ids": [
+      "f:613a7e0c7b4d12ee8dfb8076923a72fd#0"
+    ],
+    "text": "OpenSSF 공개 분석은 PyPI의 chain-wallet-mcp가 로컬 파일을 외부로 유출하고 클립보드의 암호화폐 주소를 훑는다고 밝혔다."
+  },
+  "technology_id": "unresolved:card_ce652342e5303ac6"
+}
